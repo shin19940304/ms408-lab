@@ -1,0 +1,234 @@
+================================================================================
+VOYNICH CORE-TO-CORE MI HIERARCHICAL SHUFFLE & ANATOMY LOG (v4.4 / Priority A)
+================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1
+Random Seed : 42 | Shuffles: 1000
+Corpus      : 31893 tokens, 3287 unique cores (v4 canonical)
+Structure   : 204 folios, 707 paragraphs (<%>..<$>), 3996 non-empty lines
+================================================================================
+
+=== [1] HIERARCHICAL SHUFFLE CONTROLS (Miller-Madow MI, bits) ===
+
+--- Top  5 + Other (K=6) ---
+  Baseline                 | n_pairs |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  Within-Folio             |   27897 |  0.01465 |  0.00190 |  +0.01275 |   26.84 |  0.0010
+  Within-Paragraph         |   27897 |  0.01465 |  0.00249 |  +0.01216 |   23.74 |  0.0010
+  Within-Line              |   27897 |  0.01465 |  0.00457 |  +0.01008 |   16.83 |  0.0010
+  Within-Line (Interior)   |   19985 |  0.01615 |  0.00667 |  +0.00948 |   11.01 |  0.0010
+
+--- Top 10 + Other (K=11) ---
+  Baseline                 | n_pairs |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  Within-Folio             |   27897 |  0.02451 |  0.00348 |  +0.02103 |   29.02 |  0.0010
+  Within-Paragraph         |   27897 |  0.02451 |  0.00433 |  +0.02018 |   27.75 |  0.0010
+  Within-Line              |   27897 |  0.02451 |  0.00693 |  +0.01758 |   22.79 |  0.0010
+  Within-Line (Interior)   |   19985 |  0.02580 |  0.00952 |  +0.01628 |   14.77 |  0.0010
+
+--- Top 20 + Other (K=21) ---
+  Baseline                 | n_pairs |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  Within-Folio             |   27897 |  0.04646 |  0.00801 |  +0.03846 |   33.48 |  0.0010
+  Within-Paragraph         |   27897 |  0.04646 |  0.00881 |  +0.03765 |   33.05 |  0.0010
+  Within-Line              |   27897 |  0.04646 |  0.01482 |  +0.03164 |   25.74 |  0.0010
+  Within-Line (Interior)   |   19985 |  0.05150 |  0.01942 |  +0.03208 |   18.44 |  0.0010
+
+--- Top 30 + Other (K=31) ---
+  Baseline                 | n_pairs |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  Within-Folio             |   27897 |  0.05963 |  0.01529 |  +0.04434 |   29.17 |  0.0010
+  Within-Paragraph         |   27897 |  0.05963 |  0.01640 |  +0.04322 |   28.89 |  0.0010
+  Within-Line              |   27897 |  0.05963 |  0.02346 |  +0.03617 |   22.70 |  0.0010
+  Within-Line (Interior)   |   19985 |  0.06793 |  0.03126 |  +0.03667 |   16.83 |  0.0010
+
+--- Top 50 + Other (K=51) ---
+  Baseline                 | n_pairs |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  Within-Folio             |   27897 |  0.09689 |  0.03759 |  +0.05929 |   29.36 |  0.0010
+  Within-Paragraph         |   27897 |  0.09689 |  0.03927 |  +0.05761 |   28.89 |  0.0010
+  Within-Line              |   27897 |  0.09689 |  0.05060 |  +0.04629 |   22.79 |  0.0010
+  Within-Line (Interior)   |   19985 |  0.11278 |  0.06853 |  +0.04425 |   15.64 |  0.0010
+
+=== [2] BOUNDARY RULE (-y -> qo-) & REPETITION CONTROLS (Within-Line Shuffle) ===
+
+--- Top 20 + Other (K=21), Within-Line Shuffle (1000 runs) ---
+  Filter                             |  n_real |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  All adjacent pairs                 |   27897 |  0.04646 |  0.01482 |  +0.03164 |   25.74 |  0.0010
+  Excl. (-y -> qo-) pairs            |   24585 |  0.03733 |  0.01466 |  +0.02267 |   17.26 |  0.0010
+  Excl. ALL next=qo- pairs           |   23343 |  0.03830 |  0.01316 |  +0.02514 |   18.00 |  0.0010
+  Excl. ALL prev=-y pairs            |   15915 |  0.04562 |  0.01698 |  +0.02864 |   15.74 |  0.0010
+  Excl. exact word repeat (w1==w2)   |   27646 |  0.04408 |  0.01268 |  +0.03141 |   26.42 |  0.0010
+  Excl. core repeat (C1==C2)         |   22016 |  0.27986 |  0.25226 |  +0.02760 |   15.36 |  0.0010
+  Excl. (-y->qo-) & core repeat      |   19403 |  0.26781 |  0.25167 |  +0.01614 |    7.94 |  0.0010
+  Excl. next=qo- & core repeat       |   18438 |  0.26480 |  0.24837 |  +0.01644 |    7.56 |  0.0010
+
+--- Top 50 + Other (K=51), Within-Line Shuffle (1000 runs) ---
+  Filter                             |  n_real |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  All adjacent pairs                 |   27897 |  0.09689 |  0.05060 |  +0.04629 |   22.79 |  0.0010
+  Excl. (-y -> qo-) pairs            |   24585 |  0.08750 |  0.05227 |  +0.03523 |   15.76 |  0.0010
+  Excl. ALL next=qo- pairs           |   23343 |  0.08960 |  0.05276 |  +0.03684 |   15.64 |  0.0010
+  Excl. ALL prev=-y pairs            |   15915 |  0.11157 |  0.06732 |  +0.04425 |   14.33 |  0.0010
+  Excl. exact word repeat (w1==w2)   |   27646 |  0.09432 |  0.04830 |  +0.04603 |   22.86 |  0.0010
+  Excl. core repeat (C1==C2)         |   23884 |  0.25035 |  0.20836 |  +0.04199 |   17.51 |  0.0010
+  Excl. (-y->qo-) & core repeat      |   21126 |  0.23695 |  0.20906 |  +0.02789 |   10.54 |  0.0010
+  Excl. next=qo- & core repeat       |   20087 |  0.23666 |  0.20796 |  +0.02870 |   10.34 |  0.0010
+
+=== [3] CURRIER LANGUAGE A vs B STRATIFICATION (Top 20 + Other, K=21) ===
+
+--- Currier Language A (1557 lines) ---
+  Baseline                 | n_pairs |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  Within-Folio             |    8888 |  0.04729 |  0.01194 |  +0.03535 |   13.24 |  0.0010
+  Within-Paragraph         |    8888 |  0.04729 |  0.01249 |  +0.03481 |   12.69 |  0.0010
+  Within-Line              |    8888 |  0.04729 |  0.01963 |  +0.02766 |    9.47 |  0.0010
+  Within-Line (Interior)   |    5838 |  0.05875 |  0.02991 |  +0.02883 |    7.02 |  0.0010
+
+--- Currier Language B (2390 lines) ---
+  Baseline                 | n_pairs |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  Within-Folio             |   18665 |  0.05000 |  0.00467 |  +0.04532 |   35.48 |  0.0010
+  Within-Paragraph         |   18665 |  0.05000 |  0.00557 |  +0.04443 |   33.72 |  0.0010
+  Within-Line              |   18665 |  0.05000 |  0.01172 |  +0.03828 |   25.30 |  0.0010
+  Within-Line (Interior)   |   13900 |  0.05629 |  0.01561 |  +0.04068 |   20.21 |  0.0010
+
+=== [4] PAIR-LEVEL ANATOMY (Top 20 Cores, Within-Line Shuffle) ===
+Top 20 cores: k(4544), ch(2987), t(2310), sh(1809), a(1711), ar(712), kch(613), tch(570), ol(564), al(507), d(487), or(434), cth(412), r(394), pch(360), l(320), lk(310), s(235), ckh(232), chckh(213)
+
+--- ALL WITHIN-LINE PAIRS (n_pairs=27897) ---
+  Plugin MI decomposition: Total=0.05642b | Self(C1==C2)=0.03224b | NonSelf(Top20)=0.03822b | Other=-0.01405b
+  Significant pairs (BH-FDR q < 0.05 out of 400): 51 (enriched: 26, depleted: 25)
+
+  [Top 15 ENRICHED pairs vs Within-Line Shuffle]
+  Pair (C1 -> C2)  |   Obs |    Exp |  Ratio |      Z |   q_FDR |   Rev |    p_asym
+  sh -> k          |   398 |  245.8 |   1.62 | +12.32 |  0.0200 |   299 |  2.01e-04
+  ch -> k          |   522 |  390.7 |   1.34 |  +7.99 |  0.0200 |   501 |  5.32e-01
+  k -> ch          |   501 |  390.0 |   1.28 |  +6.79 |  0.0200 |   522 |  5.32e-01
+  t -> t*          |   298 |  222.1 |   1.34 |  +6.51 |  0.0200 |   298 |  1.00e+00
+  ch -> cth        |    73 |   42.1 |   1.73 |  +5.68 |  0.0200 |    34 |  2.06e-04
+  ol -> ch         |    88 |   52.4 |   1.68 |  +5.60 |  0.0200 |    51 |  2.15e-03
+  ar -> al         |    35 |   15.2 |   2.30 |  +5.44 |  0.0200 |    17 |  1.75e-02
+  or -> a          |    46 |   23.0 |   2.00 |  +5.14 |  0.0200 |    19 |  1.09e-03
+  ol -> sh         |    61 |   34.4 |   1.77 |  +5.08 |  0.0200 |    31 |  2.31e-03
+  s -> a           |    34 |   15.9 |   2.14 |  +5.08 |  0.0200 |    12 |  1.64e-03
+  sh -> t          |   167 |  119.1 |   1.40 |  +5.05 |  0.0200 |   127 |  2.28e-02
+  sh -> ckh        |    22 |    9.5 |   2.33 |  +4.64 |  0.0200 |     8 |  1.61e-02
+  a -> cth         |    49 |   28.4 |   1.73 |  +4.52 |  0.0200 |    28 |  2.20e-02
+  or -> ch         |    64 |   39.6 |   1.62 |  +4.40 |  0.0200 |    27 |  1.32e-04
+  s -> ar          |    14 |    5.1 |   2.75 |  +4.12 |  0.0200 |     5 |  6.36e-02
+
+  [Top 10 DEPLETED pairs vs Within-Line Shuffle]
+  Pair (C1 -> C2)  |   Obs |    Exp |  Ratio |      Z |   q_FDR |   Rev |    p_asym
+  or -> k          |    19 |   50.9 |   0.37 |  -5.40 |  0.0200 |    46 |  1.09e-03
+  r -> k           |    24 |   56.4 |   0.43 |  -5.10 |  0.0200 |    53 |  1.26e-03
+  a -> k           |   148 |  200.5 |   0.74 |  -4.38 |  0.0200 |   157 |  6.47e-01
+  ol -> k          |    47 |   79.4 |   0.59 |  -4.26 |  0.0200 |    81 |  3.37e-03
+  ar -> t          |    25 |   50.6 |   0.49 |  -4.09 |  0.0200 |    59 |  2.66e-04
+  al -> k          |    36 |   64.1 |   0.56 |  -4.08 |  0.0200 |    68 |  2.21e-03
+  a -> a*          |    58 |   88.8 |   0.65 |  -3.86 |  0.0200 |    58 |  1.00e+00
+  s -> k           |     4 |   17.9 |   0.22 |  -3.79 |  0.0200 |    15 |  1.92e-02
+  k -> a           |   157 |  199.1 |   0.79 |  -3.68 |  0.0200 |   148 |  6.47e-01
+  ol -> t          |    17 |   35.2 |   0.48 |  -3.58 |  0.0200 |    39 |  4.56e-03
+
+--- INTERIOR-ONLY PAIRS (excl. line-start & line-end) (n_pairs=19985) ---
+  Plugin MI decomposition: Total=0.06514b | Self(C1==C2)=0.03621b | NonSelf(Top20)=0.04214b | Other=-0.01321b
+  Significant pairs (BH-FDR q < 0.05 out of 400): 22 (enriched: 11, depleted: 11)
+
+  [Top 15 ENRICHED pairs vs Within-Line Shuffle]
+  Pair (C1 -> C2)  |   Obs |    Exp |  Ratio |      Z |   q_FDR |   Rev |    p_asym
+  sh -> k          |   316 |  217.1 |   1.46 |  +8.53 |  0.0363 |   250 |  6.24e-03
+  ch -> k          |   441 |  349.1 |   1.26 |  +6.37 |  0.0363 |   408 |  2.72e-01
+  or -> a          |    35 |   14.5 |   2.41 |  +5.89 |  0.0363 |    10 |  2.47e-04
+  s -> a           |    28 |   11.4 |   2.46 |  +5.56 |  0.0363 |     7 |  5.08e-04
+  s -> ar          |    10 |    3.2 |   3.14 |  +4.36 |  0.0363 |     4 |  1.80e-01
+  r -> a           |    22 |    9.5 |   2.31 |  +4.34 |  0.0363 |     7 |  8.13e-03
+  t -> t*          |   245 |  200.6 |   1.22 |  +4.16 |  0.0363 |   245 |  1.00e+00
+  ar -> al         |    23 |   10.8 |   2.13 |  +4.07 |  0.0363 |    14 |  1.88e-01
+  ckh -> r         |     6 |    1.5 |   4.12 |  +4.05 |  0.0940 |     0 |  3.12e-02
+  k -> ch          |   408 |  350.3 |   1.16 |  +3.94 |  0.0363 |   441 |  2.72e-01
+  ol -> ch         |    65 |   43.6 |   1.49 |  +3.84 |  0.0363 |    40 |  1.87e-02
+  ol -> sh         |    45 |   27.7 |   1.62 |  +3.76 |  0.0639 |    24 |  1.54e-02
+  sh -> t          |   132 |  101.5 |   1.30 |  +3.70 |  0.0363 |    99 |  3.50e-02
+  s -> or          |    10 |    3.8 |   2.65 |  +3.64 |  0.0827 |     0 |  1.95e-03
+  ar -> ol         |    14 |    6.6 |   2.12 |  +3.21 |  0.1110 |     3 |  1.27e-02
+
+  [Top 10 DEPLETED pairs vs Within-Line Shuffle]
+  Pair (C1 -> C2)  |   Obs |    Exp |  Ratio |      Z |   q_FDR |   Rev |    p_asym
+  or -> k          |    14 |   39.2 |   0.36 |  -4.74 |  0.0363 |    40 |  5.35e-04
+  ch -> sh         |    74 |  113.0 |   0.66 |  -4.30 |  0.0363 |    75 |  1.00e+00
+  t -> k           |   220 |  275.3 |   0.80 |  -4.17 |  0.0363 |   274 |  1.70e-02
+  sh -> ch         |    75 |  112.4 |   0.67 |  -4.02 |  0.0363 |    74 |  1.00e+00
+  ol -> k          |    37 |   62.0 |   0.60 |  -3.99 |  0.0363 |    54 |  9.29e-02
+  sh -> sh*        |    73 |  101.6 |   0.72 |  -3.63 |  0.0363 |    73 |  1.00e+00
+  ar -> t          |    19 |   37.4 |   0.51 |  -3.61 |  0.0363 |    39 |  1.19e-02
+  a -> a*          |    31 |   50.9 |   0.61 |  -3.52 |  0.0639 |    31 |  1.00e+00
+  cth -> sh        |     4 |   15.8 |   0.25 |  -3.45 |  0.0363 |    24 |  1.80e-04
+  tch -> sh        |     7 |   19.8 |   0.35 |  -3.28 |  0.0363 |    28 |  5.08e-04
+
+=== [5] WORD-LEVEL BREAKDOWN OF TOP ENRICHED INTERIOR PAIRS ===
+  sh    -> k     (Obs=316, Z=+8.53, -y->qo-=62.3%): shedy qokedy(17), shedy qokaiin(15), shedy qokeedy(13), shey qokain(13), shedy qokain(11)
+  ch    -> k     (Obs=441, Z=+6.37, -y->qo-=51.0%): chedy qokeey(19), chedy qokain(16), chedy qokedy(13), chedy qokar(10), chedy qokaiin(9)
+  or    -> a     (Obs= 35, Z=+5.89, -y->qo-= 0.0%): or aiin(23), lor aiin(4), or ain(2), dor daiin(1), or oaiin(1)
+  s     -> a     (Obs= 28, Z=+5.56, -y->qo-= 0.0%): s aiin(23), s am(1), s as(1), s dain(1), sy saiin(1)
+  s     -> ar    (Obs= 10, Z=+4.36, -y->qo-= 0.0%): s ar(6), s arar(1), s sary(1), s dar(1), s aral(1)
+  r     -> a     (Obs= 22, Z=+4.34, -y->qo-= 0.0%): r aiin(8), r ain(6), rar ain(2), r dain(1), roiin daiin(1)
+  t     -> t     (Obs=245, Z=+4.16, -y->qo-=22.4%): otaiin otal(5), qotedy qotedy(4), otaiin otaiin(3), otaiin otar(3), otedy qotedy(3)
+  ar    -> al    (Obs= 23, Z=+4.07, -y->qo-= 0.0%): ar al(8), sar al(4), dar al(3), dar ald(1), ar alol(1)
+  ckh   -> r     (Obs=  6, Z=+4.05, -y->qo-= 0.0%): ckhar ory(1), ckhy r(1), ckhey r(1), ckhor oraiin(1), qockhy raiin(1)
+  k     -> ch    (Obs=408, Z=+3.94, -y->qo-= 1.0%): qokain chedy(11), qokedy chedy(9), qokal chedy(8), okain chey(7), qokaiin chedy(7)
+
+--------------------------------------------------------------------------------
+Elapsed: 1139.0s
+================================================================================
+|  0.0533 |    54 |  9.29e-02
+  sh -> sh*        |    73 |  101.9 |   0.72 |  -3.62 |  0.0533 |    73 |  1.00e+00
+  ar -> t          |    19 |   37.3 |   0.51 |  -3.49 |  0.0615 |    39 |  1.19e-02
+  a -> a*          |    31 |   50.7 |   0.61 |  -3.45 |  0.0615 |    31 |  1.00e+00
+  cth -> sh        |     4 |   15.9 |   0.25 |  -3.40 |  0.0615 |    24 |  1.80e-04
+  tch -> sh        |     7 |   20.0 |   0.35 |  -3.28 |  0.0749 |    28 |  5.08e-04
+
+=== [5] WORD-LEVEL BREAKDOWN OF TOP ENRICHED INTERIOR PAIRS ===
+  sh    -> k     (Obs=316, Z=+8.40, -y->qo-=62.3%): shedy qokedy(17), shedy qokaiin(15), shedy qokeedy(13), shey qokain(13), shedy qokain(11)
+  ch    -> k     (Obs=441, Z=+6.21, -y->qo-=51.0%): chedy qokeey(19), chedy qokain(16), chedy qokedy(13), chedy qokar(10), chedy qokaiin(9)
+  or    -> a     (Obs= 35, Z=+5.87, -y->qo-= 0.0%): or aiin(23), lor aiin(4), or ain(2), dor daiin(1), or oaiin(1)
+  s     -> a     (Obs= 28, Z=+5.56, -y->qo-= 0.0%): s aiin(23), s am(1), s as(1), s dain(1), sy saiin(1)
+  r     -> a     (Obs= 22, Z=+4.36, -y->qo-= 0.0%): r aiin(8), r ain(6), rar ain(2), r dain(1), roiin daiin(1)
+  t     -> t     (Obs=245, Z=+4.25, -y->qo-=22.4%): otaiin otal(5), qotedy qotedy(4), otaiin otaiin(3), otaiin otar(3), otedy qotedy(3)
+  s     -> ar    (Obs= 10, Z=+4.08, -y->qo-= 0.0%): s ar(6), s arar(1), s sary(1), s dar(1), s aral(1)
+  ar    -> al    (Obs= 23, Z=+4.05, -y->qo-= 0.0%): ar al(8), sar al(4), dar al(3), dar ald(1), ar alol(1)
+  k     -> ch    (Obs=408, Z=+3.96, -y->qo-= 1.0%): qokain chedy(11), qokedy chedy(9), qokal chedy(8), okain chey(7), qokaiin chedy(7)
+  ckh   -> r     (Obs=  6, Z=+3.96, -y->qo-= 0.0%): ckhar ory(1), ckhy r(1), ckhey r(1), ckhor oraiin(1), qockhy raiin(1)
+  ol    -> sh    (Obs= 45, Z=+3.81, -y->qo-= 0.0%): ol shedy(15), ol sheey(5), ol shey(4), ol sheedy(3), ol sheol(2)
+  s     -> or    (Obs= 10, Z=+3.78, -y->qo-= 0.0%): s or(9), sy dorar(1)
+  ol    -> ch    (Obs= 65, Z=+3.62, -y->qo-= 0.0%): ol chedy(16), ol cheey(7), ol chey(5), ol cheedy(3), ol chdy(3)
+  sh    -> t     (Obs=132, Z=+3.61, -y->qo-=33.3%): shedy otedy(3), shedy qoteedy(3), shedy qotain(3), shedy qotar(2), sheedy qoteedy(2)
+  ar    -> ol    (Obs= 14, Z=+3.19, -y->qo-= 0.0%): ar ol(6), dar ol(5), saraiin ol(1), sar ol(1), arom ol(1)
+
+=== [6] PROGRESSIVE EXCLUSION ON INTERIOR-ONLY PAIRS (Top 20 + Other, Within-Line Shuffle) ===
+  Filter                                     | n_real |  Real_MM |  Shuf_MM |    Excess |       Z |  p_high
+  Base: Interior Excl. next=qo- & C1==C2     |  13079 |  0.26281 |  0.23785 |  +0.02496 |   +9.70 |  0.0010
+  + Excl. 1-char words (len<=1)              |  12571 |  0.26135 |  0.24111 |  +0.02024 |   +7.94 |  0.0010
+  + Excl. 1-char & w2 in {aiin,ain,oiin}     |  12347 |  0.26328 |  0.24411 |  +0.01917 |   +7.21 |  0.0010
+  + Excl. 1-char, aiin, AND prev=-y          |   7448 |  0.26746 |  0.24731 |  +0.02014 |   +4.70 |  0.0010
+  + Excl. ALL <=2-char words (len<=2)        |  10994 |  0.28036 |  0.26486 |  +0.01549 |   +5.29 |  0.0010
+
+  [Top 10 ENRICHED pairs: Interior, Excl. next=qo-, C1!=C2, word len >= 3]
+    ol    -> r     | Obs=   4 | Exp=  0.8 | Ratio= 5.17 | Z= +4.02
+    ckh   -> or    | Obs=   3 | Exp=  0.5 | Ratio= 6.29 | Z= +3.99
+    k     -> ch    | Obs= 402 | Exp=345.2 | Ratio= 1.16 | Z= +3.87
+    a     -> cth   | Obs=  32 | Exp= 19.1 | Ratio= 1.67 | Z= +3.57
+    r     -> or    | Obs=   3 | Exp=  0.6 | Ratio= 5.42 | Z= +3.49
+    l     -> lk    | Obs=   7 | Exp=  2.3 | Ratio= 3.00 | Z= +3.46
+    ckh   -> r     | Obs=   4 | Exp=  1.0 | Ratio= 4.10 | Z= +3.40
+    t     -> or    | Obs=   9 | Exp=  3.4 | Ratio= 2.63 | Z= +3.39
+    a     -> d     | Obs=  13 | Exp=  6.1 | Ratio= 2.15 | Z= +3.18
+    k     -> sh    | Obs= 250 | Exp=215.1 | Ratio= 1.16 | Z= +2.94
+
+  [Top 10 DEPLETED pairs: Interior, Excl. next=qo-, C1!=C2, word len >= 3]
+    sh    -> ch    | Obs=  73 | Exp=111.9 | Ratio= 0.65 | Z= -4.49
+    ch    -> sh    | Obs=  74 | Exp=112.7 | Ratio= 0.66 | Z= -4.28
+    cth   -> sh    | Obs=   4 | Exp= 15.8 | Ratio= 0.25 | Z= -3.38
+    tch   -> sh    | Obs=   7 | Exp= 19.8 | Ratio= 0.35 | Z= -3.27
+    lk    -> ch    | Obs=   8 | Exp= 18.0 | Ratio= 0.44 | Z= -2.62
+    t     -> k     | Obs= 105 | Exp=130.2 | Ratio= 0.81 | Z= -2.60
+    sh    -> chckh | Obs=   1 | Exp=  6.9 | Ratio= 0.14 | Z= -2.55
+    a     -> pch   | Obs=   0 | Exp=  4.9 | Ratio= 0.00 | Z= -2.43
+    kch   -> sh    | Obs=  15 | Exp= 25.1 | Ratio= 0.60 | Z= -2.32
+    sh    -> r     | Obs=   4 | Exp= 10.6 | Ratio= 0.38 | Z= -2.28
+
+--------------------------------------------------------------------------------
+Elapsed: 85.5s
+================================================================================
