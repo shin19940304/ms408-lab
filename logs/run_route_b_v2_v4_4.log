@@ -1,0 +1,63 @@
+========================================================================================
+VOYNICH ROUTE B v2: ZERO-LEAKAGE & PRIMARY-SOURCE BENCHMARK LOG
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1
+Random Seed : 42 | Multi-seed runs: 30 (95% CI via t-dist)
+Split       : TRAIN (Odd  102 folios) = 16201 tokens | TEST (Even 102 folios) = 15692 tokens
+========================================================================================
+Total ambiguity retries: 0
+
+[Running primary single-corpus evaluations (1,000 shuffles)...]
+[Running 30-seed evaluations for Dante, Naibbe-v2, Slot, Markov, Unigram...]
+[Running 30 independent Timm & Schinner official JAR executions...]
+
+=== [1] VOCABULARY, LENGTH & UNIVERSAL METRICS (N=15,692 matched template) ===
+Model                                  |  Types | MeanL | LenKS | h2_chr | HeapsB | AdjSimE | LineTVD |  TF2_Z
+--------------------------------------------------------------------------------------------------------------
+0. Real Voynich (TEST, Even 102f)      |   4808 |  5.35 | 0.000 |  2.127 |  0.782 | +0.0044 |  0.3747 |  +6.92
+1. Natural Italian (Dante, 30s)        |   3815 |  3.90 | 0.375 |  3.118 |  0.733 | -0.0059 |  0.0390 |  +6.96
+3a. Naibbe Official Pub (Pliny)        |   3825 |  5.24 | 0.036 |  2.084 |  0.688 | -0.0033 |  0.0332 |  -0.32
+3b. Naibbe v2 Official (Dante, 30s)    |   3827 |  5.22 | 0.021 |  2.108 |  0.688 | -0.0023 |  0.0321 |  +0.15
+4b. Timm-Schinner JAR (30s)            |   2984 |  4.70 | 0.151 |  2.053 |  0.798 | +0.0089 |  0.0146 | +51.08
+5. 3-Slot Cardan (Zero-Leak, 30s)      |   6753 |  5.38 | 0.064 |  2.445 |  0.779 | -0.0008 |  0.0319 |  -0.17
+6. 1st-Order Markov (Zero-Leak, 30s)   |   3371 |  5.38 | 0.014 |  2.114 |  0.622 | +0.0213 |  0.3804 |  -0.28
+7. Unigram Null (Zero-Leak, 30s)       |   3398 |  5.39 | 0.014 |  2.112 |  0.633 | -0.0001 |  0.0299 |  +0.33
+
+=== [2] VOYNICH-SCRIPT & PRIORITY-A UNEMBEDDED METRICS (N=15,692 matched template) ===
+Model                                  | y->qo_lOR | CoreMI_E |  NoQo_MI | ch/sh_R | k->ch/sh | ol->ch/sh
+---------------------------------------------------------------------------------------------------------
+0. Real Voynich (TEST, Even 102f)      |    +1.531 | +0.03177 | +0.02483 |   0.608 |    1.172 |     1.672
+1. Natural Italian (Dante, 30s)        |       N/A | +0.12536 | +0.25988 |     N/A |      N/A |       N/A
+3a. Naibbe Official Pub (Pliny)        |    -0.049 | +0.00295 | +0.00724 |   0.954 |    1.089 |     0.877
+3b. Naibbe v2 Official (Dante, 30s)    |    -0.029 | +0.00917 | +0.00987 |   0.992 |    1.073 |     0.842
+4b. Timm-Schinner JAR (30s)            |    +0.036 | +0.01033 | +0.01487 |   0.972 |    1.091 |     0.903
+5. 3-Slot Cardan (Zero-Leak, 30s)      |    -0.006 | +0.00011 | +0.00023 |   1.015 |    1.013 |     0.952
+6. 1st-Order Markov (Zero-Leak, 30s)   |    +1.399 | +0.05871 | +0.05099 |   0.738 |    1.141 |     1.541
+7. Unigram Null (Zero-Leak, 30s)       |    +0.005 | +0.00020 | +0.00063 |   1.000 |    0.984 |     0.987
+
+=== [3] PRE-REGISTERED COMPOSITE DISTANCES FROM REAL VOYNICH TEST (Mean ± 95% CI, lower = closer) ===
+  D_univ metrics (5): h2_char, heaps_beta, adj_sim_exc, line_init_tvd, tf2_folio_z
+  D_voy  metrics (8): h2_char, heaps_beta, adj_sim_exc, line_init_tvd, tf2_folio_z, y_to_qo_logOR, core_mi_int_exc, chsh_logR
+
+  Model                                  |   D_univ (Mean ± 95% CI) |    D_voy (Mean ± 95% CI)
+  --------------------------------------------------------------------------------------------
+  0. Real Voynich (TEST, Even 102f)      |           0.000 (single) |           0.000 (single)
+  1. Natural Italian (Dante, 30s)        |            1.654 ± 0.007 |            N/A (non-EVA)
+  3a. Naibbe Official Pub (Pliny)        |           1.211 (single) |           1.517 (single)
+  3b. Naibbe v2 Official (Dante, 30s)    |            1.196 ± 0.012 |            1.514 ± 0.024
+  4b. Timm-Schinner JAR (30s)            |            1.526 ± 0.027 |            1.634 ± 0.014
+  5. 3-Slot Cardan (Zero-Leak, 30s)      |            1.079 ± 0.009 |            1.722 ± 0.026
+  6. 1st-Order Markov (Zero-Leak, 30s)   |            1.369 ± 0.022 |            1.198 ± 0.026
+  7. Unigram Null (Zero-Leak, 30s)       |            1.395 ± 0.012 |            1.642 ± 0.025
+
+=== [4] MATCHED-LENGTH CHECKS FOR SHORTER OFFICIAL CORPORA (NO WRAPPING) ===
+  [Pliny Latin Bk16 vs Voynich TEST at N=8998]
+    Voynich TEST (first 8998)              | Types=2998 | h2=2.136 | HeapsB=0.779 | AdjSimE=+0.0029 | LineTVD=0.2972 | TF2_Z=+7.40
+    Natural Latin (Pliny Bk16, 8998)       | Types=4177 | h2=3.363 | HeapsB=0.798 | AdjSimE=-0.0061 | LineTVD=0.0446 | TF2_Z=+16.85
+  [Timm-Schinner Official Published generated_text.txt at N=10832]
+    Timm-Schinner Official Pub             | Types=2228 | h2=2.023 | HeapsB=0.801 | AdjSimE=+0.0080 | LineTVD=0.0162 | TF2_Z=+40.03 | y->qo_lOR=+0.026 | CoreMI_E=+0.00534 | ch/sh_R=0.962
+
+----------------------------------------------------------------------------------------
+Elapsed: 403.7s
+========================================================================================
