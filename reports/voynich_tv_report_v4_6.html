@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ふつうの日本語でわかる！ヴォイニッチ手稿 調査レポート（v4.6）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .on-air-dot { animation: pulseDot 1.5s infinite; }
+    .bar-fill { transition: width 0.45s ease; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- HEADER -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]/30">
+            <span class="w-2 h-2 rounded-full bg-[var(--error)] on-air-dot"></span>
+            最新調査 v4.6
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)] font-semibold">案内：ジェミニ</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnAutoPlay" type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer hover:opacity-90">
+            ▶ 自動でめくる
+          </button>
+          <span id="epCounter" class="text-xs font-mono font-bold text-[var(--muted-foreground)]">1 / 5</span>
+        </div>
+      </div>
+
+      <h1 class="mt-3 text-lg sm:text-2xl font-extrabold leading-snug">
+        段落のナゾ・似た綴りの正体・10モデル総当たり対決！
+      </h1>
+      <p class="mt-1 text-xs sm:text-sm text-[var(--muted-foreground)]">
+        今回も専門用語も変なたとえ話もゼロ！実物の写真と実際の単語だけで、新しくわかった3つの事実をそのまま見せるよ。
+      </p>
+
+      <!-- TABS -->
+      <nav id="chapterTabs" class="mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-1"></nav>
+      <div class="mt-2 h-1.5 w-full rounded-full bg-[var(--border)]/60 overflow-hidden">
+        <div id="progressBar" class="h-full rounded-full bg-[var(--primary)] bar-fill" style="width: 20%"></div>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main class="space-y-4">
+
+      <!-- ========================================================= -->
+      <!-- PAGE 1: WHAT WE TESTED IN v4.6 -->
+      <!-- ========================================================= -->
+      <section data-chapter="0" class="chapter-panel space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">1 / 5</span>
+            <h2 class="text-base sm:text-xl font-extrabold">今回（v4.6）で調べた3つのギモン</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+            <div class="md:col-span-2 space-y-4">
+              <div class="p-4 rounded-xl border-l-4 border-[var(--primary)] bg-[var(--content)] text-sm sm:text-base leading-relaxed">
+                「前回（v4.5）で、ふつうの散文・Naibbe暗号・Timmコピー説のどれも本物と合わないことがわかったよね。
+                そこで今回は、残っていた<strong>3つの大きなギモン</strong>をぜんぶデータで徹底チェックしたよ！」
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5">
+                  <div class="text-sm font-extrabold">ギモン①：段落の1行目って「見出し」なの？段落はちゃんと話題の区切り？</div>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                    右の写真（f1r）みたいに、段落の1行目にはすごく背の高い文字が並ぶよね。あれが別ルールなのか、ちゃんと段落ごとに話題が切り替わってるのかを調べたよ。
+                  </p>
+                </div>
+                <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5">
+                  <div class="text-sm font-extrabold">ギモン②：「近くの別単語と綴りが似る」のって、ほんとは何が起きてるの？</div>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                    ただ「ページごとのクセ」なのか、同じ段落の中でもすぐ隣や<strong>真上の行の単語</strong>と似ているのかを3段階に分けて解剖したよ。
+                  </p>
+                </div>
+                <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5">
+                  <div class="text-sm font-extrabold">ギモン③：「詩（1行1句）」や「単語を切らないちゃんとした暗号」なら本物に合う？</div>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
+                    ダンテの本物の詩行、単語単位1対1暗号、語幹＋語尾を残す暗号、そして行リセット＋話題＋弱変形の複合モデルまで、<strong>全10モデル×30回</strong>で総当たり対決させたよ！
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 text-xs sm:text-sm leading-relaxed">
+                <strong>先にポイント：</strong> 思いがけない大発見もあったし、あーしたちの思い込みを直す大事な結果も出たよ！順番に見ていこう。
+              </div>
+            </div>
+
+            <!-- REAL PHOTO f1r -->
+            <figure class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-2.5 space-y-2">
+              <div class="relative cursor-pointer overflow-hidden rounded-lg border border-[var(--border)]"
+                   onclick="openLightbox('f1r', 'ヴォイニッチ手稿 1ページ目（f1r）：4つの段落すべての1行目に、背の高い飾り文字（p, f, k, t）が並んでいる')">
+                <img data-img="f1r" alt="ヴォイニッチ手稿 1ページ目 f1r" class="w-full h-auto block" />
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--card)]/90 border border-[var(--border)]">🔍 拡大</span>
+              </div>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong>本物の1ページ目（f1r）</strong><br />4つの段落があるよ。それぞれの1行目の最初（<code>fachys</code>, <code>odar</code> 等）に注目！タップで拡大。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PAGE 2: FINDING 1 - PARAGRAPH LINE 1 & TOPIC WALL -->
+      <!-- ========================================================= -->
+      <section data-chapter="1" class="chapter-panel hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[var(--chart-3)] text-[var(--primary-foreground)]">2 / 5</span>
+            <h2 class="text-base sm:text-xl font-extrabold">新発見①：段落1行目は「見た目だけ豪華」、でも段落の区切りは本物の「話題の壁」！</h2>
+          </div>
+
+          <div class="p-4 rounded-xl border-l-4 border-[var(--chart-3)] bg-[var(--content)] text-sm leading-relaxed space-y-2">
+            <p>
+              全707個の段落を調べたら、<strong>段落の1行目の1語目</strong>は <code>p</code> や <code>f</code> で始まる単語が <strong>51.3%</strong>（ふつうの行の中の<strong>約200倍</strong>！）。
+              なのに、<strong>その1行目の中身自体は、ふつうの行とまったく同じ語順ルール</strong>（<code>-y → qo-</code> が3.94倍、<code>ch</code> と <code>sh</code> は並びにくい）で書かれていたの！
+            </p>
+          </div>
+
+          <!-- INTERACTIVE PARAGRAPH POSITION SWITCHER -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <div class="text-xs font-bold">👇 段落の中の「場所」を押して、単語のクセの違いを見てみよう</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="posButtons"></div>
+            <div id="posCard" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3"></div>
+          </div>
+
+          <!-- PARAGRAPH BOUNDARY AS REAL TOPIC WALL -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+              <div class="text-sm font-extrabold">🔥 決定的データ：段落をまたぐと「レア単語の共有」が 0.000% になる！</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <strong>同じページの中</strong>で、すぐ上下に隣り合う2行どうし（距離＝1行）を比べたよ。
+              </p>
+              <div class="space-y-2.5 text-xs">
+                <div class="space-y-1">
+                  <div class="flex justify-between font-bold">
+                    <span>同じ段落の 2行目以降どうし</span>
+                    <span class="text-[var(--success)]">レア語一致 0.358%（23回）</span>
+                  </div>
+                  <div class="h-2.5 rounded-full bg-[var(--border)]/60 overflow-hidden"><div class="h-full rounded-full bg-[var(--success)]" style="width:100%"></div></div>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between font-bold">
+                    <span>同じ段落の 1行目 → 2行目</span>
+                    <span class="text-[var(--primary)]">レア語一致 0.205%（6回）</span>
+                  </div>
+                  <div class="h-2.5 rounded-full bg-[var(--border)]/60 overflow-hidden"><div class="h-full rounded-full bg-[var(--primary)]" style="width:57%"></div></div>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between font-bold">
+                    <span>前の段落の最後 → 次の段落の1行目</span>
+                    <span class="text-[var(--error)]">レア語一致 0.000%（0回 / 503箇所！）</span>
+                  </div>
+                  <div class="h-2.5 rounded-full bg-[var(--border)]/60 overflow-hidden"><div class="h-full rounded-full bg-[var(--error)]" style="width:2%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+              <div class="text-sm font-extrabold">📌 段落1行目のレア単語は「同じ段落」で4倍出やすい</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                段落が2つ以上ある全154ページで、段落1行目に出たレア単語が「同じ段落の2行目以降」と「同じページの別段落」のどちらに出るか比べたよ（段落の長さの差が出ない方法で計測）。
+              </p>
+              <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-bold">同じ段落の2行目以降</span>
+                  <span class="font-mono font-extrabold text-[var(--success)]">0.363%（約4倍！）</span>
+                </div>
+                <div class="flex items-center justify-between text-[var(--muted-foreground)]">
+                  <span>同じページの別段落</span>
+                  <span class="font-mono font-bold">0.089%</span>
+                </div>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <strong>わかること：</strong> 段落はただの飾りじゃなく、<strong>ちゃんと「話題や使う単語が切り替わるブロック」</strong>になっているよ！
+              </p>
+            </div>
+          </div>
+
+          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs text-[var(--muted-foreground)]">
+            <summary class="cursor-pointer font-bold">詳細な実測数値を見る（v4.6 Part I ログ）</summary>
+            <div class="mt-2 font-mono space-y-1">
+              <div>・P1_Start (n=707): p/f始まり 51.34% (Lang B 58.32%), gallows含有 92.50%, 平均長 6.77文字</div>
+              <div>・P1_End / P2_End: -m終わり 16.83% / 16.66% (Lang B 21.38% / 19.95%) vs P2_Mid 1.05%</div>
+              <div>・Pend_Last (段落最終語, n=699): -m終わり 9.16%, 平均長 5.83文字, qo-始まり 5.29%</div>
+              <div>・P1 行内部 (n=4,114, 1,000回シャッフル): CoreMI_E +0.02008b (Z=+3.89, p=0.0010), y→qo CMH OR=3.94 [3.30–4.72], ch/sh=0.448 (Lang B 0.285)</div>
+              <div>・同一フォリオ隣接行 Fisher検定: SamePara L2+ vs CrossPara → AllEq OR=2.25 (p=3.67e-20), RareEq p=0.0240</div>
+              <div>・154マルチ段落フォリオ P1→P2+ レア語一致: SamePara 0.363% vs OtherPara 0.089% (Wilcoxon p=0.0385, Pooled Fisher OR=2.42, p=1.06e-03)</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PAGE 3: FINDING 2 - SIMILAR SPELLING & VERTICAL/COLUMN -->
+      <!-- ========================================================= -->
+      <section data-chapter="2" class="chapter-panel hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[var(--chart-1)] text-[var(--primary-foreground)]">3 / 5</span>
+            <h2 class="text-base sm:text-xl font-extrabold">新発見②：「近くの別単語と綴りが似る」の正体は、ヨコの位置＋真上の行！</h2>
+          </div>
+
+          <!-- REAL CLOSE-UP PHOTO -->
+          <figure class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold">📸 実物アップ（f78r）：横にも上下にも「1文字違いの別単語」が並んでいる</span>
+              <span class="text-[var(--muted-foreground)]">赤線＝<code>qokedy</code> ／ 黄線＝<code>qokeedy</code> などの似た綴り</span>
+            </div>
+            <div class="relative cursor-pointer overflow-hidden rounded-lg border border-[var(--border)]"
+                 onclick="openLightbox('zoom', 'f78r 拡大スキャン：同じ単語や1文字違いの別単語が、すぐ隣だけでなく上下の行にも集まっている')">
+              <img data-img="zoom" alt="ヴォイニッチ手稿 f78r 拡大スキャン" class="w-full h-auto block" />
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--card)]/90 border border-[var(--border)]">🔍 拡大</span>
+            </div>
+          </figure>
+
+          <!-- INTERACTIVE DISTANCE EXPLORER -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <div class="text-xs font-bold">👇 「同じページの中で何語離れているか」を押して比べてみよう</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="distButtons"></div>
+            <div id="distCard" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3"></div>
+          </div>
+
+          <!-- 2D STRUCTURE: HORIZONTAL GRADIENT + VERTICAL LINE-ABOVE -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5">
+              <div class="text-sm font-extrabold">➡️ 正体A：行の「左・真ん中・右」で綴りのクセが変わる</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                行の1語目と最後の単語をのぞいた<strong>行の真ん中だけ</strong>で、3行以上離れた別の行どうしを比べたよ。
+                ふつうの言語（ダンテ）や Naibbe暗号では、同じ列どうしでも全く似ない（<code>+0.0005</code>）。
+                でも本物ヴォイニッチでは、<strong>別の行でも「同じ横位置」どうしの方が綴りが似ている</strong>（<code>+0.0044</code>）！
+              </p>
+            </div>
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5">
+              <div class="text-sm font-extrabold">⬇️ 正体B：さらに「すぐ真上の行の単語」に引きずられている！</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                同じ段落の中で行の順番だけシャッフルして比べても、<strong>すぐ真上の行の同じ位置にある単語</strong>と綴りが似やすく（<code>p=0.0010</code>）、同じ単語が真下にくる確率も高い（<code>1.36%</code> vs 偶然 <code>1.17%</code>、特に Lang B でクッキリ）！
+                10語先（ちょうど1行下！）で類似度がポンッと跳ね上がる理由がこれだったんだよ！
+              </p>
+            </div>
+          </div>
+
+          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs text-[var(--muted-foreground)]">
+            <summary class="cursor-pointer font-bold">詳細な実測数値を見る（v4.6 Part II ログ）</summary>
+            <div class="mt-2 font-mono space-y-1">
+              <div>・3階層ベースライン: 遠隔フォリオ 0.0951 → 同フォリオ内 0.1057 (+0.0106) → 同段落内 0.1094 (+0.0037)</div>
+              <div>・同フォリオ内超過 (Exact 200回シャッフル): d=1 +0.0089 (Z=+13.49), d=2 +0.0107 (Z=+14.29), d=10 +0.0071 (Z=+9.29), d=50 +0.0012, d=100 -0.0011</div>
+              <div>・同段落内超過: d=1 +0.0055 (Z=+7.29), d=2 +0.0072 (Z=+10.99), d=10 +0.0047 (Z=+5.68), d=20 +0.0006 (p=0.269)</div>
+              <div>・1文字違いペア(Lev==1, d=1) リフト: 本物 1.34倍 (Lang A 1.48倍, Lang B 1.26倍) vs ダンテ 0.57倍 / プリニウス 0.70倍 / Naibbe 0.81倍</div>
+              <div>・横位置グラデーション (P2+行中央, lag>=3 SameCol-DiffCol): 本物 +0.00439 (Lang A +0.00791, Lang B +0.00571) vs ダンテ +0.00054 / Naibbe -0.00072 / Timm -0.00470</div>
+              <div>・真上の行の垂直隣接 (1,000回行順シャッフル): 本物 ALL VertBG_E +0.0038 (Z=+3.27, p=0.0010), VertEq 1.357% vs 1.174% (Z=+2.19) ／ Lang B Z=+3.36, VertEq Z=+2.69</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PAGE 4: FINDING 3 - 10-MODEL SHOWDOWN -->
+      <!-- ========================================================= -->
+      <section data-chapter="3" class="chapter-panel hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[var(--chart-2)] text-[var(--primary-foreground)]">4 / 5</span>
+            <h2 class="text-base sm:text-xl font-extrabold">新発見③：「詩」「単語を切らない暗号」「複合モデル」10種類ぜんぶ総当たり対決！</h2>
+          </div>
+
+          <div class="p-4 rounded-xl border-l-4 border-[var(--chart-2)] bg-[var(--content)] text-sm leading-relaxed space-y-2">
+            <p>
+              「もし本物が<strong>1行1句の詩や箇条書き</strong>だったら？」「Naibbe じゃなく<strong>単語の区切りをちゃんと残す暗号</strong>だったら？」——
+              思いつく候補をぜんぶ作って、本物（未見の偶数102ページ・15,692語）と<strong>11個の特徴ぜんぶ</strong>で30回ずつガチ比較したよ！
+            </p>
+          </div>
+
+          <!-- INTERACTIVE MODEL SHOWDOWN SWITCHER -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <div class="text-xs font-bold">👇 候補モデルを押して、「何が合って、何がダメだったか」を見比べよう</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="modelButtons"></div>
+            <div id="modelCard" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3"></div>
+          </div>
+
+          <!-- COMPOSITE DISTANCE BAR CHART -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-sm font-extrabold">📊 総合ズレ度ランキング（短いバーほど本物ヴォイニッチに近い！）</div>
+              <span class="text-xs text-[var(--muted-foreground)]">7指標の総合距離（30回平均）</span>
+            </div>
+            <div class="space-y-2 text-xs" id="rankBars"></div>
+          </div>
+
+          <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs text-[var(--muted-foreground)]">
+            <summary class="cursor-pointer font-bold">詳細な実測数値を見る（v4.6 Part III 全11モデル・30シードログ）</summary>
+            <div class="mt-2 font-mono space-y-1 overflow-x-auto whitespace-pre">Model                                     |   h2 | Heaps | L_TVD | TF2_Z |  WrapMI |  WF_d1 | WF_d10 | Lev1L | y->qo | ch/sh | D_univ | D_voy
+0. Real Voynich (TEST, Even 102f)         | 2.13 | 0.782 | 0.375 | +5.99 | -0.0089 | +0.009 | +0.008 |  1.30 | +1.53 | 0.611 |  0.000 | 0.000
+5. B1 + 弱・局所綴り変形 (B2, 30s)         | 2.22 | 0.693 | 0.361 | +7.39 | +0.0003 | +0.018 | +0.002 |  1.97 | +0.90 | 0.843 |  0.940 | 1.110
+2c. 詩行・単語1対1暗号 (Dante Verse, 30s)  | 2.01 | 0.735 | 0.114 | +9.48 | +0.0043 | +0.001 | +0.001 |  0.89 | +0.01 | 1.019 |  1.011 | 1.499
+4. 位置＋話題＋行リセット (B1, 30s)         | 2.21 | 0.688 | 0.365 | +5.92 | -0.0021 | +0.017 | -0.000 |  1.86 | +0.98 | 0.777 |  1.052 | 1.100
+2a. 散文・単語1対1暗号 (Dante Wrap, 30s)   | 2.01 | 0.736 | 0.029 | +7.39 | +0.0379 | +0.001 | +0.000 |  0.93 | +0.03 | 1.040 |  1.292 | 1.702
+1b. ダンテ本物の詩行 (Native Verse, 30s)   | 3.08 | 0.737 | 0.174 | +10.1 | -0.0014 | -0.000 | +0.000 |  0.61 |   N/A |   N/A |  1.299 |   N/A
+6. Naibbe v2 公式 (Dante, 30s)            | 2.11 | 0.691 | 0.028 | -0.14 | +0.0097 | -0.001 | +0.000 |  0.83 | -0.05 | 1.024 |  1.332 | 1.733
+3. 基本・行リセット連鎖 (Base, 30s)         | 2.11 | 0.622 | 0.380 | -0.29 | +0.0007 | +0.023 | -0.000 |  2.04 | +1.40 | 0.740 |  1.540 | 1.416
+2b. 語幹＋語尾保存暗号 (Morph, 30s)        | 2.39 | 0.733 | 0.032 | +7.19 | +0.0695 | -0.002 | +0.000 |  0.64 | -0.01 | 0.978 |  1.565 | 1.995
+7. Timm-Schinner 公式 (JAR, 30s)          | 2.05 | 0.798 | 0.015 | +52.3 | +0.0269 | +0.022 | +0.015 |  1.32 | +0.04 | 0.973 |  1.725 | 2.032
+1a. ダンテ散文折り返し (Wrap, 30s)          | 3.09 | 0.738 | 0.040 | +8.19 | +0.0734 | -0.000 | +0.000 |  0.60 |   N/A |   N/A |  1.791 |   N/A</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PAGE 5: SUMMARY TABLE & REMAINING GAPS -->
+      <!-- ========================================================= -->
+      <section data-chapter="4" class="chapter-panel hidden space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 space-y-5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[var(--success)] text-[var(--primary-foreground)]">5 / 5</span>
+            <h2 class="text-base sm:text-xl font-extrabold">まとめ：ここまでで絞れたこと＆まだ残る「最後の壁」</h2>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                <tr>
+                  <th class="p-2.5 font-bold">比べるモデル</th>
+                  <th class="p-2.5 font-bold text-center">改行リセット</th>
+                  <th class="p-2.5 font-bold text-center">行内の<br />語順ルール</th>
+                  <th class="p-2.5 font-bold text-center">レア語の<br />同ページ集中</th>
+                  <th class="p-2.5 font-bold text-center">1文字違い<br />隣り合わせ</th>
+                  <th class="p-2.5 font-bold text-center">1行離れた<br />綴り類似</th>
+                  <th class="p-2.5 font-bold text-center">行の左→右の<br />位置クセ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr class="bg-[var(--primary)]/10 font-bold">
+                  <td class="p-2.5 whitespace-nowrap">本物ヴォイニッチ</td>
+                  <td class="p-2.5 text-center">⭕ 切れる</td>
+                  <td class="p-2.5 text-center">⭕ 強い</td>
+                  <td class="p-2.5 text-center">⭕ ほどよい</td>
+                  <td class="p-2.5 text-center">⭕ 1.30倍</td>
+                  <td class="p-2.5 text-center">⭕ あり</td>
+                  <td class="p-2.5 text-center">⭕ あり</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 whitespace-nowrap font-semibold">ダンテ本物の詩行 (1b)</td>
+                  <td class="p-2.5 text-center">⭕ 切れる!</td>
+                  <td class="p-2.5 text-center">△ 別ルール</td>
+                  <td class="p-2.5 text-center">⭕ ほどよい</td>
+                  <td class="p-2.5 text-center">❌ 0.61倍</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 whitespace-nowrap font-semibold">詩行・単語1対1暗号 (2c)</td>
+                  <td class="p-2.5 text-center">⭕ 切れる</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                  <td class="p-2.5 text-center">⭕ ほどよい</td>
+                  <td class="p-2.5 text-center">❌ 0.89倍</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 whitespace-nowrap font-semibold">語幹＋語尾保存暗号 (2b)</td>
+                  <td class="p-2.5 text-center">❌ 続く</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                  <td class="p-2.5 text-center">⭕ ほどよい</td>
+                  <td class="p-2.5 text-center">❌ 0.64倍</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 whitespace-nowrap font-semibold">Naibbe暗号 公式 (6)</td>
+                  <td class="p-2.5 text-center">△ そもそも薄い</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                  <td class="p-2.5 text-center">❌ 0.83倍</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 whitespace-nowrap font-semibold">Timm コピー説 公式 (7)</td>
+                  <td class="p-2.5 text-center">❌ 切れない</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                  <td class="p-2.5 text-center">❌ 8倍過剰</td>
+                  <td class="p-2.5 text-center">⭕ 1.32倍</td>
+                  <td class="p-2.5 text-center">⭕ 強すぎ</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                </tr>
+                <tr class="bg-[var(--success)]/10">
+                  <td class="p-2.5 whitespace-nowrap font-extrabold">複合モデル B2 (5) ★1位</td>
+                  <td class="p-2.5 text-center">⭕ 切れる</td>
+                  <td class="p-2.5 text-center">⭕ 近い</td>
+                  <td class="p-2.5 text-center">⭕ ほどよい</td>
+                  <td class="p-2.5 text-center">△ 1.97倍</td>
+                  <td class="p-2.5 text-center">△ 弱い</td>
+                  <td class="p-2.5 text-center">❌ ゼロ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-4 rounded-xl border-l-4 border-[var(--success)] bg-[var(--content)] text-sm leading-relaxed space-y-2.5">
+            <div class="text-xs font-extrabold text-[var(--success)]">💬 ジェミニのまとめ（いいことも足りないことも正直に！）</div>
+            <p>
+              「1つ目の大事な発見は、<strong>ダンテの『本物の詩行』なら改行またぎの繋がりがゼロになる</strong>ってわかったこと！だから『改行リセットがある＝絶対ふつうの言語じゃない』とは言い切れないってちゃんと軌道修正できたよ。」
+            </p>
+            <p>
+              「でも2つ目！その詩行や活用形を<strong>どんなに綺麗に暗号化しても（2a・2b・2c）</strong>、本物の<strong>『-y→qo- や ch/sh の語順ルール』『すぐ隣に1文字違いの別単語が集まる（1.30倍）』『行の左→右の位置クセ＆真上の行との綴り類似』</strong>はぜーんぜん出なかったの！」
+            </p>
+            <p>
+              「3つ目！今回いちばん本物に近かったのは<strong>複合モデル（B1/B2）</strong>だけど、それでも本物の<strong>『行の左から右への位置クセ』</strong>と<strong>『真上の行を見ながら書いているような上下方向の綴りの引きずり』</strong>はまだ再現できてない。つまり本物は、ただ1列に文字を並べる仕組みじゃなくて、<strong>『ページ上の横の位置＋上の行』を意識した2次元的な書き方</strong>をしてるってことなんだよ！」
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[var(--background)]/90 backdrop-blur-sm"
+         onclick="if(event.target===this) closeLightbox()">
+      <div class="max-w-3xl w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3 sm:p-4 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between gap-2">
+          <span id="lightboxCap" class="text-xs sm:text-sm font-bold"></span>
+          <button type="button" onclick="closeLightbox()"
+            class="px-3 py-1 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--content)] cursor-pointer shrink-0">
+            ✕ 閉じる
+          </button>
+        </div>
+        <div class="max-h-[75vh] overflow-auto rounded-xl border border-[var(--border)] bg-[var(--content)] flex justify-center p-2">
+          <img id="lightboxImg" src="" alt="拡大スキャン" class="max-w-full h-auto rounded-lg" />
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <footer class="flex items-center justify-between gap-2 pt-1 pb-4">
+      <button id="btnPrev" type="button"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-[var(--border)] bg-[var(--card)] disabled:opacity-40 cursor-pointer">
+        ← 前へ
+      </button>
+      <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">← / → キーでもめくれるよ</span>
+      <button id="btnNext" type="button"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] disabled:opacity-40 cursor-pointer">
+        次へ →
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    const IMGS = {
+      f1r: 'data:image/jpeg;base64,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',
+      zoom: 'data:image/jpeg;base64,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'
+    };
+
+    const CHAPTERS = [
+      { id: 0, label: '1. 今回調べること' },
+      { id: 1, label: '2. 段落1行目と壁' },
+      { id: 2, label: '3. 似た綴りの正体' },
+      { id: 3, label: '4. 10モデル総当たり' },
+      { id: 4, label: '5. まとめと残る壁' }
+    ];
+
+    let currentChapter = 0;
+    let autoPlayTimer = null;
+
+    document.querySelectorAll('img[data-img]').forEach((el) => {
+      el.src = IMGS[el.getAttribute('data-img')];
+    });
+
+    const tabBox = document.getElementById('chapterTabs');
+    CHAPTERS.forEach((ch) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = ch.label;
+      btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border transition cursor-pointer';
+      btn.addEventListener('click', () => { stopAutoPlay(); goChapter(ch.id); });
+      tabBox.appendChild(btn);
+    });
+
+    function goChapter(idx) {
+      currentChapter = Math.max(0, Math.min(CHAPTERS.length - 1, idx));
+      document.querySelectorAll('.chapter-panel').forEach((el, i) => {
+        el.classList.toggle('hidden', i !== currentChapter);
+      });
+      document.querySelectorAll('#chapterTabs button').forEach((btn, i) => {
+        btn.className = i === currentChapter
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer';
+      });
+      document.getElementById('epCounter').textContent = `${currentChapter + 1} / ${CHAPTERS.length}`;
+      document.getElementById('progressBar').style.width = `${((currentChapter + 1) / CHAPTERS.length) * 100}%`;
+      document.getElementById('btnPrev').disabled = currentChapter === 0;
+      document.getElementById('btnNext').disabled = currentChapter === CHAPTERS.length - 1;
+    }
+
+    document.getElementById('btnPrev').addEventListener('click', () => { stopAutoPlay(); goChapter(currentChapter - 1); });
+    document.getElementById('btnNext').addEventListener('click', () => { stopAutoPlay(); goChapter(currentChapter + 1); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') { stopAutoPlay(); goChapter(currentChapter + 1); }
+      if (e.key === 'ArrowLeft') { stopAutoPlay(); goChapter(currentChapter - 1); }
+    });
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        document.getElementById('btnAutoPlay').textContent = '▶ 自動でめくる';
+      }
+    }
+    document.getElementById('btnAutoPlay').addEventListener('click', () => {
+      if (autoPlayTimer) {
+        stopAutoPlay();
+      } else {
+        document.getElementById('btnAutoPlay').textContent = '⏸ 自動再生中';
+        autoPlayTimer = setInterval(() => {
+          if (currentChapter < CHAPTERS.length - 1) goChapter(currentChapter + 1);
+          else stopAutoPlay();
+        }, 9000);
+      }
+    });
+
+    // PAGE 2: Paragraph Position Switcher
+    const POS_DATA = [
+      {
+        id: 'p1_start', btn: '① 段落1行目の1語目', stat: 'p / f 始まり 51.3%', pct: 92, col: 'var(--error)',
+        example: 'fachys / potoy / pchedy',
+        desc: 'ふつうの行の中では 0.26% しか出ない p や f が、段落の最初の1語目だけ約200倍の 51.3%（Lang B は 58.3%）！背の高い文字（p, f, k, t）を含む単語が 92.5% で、長さも平均 6.77文字と一番長いよ。'
+      },
+      {
+        id: 'p1_mid', btn: '② 段落1行目の真ん中', stat: '中身はふつうの語順ルール！', pct: 76, col: 'var(--primary)',
+        example: 'shol → shory / shedy → qokedy',
+        desc: '1行目は少し長めで背の高い文字も多め（64.1%）だけど、単語の並べ方は通常行とまったく同じ！-y → qo- が 3.94倍、ch と sh の反発もハッキリ動いていたよ。'
+      },
+      {
+        id: 'line_end', btn: '③ ふつうの行の最後', stat: '-m 終わりが 16.8%（30倍超！）', pct: 84, col: 'var(--chart-3)',
+        example: 'dam / am / sheam',
+        desc: '行の真ん中では 1% しか出ない「m」で終わる単語が、行の最後だけ 16.8%（Lang B では約21%！）に急増するよ。行の終わりをそろえる強いクセがあるの。'
+      },
+      {
+        id: 'para_end', btn: '④ 段落のいちばん最後', stat: '-m が減って長めの単語で締める', pct: 54, col: 'var(--success)',
+        example: 'ydaraishy / teody / chodar',
+        desc: '同じ行の終わりでも、段落のいちばん最後の1語だけ -m 終わりが 9.2% に減って、かわりに平均 5.83文字の長めの単語（-y 終わり 46.6%）で締めくくるよ。'
+      }
+    ];
+    let curPos = 'p1_start';
+    function renderPos() {
+      const box = document.getElementById('posButtons');
+      box.innerHTML = '';
+      POS_DATA.forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = d.btn;
+        b.className = d.id === curPos
+          ? 'px-2.5 py-2 rounded-xl text-xs font-extrabold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+          : 'px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer';
+        b.addEventListener('click', () => { curPos = d.id; renderPos(); });
+        box.appendChild(b);
+      });
+      const d = POS_DATA.find((x) => x.id === curPos);
+      document.getElementById('posCard').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm sm:text-base font-extrabold" style="color:${d.col}">${d.stat}</div>
+          <code class="px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-xs font-bold">${d.example}</code>
+        </div>
+        <div class="h-3 w-full rounded-full bg-[var(--border)]/60 overflow-hidden">
+          <div class="h-full rounded-full bar-fill" style="width:${d.pct}%; background:${d.col}"></div>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed">${d.desc}</p>
+      `;
+    }
+    renderPos();
+
+    // PAGE 3: Distance Decay Switcher (Within-Folio Exact Control)
+    const DIST_DATA = [
+      {
+        id: 'd1', btn: '1語となり (d=1)', voyPct: 83, danPct: 4, voyTxt: '+0.0089（1文字違い 1.34倍！）', danTxt: '-0.0005（ゼロ・0.57倍）',
+        desc: '同じページ内のランダム基準と比べても、すぐ隣の別単語どうしが強く似ているよ（特に語尾が同じになりやすい）。ダンテやラテン語では逆にもっと似にくい（0.57倍）。'
+      },
+      {
+        id: 'd2', btn: '2語先 (d=2)', voyPct: 100, danPct: 3, voyTxt: '+0.0107（いちばん高い！）', danTxt: '-0.0000（完全ゼロ）',
+        desc: 'なんと「すぐ隣（d=1）」より「1語おいた先（d=2）」のほうがもっと似ているよ！shedy → qokedy → chedy のように、1語おきに似た単語が交互に出てくるクセが出てるの。'
+      },
+      {
+        id: 'd10', btn: '10語先＝約1行下 (d=10)', voyPct: 68, danPct: 3, voyTxt: '+0.0071（ポコッと再上昇！）', danTxt: '+0.0000（完全ゼロ）',
+        desc: '5語先（+0.0061）より10語先（+0.0071）のほうがまた上がるの！1行は平均8〜9語だから、10語先はちょうど「1行下の同じ横位置」。横位置ルール＋真上の行の引きずりが原因だったよ！'
+      },
+      {
+        id: 'd50', btn: '50〜100語先', voyPct: 8, danPct: 3, voyTxt: '+0.0012 → -0.0011（ゼロへ消える）', danTxt: '0.0000（ゼロ）',
+        desc: '同じページの中でも50〜100語離れると、近距離の引きずりは完全にゼロに戻るよ。つまり1〜25語（同じ段落〜数行の範囲）だけで強く起きている現象なんだよ！'
+      }
+    ];
+    let curDist = 'd10';
+    function renderDist() {
+      const box = document.getElementById('distButtons');
+      box.innerHTML = '';
+      DIST_DATA.forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = d.btn;
+        b.className = d.id === curDist
+          ? 'px-2.5 py-2 rounded-xl text-xs font-extrabold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer'
+          : 'px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer';
+        b.addEventListener('click', () => { curDist = d.id; renderDist(); });
+        box.appendChild(b);
+      });
+      const d = DIST_DATA.find((x) => x.id === curDist);
+      document.getElementById('distCard').innerHTML = `
+        <div class="space-y-2 text-xs">
+          <div class="space-y-1">
+            <div class="flex justify-between font-bold">
+              <span>本物ヴォイニッチ（同じページ内基準）</span>
+              <span class="text-[var(--primary)]">${d.voyTxt}</span>
+            </div>
+            <div class="h-3 rounded-full bg-[var(--border)]/60 overflow-hidden"><div class="h-full rounded-full bg-[var(--primary)] bar-fill" style="width:${d.voyPct}%"></div></div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between font-semibold text-[var(--muted-foreground)]">
+              <span>ダンテ（14世紀イタリア語）</span>
+              <span>${d.danTxt}</span>
+            </div>
+            <div class="h-3 rounded-full bg-[var(--border)]/60 overflow-hidden"><div class="h-full rounded-full bg-[var(--muted-foreground)] bar-fill" style="width:${d.danPct}%"></div></div>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed">${d.desc}</p>
+      `;
+    }
+    renderDist();
+
+    // PAGE 4: 10-Model Showdown Switcher
+    const MODELS = [
+      {
+        id: 'verse', btn: '① ダンテ本物の詩行 (1b)', badge: '大事な発見！', badgeCol: 'var(--warning)',
+        good: '改行またぎの繋がりがゼロにリセット！行頭の偏りも5倍に上昇（0.174）。',
+        bad: '1文字違いの隣り合わせはゼロ（0.61倍）。1行離れた綴り類似もゼロ。文字の並びも本物と別物。',
+        note: '「改行リセットだけ」なら1行1句の詩や箇条書きの自然言語でも起き得る、と判明！思い込みを修正できた超重要なテストだよ。'
+      },
+      {
+        id: 'v1to1', btn: '② 詩行・単語1対1暗号 (2c)', badge: '暗号の最強候補 → 失格', badgeCol: 'var(--error)',
+        good: '文字の並び（h2=2.01）、レア語の同ページ集中（+9.48）、改行リセットは全部そろう！',
+        bad: '行内の y→qo（+0.01）も ch/sh 反発（1.02）も完全ゼロ。1文字違い隣り合わせ（0.89倍）も1行先の綴り類似も完全ゼロ！',
+        note: 'Naibbe の弱点をぜんぶ直した「最強の自然言語暗号」でも、本物の行内ルールと似た綴り集まりは一切出なかったよ。'
+      },
+      {
+        id: 'morph', btn: '③ 語幹＋語尾保存暗号 (2b)', badge: '活用形仮説 → 反証！', badgeCol: 'var(--error)',
+        good: 'レア語の同ページ集中（+7.19）は本物とピッタリ一致。',
+        bad: '同じ語幹の活用形（例：amore / amori）をそのまま暗号化しても、すぐ隣の1文字違いは 0.64倍（ゼロ以下！）でまったく出なかった！',
+        note: 'ふつうの言葉では同じ語幹の別変化形がすぐ隣に並ぶことはめったにないから、「活用形の暗号化」では発見④を説明できないよ。'
+      },
+      {
+        id: 'b1', btn: '④ 話題＋行リセット (B1)', badge: '総合2位（距離 1.05）', badgeCol: 'var(--primary)',
+        good: '行頭の偏り（0.365）・レア語同ページ集中（+5.92）・改行リセット・行内ルールが一気に同時達成！',
+        bad: '1行離れた場所の綴り類似（WF_d10 = -0.0003）がまだ完全ゼロ。',
+        note: '「行リセット＋ページと段落の話題」だけでも既存全モデルを大きく抜くけど、1行先の綴り類似だけが出ないことが判明！'
+      },
+      {
+        id: 'b2', btn: '⑤ B1＋弱・綴り変形 (B2)', badge: '総合1位！（距離 0.94）', badgeCol: 'var(--success)',
+        good: 'B1 に「直近の単語を12%だけ少し変形するルール」を1つ足したら、1行先の綴り類似もプラスになり、全10モデル中1位に！',
+        bad: 'それでも本物より①新語の増え方が弱く（0.69 vs 0.78）、②1行先の類似が5分の1しかなく、③行の左→右の位置クセがゼロ！',
+        note: 'いちばん本物に近づいたけど、本物にはさらに「横位置ルール＋真上の行の参照」という2次元的な仕組みが残ってるよ！'
+      },
+      {
+        id: 'ext', btn: '⑥ Naibbe / Timm 公式', badge: '先行2大説 → 大きく離れる', badgeCol: 'var(--muted-foreground)',
+        good: 'Naibbe は文字の並び、Timm は新語の増え方と1文字違い比率だけ近い。',
+        bad: 'Naibbe は話題集中ゼロ＆語順ゼロ（距離 1.33 / 1.73）。Timm は話題集中8倍過剰＆行頭・語順ゼロ（距離 1.73 / 2.03）。',
+        note: '公式コードそのままでは、今回の11指標の総当たりでも大きく差がついたよ。'
+      }
+    ];
+    let curModel = 'v1to1';
+    function renderModel() {
+      const box = document.getElementById('modelButtons');
+      box.innerHTML = '';
+      MODELS.forEach((m) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = m.btn;
+        b.className = m.id === curModel
+          ? 'px-2.5 py-2 rounded-xl text-xs font-extrabold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer text-left'
+          : 'px-2.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer text-left';
+        b.addEventListener('click', () => { curModel = m.id; renderModel(); });
+        box.appendChild(b);
+      });
+      const m = MODELS.find((x) => x.id === curModel);
+      document.getElementById('modelCard').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm sm:text-base font-extrabold">${m.btn}</div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border" style="color:${m.badgeCol}; border-color:${m.badgeCol}">${m.badge}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-[var(--success)]/10 border border-[var(--success)]/30">
+            <div class="font-extrabold text-[var(--success)] mb-1">⭕ 本物と合ったところ</div>
+            <p class="leading-relaxed">${m.good}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--error)]/10 border border-[var(--error)]/30">
+            <div class="font-extrabold text-[var(--error)] mb-1">❌ 合わなかったところ</div>
+            <p class="leading-relaxed">${m.bad}</p>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${m.note}</p>
+      `;
+    }
+    renderModel();
+
+    // Ranking Bars (D_v46_univ, lower = closer)
+    const RANKS = [
+      { name: '★ 5. 複合モデル B2（話題＋行リセット＋弱変形）', val: 0.940, col: 'var(--success)' },
+      { name: '2c. 詩行・単語1対1暗号（ダンテ詩行）', val: 1.011, col: 'var(--chart-2)' },
+      { name: '4. 複合モデル B1（話題＋行リセット）', val: 1.052, col: 'var(--primary)' },
+      { name: '2a. 散文・単語1対1暗号（ダンテ）', val: 1.292, col: 'var(--warning)' },
+      { name: '1b. ダンテ本物の詩行（自然言語）', val: 1.299, col: 'var(--warning)' },
+      { name: '6. Naibbe v2 公式（2025）', val: 1.332, col: 'var(--error)' },
+      { name: '2b. 語幹＋語尾保存暗号（活用形）', val: 1.565, col: 'var(--error)' },
+      { name: '7. Timm-Schinner 公式（2020）', val: 1.725, col: 'var(--error)' },
+      { name: '1a. ダンテ散文折り返し（自然言語）', val: 1.791, col: 'var(--muted-foreground)' }
+    ];
+    const rankBox = document.getElementById('rankBars');
+    RANKS.forEach((r) => {
+      const pct = Math.round((r.val / 1.85) * 100);
+      const row = document.createElement('div');
+      row.className = 'space-y-1';
+      row.innerHTML = `
+        <div class="flex justify-between gap-2 font-semibold">
+          <span class="truncate">${r.name}</span>
+          <span class="font-mono font-bold shrink-0">${r.val.toFixed(3)}</span>
+        </div>
+        <div class="h-2.5 rounded-full bg-[var(--border)]/60 overflow-hidden">
+          <div class="h-full rounded-full" style="width:${pct}%; background:${r.col}"></div>
+        </div>
+      `;
+      rankBox.appendChild(row);
+    });
+
+    function openLightbox(key, caption) {
+      document.getElementById('lightboxImg').src = IMGS[key];
+      document.getElementById('lightboxCap').textContent = caption;
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    goChapter(0);
+  </script>
+</body>
+</html>
