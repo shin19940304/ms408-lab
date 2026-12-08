@@ -1,0 +1,209 @@
+============================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) PHASE v6.0: COMPLETE PARSER & $H vs $I vs $Q DECOMPOSITION
+============================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Parameters  : SEED=42 | FOLIO_PERMUTATIONS=1000
+============================================================================================
+
+============================================================================================
+PART 1: COMPLETE ZL3b-n.txt INVENTORY (v4/v5 P_body 100% COMPATIBILITY VERIFIED)
+============================================================================================
+Folios parsed: 227 | Raw loci: 5385 | Non-empty loci: 5349 | Unmatched lines: 0
+Total cleaned EVA tokens across ALL loci: 35,996
+P_body compatibility check: 3996 lines, 31,893 tokens, 7,886 types (EXACT MATCH with v4/v5!)
+
+  Category           | Folios |  Lines |  Tokens |  Types | MeanLen | Hapax% | InBody%
+  --------------------------------------------------------------------------------------
+  P_body             |    204 |   3996 |   31893 |   7886 |   5.365 |  71.5% |  100.0%
+  Pb_bottom          |     11 |    133 |     528 |    359 |   5.254 |  79.1% |   80.1%
+  Lf_pharma_label    |     15 |    189 |     198 |    186 |   5.869 |  95.2% |   50.5%
+  Lz_zodiac_label    |     12 |    292 |     328 |    273 |   5.890 |  86.4% |   54.9%
+  L_other_label      |     42 |    514 |     586 |    462 |   5.177 |  88.1% |   55.6%
+  C_circular         |     27 |     84 |    2135 |   1165 |   5.239 |  78.7% |   69.4%
+  R_radial           |     11 |    141 |     328 |    274 |   5.530 |  88.7% |   68.9%
+
+[1.2] ($H, $I, $L) CROSS-TABULATION (Folios, Quires, Body Tokens, Label Tokens, Circ/Rad Tokens)
+   $H  $I  $L | IllusName      | Fols | BodyF | BodyTok | LblTok | CRTok | Quires
+  ----------------------------------------------------------------------------------------
+    1   C   ? | Cosmological   |    1 |     0 |       0 |      5 |   167 | H
+    1   H   A | Herbal         |   95 |    95 |    7425 |     27 |     0 | A,B,C,D,E,F,G,O,Q
+    1   P   A | Pharmaceutical |   16 |    16 |    2136 |    233 |     0 | O,S
+    1   T   A | Text-only      |    1 |     1 |     197 |      0 |     0 | A
+    2   B   B | Balneological  |   19 |    19 |    5753 |    121 |     0 | M
+    2   C   B | Cosmological   |    3 |     2 |      95 |      0 |   180 | N
+    2   H   B | Herbal         |   20 |    20 |    2204 |      0 |     0 | D,E,F,G
+    2   T   B | Text-only      |    4 |     4 |    1655 |      9 |     0 | M,N
+    3   H   ? | Herbal         |    2 |     1 |      42 |      2 |     0 | H
+    3   H   B | Herbal         |    6 |     6 |     500 |      0 |     0 | Q
+    3   S   A | Stars/Recipes  |    2 |     2 |     687 |      0 |     0 | H
+    3   S   B | Stars/Recipes  |   22 |    22 |    9604 |      0 |     0 | T
+    3   T   ? | Text-only      |    1 |     0 |       0 |      2 |     0 | T
+    4   A   ? | Astronomical   |    8 |     5 |     180 |    143 |   431 | I
+    4   C   ? | Cosmological   |    6 |     3 |     171 |     50 |   542 | I,J
+    4   C   B | Cosmological   |    1 |     0 |       0 |    142 |   301 | N
+    4   Z   ? | Zodiac         |   12 |     0 |       0 |    328 |   842 | J,K,L
+    5   H   B | Herbal         |    6 |     6 |     548 |      1 |     0 | F,H
+    5   T   B | Text-only      |    1 |     1 |     265 |     49 |     0 | H
+    @   S   B | Stars/Recipes  |    1 |     1 |     431 |      0 |     0 | T
+
+============================================================================================
+PART 2: SCRIBE ($H) vs ILLUSTRATION ($I) vs QUIRE ($Q) FACTORIAL DECOMPOSITION (P_body)
+============================================================================================
+
+[2.1] SLOT-LEVEL JSD (bits) & 1,000-FOLIO-PERMUTATION Z-SCORES (obs / Z / p)
+  Comparison                                     |     N_f |    Pref JSD(Z) |     Suf JSD(Z) |    Core JSD(Z) |    Word JSD(Z) |     Top30(Z) |   Mid5-30(Z)
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  PURE $I #1 | H=2,L=B: Herbal(H) vs Balneo(B)   |   20v19 | 0.0537(+20.6)* | 0.0929(+22.4)* | 0.2100(+23.6)* | 0.4772(+23.0)* | 0.213(+25.6)* | 0.343(+22.1)*
+  PURE $I #2 | H=1,L=A: Herbal(H) vs Pharma(P)   |   95v16 | 0.0101( +4.4)* | 0.0752(+14.2)* | 0.2431( +8.0)* | 0.5006( +7.5)* | 0.127(+12.1)* | 0.375(+8.3)*
+  PURE $I #3 | H=3,L=B: Stars(S) vs Herbal(H)    |   22v6  | 0.0252(+10.2)* | 0.0759( +9.7)* | 0.2685( +9.8)* | 0.5687( +9.1)* | 0.154(+8.5)* | 0.480(+11.6)*
+  PURE $H #1 | I=H,L=B: Hand 2 vs Hand 3         |   20v6  | 0.0099( +2.5)* | 0.0493( +4.1)* | 0.2341( +3.0)* | 0.5226( +3.9)* | 0.092(+2.4)* | 0.174(+1.4) 
+  PURE $H #2 | I=H,L=B: Hand 2 vs Hand 5         |   20v6  | 0.0034( -0.5)  | 0.0454( +3.4)* | 0.2514( +3.2)* | 0.5377( +3.8)* | 0.108(+2.4)* | 0.206(+2.5)*
+  PURE $H #3 | I=H,L=B: Hand 3 vs Hand 5         |    6v6  | 0.0178( +1.6)  | 0.1088( +4.8)* | 0.3185( +3.0)* | 0.6733( +3.8)* | 0.226(+2.9)* | 0.253(+3.4)*
+  CROSS-L $H | I=H: Hand 1(A) vs Hand 2(B)       |   95v20 | 0.0141( +8.7)* | 0.1523(+29.8)* | 0.2745(+16.2)* | 0.6021(+20.1)* | 0.293(+29.9)* | 0.488(+18.3)*
+  QUIRE CTL #1 | H=1,I=H,L=A: Q(A-D) vs Q(E-H)   |   57v28 | 0.0013( -0.6)  | 0.0094( +0.6)  | 0.1711( +2.1)* | 0.3659( +0.4)  | 0.023(+1.1)  | 0.095(-0.4) 
+  QUIRE CTL #2 | H=2,I=B,L=B: 1stHalf vs 2ndHalf |    9v10 | 0.0005( -1.2)  | 0.0084( -0.5)  | 0.1154( -0.0)  | 0.2707( -0.7)  | 0.016(-0.8)  | 0.091(+0.3) 
+  QUIRE CTL #3 | H=3,I=S,L=B: 1stHalf vs 2ndHalf |   11v11 | 0.0034( +0.8)  | 0.0101( +0.1)  | 0.1500( +0.0)  | 0.3460( +0.3)  | 0.013(-0.9)  | 0.101(+0.2) 
+
+[2.2] STRATIFIED 5-FOLD FOLIO CV SEPARABILITY (Acc% / AUC) BY FEATURE LAYER
+  Comparison                                     |    word Acc/AUC |    core Acc/AUC |   affix Acc/AUC |   char3 Acc/AUC
+  --------------------------------------------------------------------------------------------------------------------
+  PURE $I #1 | H=2,L=B: Herbal(H) vs Balneo(B)   | 100.0% / 1.0000 | 100.0% / 1.0000 | 100.0% / 1.0000 | 100.0% / 1.0000
+  PURE $I #2 | H=1,L=A: Herbal(H) vs Pharma(P)   |  94.6% / 0.9842 |  93.7% / 0.9724 |  88.3% / 0.9599 |  92.8% / 0.9855
+  PURE $I #3 | H=3,L=B: Stars(S) vs Herbal(H)    |  85.7% / 1.0000 |  89.3% / 0.9924 | 100.0% / 1.0000 |  96.4% / 1.0000
+  PURE $H #1 | I=H,L=B: Hand 2 vs Hand 3         |  80.8% / 0.9917 |  84.6% / 0.9500 |  88.5% / 0.8750 |  80.8% / 0.9417
+  PURE $H #2 | I=H,L=B: Hand 2 vs Hand 5         |  80.8% / 0.6250 |  76.9% / 0.8000 |  76.9% / 0.6500 |  80.8% / 0.8500
+  PURE $H #3 | I=H,L=B: Hand 3 vs Hand 5         |  91.7% / 1.0000 |  83.3% / 0.9444 |  83.3% / 0.9444 |  83.3% / 0.9444
+  CROSS-L $H | I=H: Hand 1(A) vs Hand 2(B)       | 100.0% / 1.0000 |  98.3% / 0.9989 | 100.0% / 1.0000 | 100.0% / 1.0000
+  QUIRE CTL #1 | H=1,I=H,L=A: Q(A-D) vs Q(E-H)   |  62.4% / 0.5708 |  70.6% / 0.7256 |  62.4% / 0.6535 |  71.8% / 0.6629
+  QUIRE CTL #2 | H=2,I=B,L=B: 1stHalf vs 2ndHalf |  42.1% / 0.4556 |  36.8% / 0.4444 |  36.8% / 0.3111 |  42.1% / 0.4444
+  QUIRE CTL #3 | H=3,I=S,L=B: 1stHalf vs 2ndHalf |  45.5% / 0.4793 |  50.0% / 0.5537 |  54.5% / 0.5455 |  50.0% / 0.5455
+
+[2.3] ORTHOGRAPHIC HABITS & TOP DISCRIMINATIVE WORDS / CORES FOR KEY PAIRS
+
+  >> PURE $I #1 | H=2,L=B: Herbal(H) vs Balneo(B)  (H2_Herbal: 20f/2204tok vs H2_Balneo: 19f/5753tok)
+     ch/(ch+sh):  72.7% vs  56.9% | qo-:  9.5% vs 26.0% | -edy: 14.2% vs 27.6% | -aiin: 12.1% vs  6.2% | -ol/al:  7.3% vs 15.9% | 1ch: 1.50% vs 0.75%
+     X aiin splits: or=43.8%(16) vs 50.0%(2) | ar=40.0%(5) vs  0.0%(0) | s=27.3%(22) vs  5.9%(34)
+     Top Words H2_Herbal: ykar(+0.30), ar(+0.28), aiin(+0.26), okam(+0.17), chody(+0.11)
+     Top Words H2_Balneo: qokain(-0.53), qol(-0.52), qokal(-0.43), shey(-0.42), qokeedy(-0.27)
+     Top Cores H2_Herbal: chek(+0.35), chd(+0.35), cheo(+0.28), keo(+0.18), ar(+0.12)
+     Top Cores H2_Balneo: q(-0.79), lch(-0.55), lsh(-0.55), ol(-0.40), lk(-0.36)
+
+  >> PURE $I #2 | H=1,L=A: Herbal(H) vs Pharma(P)  (H1_Herbal: 95f/7425tok vs H1_Pharma: 16f/2136tok)
+     ch/(ch+sh):  74.7% vs  71.0% | qo-:  9.3% vs 13.2% | -edy:  0.1% vs  0.6% | -aiin: 12.6% vs 11.1% | -ol/al: 16.1% vs 23.0% | 1ch: 2.55% vs 1.54%
+     X aiin splits: or=40.0%(5) vs 50.0%(12) | ar= 0.0%(0) vs  0.0%(0) | s=16.7%(30) vs 26.3%(19)
+     Top Words H1_Herbal: cthy(+0.51), chy(+0.48), sho(+0.23), cthor(+0.21), qotchy(+0.15)
+     Top Words H1_Pharma: qokeol(-1.06), okeol(-1.05), qokeody(-0.93), cheody(-0.44), okeey(-0.34)
+     Top Cores H1_Herbal: tch(+1.08), kch(+0.61), sho(+0.55), cth(+0.31), kcho(+0.26)
+     Top Cores H1_Pharma: ke(-1.33), e(-0.91), ld(-0.71), chek(-0.34), cheo(-0.33)
+
+  >> PURE $I #3 | H=3,L=B: Stars(S) vs Herbal(H)  (H3_Stars: 22f/9604tok vs H3_Herbal: 6f/500tok)
+     ch/(ch+sh):  73.2% vs  70.2% | qo-: 17.7% vs 14.0% | -edy: 15.5% vs  9.4% | -aiin: 12.6% vs 15.6% | -ol/al: 11.7% vs  9.2% | 1ch: 0.83% vs 1.00%
+     X aiin splits: or=12.5%(24) vs 33.3%(3) | ar=28.6%(14) vs  0.0%(0) | s= 9.8%(41) vs 33.3%(3)
+     Top Words H3_Stars: okeey(+0.26), ar(+0.23), qokeedy(+0.19), al(+0.09), otaiin(+0.05)
+     Top Words H3_Herbal: chdy(-0.35), kshedy(-0.19), dchdy(-0.18), olkain(-0.18), olkchdy(-0.17)
+     Top Cores H3_Stars: air(+0.35), ke(+0.32), pch(+0.27), cheo(+0.23), lch(+0.12)
+     Top Cores H3_Herbal: tod(-0.39), f(-0.39), k(-0.33), ka(-0.27), tal(-0.19)
+
+  >> PURE $H #1 | I=H,L=B: Hand 2 vs Hand 3  (H2_Herbal: 20f/2204tok vs H3_Herbal: 6f/500tok)
+     ch/(ch+sh):  72.7% vs  70.2% | qo-:  9.5% vs 14.0% | -edy: 14.2% vs  9.4% | -aiin: 12.1% vs 15.6% | -ol/al:  7.3% vs  9.2% | 1ch: 1.50% vs 1.00%
+     X aiin splits: or=43.8%(16) vs 33.3%(3) | ar=40.0%(5) vs  0.0%(0) | s=27.3%(22) vs 33.3%(3)
+     Top Words H2_Herbal: ar(+0.34), qokedy(+0.29), cheky(+0.20), kar(+0.19), aiin(+0.12)
+     Top Words H3_Herbal: otain(-0.36), olkain(-0.24), qotaiin(-0.23), chdaiin(-0.23), oty(-0.22)
+     Top Cores H2_Herbal: ckh(+0.32), cth(+0.32), air(+0.30), ar(+0.17), chek(+0.13)
+     Top Cores H3_Herbal: ksh(-0.48), tod(-0.39), lk(-0.32), f(-0.22), tal(-0.15)
+
+  >> PURE $H #2 | I=H,L=B: Hand 2 vs Hand 5  (H2_Herbal: 20f/2204tok vs H5_Herbal: 6f/548tok)
+     ch/(ch+sh):  72.7% vs  72.2% | qo-:  9.5% vs  9.9% | -edy: 14.2% vs 18.2% | -aiin: 12.1% vs  6.0% | -ol/al:  7.3% vs 11.9% | 1ch: 1.50% vs 1.09%
+     X aiin splits: or=43.8%(16) vs  0.0%(0) | ar=40.0%(5) vs  0.0%(0) | s=27.3%(22) vs  0.0%(2)
+     Top Words H2_Herbal: ar(+0.23), okaiin(+0.21), oky(+0.21), okar(+0.15), chdy(+0.11)
+     Top Words H5_Herbal: sheody(-0.35), chety(-0.27), qokeody(-0.20), yteedy(-0.20), ykeeody(-0.18)
+     Top Cores H2_Herbal: ar(+0.32), e(+0.27), r(+0.17), kch(+0.16), or(+0.11)
+     Top Cores H5_Herbal: chet(-0.47), ke(-0.38), teod(-0.37), keo(-0.23), cheo(-0.23)
+
+  >> PURE $H #3 | I=H,L=B: Hand 3 vs Hand 5  (H3_Herbal: 6f/500tok vs H5_Herbal: 6f/548tok)
+     ch/(ch+sh):  70.2% vs  72.2% | qo-: 14.0% vs  9.9% | -edy:  9.4% vs 18.2% | -aiin: 15.6% vs  6.0% | -ol/al:  9.2% vs 11.9% | 1ch: 1.00% vs 1.09%
+     X aiin splits: or=33.3%(3) vs  0.0%(0) | ar= 0.0%(0) vs  0.0%(0) | s=33.3%(3) vs  0.0%(2)
+     Top Words H3_Herbal: chdy(+0.27), otain(+0.21), qokaiin(+0.20), qoky(+0.19), okar(+0.18)
+     Top Words H5_Herbal: yteedy(-0.19), qokedy(-0.17), cheky(-0.13), qokeody(-0.13), sheody(-0.10)
+     Top Cores H3_Herbal: lk(+0.26), ksh(+0.21), ched(+0.16), f(+0.14), tod(+0.14)
+     Top Cores H5_Herbal: cth(-0.27), ke(-0.24), cheo(-0.23), pch(-0.21), keo(-0.20)
+
+  >> CROSS-L $H | I=H: Hand 1(A) vs Hand 2(B)  (H1_HerbalA: 95f/7425tok vs H2_HerbalB: 20f/2204tok)
+     ch/(ch+sh):  74.7% vs  72.7% | qo-:  9.3% vs  9.5% | -edy:  0.1% vs 14.2% | -aiin: 12.6% vs 12.1% | -ol/al: 16.1% vs  7.3% | 1ch: 2.55% vs 1.50%
+     X aiin splits: or=40.0%(5) vs 43.8%(16) | ar= 0.0%(0) vs 40.0%(5) | s=16.7%(30) vs 27.3%(22)
+     Top Words H1_HerbalA: chol(+0.65), chor(+0.57), sho(+0.47), cthy(+0.44), qotchy(+0.24)
+     Top Words H2_HerbalB: chedy(-1.26), qokedy(-1.11), shedy(-0.79), chdy(-0.73), ar(-0.54)
+     Top Cores H1_HerbalA: cth(+1.01), tch(+0.83), sho(+0.67), cho(+0.46), chok(+0.22)
+     Top Cores H2_HerbalB: chek(-1.47), chckh(-1.05), lk(-0.83), chd(-0.83), ar(-0.81)
+
+============================================================================================
+PART 3: C8 CONDITIONING ABLATION (ALL vs $L vs $H vs $I vs $H+$I) — LEAK-FREE 5-FOLD CV
+============================================================================================
+Fixed v5.6 C8 HPs: {'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.85, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.22, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+Protocol: Strictly leak-free 5-fold folio CV over ALL 204 body folios (zero te_fols contact!).
+
+  Completed C8-ALL in 127.0s (mean active strata=1.0)
+  Completed C8-L   in 106.1s (mean active strata=2.0)
+  Completed C8-H   in  92.5s (mean active strata=4.0)
+  Completed C8-I   in  89.9s (mean active strata=5.0)
+  Completed C8-HI  in  92.2s (mean active strata=7.0)
+
+[3.1] LEAK-FREE 5-FOLD CV DISCRIMINATOR (ALL 204 BODY FOLIOS, LINE-AWARE)
+  Model      | Strata |     word Acc/AUC |   bigram Acc/AUC |    char3 Acc/AUC |  combined Acc/AUC
+  ----------------------------------------------------------------------------------------------
+  C8-ALL     |    1.0 |  89.0% / 0.9654  |  81.1% / 0.8614  |  93.4% / 0.9866  |  91.7% / 0.9908
+  C8-L       |    2.0 |  83.8% / 0.9576  |  70.3% / 0.7479  |  93.4% / 0.9829  |  95.1% / 0.9895
+  C8-H       |    4.0 |  82.6% / 0.9508  |  66.7% / 0.7401  |  89.7% / 0.9710  |  92.2% / 0.9801
+  C8-I       |    5.0 |  88.5% / 0.9607  |  68.6% / 0.7738  |  90.4% / 0.9756  |  93.6% / 0.9870
+  C8-HI      |    7.0 |  85.5% / 0.9674  |  71.8% / 0.7713  |  91.4% / 0.9731  |  92.9% / 0.9884
+
+[3.2] OUT-OF-FOLD STRUCTURAL METRICS (100% LEAK-FREE OOF SYNTHETIC CORPUS vs REAL)
+  Model      |  Types |  Hapax% |   TF2_Z |    WF_d3 |   WF_d10 |   CoreMI | y->qo OR
+  ------------------------------------------------------------------------------
+  REAL       |   7886 |  71.49% |   +4.95 |  +0.0080 |  +0.0070 |  +0.0321 |   +1.507
+  C8-ALL     |   8897 |  68.25% |   +4.04 |  +0.0067 |  +0.0034 |  +0.0469 |   +1.540
+  C8-L       |   8656 |  67.79% |   +4.22 |  +0.0047 |  +0.0044 |  +0.0394 |   +1.551
+  C8-H       |   8626 |  67.38% |   +8.06 |  +0.0058 |  +0.0027 |  +0.0330 |   +1.555
+  C8-I       |   8462 |  66.37% |   +9.68 |  +0.0052 |  +0.0051 |  +0.0273 |   +1.549
+  C8-HI      |   8315 |  65.14% |  +12.74 |  +0.0053 |  +0.0052 |  +0.0239 |   +1.527
+
+[3.3] TOP RESIDUAL FEATURES FOR C8-HI (WHAT REMAINS UNEXPLAINED EVEN AFTER $H+$I CONDITIONING)
+  Mode=word        (Acc= 85.5%, AUC=0.9674)
+    More REAL: or(+0.97), dy(+0.78), shey(+0.62), ol(+0.55), sho(+0.38)
+    More SYN : dchy(-0.98), oky(-0.93), okedy(-0.63), otedy(-0.15), dchor(-0.15)
+  Mode=word_bigram (Acc= 71.8%, AUC=0.7713)
+    More REAL: bi:or_aiin(+0.51), bi:s_aiin(+0.24), bi:chor_chol(+0.22), bi:s_or(+0.21), bi:daiin_shol(+0.21)
+    More SYN : bi:daiin_daiin(-0.55), bi:daiin_cthy(-0.26), bi:qokeey_qokeedy(-0.23), bi:dol_daiin(-0.22), bi:cthy_daiin(-0.20)
+  Mode=char3       (Acc= 91.4%, AUC=0.9731)
+    More REAL: c3:^sh(+1.01), c3:^ai(+0.61), c3:^ch(+0.49), c3:^ar(+0.32), c3:hey(+0.31)
+    More SYN : c3:^oc(-1.06), c3:^dc(-0.93), c3:ch$(-0.91), c3:dch(-0.86), c3:hai(-0.35)
+  Mode=combined    (Acc= 92.9%, AUC=0.9884)
+    More REAL: c3:^sh(+0.63), or(+0.49), shey(+0.40), ol(+0.37), dy(+0.26)
+    More SYN : c3:^oc(-0.80), c3:^dc(-0.69), c3:ch$(-0.56), c3:dch(-0.54), dchy(-0.40)
+
+============================================================================================
+PART 4: LABELS (1,112 TOKENS) & CIRCULAR/RADIAL (2,463 TOKENS) vs BODY BASELINE ANATOMY
+============================================================================================
+  Category           |    Tok |  qo-% |   o-% |   y-% |  -dy% | -aiin% | -ol/al% | Func10%
+  --------------------------------------------------------------------------------------
+  P_body             |  31893 | 15.3% | 19.1% |  4.7% | 19.1% |  11.0% |   14.1% |   10.7%
+  Pb_bottom          |    528 | 11.7% | 23.1% | 11.4% | 18.9% |  15.0% |   10.6% |   11.0%
+  Lf_pharma_label    |    198 |  0.0% | 51.0% |  4.5% | 11.1% |   2.5% |   13.1% |    0.0%
+  Lz_zodiac_label    |    328 |  0.3% | 69.8% |  8.8% | 15.9% |   6.1% |   11.9% |    0.9%
+  L_other_label      |    586 |  1.4% | 47.1% |  6.7% | 16.2% |   2.7% |   12.5% |    1.2%
+  C_circular         |   2135 |  2.0% | 39.2% |  4.1% | 13.3% |   9.1% |   13.6% |    6.8%
+  R_radial           |    328 |  5.2% | 35.4% |  9.5% | 16.2% |   2.1% |   11.6% |    3.7%
+
+  Top-10 frequent words per category:
+    P_body            : daiin(752), chedy(432), shedy(364), ol(355), chol(321), qokeedy(302), qokeey(296), chey(282), aiin(277), qokain(277)
+    Pb_bottom         : daiin(11), aiin(11), ar(9), am(8), or(8), ol(8), shedy(8), chedy(6), oteey(6), ain(5)
+    Lf_pharma_label   : okol(4), otoldy(3), otoky(2), otaly(2), okary(2), oky(2), dar(2), chor(2), okeody(2), osal(1)
+    Lz_zodiac_label   : otaly(5), otal(5), oky(4), okeey(4), okal(4), okaly(4), ar(3), otar(3), am(3), okeody(3)
+    L_other_label     : o(12), s(12), y(10), d(7), otedy(7), otchdy(6), f(5), e(5), l(5), r(4)
+    C_circular        : oteey(30), aiin(29), ar(27), al(25), o(23), ol(23), dar(22), daiin(21), s(19), y(19)
+    R_radial          : okeey(6), dar(5), okar(4), dy(4), okeody(4), ar(4), oteey(3), sar(3), dary(3), cheody(3)
+
+============================================================================================
+Total Elapsed: 521.7s
+============================================================================================
