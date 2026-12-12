@@ -3,15 +3,17 @@
 build_newspaper_reports.py
 
 Reproducible generator for all 8 historical Voynich broadsheet newspaper editions
-(v4.5 through v6.1) matching the Phase v6.2 flagship design (reports/voynich_news_v6_2.html),
-plus the unified 9-issue Collected Archive (voynich_newspaper_archive.html).
+(v4.5 through v6.1) matching the Phase v6.2/v6.2r flagship design
+(reports/voynich_news_v6_2.html & reports/voynich_news_v6_2_review.html),
+plus the unified 10-issue Collected Archive (voynich_newspaper_archive.html).
 
-Reads verbatim manuscript JPEG base64 scans from reports/voynich_tv_report_v6_1.html
-and Issue 9 content from reports/voynich_news_v6_2.html, ensuring:
+Reads verbatim manuscript JPEG base64 scans from reports/voynich_tv_report_v6_1.html,
+Issue 9 content from reports/voynich_news_v6_2.html, and Issue 10 content from
+reports/voynich_news_v6_2_review.html, ensuring:
 - Zero modification to ZL3b-n.txt or reports/voynich_tv_report_*.html
-- Zero duplicate DOM IDs or JS symbol collisions across the 9-issue archive
+- Zero duplicate DOM IDs or JS symbol collisions across the 10-issue archive
 - Semantic CSS variables only (generative_ui CSP compliant)
-- >= 2 bespoke inline SVG infographics per back-issue (4 in v6.2, >= 20 in archive)
+- >= 2 bespoke inline SVG infographics per back-issue (>= 25 in 10-issue archive)
 """
 
 from __future__ import annotations
@@ -29,11 +31,15 @@ REPO_DIR = Path(__file__).resolve().parent
 REPORTS_DIR = REPO_DIR / "reports"
 SRC_SCAN_HTML = REPORTS_DIR / "voynich_tv_report_v6_1.html"
 FLAGSHIP_V62_HTML = REPORTS_DIR / "voynich_news_v6_2.html"
+FLAGSHIP_V62R_HTML = REPORTS_DIR / "voynich_news_v6_2_review.html"
 ARTIFACT_DIR = Path(
     "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/1d51f029-b5d3-445d-8917-348bdd73c853"
 )
+FLAGSHIP_V62_ART = ARTIFACT_DIR / "voynich_news_v6_2.html"
+FLAGSHIP_V62R_ART = ARTIFACT_DIR / "voynich_news_v6_2_review.html"
 ARCHIVE_OUT_REPO = REPORTS_DIR / "voynich_newspaper_archive.html"
 ARCHIVE_OUT_ART = ARTIFACT_DIR / "voynich_newspaper_archive.html"
+
 
 
 def extract_verified_scans() -> Dict[str, str]:
@@ -1658,9 +1664,27 @@ def build_v6_1() -> Dict[str, str]:
     return {"id": "v6_1", "filename": "voynich_news_v6_1.html", "title": "ヴォイニッチ検証新聞 第8号｜Phase v6.1 表記ゆれ＆文字交替監査特集", "prefix": "v61_", "body": body, "script": script}
 
 
+def sync_and_inject_flagships(scans: Dict[str, str]) -> None:
+    """Ensure Issue 9 (v6.2) and Issue 10 (v6.2r) have scans injected and are synced across repo and artifact dir."""
+    # Sync updated Issue 9 (reports/voynich_news_v6_2.html -> artifact dir)
+    if FLAGSHIP_V62_HTML.exists() and ARTIFACT_DIR.exists():
+        shutil.copy2(FLAGSHIP_V62_HTML, FLAGSHIP_V62_ART)
+
+    # Inject scans into Issue 10 from whichever copy is newer / available
+    src_v62r = FLAGSHIP_V62R_ART if FLAGSHIP_V62R_ART.exists() else FLAGSHIP_V62R_HTML
+    if not src_v62r.exists():
+        raise RuntimeError(f"Missing Issue 10 HTML source at {src_v62r}")
+    v62r_txt = src_v62r.read_text(encoding="utf-8")
+    v62r_txt = v62r_txt.replace("__B64_F1R__", scans["f1r"])
+    v62r_txt = v62r_txt.replace("__B64_F2R__", scans["f2r"])
+    v62r_txt = v62r_txt.replace("__B64_ZOOM__", scans["zoom"])
+    FLAGSHIP_V62R_HTML.write_text(v62r_txt, encoding="utf-8")
+    if ARTIFACT_DIR.exists():
+        FLAGSHIP_V62R_ART.write_text(v62r_txt, encoding="utf-8")
+
+
 def extract_v62_archive_slice() -> Tuple[str, str]:
     src = FLAGSHIP_V62_HTML.read_text(encoding="utf-8")
-    # Extract everything inside the inner <div class="max-w-5xl ... space-y-5"> ... </div>
     m_body = re.search(
         r'<div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">(.*?)</div>\s*\n\s*<!-- LIGHTBOX MODAL -->',
         src,
@@ -1674,6 +1698,24 @@ def extract_v62_archive_slice() -> Tuple[str, str]:
     if not m_script:
         raise RuntimeError("Could not extract v6.2 script block from voynich_news_v6_2.html")
     script_inner = "    (function () {\n" + m_script.group(1) + "\n    })();"
+    return body_inner, script_inner
+
+
+def extract_v62r_archive_slice() -> Tuple[str, str]:
+    src = FLAGSHIP_V62R_HTML.read_text(encoding="utf-8")
+    m_body = re.search(
+        r'<div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">\s*(<div class="space-y-5">.*</div>)\s*</div>\s*\n\s*<!-- LIGHTBOX MODAL -->',
+        src,
+        flags=re.S,
+    )
+    if not m_body:
+        raise RuntimeError("Could not extract v6.2r body block from voynich_news_v6_2_review.html")
+    body_inner = f"    {m_body.group(1).strip()}"
+
+    m_script = re.search(r"(\(function \(\) \{\s*function renderV62RTab.*?renderV62RTab\('stair'\);\s*\}\)\(\);)", src, flags=re.S)
+    if not m_script:
+        raise RuntimeError("Could not extract v6.2r script block from voynich_news_v6_2_review.html")
+    script_inner = "    " + m_script.group(1).strip()
     return body_inner, script_inner
 
 
@@ -1698,10 +1740,10 @@ def verify_html_file(path: Path, expected_scans: Dict[str, str], min_svgs: int, 
     if svg_cnt < min_svgs:
         raise AssertionError(f"{path.name}: only {svg_cnt} <svg> elements (expected >= {min_svgs})")
 
+    html_no_scripts = re.sub(r"<script.*?</script>", "", txt, flags=re.S)
+    ids = re.findall(r'\bid=["\']([^"\']+)["\']', html_no_scripts)
+    id_set = set(ids)
     if check_unique_ids:
-        # Check HTML markup outside scripts for duplicate element ids
-        html_no_scripts = re.sub(r"<script.*?</script>", "", txt, flags=re.S)
-        ids = re.findall(r'\bid=["\']([^"\']+)["\']', html_no_scripts)
         seen = set()
         dups = []
         for i in ids:
@@ -1715,6 +1757,10 @@ def verify_html_file(path: Path, expected_scans: Dict[str, str], min_svgs: int, 
     if not scripts:
         raise AssertionError(f"{path.name}: no inline <script> found")
     for idx, s in enumerate(scripts):
+        # Verify static getElementById('foo') targets exist in DOM
+        for target_id in re.findall(r"getElementById\(\s*['\"]([^'\"]+)['\"]\s*\)", s):
+            if target_id not in id_set:
+                raise AssertionError(f"{path.name}: getElementById('{target_id}') missing from DOM")
         with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
             tf.write(s)
             tf_path = tf.name
@@ -1729,7 +1775,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ヴォイニッチ検証新聞 全9号 合本アーカイブ（v4.5〜v6.2）</title>
+  <title>ヴォイニッチ検証新聞 全10号 合本アーカイブ（v4.5〜v6.2r）</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .news-serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
@@ -1737,17 +1783,17 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- STICKY 9-EDITION NEWSPAPER ARCHIVE HEADER -->
+  <!-- STICKY 10-EDITION NEWSPAPER ARCHIVE HEADER -->
   <nav class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2 py-0.5 text-xs font-black bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">縮刷版アーカイブ</span>
-          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第9号（v4.5〜v6.2）</h1>
+          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第10号（v4.5〜v6.2r）</h1>
         </div>
         <div class="flex items-center gap-1.5 text-xs">
           <button id="arch_prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">← 前の号</button>
-          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 9 号 / 9</span>
+          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 10 号 / 10</span>
           <button id="arch_next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">次の号 →</button>
         </div>
       </div>
@@ -1761,7 +1807,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </main>
 
   <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
-    全9号すべての統計数値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
+    全10号すべての統計数値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
   </footer>
 
   <!-- SHARED ARCHIVAL SCAN LIGHTBOX -->
@@ -1800,6 +1846,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
       lb.classList.remove('flex');
     }
     function v62CloseLightbox() { closeArchiveLightbox(); }
+    function v62r_CloseLightbox() { closeArchiveLightbox(); }
 
     const ARCH_META = [
       { id: 'v4_5', short: '第1号 v4.5', note: 'リセット・語順・3仮説' },
@@ -1810,7 +1857,8 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
       { id: 'v6_0', short: '第6号 v6.0', note: '4103語発掘・書き手vs絵' },
       { id: 'v6_0_review', short: '第7号 v6.0r', note: 'Carbon査読・ラベル掃除' },
       { id: 'v6_1', short: '第8号 v6.1', note: 'スペース割れ・文字交替' },
-      { id: 'v6_2', short: '第9号 v6.2 ★最新', note: 'ラベル対本文ゲート確定' }
+      { id: 'v6_2', short: '第9号 v6.2', note: 'ラベル対本文ゲート判定' },
+      { id: 'v6_2_review', short: '第10号 v6.2r ★最新査読', note: 'Carbon査読・6大反証完了' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -1857,6 +1905,9 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
 
 def main() -> None:
     scans = extract_verified_scans()
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    sync_and_inject_flagships(scans)
+
     builders = [
         build_v4_5,
         build_v4_6,
@@ -1869,7 +1920,6 @@ def main() -> None:
     ]
     editions = [fn() for fn in builders]
 
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     for ed in editions:
         out_path = REPORTS_DIR / ed["filename"]
         full_html = wrap_standalone(ed["title"], ed["prefix"], ed["body"], ed["script"], scans)
@@ -1879,6 +1929,18 @@ def main() -> None:
         print(f"BUILT {out_path.name}: {len(full_html.encode('utf-8')):,} bytes | svgs(html+tpl)={total_svg}")
 
     v62_body, v62_script = extract_v62_archive_slice()
+    v62r_body, v62r_script = extract_v62r_archive_slice()
+
+    verify_html_file(FLAGSHIP_V62_HTML, scans, min_svgs=4, check_unique_ids=True)
+    verify_html_file(FLAGSHIP_V62R_HTML, scans, min_svgs=5, check_unique_ids=True)
+    if ARTIFACT_DIR.exists():
+        verify_html_file(FLAGSHIP_V62_ART, scans, min_svgs=4, check_unique_ids=True)
+        verify_html_file(FLAGSHIP_V62R_ART, scans, min_svgs=5, check_unique_ids=True)
+    print(
+        f"VERIFIED {FLAGSHIP_V62_HTML.name} ({FLAGSHIP_V62_HTML.stat().st_size:,} bytes) & "
+        f"{FLAGSHIP_V62R_HTML.name} ({FLAGSHIP_V62R_HTML.stat().st_size:,} bytes)"
+    )
+
     panel_chunks = []
     script_chunks = []
 
@@ -1889,9 +1951,14 @@ def main() -> None:
         script_chunks.append(ed["script"])
 
     panel_chunks.append(
-        f'<section id="arch_panel_v6_2">\n{v62_body}\n</section>'
+        f'<section id="arch_panel_v6_2" class="hidden">\n{v62_body}\n</section>'
     )
     script_chunks.append(v62_script)
+
+    panel_chunks.append(
+        f'<section id="arch_panel_v6_2_review">\n{v62r_body}\n</section>'
+    )
+    script_chunks.append(v62r_script)
 
     archive_html = ARCHIVE_SHELL.replace("__ARCHIVE_PANELS__", "\n\n".join(panel_chunks))
     archive_html = archive_html.replace("__ARCHIVE_SCRIPTS__", "\n\n".join(script_chunks))
@@ -1900,12 +1967,10 @@ def main() -> None:
     archive_html = archive_html.replace("__B64_ZOOM__", scans["zoom"])
 
     ARCHIVE_OUT_REPO.write_text(archive_html, encoding="utf-8")
-    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=20, check_unique_ids=True)
+    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=25, check_unique_ids=True)
     if ARTIFACT_DIR.exists():
         shutil.copy2(ARCHIVE_OUT_REPO, ARCHIVE_OUT_ART)
-        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=20, check_unique_ids=True)
-
-    verify_html_file(FLAGSHIP_V62_HTML, scans, min_svgs=4, check_unique_ids=True)
+        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=25, check_unique_ids=True)
 
     total_arch_svg = len(re.findall(r"<svg\b", archive_html))
     print(
@@ -1916,3 +1981,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
