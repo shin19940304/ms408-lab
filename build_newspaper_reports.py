@@ -1,0 +1,1918 @@
+#!/usr/bin/env python3
+"""
+build_newspaper_reports.py
+
+Reproducible generator for all 8 historical Voynich broadsheet newspaper editions
+(v4.5 through v6.1) matching the Phase v6.2 flagship design (reports/voynich_news_v6_2.html),
+plus the unified 9-issue Collected Archive (voynich_newspaper_archive.html).
+
+Reads verbatim manuscript JPEG base64 scans from reports/voynich_tv_report_v6_1.html
+and Issue 9 content from reports/voynich_news_v6_2.html, ensuring:
+- Zero modification to ZL3b-n.txt or reports/voynich_tv_report_*.html
+- Zero duplicate DOM IDs or JS symbol collisions across the 9-issue archive
+- Semantic CSS variables only (generative_ui CSP compliant)
+- >= 2 bespoke inline SVG infographics per back-issue (4 in v6.2, >= 20 in archive)
+"""
+
+from __future__ import annotations
+
+import base64
+import html as html_lib
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+REPO_DIR = Path(__file__).resolve().parent
+REPORTS_DIR = REPO_DIR / "reports"
+SRC_SCAN_HTML = REPORTS_DIR / "voynich_tv_report_v6_1.html"
+FLAGSHIP_V62_HTML = REPORTS_DIR / "voynich_news_v6_2.html"
+ARTIFACT_DIR = Path(
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/1d51f029-b5d3-445d-8917-348bdd73c853"
+)
+ARCHIVE_OUT_REPO = REPORTS_DIR / "voynich_newspaper_archive.html"
+ARCHIVE_OUT_ART = ARTIFACT_DIR / "voynich_newspaper_archive.html"
+
+
+def extract_verified_scans() -> Dict[str, str]:
+    src = SRC_SCAN_HTML.read_text(encoding="utf-8")
+    m = re.search(r"const IMGS = \{(.*?)\};", src, flags=re.S)
+    if not m:
+        raise RuntimeError(f"Could not find IMGS map in {SRC_SCAN_HTML}")
+    scans: Dict[str, str] = {}
+    for key in ("f1r", "f2r", "zoom"):
+        km = re.search(rf"{key}\s*:\s*'([^']+)'", m.group(1))
+        if not km:
+            raise RuntimeError(f"Missing scan key '{key}' in {SRC_SCAN_HTML}")
+        uri = km.group(1)
+        if not uri.startswith("data:image/jpeg;base64,"):
+            raise RuntimeError(f"Unexpected URI format for '{key}'")
+        raw = base64.b64decode(uri.split(",", 1)[1])
+        if raw[:3] != b"\xff\xd8\xff":
+            raise RuntimeError(f"Invalid JPEG magic bytes for '{key}'")
+        scans[key] = uri
+    return scans
+
+
+def masthead(issue_no: int, phase_label: str, kicker: str, headline_html: str, deck_html: str, is_h1: bool = True) -> str:
+    tag = "h1" if is_h1 else "h2"
+    return f"""    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2 font-bold">
+          <span class="px-2 py-0.5 bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">MS 408 科学検証</span>
+          <span>第 {issue_no} 号（{phase_label}）</span>
+          <span>｜</span>
+          <span>乱数種 SEED=42</span>
+        </div>
+        <div class="font-mono">原本 ZL3b-n.txt 読み取り専用・完全再現</div>
+      </div>
+
+      <div class="py-3 text-center news-rule-double border-[var(--foreground)]/75 my-3">
+        <div class="text-xs tracking-[0.25em] text-[var(--muted-foreground)] font-bold">VOYNICH RESEARCH CHRONICLE</div>
+        <div class="news-serif text-2xl sm:text-4xl font-black tracking-wide mt-0.5">ヴォイニッチ検証新聞</div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="inline-block px-2 py-0.5 text-xs font-bold bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 rounded">
+          {kicker}
+        </div>
+        <{tag} class="news-serif text-xl sm:text-3xl font-black leading-tight">
+          {headline_html}
+        </{tag}>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed border-l-4 border-[var(--primary)] pl-3 py-0.5">
+          {deck_html}
+        </p>
+      </div>
+    </header>"""
+
+
+def sidebar_photos(photos: List[Tuple[str, str, str, str]]) -> str:
+    # Each item: (img_key, lb_caption, photo_label, caption_html)
+    blocks = []
+    for key, lb_cap, label, cap_html in photos:
+        esc_cap = lb_cap.replace("'", "\\'")
+        blocks.append(f"""            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('{key}', '{esc_cap}')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="{key}" alt="{label}" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">{label}</strong> {cap_html}
+              </figcaption>
+            </figure>""")
+    return "\n".join(blocks)
+
+
+def wrap_broadsheet(header_html: str, left_articles_html: str, photos_html: str, gemini_paras: List[str], audit_items: List[Tuple[str, str]], details_title: str, details_body_html: str) -> str:
+    g_paras = "\n".join(f'            <p class="text-xs leading-relaxed">{p}</p>' for p in gemini_paras)
+    a_items = "\n".join(
+        f'              <li><strong class="text-[var(--foreground)]">{k}</strong> {v}</li>'
+        for k, v in audit_items
+    )
+    return f"""    <div class="space-y-5">
+{header_html}
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-8 lg:pr-6 lg:border-r border-[var(--border)] space-y-6 min-w-0">
+{left_articles_html}
+          </article>
+
+          <aside class="lg:col-span-4 space-y-5 min-w-0">
+            <div class="space-y-3">
+              <h3 class="news-serif text-sm font-black border-b-2 border-[var(--foreground)]/70 pb-1">■ 本物の手稿写真（クリックで拡大）</h3>
+{photos_html}
+            </div>
+
+            <div class="rounded-xl border-2 border-[var(--primary)]/50 bg-[var(--primary)]/5 p-4 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-[var(--primary)]/30 pb-1.5">
+                <span class="news-serif text-sm font-black text-[var(--primary)]">✎ ジェミニの取材メモ</span>
+                <span class="text-xs text-[var(--muted-foreground)]">担当記者</span>
+              </div>
+{g_paras}
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2 text-xs">
+              <div class="news-serif text-sm font-black border-b border-[var(--border)] pb-1">■ 編集局チェック（再現性・記録）</div>
+              <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+{a_items}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs shadow-sm">
+        <summary class="cursor-pointer font-extrabold text-[var(--foreground)]">📋 {details_title}</summary>
+        <div class="mt-3 space-y-2 font-mono text-[var(--muted-foreground)] overflow-x-auto">
+{details_body_html}
+        </div>
+      </details>
+    </div>"""
+
+
+def wrap_standalone(title: str, prefix: str, body_html: str, script_js: str, scans: Dict[str, str]) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .news-serif {{ font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }}
+    .news-rule-double {{ border-top: 3px solid currentColor; border-bottom: 1px solid currentColor; padding: 3px 0; }}
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+{body_html}
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="{prefix}lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="{prefix}CloseLightbox()">
+    <div class="max-w-3xl w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <div id="{prefix}lightboxCap" class="text-xs sm:text-sm font-bold text-[var(--foreground)]"></div>
+        <button type="button" onclick="{prefix}CloseLightbox()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">✕ とじる</button>
+      </div>
+      <div class="p-3 bg-black flex justify-center">
+        <img id="{prefix}lightboxImg" src="" alt="拡大画像" class="max-h-[75vh] w-auto object-contain rounded" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const IMGS = {{
+      f1r: '{scans["f1r"]}',
+      f2r: '{scans["f2r"]}',
+      zoom: '{scans["zoom"]}'
+    }};
+    document.querySelectorAll('img[data-img]').forEach((img) => {{ img.src = IMGS[img.dataset.img]; }});
+
+    function openLightbox(key, caption) {{
+      document.getElementById('{prefix}lightboxImg').src = IMGS[key];
+      document.getElementById('{prefix}lightboxCap').textContent = caption;
+      const lb = document.getElementById('{prefix}lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }}
+    function {prefix}CloseLightbox() {{
+      const lb = document.getElementById('{prefix}lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }}
+    document.addEventListener('keydown', (e) => {{ if (e.key === 'Escape') {prefix}CloseLightbox(); }});
+
+{script_js}
+  </script>
+</body>
+</html>
+"""
+
+
+# ==============================================================================
+# ISSUE 1: v4.5
+# ==============================================================================
+def build_v4_5() -> Dict[str, str]:
+    header = masthead(
+        1,
+        "v4.3〜v4.5 基盤検証",
+        "１面トップ｜基礎構造の発見",
+        "改行と絵の割り込みで、直前との繋がりが完全リセット<br />既存の「自然言語折返し・暗号・コピー説」の3説すべてが不一致",
+        "ヴォイニッチ手稿（全204頁・約32,000語）を対象に、改行や挿絵をまたいだ前後の関係と、行内の語順・距離ごとの綴りの似かたを一斉検証した。ふつうの行内では強い規則（-y の後に qo- が4.55倍、ch/sh 反発）が働くのに、改行や絵をまたぐと毎回ゼロへ戻る一方、同じ頁内ではレア語や1文字違いの別単語が近くへ集まる独特の性質が確認された。"
+    )
+
+    left = """            <section class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解１：行内 vs 改行・絵割り込みのリセット現象と3仮説総点検</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">ボタンで場所別の繋がり切替</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-3">
+                <div class="overflow-x-auto">
+                  <svg viewBox="0 0 740 240" class="w-full min-w-[620px] h-auto block" role="img" aria-label="v4.5 改行と絵によるリセット模式図">
+                    <defs>
+                      <marker id="v45_arr_g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success)" />
+                      </marker>
+                      <marker id="v45_arr_r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--error)" />
+                      </marker>
+                    </defs>
+                    <!-- Row 1: Inside Line -->
+                    <rect x="10" y="10" width="350" height="104" rx="10" fill="var(--card)" stroke="var(--success)" stroke-width="2" />
+                    <text x="24" y="32" fill="var(--success)" font-size="13" font-weight="bold">① ふつうの行の中（強い繋がり）</text>
+                    <rect x="26" y="46" width="96" height="32" rx="6" fill="var(--content)" stroke="var(--border)" />
+                    <text x="74" y="66" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">shedy (-y)</text>
+                    <line x1="126" y1="62" x2="178" y2="62" stroke="var(--success)" stroke-width="2.5" marker-end="url(#v45_arr_g)" />
+                    <rect x="184" y="46" width="112" height="32" rx="6" fill="var(--content)" stroke="var(--success)" stroke-width="1.5" />
+                    <text x="240" y="66" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">qokedy (qo-)</text>
+                    <text x="24" y="100" fill="var(--foreground)" font-size="12" font-weight="bold">倍率 4.55倍（p&lt;1e-16）／ 芯MI +0.03520b</text>
+
+                    <!-- Row 1 Right: Line Wrap -->
+                    <rect x="376" y="10" width="354" height="104" rx="10" fill="var(--card)" stroke="var(--error)" stroke-width="2" />
+                    <text x="390" y="32" fill="var(--error)" font-size="13" font-weight="bold">④ 改行またぎ（同じ段落でも消失）</text>
+                    <rect x="392" y="46" width="94" height="32" rx="6" fill="var(--content)" stroke="var(--border)" />
+                    <text x="439" y="66" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">shody ↩</text>
+                    <line x1="490" y1="62" x2="546" y2="62" stroke="var(--error)" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#v45_arr_r)" />
+                    <rect x="552" y="46" width="118" height="32" rx="6" fill="var(--content)" stroke="var(--error)" stroke-width="1.5" />
+                    <text x="611" y="66" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">pchedy (切断)</text>
+                    <text x="390" y="100" fill="var(--error)" font-size="12" font-weight="bold">倍率 0.95倍（p=0.704）／ 芯MI -0.00405b</text>
+
+                    <!-- Row 2: Across Illustration & Resume -->
+                    <rect x="10" y="126" width="720" height="104" rx="10" fill="var(--card)" stroke="var(--primary)" stroke-width="2" />
+                    <text x="24" y="148" fill="var(--primary)" font-size="13" font-weight="bold">②③ 絵の割り込み（111頁 f2r 等）：絵をまたぐとゼロ、右側の1→2語目で即復活！</text>
+                    <rect x="26" y="162" width="102" height="34" rx="6" fill="var(--content)" stroke="var(--border)" />
+                    <text x="77" y="183" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">chedy (-y)</text>
+                    <line x1="132" y1="179" x2="180" y2="179" stroke="var(--error)" stroke-width="2" stroke-dasharray="4,3" />
+                    <rect x="184" y="158" width="110" height="42" rx="8" fill="var(--warning)" opacity="0.18" stroke="var(--warning)" stroke-width="1.5" />
+                    <text x="239" y="183" text-anchor="middle" fill="var(--warning)" font-size="13" font-weight="bold">🌿 挿絵が割込</text>
+                    <line x1="298" y1="179" x2="342" y2="179" stroke="var(--error)" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#v45_arr_r)" />
+                    <rect x="346" y="162" width="136" height="34" rx="6" fill="var(--content)" stroke="var(--warning)" stroke-width="1.5" />
+                    <text x="414" y="183" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">okedy (ok/ot 89.4%)</text>
+                    <line x1="486" y1="179" x2="544" y2="179" stroke="var(--success)" stroke-width="2.5" marker-end="url(#v45_arr_g)" />
+                    <rect x="548" y="162" width="154" height="34" rx="6" fill="var(--content)" stroke="var(--success)" stroke-width="1.5" />
+                    <text x="625" y="183" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="bold">qokain (3.93倍復活!)</text>
+                    <text x="24" y="218" fill="var(--muted-foreground)" font-size="12">絵またぎ: 1.13倍 [0.71–1.77] (行中 2.16倍) → 右側の1→2語目 (Lang B): 3.93倍 [1.73–8.94] (p=0.0016)</text>
+                  </svg>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5" id="v45_zone_btns">
+                  <button type="button" data-z="within" class="v45-z-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">① ふつうの行の中</button>
+                  <button type="button" data-z="img" class="v45-z-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">② 絵をまたぐ場所</button>
+                  <button type="button" data-z="after" class="v45-z-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">③ 絵のすぐ次(1→2語)</button>
+                  <button type="button" data-z="wrap" class="v45-z-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">④ 改行をまたぐ場所</button>
+                </div>
+                <div id="v45_zone_svg" class="overflow-x-auto"></div>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-2 border-t border-[var(--border)]">
+              <h2 class="news-serif text-lg sm:text-xl font-black">
+                【第１報】改行と絵で繋がり消失、一方で「行内の並べ方ルール」も明確
+              </h2>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                ふつうの行のなかでは、前の単語が <code class="font-mono">-y</code>（<code class="font-mono">shedy</code>）で終わると次の単語が <code class="font-mono">qo-</code>（<code class="font-mono">qokedy</code>）で始まる確率が <strong>偶然の 4.55倍</strong> もある。しかし「行の終わりから次の行の最初」および「花や茎の絵をまたぐ箇所（111頁）」を計測すると、この繋がりは <strong>0.95倍（p=0.704）と 1.13倍</strong> まで消滅していた。しかも絵のすぐ右側1語目だけは頭文字が <code class="font-mono">ok / ot / yk / yt</code> へ変わり（<strong>89.4%</strong>）、その次の2語目へ進むとたちまち繋がりが復活した（<strong>3.93倍</strong>）。
+              </p>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                さらに「<code class="font-mono">-y → qo-</code> のルール」や同じ芯の繰り返しを全部取り除いて、1行の中だけで順番をシャッフルしても、なお明確な語順が残った（Z=+5.29, p=0.0010）。具体的には <code class="font-mono">sh</code> と <code class="font-mono">ch</code> はすぐ隣に並びにくく（<code class="font-mono">sh→ch</code> 0.65倍、<code class="font-mono">ch→sh</code> 0.66倍）間に <code class="font-mono">qokedy</code> 等を挟み、<code class="font-mono">ol</code> は <code class="font-mono">chedy / shedy</code> の前（110回）にしか来にくい（逆順は64回）。ダンテやプリニウス、話題の <strong>Naibbe 暗号（2025）</strong>・<strong>Timm コピー説（2020）</strong> では、これらの規則がまったく再現されなかった。
+              </p>
+            </section>
+
+            <section class="space-y-2.5 pt-2 border-t border-[var(--border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解２：行内の語順ルールと、3つの既存説のベンチマーク比較</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">どれも本物と4項目すべては合わず</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto">
+                <svg viewBox="0 0 740 255" class="w-full min-w-[620px] h-auto block" role="img" aria-label="v4.5 語順ルールと既存説の定量比較">
+                  <!-- LEFT: Word Order Rules -->
+                  <rect x="8" y="8" width="356" height="238" rx="8" fill="var(--card)" stroke="var(--border)" />
+                  <text x="22" y="30" fill="var(--foreground)" font-size="13" font-weight="bold">行内の並べ方ルール（シャッフル後 Z=+5.29）</text>
+
+                  <rect x="22" y="44" width="328" height="82" rx="6" fill="var(--content)" stroke="var(--border)" />
+                  <text x="34" y="64" fill="var(--primary)" font-size="12" font-weight="bold">ルールA：ch と sh の反発（間に k を挟む）</text>
+                  <text x="34" y="85" fill="var(--error)" font-size="12">✕ sh→ch (73 vs 期待111.9 = 0.65倍)</text>
+                  <text x="34" y="103" fill="var(--error)" font-size="12">✕ ch→sh (74 vs 期待112.7 = 0.66倍)</text>
+                  <text x="34" y="120" fill="var(--success)" font-size="12" font-weight="bold">◎ shedy → qokedy → chedy の順に交互</text>
+
+                  <rect x="22" y="138" width="328" height="94" rx="6" fill="var(--content)" stroke="var(--border)" />
+                  <text x="34" y="158" fill="var(--primary)" font-size="12" font-weight="bold">ルールB：ol の左→右の非対称な語順</text>
+                  <!-- 110 vs 64 bar -->
+                  <text x="34" y="182" fill="var(--success)" font-size="12" font-weight="bold">ol → chedy/shedy</text>
+                  <rect x="166" y="170" width="120" height="14" rx="3" fill="var(--success)" />
+                  <text x="292" y="182" fill="var(--foreground)" font-size="12" font-weight="bold">110回</text>
+                  <text x="34" y="206" fill="var(--muted-foreground)" font-size="12">chedy/shedy → ol</text>
+                  <rect x="166" y="194" width="70" height="14" rx="3" fill="var(--warning)" />
+                  <text x="242" y="206" fill="var(--foreground)" font-size="12">64回</text>
+                  <text x="34" y="224" fill="var(--muted-foreground)" font-size="12">ol→sh 45:24 (p=.015) / ol→ch 65:40 (p=.019)</text>
+
+                  <!-- RIGHT: 3 Hypotheses TF2 & Near Similarity -->
+                  <rect x="378" y="8" width="354" height="238" rx="8" fill="var(--card)" stroke="var(--border)" />
+                  <text x="392" y="30" fill="var(--foreground)" font-size="13" font-weight="bold">ページ集中(TF2) と 近傍の別単語綴り類似</text>
+                  <text x="392" y="54" fill="var(--muted-foreground)" font-size="12">【2回しか出ない語の同頁集中】</text>
+                  <text x="392" y="74" fill="var(--success)" font-size="12" font-weight="bold">本物ヴォイニッチ</text>
+                  <rect x="524" y="62" width="44" height="13" rx="3" fill="var(--success)" />
+                  <text x="574" y="73" fill="var(--foreground)" font-size="12" font-weight="bold">+6.92 (適正)</text>
+                  <text x="392" y="94" fill="var(--foreground)" font-size="12">ダンテ（自然言語）</text>
+                  <rect x="524" y="82" width="44" height="13" rx="3" fill="var(--primary)" />
+                  <text x="574" y="93" fill="var(--foreground)" font-size="12">+6.96 (近い)</text>
+                  <text x="392" y="114" fill="var(--error)" font-size="12">Naibbe暗号 (2025)</text>
+                  <rect x="524" y="102" width="4" height="13" rx="2" fill="var(--error)" />
+                  <text x="536" y="113" fill="var(--error)" font-size="12">+0.15 (集中ゼロ)</text>
+                  <text x="392" y="134" fill="var(--error)" font-size="12">Timmコピー説</text>
+                  <rect x="524" y="122" width="160" height="13" rx="3" fill="var(--error)" />
+                  <text x="532" y="133" fill="var(--card)" font-size="12" font-weight="bold">+51.1 (7倍過剰!)</text>
+
+                  <line x1="392" y1="146" x2="718" y2="146" stroke="var(--border)" />
+                  <text x="392" y="166" fill="var(--muted-foreground)" font-size="12">【近くの別単語どうしの綴り類似】</text>
+                  <text x="392" y="186" fill="var(--success)" font-size="12" font-weight="bold">本物：+0.020（1〜100語先まで集まる）</text>
+                  <text x="392" y="206" fill="var(--foreground)" font-size="12">ダンテ：-0.0005 ／ プリニウス：-0.0031（ゼロ）</text>
+                  <text x="392" y="226" fill="var(--error)" font-size="12">Naibbe：-0.0043（ゼロ）</text>
+                </svg>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                4つの統計を横に並べると、①ふつうの言語（改行で切れない・近傍で他語の綴りが似ない）、②Naibbe暗号（語順ルールもページ集中もゼロ）、③Timmコピー説（語順ゼロ・ページ集中が7倍過剰）のいずれも、本物ヴォイニッチの特徴セットとは合致しないことが判明した。
+              </p>
+            </section>"""
+
+    photos = [
+        ("f1r", "本物の1ページ目（f1r）：全204頁・約32,000語の最初のページ", "写真① f1r：", "手稿の冒頭ページ。各行内部と改行またぎ・近距離の文字類似を比較。"),
+        ("f2r", "実物 f2r：中央の花と茎の絵が12行ぜんぶを左右に分割している", "写真② f2r：", "絵の直後1語目だけ直前との繋がりが切れ、頭文字も <code class=\"font-mono\">ok/ot/yk/yt</code> へ変わる（89.4%）。"),
+        ("zoom", "実物アップ（f78r）：赤い下線 qokedy と黄色下線 qokeedy の密集", "写真③ 文字拡大：", "同じ単語の反復だけでなく、1文字ちがいの別単語が近くに集まる。"),
+    ]
+    gemini = [
+        "「つまり今のところ、ヴォイニッチ手稿は『ふつうの文章のそのままの折り返し』でもないし、『Naibbe暗号』でもないし、『Timmのコピー説』でもないってことが4つのデータでハッキリしたよ！」",
+        "「本物は、①改行や絵のたびに単語の繋がりがリセットされるのに、②同じページの中では同じレア単語や似た綴りの単語がほどよく集まっているっていう、すごく珍しい特徴をぜんぶ同時に持ってるんだよね。」"
+    ]
+    audit = [
+        ("対象コーパス：", "全204頁・約32,000語（原本 <code class=\"font-mono\">ZL3b-n.txt</code> 読み取り専用・SEED=42）。"),
+        ("改行・絵判定：", "1,000回行内シャッフル・Mantel-Haenszel検定により対照制御。"),
+        ("次号の宿題：", "段落1行目、近距離類似の正体（列位置/上下行）、10モデル総当たり検証（v4.6）へ。")
+    ]
+    details = """        <div>出典：reports/voynich_tv_report_v4_5.html (v4.3〜v4.5 ログと1対1一致)</div>
+        <table class="w-full text-left border-collapse mt-2">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1.5 pr-3">観測項目</th><th class="py-1.5 pr-3">場所・対象</th><th class="py-1.5 pr-3">実測値</th><th class="py-1.5">比較・備考</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">-y → qo- 倍率</td><td class="pr-3">行の中 vs 改行またぎ</td><td class="pr-3">4.55x (p&lt;1e-16) / +0.03520b</td><td>改行 0.95x (p=0.704) / -0.00405b</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">絵の割り込み</td><td class="pr-3">111頁 絵またぎ / 直後1→2語</td><td class="pr-3">1.13x [0.71–1.77] / 直後 3.93x</td><td>行中 2.16x、絵直後頭文字 ok/ot/yk/yt 89.4%</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">行内の語順超過</td><td class="pr-3">Top20 芯MI / qo・反復除外</td><td class="pr-3">+0.03213b (Z=+18.9) / +0.01549b</td><td>sh→ch 0.65x (73 vs 111.9) / ol→sh/ch 110 vs 64</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">レア語頁集中 (TF=2)</td><td class="pr-3">同頁内2回出現の超過</td><td class="pr-3">本物 +6.92</td><td>ダンテ +6.96 / Naibbe +0.15 / Timm +51.1</td></tr>
+            <tr><td class="py-1 pr-3">近傍の他語綴り類似</td><td class="pr-3">反復除外・1〜100語以内</td><td class="pr-3">本物 +0.020</td><td>ダンテ -0.0005 / プリニウス -0.0031 / Naibbe -0.0043</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（v4.3〜v4.5 再現ログ・1対1一致）を開く", details)
+
+    script = """    (function () {
+      const ZONES = {
+        within: { headline: '① ふつうの行の中：繋がり強い（4.55倍）', ex: 'shedy → qokedy', power: 92, col: 'var(--success)', desc: '前の単語が y で終わると次が qo で始まる確率が 4.55倍（芯の繋がり +0.03520b）。' },
+        img:    { headline: '② 絵をまたぐ場所：繋がり消失（1.13倍）', ex: 'chedy [🌿絵] okedy', power: 12, col: 'var(--error)', desc: '絵をまたいだ瞬間、繋がりが偶然へ（行中 2.16倍→1.13倍）。直後1語目は ok/ot/yk/yt に変化（89.4%）。' },
+        after:  { headline: '③ 絵のすぐ次(1→2語目)：即復活（3.93倍）', ex: 'okedy → qokain', power: 86, col: 'var(--primary)', desc: '絵右側の1語目を書いたら、すぐ2語目からは通常行と同じ強い繋がりが即復活（p=0.0016）。' },
+        wrap:   { headline: '④ 改行をまたぐ場所：完全リセット（0.95倍）', ex: 'shody ↩ pchedy', power: 5, col: 'var(--error)', desc: '同じ段落でも行の終わり→次の行の最初へ移ると、4.55倍あった繋がりが 0.95倍（完全偶然）に消失。' }
+      };
+      function renderV45(k) {
+        const d = ZONES[k];
+        const w = Math.max(8, d.power * 5.2);
+        document.getElementById('v45_zone_svg').innerHTML = `
+          <svg viewBox="0 0 650 105" class="w-full min-w-[540px] h-auto block" role="img" aria-label="場所別繋がり強度">
+            <rect x="0" y="0" width="650" height="105" rx="8" fill="var(--card)" stroke="var(--border)" />
+            <text x="16" y="25" fill="${d.col}" font-size="13" font-weight="bold">${d.headline}</text>
+            <text x="634" y="25" text-anchor="end" fill="var(--foreground)" font-size="13" font-weight="bold">${d.ex}</text>
+            <rect x="16" y="38" width="520" height="14" rx="7" fill="var(--content)" stroke="var(--border)" />
+            <rect x="16" y="38" width="${w}" height="14" rx="7" fill="${d.col}" />
+            <text x="548" y="50" fill="${d.col}" font-size="13" font-weight="bold">${d.power}%</text>
+            <text x="16" y="76" fill="var(--foreground)" font-size="12">${d.desc}</text>
+          </svg>
+        `;
+      }
+      document.querySelectorAll('.v45-z-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v45-z-btn').forEach((b) => {
+            b.className = 'v45-z-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer';
+          });
+          btn.className = 'v45-z-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV45(btn.dataset.z);
+        });
+      });
+      renderV45('img');
+    })();"""
+
+    return {"id": "v4_5", "filename": "voynich_news_v4_5.html", "title": "ヴォイニッチ検証新聞 第1号｜v4.3〜v4.5 基盤検証特集", "prefix": "v45_", "body": body, "script": script}
+
+
+# ==============================================================================
+# ISSUE 2: v4.6
+# ==============================================================================
+def build_v4_6() -> Dict[str, str]:
+    header = masthead(
+        2,
+        "v4.6 段落・近傍・10モデル総当たり",
+        "１面トップ｜段落構造とモデル大対決",
+        "段落の壁は本物の「話題の壁」だった<br />詩・1対1暗号など10モデル×30回総当たり、複合B2が最小ズレ",
+        "v4.5で残った3つの疑問——①段落1行目は見出しか中身と同じ文章か、②近くの別単語どうしで綴りが似る仕組みは何か、③詩行や語尾保存暗号で説明できるか——を検証した。段落をまたぐと隣接レア語の一致が 0/503 へ落ちる「話題の壁」が確認され、2語目・10語目（約1行先）の再上昇など空間構造が浮上した（※なお垂直同列の因果仮説は次号の第3号査読で訂正）。"
+    )
+
+    left = """            <section class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解１：段落4ゾーン解剖図と「段落またぎ 0.000%」の壁</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">全707段落・154頁を計測</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-3">
+                <div class="overflow-x-auto">
+                  <svg viewBox="0 0 740 248" class="w-full min-w-[620px] h-auto block" role="img" aria-label="v4.6 段落4ゾーンと話題の壁">
+                    <rect x="8" y="8" width="402" height="232" rx="10" fill="var(--card)" stroke="var(--border)" />
+                    <text x="22" y="30" fill="var(--foreground)" font-size="13" font-weight="bold">段落の4つの場所：見た目だけ特別・中身は通常ルール</text>
+
+                    <rect x="22" y="42" width="182" height="84" rx="6" fill="var(--content)" stroke="var(--error)" stroke-width="1.5" />
+                    <text x="32" y="61" fill="var(--error)" font-size="12" font-weight="bold">① P1 先頭語 (707語)</text>
+                    <text x="32" y="80" fill="var(--foreground)" font-size="12">p/f始まり 51.34% (約200倍)</text>
+                    <text x="32" y="98" fill="var(--muted-foreground)" font-size="12">背の高い文字92.5%/長6.77</text>
+                    <text x="32" y="116" fill="var(--muted-foreground)" font-size="12">例: fachys / potoy</text>
+
+                    <rect x="214" y="42" width="182" height="84" rx="6" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5" />
+                    <text x="224" y="61" fill="var(--primary)" font-size="12" font-weight="bold">② P1 真ん中 (4,114語)</text>
+                    <text x="224" y="80" fill="var(--foreground)" font-size="12">中身は通常と同じ語順！</text>
+                    <text x="224" y="98" fill="var(--muted-foreground)" font-size="12">-y→qo 3.94倍 / ch/sh 0.45</text>
+                    <text x="224" y="116" fill="var(--muted-foreground)" font-size="12">CoreMI +0.02008b (Z=+3.89)</text>
+
+                    <rect x="22" y="138" width="182" height="86" rx="6" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.5" />
+                    <text x="32" y="157" fill="var(--chart-3)" font-size="12" font-weight="bold">③ 通常行の最後</text>
+                    <text x="32" y="176" fill="var(--foreground)" font-size="12">-m終わり 16.83%</text>
+                    <text x="32" y="194" fill="var(--muted-foreground)" font-size="12">(行真ん中 1.05% の約16倍)</text>
+                    <text x="32" y="212" fill="var(--muted-foreground)" font-size="12">例: dam / am / sheam</text>
+
+                    <rect x="214" y="138" width="182" height="86" rx="6" fill="var(--content)" stroke="var(--success)" stroke-width="1.5" />
+                    <text x="224" y="157" fill="var(--success)" font-size="12" font-weight="bold">④ 段落の最終語 (699語)</text>
+                    <text x="224" y="176" fill="var(--foreground)" font-size="12">-m は 9.16% に減る</text>
+                    <text x="224" y="194" fill="var(--muted-foreground)" font-size="12">長5.83文字 / -y 46.6%</text>
+                    <text x="224" y="212" fill="var(--muted-foreground)" font-size="12">例: ydaraishy / teody</text>
+
+                    <!-- RIGHT: Paragraph Boundary Wall -->
+                    <rect x="424" y="8" width="308" height="232" rx="10" fill="var(--card)" stroke="var(--border)" />
+                    <text x="438" y="30" fill="var(--foreground)" font-size="13" font-weight="bold">隣り合う行の「レア語一致」</text>
+                    <text x="438" y="58" fill="var(--foreground)" font-size="12" font-weight="bold">同段落 2行目以降</text>
+                    <rect x="438" y="66" width="236" height="14" rx="3" fill="var(--success)" />
+                    <text x="680" y="78" fill="var(--success)" font-size="12" font-weight="bold">0.358%</text>
+
+                    <text x="438" y="102" fill="var(--foreground)" font-size="12" font-weight="bold">同段落 1行目→2行目</text>
+                    <rect x="438" y="110" width="136" height="14" rx="3" fill="var(--primary)" />
+                    <text x="580" y="122" fill="var(--primary)" font-size="12" font-weight="bold">0.205%</text>
+
+                    <text x="438" y="146" fill="var(--error)" font-size="12" font-weight="bold">段落またぎ (0回 / 503箇所!)</text>
+                    <rect x="438" y="154" width="4" height="14" rx="2" fill="var(--error)" />
+                    <text x="450" y="166" fill="var(--error)" font-size="12" font-weight="bold">0.000%</text>
+
+                    <line x1="438" y1="180" x2="718" y2="180" stroke="var(--border)" />
+                    <text x="438" y="198" fill="var(--foreground)" font-size="12" font-weight="bold">154頁 P1→P2+ 全体（長さ補正）</text>
+                    <text x="438" y="218" fill="var(--primary)" font-size="12" font-weight="bold">同段落 0.363% vs 別段落 0.089% (4倍)</text>
+                    <text x="438" y="234" fill="var(--muted-foreground)" font-size="12">Wilcoxon p=0.0385 / Fisher p=1.06e-03</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-2 border-t border-[var(--border)]">
+              <h2 class="news-serif text-lg sm:text-xl font-black">
+                【第２報】「10語先で再び綴りが似る」空間クセ＆10モデル×30回総当たり対決
+              </h2>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                同じページ内の別の単語どうしを距離別に調べると、1語となり（d=1: +0.0089, 1文字違い1.34倍）よりも <strong>2語先（d=2: +0.0107）</strong> が高く、<code class="font-mono">shedy → qokedy → chedy</code> の1語おきの交互パターンが見えた。さらに 5語先より <strong>10語先（ちょうど1行下・+0.0071）</strong> で再び上昇し、50〜100語先でゼロに戻る。同じ列位置の類似度差も本物は +0.00439 と大きく、ダンテ（+0.00054）や Naibbe（-0.00072）とは異なっていた。
+              </p>
+
+              <!-- SVG 2: DISTANCE CURVE -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto">
+                <div class="text-xs font-extrabold mb-2">■ 図解２：同頁内の距離別 綴り類似度（d=2 最大 ＋ d=10 で再上昇 vs ダンテ 0）</div>
+                <svg viewBox="0 0 740 190" class="w-full min-w-[620px] h-auto block" role="img" aria-label="距離別綴り類似度カーブ">
+                  <rect x="6" y="6" width="728" height="178" rx="8" fill="var(--card)" stroke="var(--border)" />
+                  <line x1="80" y1="145" x2="700" y2="145" stroke="var(--border)" />
+                  <line x1="80" y1="26" x2="80" y2="145" stroke="var(--border)" />
+                  <text x="72" y="148" text-anchor="end" fill="var(--muted-foreground)" font-size="12">0.000</text>
+                  <text x="72" y="92" text-anchor="end" fill="var(--muted-foreground)" font-size="12">+0.005</text>
+                  <text x="72" y="38" text-anchor="end" fill="var(--muted-foreground)" font-size="12">+0.011</text>
+                  <line x1="80" y1="90" x2="700" y2="90" stroke="var(--border)" stroke-dasharray="3,3" />
+                  <!-- d=1(x=130): +0.0089(y=56), d=2(x=240): +0.0107(y=38), d=10(x=410): +0.0071(y=74), d=50(x=560): +0.0012(y=133), d=100(x=680): -0.0011(y=154) -->
+                  <polyline points="130,149 240,145 410,145 560,145 680,145" fill="none" stroke="var(--muted-foreground)" stroke-width="2" stroke-dasharray="5,3" />
+                  <polyline points="130,56 240,38 410,74 560,133 680,154" fill="none" stroke="var(--primary)" stroke-width="3" />
+                  <circle cx="130" cy="56" r="5" fill="var(--primary)" />
+                  <text x="130" y="45" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="bold">d=1 (+0.0089)</text>
+                  <circle cx="240" cy="38" r="5" fill="var(--success)" />
+                  <text x="240" y="24" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="bold">d=2 (+0.0107 最大)</text>
+                  <circle cx="410" cy="74" r="5" fill="var(--warning)" />
+                  <text x="410" y="61" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="bold">d=10 再上昇 (+0.0071)</text>
+                  <circle cx="560" cy="133" r="4" fill="var(--primary)" />
+                  <text x="560" y="122" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">d=50 (+0.0012)</text>
+                  <circle cx="680" cy="154" r="4" fill="var(--muted-foreground)" />
+                  <text x="680" y="168" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">d=100 (-0.0011)</text>
+                  <text x="410" y="168" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">破線：ダンテ（d=1で -0.0005、以降ずっと 0）</text>
+                </svg>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-2 border-t border-[var(--border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解３：10モデル×30回総当たりランキング（短い棒ほど本物に近い）</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">未見の偶数102頁・15,692語で採点</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-3">
+                <div class="overflow-x-auto">
+                  <svg viewBox="0 0 740 275" class="w-full min-w-[620px] h-auto block" role="img" aria-label="10モデル総合距離ランキング">
+                    <rect x="6" y="6" width="728" height="263" rx="8" fill="var(--card)" stroke="var(--border)" />
+                    <text x="260" y="26" fill="var(--muted-foreground)" font-size="12">共通7指標の総合ズレ距離 D_univ（30シード平均・0 に近いほど本物）</text>
+                    <!-- bars start x=260, width = val * 220 -->
+                    <text x="18" y="52" fill="var(--success)" font-size="12" font-weight="bold">5. 複合B2 (話題+行リセット+弱変形) ★1位</text>
+                    <rect x="260" y="40" width="207" height="14" rx="3" fill="var(--success)" /><text x="475" y="52" fill="var(--success)" font-size="12" font-weight="bold">0.940</text>
+                    <text x="18" y="78" fill="var(--foreground)" font-size="12" font-weight="bold">2c. 詩行・単語1対1暗号 (Dante)</text>
+                    <rect x="260" y="66" width="222" height="14" rx="3" fill="var(--chart-2)" /><text x="490" y="78" fill="var(--foreground)" font-size="12" font-weight="bold">1.011</text>
+                    <text x="18" y="104" fill="var(--foreground)" font-size="12">4. 複合B1 (位置+話題+行リセット)</text>
+                    <rect x="260" y="92" width="231" height="14" rx="3" fill="var(--primary)" /><text x="499" y="104" fill="var(--foreground)" font-size="12">1.052</text>
+                    <text x="18" y="130" fill="var(--foreground)" font-size="12">2a. 散文・単語1対1暗号 (Dante)</text>
+                    <rect x="260" y="118" width="284" height="14" rx="3" fill="var(--warning)" /><text x="552" y="130" fill="var(--foreground)" font-size="12">1.292</text>
+                    <text x="18" y="156" fill="var(--foreground)" font-size="12">1b. ダンテ本物の詩行 (自然言語)</text>
+                    <rect x="260" y="144" width="286" height="14" rx="3" fill="var(--warning)" /><text x="554" y="156" fill="var(--foreground)" font-size="12">1.299</text>
+                    <text x="18" y="182" fill="var(--error)" font-size="12">6. Naibbe v2 公式 (2025)</text>
+                    <rect x="260" y="170" width="293" height="14" rx="3" fill="var(--error)" /><text x="561" y="182" fill="var(--error)" font-size="12">1.332</text>
+                    <text x="18" y="208" fill="var(--error)" font-size="12">2b. 語幹+語尾保存暗号 (活用形)</text>
+                    <rect x="260" y="196" width="344" height="14" rx="3" fill="var(--error)" /><text x="612" y="208" fill="var(--error)" font-size="12">1.565</text>
+                    <text x="18" y="234" fill="var(--error)" font-size="12">7. Timm-Schinner 公式 (JAR)</text>
+                    <rect x="260" y="222" width="380" height="14" rx="3" fill="var(--error)" /><text x="648" y="234" fill="var(--error)" font-size="12">1.725</text>
+                    <text x="18" y="260" fill="var(--muted-foreground)" font-size="12">1a. ダンテ散文折返し (自然言語)</text>
+                    <rect x="260" y="248" width="394" height="14" rx="3" fill="var(--muted-foreground)" /><text x="662" y="260" fill="var(--muted-foreground)" font-size="12">1.791</text>
+                  </svg>
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="v46_model_btns">
+                  <button type="button" data-m="verse" class="v46-m-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">1b 本物の詩行</button>
+                  <button type="button" data-m="v1to1" class="v46-m-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">2c 詩行1対1暗号</button>
+                  <button type="button" data-m="morph" class="v46-m-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">2b 語尾保存暗号</button>
+                  <button type="button" data-m="b2" class="v46-m-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">5. 複合B2(1位)</button>
+                </div>
+                <div id="v46_model_card" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-1.5"></div>
+              </div>
+            </section>"""
+
+    photos = [
+        ("f1r", "本物の1ページ目（f1r）：4つの段落があり、それぞれの1行目先頭に p/f が密集", "写真① f1r：", "4段落すべての1行目最初（<code class=\"font-mono\">fachys</code> 等）が背の高い文字。"),
+        ("zoom", "実物アップ（f78r）：1語おき・上下方向の似た綴り集中", "写真② 文字拡大：", "<code class=\"font-mono\">qokedy</code> と <code class=\"font-mono\">qokeedy</code> など近距離（d=1, 2, 10）の類似。"),
+    ]
+    gemini = [
+        "「1つ目の大事な発見は、ダンテの『本物の詩行』なら改行またぎの繋がりがゼロになるってわかったこと！だから『改行リセットがある＝絶対ふつうの言語じゃない』とは言い切れないってちゃんと軌道修正できたよ。」",
+        "「でも2つ目！詩行や活用形を綺麗に暗号化しても（2a・2b・2c）、本物の『-y→qo- や ch/sh の語順』『1文字違いの隣接（1.30倍）』『行の左→右の位置クセ』はぜーんぜん出なかったの！なお、今回の『真上の同じ列に特別に似る』は次号の第三者チェックで修正されるよ！」"
+    ]
+    audit = [
+        ("ベンチ基準：", "全11モデル×30シード、テストは未見偶数102頁（15,692語）。"),
+        ("正直な軌道修正：", "「本物の詩行(1b)」が改行リセットを自然に起こすことを確認。"),
+        ("次号への注記：", "垂直方向・距離統制・データ分割の厳密再検証（第3号 Opus査読）へ。")
+    ]
+    details = """        <div>出典：reports/voynich_tv_report_v4_6.html (Part I〜III / 30シードログ)</div>
+        <table class="w-full text-left border-collapse mt-2">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1.5 pr-3">モデル (30s)</th><th class="py-1.5 pr-3">Heaps</th><th class="py-1.5 pr-3">L_TVD</th><th class="py-1.5 pr-3">TF2_Z</th><th class="py-1.5 pr-3">WF_d1</th><th class="py-1.5 pr-3">Lev1L</th><th class="py-1.5 pr-3">y→qo</th><th class="py-1.5">D_univ / D_voy</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)]"><td class="py-1 pr-3">0. Real Voynich (102f)</td><td class="pr-3">0.782</td><td class="pr-3">0.375</td><td class="pr-3">+5.99</td><td class="pr-3">+0.009</td><td class="pr-3">1.30</td><td class="pr-3">+1.53</td><td>0.000 / 0.000</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">5. B2 (B1+弱変形)</td><td class="pr-3">0.693</td><td class="pr-3">0.361</td><td class="pr-3">+7.39</td><td class="pr-3">+0.018</td><td class="pr-3">1.97</td><td class="pr-3">+0.90</td><td>0.940 / 1.110</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">2c. 詩行 1対1暗号</td><td class="pr-3">0.735</td><td class="pr-3">0.114</td><td class="pr-3">+9.48</td><td class="pr-3">+0.001</td><td class="pr-3">0.89</td><td class="pr-3">+0.01</td><td>1.011 / 1.499</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">4. B1 (位置+話題+リセット)</td><td class="pr-3">0.688</td><td class="pr-3">0.365</td><td class="pr-3">+5.92</td><td class="pr-3">+0.017</td><td class="pr-3">1.86</td><td class="pr-3">+0.98</td><td>1.052 / 1.100</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">1b. ダンテ本物の詩行</td><td class="pr-3">0.737</td><td class="pr-3">0.174</td><td class="pr-3">+10.1</td><td class="pr-3">-0.000</td><td class="pr-3">0.61</td><td class="pr-3">N/A</td><td>1.299 / N/A</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">6. Naibbe v2 公式</td><td class="pr-3">0.691</td><td class="pr-3">0.028</td><td class="pr-3">-0.14</td><td class="pr-3">-0.001</td><td class="pr-3">0.83</td><td class="pr-3">-0.05</td><td>1.332 / 1.733</td></tr>
+            <tr><td class="py-1 pr-3">7. Timm-Schinner 公式</td><td class="pr-3">0.798</td><td class="pr-3">0.015</td><td class="pr-3">+52.3</td><td class="pr-3">+0.022</td><td class="pr-3">1.32</td><td class="pr-3">+0.04</td><td>1.725 / 2.032</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（v4.6 全11モデル・30シード実測表）を開く", details)
+
+    script = """    (function () {
+      const MODELS = {
+        verse: { title: '① ダンテ本物の詩行 (1b)｜距離 1.299', good: '改行またぎの繋がりがゼロにリセットし、行頭の偏りも5倍上昇（0.174）。', bad: '1文字違い隣接ゼロ（0.61倍）、1行先類似ゼロ、文字配列 h2=3.08 で本物(2.13)と乖離。' },
+        v1to1: { title: '② 詩行・単語1対1暗号 (2c)｜距離 1.011', good: '文字の並び (h2=2.01)、レア語集中 (+9.48)、改行リセットはそろう。', bad: '行内ルール（y→qo +0.01、ch/sh 1.02）も1文字違い隣接（0.89倍）も完全ゼロ。' },
+        morph: { title: '③ 語幹＋語尾保存暗号 (2b)｜距離 1.565', good: 'レア語の同ページ集中 (+7.19) は本物に近い。', bad: '活用形を暗号化しても、すぐ隣の1文字違いは 0.64倍で出ない。' },
+        b2:    { title: '⑤ 複合モデル B2（30回平均1位）｜距離 0.940', good: '行頭偏り(0.361)・レア語集中(+7.39)・行内ルールが同時成立。', bad: '新語増加(0.69 vs 0.78)が弱く、横位置クセが出ず、1文字違いは1.97倍と過剰。' }
+      };
+      function renderV46Model(k) {
+        const m = MODELS[k];
+        document.getElementById('v46_model_card').innerHTML = `
+          <div class="font-extrabold text-[var(--primary)]">${m.title}</div>
+          <div><strong class="text-[var(--success)]">⭕ 合った点：</strong>${m.good}</div>
+          <div><strong class="text-[var(--error)]">❌ 課題点：</strong>${m.bad}</div>
+        `;
+      }
+      document.querySelectorAll('.v46-m-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v46-m-btn').forEach((b) => {
+            b.className = 'v46-m-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v46-m-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV46Model(btn.dataset.m);
+        });
+      });
+      renderV46Model('v1to1');
+    })();"""
+
+    return {"id": "v4_6", "filename": "voynich_news_v4_6.html", "title": "ヴォイニッチ検証新聞 第2号｜v4.6 段落・空間・10モデル総当たり特集", "prefix": "v46_", "body": body, "script": script}
+
+
+# ==============================================================================
+# ISSUE 3: v4.6 Opus Review
+# ==============================================================================
+def build_v4_6_review() -> Dict[str, str]:
+    header = masthead(
+        3,
+        "v4.6 Opus 第三者査読",
+        "１面トップ｜第三者チェック＆厳格再実験",
+        "「真上の同じ位置コピー説」はやり直し実験で撤回<br />段落の壁は「距離揃え・同語一致」ならさらに強固と確定",
+        "v4.6の全数値とログに誤記は1件もなかったが、第三者査読（Opus）と追加再実験により解釈の言い過ぎとテスト分割の瑕疵が判明した。「真上の同じ列（SC）だけ特別に似る」という主張は、同じ行内の別列（DC）でも同等に似ていた（差 Z=+0.32）ため撤回。また段落の壁は距離 k を揃えた「まったく同じ単語の一致」を主証拠に格上げした。"
+    )
+
+    left = """            <section class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解１：真上の行「同列(SC) vs 異列(DC)」やり直し検証（クリックで言語切替）</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">300回行順シャッフル</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-3">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-lg="all" class="v46r-lg-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">全体 (ALL)</button>
+                  <button type="button" data-lg="a" class="v46r-lg-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">言語A</button>
+                  <button type="button" data-lg="b" class="v46r-lg-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">言語B</button>
+                </div>
+                <div id="v46r_vert_svg" class="overflow-x-auto"></div>
+                <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                  ※ さらに「隣接行は行の長さ（単語数）自体が近い（差 1.555語 vs バラバラ 2.051語, Z=-23.09）」こと、横位置のグラデーションも<strong>2語目（列0）を外すと弱まる</strong>（ALL p=0.0050→0.0498 / 言語A p=0.234）ことが再実験で判明した。
+                </p>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-2 border-t border-[var(--border)]">
+              <h2 class="news-serif text-lg sm:text-xl font-black">
+                【第２報】距離をピタッと揃えた「段落の壁」と、モデル対決で見つかった4つの穴
+              </h2>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                前回の比べ方では同じ段落内に物理的に近い行が多く混ざっていたため、今回「何行離れているか（k=1, 2–3, 4–6, 7–12）」を完全に揃えてやり直した。すると<strong>まったく同じ単語が出る率</strong>は 4〜6行離れても同段落 <strong>0.816%</strong> vs 段落またぎ <strong>0.581%</strong>（p=7.53e-23）と全距離で優位が続いた。一方「レア語一致 0回」は隣り合う行（k=1: 6回 vs 0回）だけの現象で、2行以上離れると消滅する（k=2–3 p=0.259）ため言い方を抑えるべきとした。
+              </p>
+
+              <!-- SVG 2: DISTANCE MATCHED WALL + 4 BENCHMARK CATCHES -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto">
+                <div class="text-xs font-extrabold mb-2">■ 図解２：距離統制(k=1〜12)の段落壁検証 ＆ モデルベンチマークの4大盲点</div>
+                <svg viewBox="0 0 740 245" class="w-full min-w-[620px] h-auto block" role="img" aria-label="距離統制の段落壁とモデル検証の修正点">
+                  <!-- LEFT: Distance-Matched Wall -->
+                  <rect x="8" y="8" width="356" height="229" rx="8" fill="var(--card)" stroke="var(--border)" />
+                  <text x="20" y="30" fill="var(--foreground)" font-size="13" font-weight="bold">距離を揃えた「まったく同じ単語」一致率</text>
+                  <text x="20" y="47" fill="var(--muted-foreground)" font-size="12">■ 緑: 同じ段落　■ 橙: 段落をまたぐ</text>
+
+                  <!-- k=1 -->
+                  <text x="20" y="75" fill="var(--foreground)" font-size="12" font-weight="bold">k=1 (隣行)</text>
+                  <rect x="112" y="62" width="155" height="10" rx="2" fill="var(--success)" /><text x="273" y="71" fill="var(--success)" font-size="12">0.778%</text>
+                  <rect x="112" y="74" width="77" height="10" rx="2" fill="var(--warning)" /><text x="195" y="84" fill="var(--warning)" font-size="12">0.386% (レア0)</text>
+
+                  <!-- k=2-3 -->
+                  <text x="20" y="114" fill="var(--foreground)" font-size="12" font-weight="bold">k=2〜3行</text>
+                  <rect x="112" y="101" width="152" height="10" rx="2" fill="var(--success)" /><text x="270" y="110" fill="var(--success)" font-size="12">0.761%</text>
+                  <rect x="112" y="113" width="113" height="10" rx="2" fill="var(--warning)" /><text x="231" y="123" fill="var(--warning)" font-size="12">0.564% (レア差消)</text>
+
+                  <!-- k=4-6 -->
+                  <text x="20" y="153" fill="var(--foreground)" font-size="12" font-weight="bold">k=4〜6行</text>
+                  <rect x="112" y="140" width="163" height="10" rx="2" fill="var(--success)" /><text x="281" y="149" fill="var(--success)" font-size="12">0.816%</text>
+                  <rect x="112" y="152" width="116" height="10" rx="2" fill="var(--warning)" /><text x="234" y="162" fill="var(--warning)" font-size="12">0.581% (p&lt;1e-22)</text>
+
+                  <!-- k=7-12 -->
+                  <text x="20" y="192" fill="var(--foreground)" font-size="12" font-weight="bold">k=7〜12行</text>
+                  <rect x="112" y="179" width="159" height="10" rx="2" fill="var(--success)" /><text x="277" y="188" fill="var(--success)" font-size="12">0.796%</text>
+                  <rect x="112" y="191" width="115" height="10" rx="2" fill="var(--warning)" /><text x="233" y="201" fill="var(--warning)" font-size="12">0.574%</text>
+
+                  <text x="20" y="224" fill="var(--primary)" font-size="12" font-weight="bold">→ 全距離で「同語一致」が段落壁を証明！</text>
+
+                  <!-- RIGHT: 4 Catches -->
+                  <rect x="378" y="8" width="354" height="229" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+                  <text x="392" y="30" fill="var(--warning)" font-size="13" font-weight="bold">モデル対決で見抜かれた「4つの盲点」</text>
+                  <text x="392" y="56" fill="var(--foreground)" font-size="12" font-weight="bold">① 順位の書き過ぎ修正：</text>
+                  <text x="392" y="74" fill="var(--muted-foreground)" font-size="12">D_univでは 2c詩暗号(1.011) が B1(1.052) に勝利</text>
+                  <text x="392" y="92" fill="var(--error)" font-size="12">※ B1/B2は WF_d1 を約2倍 (+0.017 vs +0.009) 過剰</text>
+
+                  <text x="392" y="118" fill="var(--foreground)" font-size="12" font-weight="bold">② テスト分割の表裏混在：</text>
+                  <text x="392" y="136" fill="var(--muted-foreground)" font-size="12">交互分割で TRAIN=表68頁 / TEST=裏67頁に偏り</text>
+
+                  <text x="392" y="162" fill="var(--foreground)" font-size="12" font-weight="bold">③ 「全暗号否定」の限定：</text>
+                  <text x="392" y="180" fill="var(--muted-foreground)" font-size="12">試した3種の単純置換での否定へと表現を限定</text>
+
+                  <text x="392" y="206" fill="var(--foreground)" font-size="12" font-weight="bold">④ Timmモデルとの直接比較：</text>
+                  <text x="392" y="224" fill="var(--primary)" font-size="12">Lev1L (Timm 1.32 ≈ 本物 1.30) の近接複製と差異分離へ</text>
+                </svg>
+              </div>
+            </section>"""
+
+    photos = [
+        ("f1r", "本物の1ページ目（f1r）：段落1〜4の境界と上下行の関連を再検証", "写真① f1r：", "距離を揃えて比較した結果、段落間の同語一致低下は12行離れても維持。"),
+        ("zoom", "実物拡大：隣り合う行の文字数や綴り類似の原因を再分解", "写真② 文字拡大：", "同列(SC)と異列(DC)の差がなく、真上の位置を写す仮説を撤回。"),
+    ]
+    gemini = [
+        "「数字の写し間違いは1個もなかったよ！でも、v4.6 の言い方には言いすぎが混じってた。特に『真上の行の同じ位置の単語に似る』って話は、同じ上の行の『ちがう位置』とも比べたら差が消えてたからキッパリ撤回したの。」",
+        "「自分たちの間違いや言いすぎをデータで見つけて直せるのが、ほんとに強い調査のやり方だよ！次の v4.7〜v5.5 では紙の表裏が混ざらないブロック分割＋手設定定数なしで再構築するね！」"
+    ]
+    audit = [
+        ("維持項目：", "P1の文字集中（51.34%）・全数値の1対1ログ一致。"),
+        ("取り消し：", "真上の行の同列(SC)特有のコピー説（SC-DC Z=+0.32）。"),
+        ("修正設計：", "紙葉ブロック分割、定数13個の訓練内自動推定、Timm直接対決へ。")
+    ]
+    details = """        <div>出典：reports/voynich_tv_report_v4_6_review.html (Opus 第三者査読・再計算ログ)</div>
+        <table class="w-full text-left border-collapse mt-2">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1.5 pr-3">検証項目</th><th class="py-1.5 pr-3">条件・内訳</th><th class="py-1.5 pr-3">数値 A</th><th class="py-1.5 pr-3">数値 B</th><th class="py-1.5">判定</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--error)]"><td class="py-1 pr-3">垂直隣接 300回検証</td><td class="pr-3">ALL 左揃え SC vs DC</td><td class="pr-3">SC +0.00372 (+3.20)</td><td class="pr-3">DC +0.00333 (+6.02)</td><td>差 +0.00038 (Z=+0.32 撤回)</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">垂直隣接 (言語別)</td><td class="pr-3">Lang A / Lang B 左揃え</td><td class="pr-3">A: SC +0.00169 / DC +0.00348</td><td class="pr-3">B: SC +0.00486 / DC +0.00336</td><td>SC-DC差なし (-0.89 / +1.00)</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">横位置 2語目除外</td><td class="pr-3">lag>=3 SC-DC (全→列0除)</td><td class="pr-3">ALL +0.00439→+0.00300</td><td class="pr-3">Lang A +0.00791→+0.00429</td><td>p=0.0498 / Lang A p=0.2338</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)]"><td class="py-1 pr-3">距離揃 段落壁 (k=1..12)</td><td class="pr-3">同語一致 SAME vs CROSS</td><td class="pr-3">k=1: 0.778% vs 0.386%</td><td class="pr-3">k=4-6: 0.816% vs 0.581%</td><td>全距離 p&lt;3e-15（同語堅牢）</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">距離揃 レア語一致</td><td class="pr-3">SAME vs CROSS</td><td class="pr-3">k=1: 0.322% vs 0.000%</td><td class="pr-3">k=4-6: 0.171% vs 0.190%</td><td>k>=2 は有意差なし</td></tr>
+            <tr><td class="py-1 pr-3">表裏分割実態</td><td class="pr-3">TRAIN vs TEST</td><td class="pr-3">TRAIN r=68 / v=20 / 他14</td><td class="pr-3">TEST v=67 / r=21 / 他14</td><td>紙葉単位の分割へ改善</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（v4.6 Opus査読・再計算ログ）を開く", details)
+
+    script = """    (function () {
+      const VERT = {
+        all: { label: '全体 (ALL)', sc: 0.00372, dc: 0.00333, z: '+0.32', txt: '同列 (+0.00372) と異列 (+0.00333) の差 +0.00038 (Z=+0.32)。同列だけの効果ではない。' },
+        a:   { label: '言語A (Lang A)', sc: 0.00169, dc: 0.00348, z: '-0.89', txt: '異列 (+0.00348) のほうが大きく、真上同列コピー説は成り立たない。' },
+        b:   { label: '言語B (Lang B)', sc: 0.00486, dc: 0.00336, z: '+1.00', txt: '同列が少し高めに見えるが異列との差は Z=+1.00 で偶然の範囲内。' }
+      };
+      function renderV46R(k) {
+        const d = VERT[k];
+        const wSC = Math.max(4, (d.sc / 0.006) * 320);
+        const wDC = Math.max(4, (d.dc / 0.006) * 320);
+        document.getElementById('v46r_vert_svg').innerHTML = `
+          <svg viewBox="0 0 650 132" class="w-full min-w-[540px] h-auto block" role="img" aria-label="SC vs DC 比較チャート">
+            <rect x="0" y="0" width="650" height="132" rx="8" fill="var(--card)" stroke="var(--border)" />
+            <text x="16" y="24" fill="var(--foreground)" font-size="13" font-weight="bold">${d.label}：真上の行 同列(SC) vs 異列(DC)　［差 Z = ${d.z}］</text>
+            <text x="16" y="54" fill="var(--primary)" font-size="12" font-weight="bold">真上の同じ列 (SC)</text>
+            <rect x="190" y="42" width="${wSC.toFixed(1)}" height="14" rx="3" fill="var(--primary)" />
+            <text x="${(198 + wSC).toFixed(1)}" y="54" fill="var(--primary)" font-size="12" font-weight="bold">+${d.sc.toFixed(5)}</text>
+            <text x="16" y="82" fill="var(--chart-3)" font-size="12" font-weight="bold">真上の違う列 (DC)</text>
+            <rect x="190" y="70" width="${wDC.toFixed(1)}" height="14" rx="3" fill="var(--chart-3)" />
+            <text x="${(198 + wDC).toFixed(1)}" y="82" fill="var(--chart-3)" font-size="12" font-weight="bold">+${d.dc.toFixed(5)}</text>
+            <text x="16" y="112" fill="var(--error)" font-size="12" font-weight="bold">判定：${d.txt}</text>
+          </svg>
+        `;
+      }
+      document.querySelectorAll('.v46r-lg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v46r-lg-btn').forEach((b) => {
+            b.className = 'v46r-lg-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v46r-lg-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV46R(btn.dataset.lg);
+        });
+      });
+      renderV46R('all');
+    })();"""
+
+    return {"id": "v4_6_review", "filename": "voynich_news_v4_6_review.html", "title": "ヴォイニッチ検証新聞 第3号｜v4.6 Opus査読・撤回と厳格検証特集", "prefix": "v46r_", "body": body, "script": script}
+
+
+# ==============================================================================
+# ISSUE 4: v5.5
+# ==============================================================================
+def build_v5_5() -> Dict[str, str]:
+    header = masthead(
+        4,
+        "v4.7〜v5.5 統合モデル C7",
+        "１面トップ｜ルール発見と新モデル誕生",
+        "実データ4法則を統合した新モデル「C7」が既存説を一挙逆転<br />AI見破りテストの「51%符号反転罠」を自力発見し、残る3つの壁を特定",
+        "紙葉ブロック分割と自動推定へ設計を刷新し、v4.7〜v5.5 で本物に特有な4つの法則（近傍パーツ好みの緩やかな移動、前＋中央パーツの強固定、単独語後の aiin 割れ、1ページ限定語の不使用）を確定させた。これを組込んだ C7 はフェア11指標で1位（1.202）に達したが、AI識別器の誤判定罠を取り除いた先には「1回きり長語 71.5%」など3つの壁がなお残った。"
+    )
+
+    left = """            <section class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解１：3つの撤回と、実験で確定した「本物の4大ルール」→ モデル C7</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">ボタンでルール詳細切替</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-3">
+                <div class="overflow-x-auto">
+                  <svg viewBox="0 0 740 232" class="w-full min-w-[620px] h-auto block" role="img" aria-label="v5.5 確定4ルール構成図">
+                    <rect x="8" y="8" width="218" height="216" rx="10" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+                    <text x="20" y="30" fill="var(--error)" font-size="13" font-weight="bold">厳しく測って「撤回」</text>
+                    <text x="20" y="56" fill="var(--foreground)" font-size="12" font-weight="bold">× 上の行の真下同列説</text>
+                    <text x="20" y="74" fill="var(--muted-foreground)" font-size="12">同列と異列で差ゼロ</text>
+                    <text x="20" y="102" fill="var(--foreground)" font-size="12" font-weight="bold">× 段落レア語の壁説</text>
+                    <text x="20" y="120" fill="var(--muted-foreground)" font-size="12">1行目揃え・距離揃で消失</text>
+                    <text x="20" y="148" fill="var(--foreground)" font-size="12" font-weight="bold">× 見破り 51.5% の罠</text>
+                    <text x="20" y="166" fill="var(--muted-foreground)" font-size="12">前半/後半の反転バグを</text>
+                    <text x="20" y="182" fill="var(--muted-foreground)" font-size="12">自力で見抜いて取り下げ</text>
+                    <text x="20" y="210" fill="var(--error)" font-size="12" font-weight="bold">→ 章ズレゼロへ完全改良</text>
+
+                    <rect x="240" y="8" width="492" height="216" rx="10" fill="var(--card)" stroke="var(--success)" stroke-width="2" />
+                    <text x="254" y="30" fill="var(--success)" font-size="13" font-weight="bold">本物に確定した「4つの法則」を組み込み C7 へ</text>
+
+                    <rect x="254" y="42" width="224" height="80" rx="6" fill="var(--content)" stroke="var(--border)" />
+                    <text x="264" y="61" fill="var(--primary)" font-size="12" font-weight="bold">① 近い範囲でパーツ好み移動</text>
+                    <text x="264" y="80" fill="var(--foreground)" font-size="12">3〜20語先の連続類似の 56〜92%説明</text>
+                    <text x="264" y="98" fill="var(--muted-foreground)" font-size="12">(丸ごとコピーの Timm 説と明確に区別)</text>
+
+                    <rect x="490" y="42" width="228" height="80" rx="6" fill="var(--content)" stroke="var(--border)" />
+                    <text x="500" y="61" fill="var(--chart-2)" font-size="12" font-weight="bold">② 頭＋真ん中のガチ固定</text>
+                    <text x="500" y="80" fill="var(--foreground)" font-size="12">chedy 432 / qokedy 268 回は頻出</text>
+                    <text x="500" y="98" fill="var(--error)" font-size="12">qochedy 2回 / qoshedy 1回 (ほぼNG)</text>
+
+                    <rect x="254" y="132" width="224" height="80" rx="6" fill="var(--content)" stroke="var(--border)" />
+                    <text x="264" y="151" fill="var(--chart-3)" font-size="12" font-weight="bold">③ aiin 選択的スペース割れ</text>
+                    <text x="264" y="170" fill="var(--foreground)" font-size="12">ar aiin 38.5% / or aiin 32.5%</text>
+                    <text x="264" y="188" fill="var(--muted-foreground)" font-size="12">s aiin 15.1% vs d aiin 0.1% / qok 0%</text>
+
+                    <rect x="490" y="132" width="228" height="80" rx="6" fill="var(--content)" stroke="var(--border)" />
+                    <text x="500" y="151" fill="var(--success)" font-size="12" font-weight="bold">④ 1頁限定語の使い回し無し</text>
+                    <text x="500" y="170" fill="var(--foreground)" font-size="12">3〜5回出る語の1頁集中：0.0%</text>
+                    <text x="500" y="188" fill="var(--muted-foreground)" font-size="12">C5/C6 の再利用バグをC7で解消</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-2 border-t border-[var(--border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解２：全10モデル採点ランキング（11指標/7指標切替）＋ 真のAI見破り分解</h2>
+                <div class="flex gap-1.5">
+                  <button type="button" data-sc="VOY" class="v55-b-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">ヴォイニッチ11指標</button>
+                  <button type="button" data-sc="UNIV" class="v55-b-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">共通7指標</button>
+                </div>
+              </div>
+              <div id="v55_bench_svg" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto"></div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                11指標の公平な比較では、<strong>C7（1.202）が全10モデル中で1位</strong>、本物前半対後半のゆらぎ壁（1.293）以内に達した（※C4〜C7にはA/Bラベルが渡されている点に留意。また外部説の Naibbe 2.430・Timm 2.497 は大きく離された）。一方、2分割の符号反転罠を取り除き章のズレをゼロにした上でAI識別を測ると、2語セットの見破り率は 82.4%（C4）→ 58.4%（C7）へと改善されたものの（※この58.4%にも微小リークが含まれることが次号 Carbon査読で発覚し 72.0% に修正）、1単語の偏り（70.1%）と3文字並び（81.3%）、そして<strong>1回きりの長いレア語が 71.49%（平均7.19文字・5,638語）</strong>に対して C7 が 59.28% にとどまる点が「3つの壁」として浮き彫りになった。
+              </p>
+
+              <!-- Interactive f75r side-by-side -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold">■ 検証サンプル：未見ページ f75r（言語B）の冒頭5行 実物 vs C7</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-hl="none" class="v55-hl-btn px-2 py-0.5 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">そのまま</button>
+                    <button type="button" data-hl="qo" class="v55-hl-btn px-2 py-0.5 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">qo-/ch-/sh- 色分け</button>
+                    <button type="button" data-hl="long" class="v55-hl-btn px-2 py-0.5 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">8文字以上の長語</button>
+                  </div>
+                </div>
+                <div id="v55_f75r_box" class="space-y-1.5 font-mono text-xs"></div>
+              </div>
+            </section>"""
+
+    photos = [
+        ("f1r", "実物 f1r：全3,996行・31,893語・7,886種類を解析", "写真① f1r：", "4法則を組み込んだ C7 により 2語セットのリズムと綴りが急接近。"),
+        ("zoom", "実物文字クローズアップ：パーツ結合（前＋真ん中＋後ろ）", "写真② 文字拡大：", "頭パーツによって許される真ん中パーツが決まっており qochedy 等が出ない。"),
+        ("f2r", "実物 f2r：薬草セクション（章ごとの個性はA/B二分割では残存）", "写真③ f2r：", "薬草・浴場・天体・レシピといった章ごとの語彙差が「3つ目の壁」として残った。"),
+    ]
+    gemini = [
+        "「最初、C7 が AI見破りで 51.5% に見えたんだけど、『前半と後半を入れ替えると符号がひっくり返る罠』に自分たちで気づいて即撤回したんだよ。」",
+        "「統計だけで『人工ルールか自然言語か』を100%断定するわけにはいかないけど、ここまでのモデルよりハッキリ本物へ近づいて、最後に残った『3つの壁』まで特定できたのが超デカい収穫だよ！」"
+    ]
+    audit = [
+        ("注記（条件差）：", "C4〜C7 は Lang A/B 情報を使用（C3b・外部モデルは不使用）。"),
+        ("誠実な自己訂正：", "2分割 51.5% 誤判定を自発撤回し、章統制 82.5% へ訂正。"),
+        ("次号 Carbon 査読へ：", "さらに58.4%に隠れた微細リークの排除と新モデル C8 へ進む。")
+    ]
+    details = """        <div>出典：reports/voynich_tv_report_v5_5.html (v5.4 実行ログと1対1一致)</div>
+        <table class="w-full text-left border-collapse mt-2">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1.5 pr-3">指標</th><th class="py-1.5 pr-3">本物</th><th class="py-1.5 pr-3">C5</th><th class="py-1.5 pr-3">C6</th><th class="py-1.5">C7 (v5.4)</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">ch / sh 比率</td><td class="pr-3">0.666</td><td class="pr-3">0.769</td><td class="pr-3">0.707</td><td>0.671</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">-y → qo- 繋がり</td><td class="pr-3">+1.507</td><td class="pr-3">+1.438</td><td class="pr-3">+1.423</td><td>+1.538</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">1語おき反復</td><td class="pr-3">1.016%</td><td class="pr-3">1.464%</td><td class="pr-3">0.644%</td><td>1.046%</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">段落1語目 p/f %</td><td class="pr-3">51.34%</td><td class="pr-3">51.63%</td><td class="pr-3">52.05%</td><td>51.06%</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">ページ集中 TF2_Z</td><td class="pr-3">+6.29</td><td class="pr-3">+17.74</td><td class="pr-3">+16.10</td><td>+2.58</td></tr>
+            <tr><td class="py-1 pr-3">1回きり語率 (Hapax)</td><td class="pr-3">71.49%</td><td class="pr-3">59.50%</td><td class="pr-3">59.35%</td><td>59.28%</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（v5.5 全数値＆モデル対照表）を開く", details)
+
+    script = """    (function () {
+      const BENCH = {
+        VOY: { floor: 1.293, rows: [
+          { n: '15. C7 (統合・1位 👑)', v: 1.202, c: 'var(--success)' },
+          { n: '11. C3b (言語共通)', v: 1.280, c: 'var(--primary)' },
+          { n: '14. C6 (連続ブレーキ)', v: 1.376, c: 'var(--chart-1)' },
+          { n: '12. C4 (A/Bパーツ移動)', v: 1.674, c: 'var(--chart-1)' },
+          { n: '5. B2 (単語マルコフ)', v: 1.757, c: 'var(--warning)' },
+          { n: '2c. 1対1換字暗号', v: 2.085, c: 'var(--error)' },
+          { n: '6. Naibbe v2 公式', v: 2.430, c: 'var(--error)' },
+          { n: '7. Timm 公式 JAR', v: 2.497, c: 'var(--error)' }
+        ]},
+        UNIV: { floor: 1.190, rows: [
+          { n: '14. C6 (1位)', v: 1.184, c: 'var(--primary)' },
+          { n: '15. C7 (実質同率 👑)', v: 1.186, c: 'var(--success)' },
+          { n: '11. C3b (3位)', v: 1.245, c: 'var(--chart-1)' },
+          { n: '12. C4', v: 1.460, c: 'var(--chart-1)' },
+          { n: '7. Timm 公式 JAR', v: 1.936, c: 'var(--error)' },
+          { n: '2c. 1対1換字暗号', v: 2.043, c: 'var(--error)' },
+          { n: '6. Naibbe v2 公式', v: 2.384, c: 'var(--error)' }
+        ]}
+      };
+      function renderV55Bench(sc) {
+        const cfg = BENCH[sc];
+        const fx = 210 + (cfg.floor / 2.65) * 430;
+        const rowH = 26;
+        const h = 36 + cfg.rows.length * rowH + 14;
+        const bars = cfg.rows.map((r, i) => {
+          const y = 34 + i * rowH;
+          const bw = (r.v / 2.65) * 430;
+          return `<text x="12" y="${y + 14}" fill="var(--foreground)" font-size="12" font-weight="bold">${r.n}</text>
+                  <rect x="210" y="${y + 3}" width="${bw.toFixed(1)}" height="14" rx="3" fill="${r.c}" />
+                  <text x="${(216 + bw).toFixed(1)}" y="${y + 14}" fill="var(--foreground)" font-size="12" font-weight="bold">${r.v.toFixed(3)}</text>`;
+        }).join('');
+        document.getElementById('v55_bench_svg').innerHTML = `
+          <svg viewBox="0 0 700 ${h}" class="w-full min-w-[580px] h-auto block" role="img" aria-label="全10モデルランキング">
+            <rect x="0" y="0" width="700" height="${h}" rx="8" fill="var(--card)" stroke="var(--border)" />
+            <text x="12" y="20" fill="var(--muted-foreground)" font-size="12">短いほど本物に近い（赤破線＝本物前後半ズレ ${cfg.floor.toFixed(3)}）</text>
+            ${bars}
+            <line x1="${fx.toFixed(1)}" y1="24" x2="${fx.toFixed(1)}" y2="${h - 8}" stroke="var(--error)" stroke-width="2" stroke-dasharray="4,3" />
+          </svg>
+        `;
+      }
+      document.querySelectorAll('.v55-b-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v55-b-btn').forEach((b) => {
+            b.className = 'v55-b-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v55-b-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV55Bench(btn.dataset.sc);
+        });
+      });
+      renderV55Bench('VOY');
+
+      const F75R = [
+        { l: '1行目', real: 'kchedykary okeey qokar shykchedy qotar shedy', c7: 'keol qokol shkar pcholkal kedy qokally' },
+        { l: '2行目', real: 'dain shey ly ssheol qolchhdy chedykar chekeedy ror', c7: 'daiin chedy oeeeody kaiin chedy qoteedy qoteoar otar' },
+        { l: '3行目', real: 'qokain chal orchey qey kain sheeky ltain olkar or', c7: 'dar shedy qoky qokal chedy qotaiin chal aitedy olshedy' }
+      ];
+      let hl = 'none';
+      function fmtWords(s) {
+        return s.split(' ').map((w) => {
+          if (hl === 'qo') {
+            if (w.startsWith('qo')) return `<span class="px-1 rounded font-bold bg-[var(--chart-1)]/20 text-[var(--chart-1)]">${w}</span>`;
+            if (w.startsWith('ch') || w.startsWith('sh')) return `<span class="px-1 rounded font-bold bg-[var(--chart-3)]/20 text-[var(--chart-3)]">${w}</span>`;
+          } else if (hl === 'long' && w.length >= 8) {
+            return `<span class="px-1 rounded font-bold bg-[var(--warning)]/25 text-[var(--warning)]">${w}</span>`;
+          }
+          return w;
+        }).join(' ');
+      }
+      function renderF75R() {
+        document.getElementById('v55_f75r_box').innerHTML = F75R.map((r) => `
+          <div class="rounded border border-[var(--border)] bg-[var(--card)] p-2 space-y-1">
+            <div><strong class="text-[var(--primary)]">本物 ${r.l}:</strong> ${fmtWords(r.real)}</div>
+            <div><strong class="text-[var(--success)]">C7 　${r.l}:</strong> ${fmtWords(r.c7)}</div>
+          </div>
+        `).join('');
+      }
+      document.querySelectorAll('.v55-hl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          hl = btn.dataset.hl;
+          document.querySelectorAll('.v55-hl-btn').forEach((b) => {
+            b.className = 'v55-hl-btn px-2 py-0.5 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v55-hl-btn px-2 py-0.5 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderF75R();
+        });
+      });
+      renderF75R();
+    })();"""
+
+    return {"id": "v5_5", "filename": "voynich_news_v5_5.html", "title": "ヴォイニッチ検証新聞 第4号｜v4.7〜v5.5 統合モデルC7と3つの壁特集", "prefix": "v55_", "body": body, "script": script}
+
+
+# ==============================================================================
+# ISSUE 5: v5.6
+# ==============================================================================
+def build_v5_6() -> Dict[str, str]:
+    header = masthead(
+        5,
+        "v5.6 Carbon査読クリア完全版",
+        "１面トップ｜カンニング完全ゼロ・モデルC8登場",
+        "4つの罠をすべて撤回し、新モデル「C8」が平均順位1位と2語過去最高を達成<br />1回きりレア語の壁も 59.3% → 67.3%（本物71.5%）へ一気に肉薄",
+        "Carbon第三者査読により、v5.5の2語セット58.4%に含まれていた同一フォールド学習リークを発見し完全撤回。毎回テスト頁を見ずに再学習する「完全リークゼロ」環境で計測し直した結果、つなぎ目・反復2語を取り入れた新モデル C8 が全11モデル中・平均順位1位（3.09）および 2語見破り率 70.4%（別ブロック69.8%）の最高記録を更新した。"
+    )
+
+    left = """            <section class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解１：リークゼロの厳格テストと「C7 vs C8」トレードオフ構造図</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">Carbon 査読クリア版</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto">
+                <svg viewBox="0 0 740 242" class="w-full min-w-[620px] h-auto block" role="img" aria-label="v5.6 C7 vs C8 トレードオフと完全無リーク識別">
+                  <rect x="8" y="8" width="356" height="226" rx="10" fill="var(--card)" stroke="var(--border)" />
+                  <text x="22" y="30" fill="var(--foreground)" font-size="13" font-weight="bold">C7 → C8：1回きり語率(Hapax)の大幅突破</text>
+                  <text x="22" y="54" fill="var(--muted-foreground)" font-size="12">【全単語中の1回きりレア単語率】</text>
+                  <text x="22" y="75" fill="var(--success)" font-size="12" font-weight="bold">本物 (REAL)</text>
+                  <rect x="132" y="63" width="164" height="14" rx="3" fill="var(--success)" /><text x="302" y="75" fill="var(--success)" font-size="12" font-weight="bold">71.49%</text>
+                  <text x="22" y="100" fill="var(--primary)" font-size="12" font-weight="bold">C8 (最新)</text>
+                  <rect x="132" y="88" width="155" height="14" rx="3" fill="var(--primary)" /><text x="293" y="100" fill="var(--primary)" font-size="12" font-weight="bold">67.26%</text>
+                  <text x="22" y="125" fill="var(--foreground)" font-size="12">C7 (距離1位)</text>
+                  <rect x="132" y="113" width="136" height="14" rx="3" fill="var(--chart-2)" /><text x="274" y="125" fill="var(--foreground)" font-size="12">59.28%</text>
+
+                  <line x1="22" y1="142" x2="348" y2="142" stroke="var(--border)" />
+                  <text x="22" y="162" fill="var(--foreground)" font-size="12" font-weight="bold">Heaps成長：本物 0.763 / C8 0.772 / C7 0.718</text>
+                  <text x="22" y="182" fill="var(--foreground)" font-size="12" font-weight="bold">未知3文字混入率のトレードオフ：</text>
+                  <text x="22" y="202" fill="var(--success)" font-size="12">本物 2.38% ／ C7 2.31% (ピタリ!)</text>
+                  <text x="22" y="220" fill="var(--warning)" font-size="12">C8 0.00% (制約過多で char3見破り 90.9%)</text>
+
+                  <!-- RIGHT: Strictly Leak-Free Discriminator -->
+                  <rect x="378" y="8" width="354" height="226" rx="10" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+                  <text x="392" y="30" fill="var(--primary)" font-size="13" font-weight="bold">完全無リーク 2語見破り率 (50%=見分け不能)</text>
+                  <line x1="560" y1="44" x2="560" y2="195" stroke="var(--muted-foreground)" stroke-dasharray="3,3" />
+                  <text x="560" y="212" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">50% (本物基準)</text>
+
+                  <text x="392" y="64" fill="var(--success)" font-size="12" font-weight="bold">本物 vs 本物</text>
+                  <rect x="490" y="52" width="68" height="14" rx="3" fill="var(--success)" /><text x="566" y="64" fill="var(--success)" font-size="12" font-weight="bold">48.5% (ランダム53.9)</text>
+
+                  <text x="392" y="96" fill="var(--primary)" font-size="12" font-weight="bold">C8 (最新)</text>
+                  <rect x="490" y="84" width="99" height="14" rx="3" fill="var(--primary)" /><text x="596" y="96" fill="var(--primary)" font-size="12" font-weight="bold">70.4% (ブロック 69.8%!)</text>
+
+                  <text x="392" y="128" fill="var(--chart-2)" font-size="12" font-weight="bold">C7 (総合最小)</text>
+                  <rect x="490" y="116" width="101" height="14" rx="3" fill="var(--chart-2)" /><text x="598" y="128" fill="var(--foreground)" font-size="12">72.0% (全合 86.9% 最小)</text>
+
+                  <text x="392" y="160" fill="var(--warning)" font-size="12">C5 (固定)</text>
+                  <rect x="490" y="148" width="106" height="14" rx="3" fill="var(--warning)" /><text x="603" y="160" fill="var(--foreground)" font-size="12">75.6% (全合 88.8%)</text>
+
+                  <text x="392" y="192" fill="var(--error)" font-size="12">C4 (旧式)</text>
+                  <rect x="490" y="180" width="115" height="14" rx="3" fill="var(--error)" /><text x="612" y="192" fill="var(--error)" font-size="12">82.3% (全合 99.8%)</text>
+                </svg>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-2 border-t border-[var(--border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解２：全11モデル統一スケールランキング ＋ 実物 vs C8（f75r 対照）</h2>
+                <div class="flex gap-1.5">
+                  <button type="button" data-sc="VOY" class="v56-b-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">ヴォイニッチ11指標</button>
+                  <button type="button" data-sc="UNIV" class="v56-b-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">共通7指標</button>
+                </div>
+              </div>
+              <div id="v56_bench_svg" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto"></div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                完全無リーク環境では、C7 が11指標距離で全11モデル中1位（<strong>1.211</strong>）、C8 が全11指標の平均順位でダントツ1位（<strong>3.09</strong>）を獲得した。なお外れ値を除いた距離（Cross NoTimm）では <strong>C3b（1.762）</strong> と <strong>C7（1.769）</strong> が同率トップ。また C8 の出力は <code class="font-mono">qokeedy qokeedy</code> のような自然な連続反復も含む一方、未知3文字並びを 0.00% に厳しく制限した反動で 3文字並び見破り率は 90.9% と残り、やはり「細部の綴り規則（dchy, okeey過多 vs or, dy, chor不足）」と「章・ページごとの個性」が課題として明確になった。
+              </p>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1.5 font-mono text-xs">
+                <div class="font-sans font-extrabold text-[var(--foreground)]">■ 未見ページ f75r 冒頭比較（本物 vs 最新モデル C8）</div>
+                <div class="rounded border border-[var(--border)] bg-[var(--card)] p-2">
+                  <div><strong class="text-[var(--primary)]">本物 5行目:</strong> sheykar chey ckhey r ain ol olsheedy qokeey qoky</div>
+                  <div><strong class="text-[var(--success)]">C8 　5行目:</strong> qokeedy qokeedy qokal okar okeededy qotedy olal otaiin chedy</div>
+                </div>
+              </div>
+            </section>"""
+
+    photos = [
+        ("f1r", "実物 f1r：全3,996行・31,893語（カンニング完全ゼロ検証対象）", "写真① f1r：", "4つの罠をすべて撤回し、テスト対象頁を一切見せず再学習した完全版。"),
+        ("zoom", "実物文字クローズアップ：文字3連並びの細部規則", "写真② 文字拡大：", "C8は2語を 70.4% まで攻略した一方、3文字並びの細部偏りに壁が残る。"),
+        ("f2r", "実物 f2r：章（薬草・浴場・天体・レシピ）ごとの個性の壁", "写真③ f2r：", "言語A/Bの2分類より細かい「章・書き手」への調査（Phase v6.0）へ繋がった。"),
+    ]
+    gemini = [
+        "「v5.5の2語セット58.4%にも『Carbon査読』で同一フォールド学習リークが見つかったから、すぐ撤回してテスト頁を一切見せない100%ガチの再検証に切り替えたよ！」",
+        "「それでも C8 の2語セットは 70.4%（別ブロック 69.8%）まで本物に近づいたし、1回きりレア語も 67.3% まで肉薄！そして『A/Bの2分類だけじゃ章の個性をカバーできない壁』が見えたから、ついに次号 v6.0 で『誰がどの絵の章を書いたか』の中身解析へ突入するよ✨」"
+    ]
+    audit = [
+        ("撤回4件完備：", "真下同列 / 段落レア語壁 / 2分割符号反転 / 学習リークを明記撤回。"),
+        ("条件差明記：", "C4〜C8 は A/Bラベル使用（C3b は未使用で 1.268）。"),
+        ("Phase v6.0 へ：", "未開拓 4,103語の発掘と「書き手 vs 絵ジャンル」切り分けへ進む。")
+    ]
+    details = """        <div>出典：reports/voynich_tv_report_v5_6.html (v5.6 Carbon査読クリア完全版・SEED=42)</div>
+        <table class="w-full text-left border-collapse mt-2">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1.5 pr-3">指標</th><th class="py-1.5 pr-3">本物</th><th class="py-1.5 pr-3">C6</th><th class="py-1.5 pr-3">C7 (距離1位)</th><th class="py-1.5">C8 (平均順位1位)</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">1回きり語率 (Hapax%)</td><td class="pr-3">71.49%</td><td class="pr-3">59.35%</td><td class="pr-3">59.28%</td><td>67.26%</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">Heaps成長指数</td><td class="pr-3">0.763</td><td class="pr-3">0.726</td><td class="pr-3">0.718</td><td>0.772</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">連続リピート d=1</td><td class="pr-3">0.900%</td><td class="pr-3">0.391%</td><td class="pr-3">0.706%</td><td>0.867%</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">ページ集中 TF2_Z</td><td class="pr-3">+6.29</td><td class="pr-3">+16.10</td><td class="pr-3">+2.58</td><td>+2.84</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">未知3文字並び混入</td><td class="pr-3">2.38%</td><td class="pr-3">3.51%</td><td class="pr-3">2.31%</td><td>0.00%</td></tr>
+            <tr><td class="py-1 pr-3">無リーク2語/総合見破り</td><td class="pr-3">48.5% / 53.9%</td><td class="pr-3">—</td><td class="pr-3">72.0% / 86.9%</td><td>70.4% (block 69.8) / 93.1%</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（v5.6 Carbon査読クリア・1対1数値）を開く", details)
+
+    script = """    (function () {
+      const BENCH = {
+        VOY: { floor: 1.331, rows: [
+          { n: '15. C7 (距離1位 👑)', v: 1.211, c: 'var(--success)' },
+          { n: '11. C3b (2位・ラベル無)', v: 1.268, c: 'var(--primary)' },
+          { n: '16. C8 (平均順位1位 🏅)', v: 1.382, c: 'var(--chart-2)' },
+          { n: '14. C6', v: 1.400, c: 'var(--chart-1)' },
+          { n: '12. C4', v: 1.686, c: 'var(--chart-1)' },
+          { n: '2c. 1対1換字暗号', v: 2.042, c: 'var(--error)' },
+          { n: '6. Naibbe v2 公式', v: 2.397, c: 'var(--error)' },
+          { n: '7. Timm 公式 JAR', v: 2.547, c: 'var(--error)' }
+        ]},
+        UNIV: { floor: 1.122, rows: [
+          { n: '14. C6 (1位)', v: 1.127, c: 'var(--primary)' },
+          { n: '15. C7 (2位 差0.013)', v: 1.140, c: 'var(--success)' },
+          { n: '11. C3b (3位)', v: 1.185, c: 'var(--chart-1)' },
+          { n: '16. C8 (平均順位1位 🏅)', v: 1.316, c: 'var(--chart-2)' },
+          { n: '7. Timm 公式 JAR', v: 1.843, c: 'var(--error)' },
+          { n: '2c. 1対1換字暗号', v: 2.007, c: 'var(--error)' },
+          { n: '6. Naibbe v2 公式', v: 2.312, c: 'var(--error)' }
+        ]}
+      };
+      function renderV56Bench(sc) {
+        const cfg = BENCH[sc];
+        const fx = 210 + (cfg.floor / 2.68) * 430;
+        const rowH = 26;
+        const h = 36 + cfg.rows.length * rowH + 14;
+        const bars = cfg.rows.map((r, i) => {
+          const y = 34 + i * rowH;
+          const bw = (r.v / 2.68) * 430;
+          return `<text x="12" y="${y + 14}" fill="var(--foreground)" font-size="12" font-weight="bold">${r.n}</text>
+                  <rect x="210" y="${y + 3}" width="${bw.toFixed(1)}" height="14" rx="3" fill="${r.c}" />
+                  <text x="${(216 + bw).toFixed(1)}" y="${y + 14}" fill="var(--foreground)" font-size="12" font-weight="bold">${r.v.toFixed(3)}</text>`;
+        }).join('');
+        document.getElementById('v56_bench_svg').innerHTML = `
+          <svg viewBox="0 0 700 ${h}" class="w-full min-w-[580px] h-auto block" role="img" aria-label="全11モデル統一スケールランキング">
+            <rect x="0" y="0" width="700" height="${h}" rx="8" fill="var(--card)" stroke="var(--border)" />
+            <text x="12" y="20" fill="var(--muted-foreground)" font-size="12">短いほど本物に近い（赤破線＝本物前後半ズレ ${cfg.floor.toFixed(3)}）</text>
+            ${bars}
+            <line x1="${fx.toFixed(1)}" y1="24" x2="${fx.toFixed(1)}" y2="${h - 8}" stroke="var(--error)" stroke-width="2" stroke-dasharray="4,3" />
+          </svg>
+        `;
+      }
+      document.querySelectorAll('.v56-b-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v56-b-btn').forEach((b) => {
+            b.className = 'v56-b-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v56-b-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV56Bench(btn.dataset.sc);
+        });
+      });
+      renderV56Bench('VOY');
+    })();"""
+
+    return {"id": "v5_6", "filename": "voynich_news_v5_6.html", "title": "ヴォイニッチ検証新聞 第5号｜v5.6 Carbon査読クリア・C8完全版特集", "prefix": "v56_", "body": body, "script": script}
+
+
+# ==============================================================================
+# ISSUE 6: v6.0
+# ==============================================================================
+def build_v6_0() -> Dict[str, str]:
+    header = masthead(
+        6,
+        "Phase v6.0 内容特定フェーズ第1弾",
+        "１面トップ｜未開拓4,103語の発掘＆中身検証へ突入",
+        "同じ書き手でも「絵のジャンル」で単語の形まで別世界<br />さらに初調査の「絵ラベル」から本文定番 qo-/daiin が完全消滅の異変",
+        "完全パーサーによりこれまで対象外だったラベル・円周・ページ下部など4,103語を含む全227頁・35,996語を抽出。条件を厳密に揃えて比較すると、冊子の前後進捗では差ゼロ（Z=-0.7〜+0.4）だった一方、書き手2番では薬草と浴場で qo-（9.5%→26.0%）や -edy（14.2%→27.6%）まで激変していた。さらに薬瓶・星座ラベルでは qo- がほぼ 0% で o- が 51〜70% に跳ねる異常を確認した。"
+    )
+
+    left = """            <section class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解１：全35,996語の発掘マップ ＆ 要因比較（絵 vs 書き手 vs 冊子前後）</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">1,000回シャッフル Zスコア</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto">
+                <svg viewBox="0 0 740 245" class="w-full min-w-[620px] h-auto block" role="img" aria-label="v6.0 35996語発掘マップとZスコア比較">
+                  <!-- LEFT: Corpus Map -->
+                  <rect x="8" y="8" width="318" height="229" rx="10" fill="var(--card)" stroke="var(--border)" />
+                  <text x="20" y="30" fill="var(--foreground)" font-size="13" font-weight="bold">全 227 頁・35,996 語をまるごと発掘</text>
+
+                  <rect x="20" y="44" width="294" height="50" rx="6" fill="var(--primary)" opacity="0.16" stroke="var(--primary)" />
+                  <text x="30" y="65" fill="var(--primary)" font-size="13" font-weight="bold">① ふつうの本文 P_body：31,893語</text>
+                  <text x="30" y="83" fill="var(--foreground)" font-size="12">v5.6 と 100% 一致（3,996行）</text>
+
+                  <rect x="20" y="102" width="294" height="38" rx="6" fill="var(--chart-3)" opacity="0.18" stroke="var(--chart-3)" />
+                  <text x="30" y="125" fill="var(--foreground)" font-size="12" font-weight="bold">② 🆕 円周・放射 C/R：2,463語 (円環2,135+放射328)</text>
+
+                  <rect x="20" y="148" width="294" height="38" rx="6" fill="var(--success)" opacity="0.18" stroke="var(--success)" />
+                  <text x="30" y="171" fill="var(--foreground)" font-size="12" font-weight="bold">③ 🆕 絵のラベル L：1,112語 (薬瓶198・星座328他)</text>
+
+                  <rect x="20" y="194" width="294" height="34" rx="6" fill="var(--content)" stroke="var(--border)" />
+                  <text x="30" y="215" fill="var(--muted-foreground)" font-size="12" font-weight="bold">④ 🆕 下部行 Pb：528語 (11頁・133行)</text>
+
+                  <!-- RIGHT: Conditional Z bars -->
+                  <rect x="338" y="8" width="394" height="229" rx="10" fill="var(--card)" stroke="var(--border)" />
+                  <text x="352" y="30" fill="var(--foreground)" font-size="13" font-weight="bold">条件を揃えた単語差 Zスコア (大きいほど大差)</text>
+
+                  <text x="352" y="56" fill="var(--error)" font-size="12" font-weight="bold">🔥 絵差: 書き手2 薬草vs浴場</text>
+                  <rect x="528" y="44" width="142" height="13" rx="3" fill="var(--error)" /><text x="676" y="55" fill="var(--error)" font-size="12" font-weight="bold">+23.0</text>
+
+                  <text x="352" y="82" fill="var(--error)" font-size="12" font-weight="bold">🔥 絵差: 書き手3 星vs薬草</text>
+                  <rect x="528" y="70" width="56" height="13" rx="3" fill="var(--error)" /><text x="590" y="81" fill="var(--error)" font-size="12" font-weight="bold">+9.1</text>
+
+                  <text x="352" y="108" fill="var(--error)" font-size="12" font-weight="bold">🔥 絵差: 書き手1 薬草vs薬瓶</text>
+                  <rect x="528" y="96" width="46" height="13" rx="3" fill="var(--error)" /><text x="580" y="107" fill="var(--error)" font-size="12" font-weight="bold">+7.5</text>
+
+                  <text x="352" y="138" fill="var(--warning)" font-size="12" font-weight="bold">✍️ 人差: 薬草B 書き手2vs3</text>
+                  <rect x="528" y="126" width="24" height="13" rx="3" fill="var(--warning)" /><text x="558" y="137" fill="var(--warning)" font-size="12">+3.9</text>
+
+                  <text x="352" y="164" fill="var(--warning)" font-size="12" font-weight="bold">✍️ 人差: 薬草B 書き手2vs5</text>
+                  <rect x="528" y="152" width="24" height="13" rx="3" fill="var(--warning)" /><text x="558" y="163" fill="var(--warning)" font-size="12">+3.8</text>
+
+                  <text x="352" y="194" fill="var(--success)" font-size="12" font-weight="bold">📘 冊子差: 書き手1 前半vs後半</text>
+                  <rect x="528" y="182" width="4" height="13" rx="2" fill="var(--success)" /><text x="538" y="193" fill="var(--success)" font-size="12" font-weight="bold">+0.4 (差ゼロ!)</text>
+
+                  <text x="352" y="218" fill="var(--success)" font-size="12" font-weight="bold">📘 冊子差: 書き手2 浴場前後</text>
+                  <rect x="528" y="206" width="4" height="13" rx="2" fill="var(--success)" /><text x="538" y="217" fill="var(--success)" font-size="12" font-weight="bold">-0.7 (差ゼロ!)</text>
+                </svg>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-2 border-t border-[var(--border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解２：書き手2番(薬草 vs 浴場)の語形変化 と「絵ラベル qo- 消失」＋ C8アブレーション</h2>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-c8="bigram" class="v60-c8-btn px-2 py-0.5 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">2語セット</button>
+                  <button type="button" data-c8="word" class="v60-c8-btn px-2 py-0.5 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">単語</button>
+                  <button type="button" data-c8="char3" class="v60-c8-btn px-2 py-0.5 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">3文字並び</button>
+                  <button type="button" data-c8="combined" class="v60-c8-btn px-2 py-0.5 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">総合</button>
+                </div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-3">
+                <div class="overflow-x-auto">
+                  <svg viewBox="0 0 740 205" class="w-full min-w-[620px] h-auto block" role="img" aria-label="書き手2番の語形変化とラベル異変">
+                    <!-- LEFT: H2 Herbal vs Balneo -->
+                    <rect x="8" y="8" width="356" height="189" rx="8" fill="var(--card)" stroke="var(--border)" />
+                    <text x="20" y="29" fill="var(--foreground)" font-size="13" font-weight="bold">書き手2番(B) 🌿薬草 20頁 vs 🛁浴場 19頁</text>
+                    <text x="20" y="54" fill="var(--foreground)" font-size="12" font-weight="bold">qo- 始まり：🌿9.5% → 🛁26.0% (2.7倍!)</text>
+                    <rect x="20" y="61" width="60" height="8" rx="2" fill="var(--success)" /><rect x="86" y="61" width="164" height="8" rx="2" fill="var(--primary)" />
+                    <text x="20" y="88" fill="var(--foreground)" font-size="12" font-weight="bold">-edy 終わり：🌿14.2% → 🛁27.6% (約2倍)</text>
+                    <rect x="20" y="95" width="90" height="8" rx="2" fill="var(--success)" /><rect x="116" y="95" width="174" height="8" rx="2" fill="var(--primary)" />
+                    <text x="20" y="122" fill="var(--foreground)" font-size="12" font-weight="bold">-ol/-al 終わり：🌿7.3% → 🛁15.9% (2.2倍)</text>
+                    <rect x="20" y="129" width="46" height="8" rx="2" fill="var(--success)" /><rect x="72" y="129" width="100" height="8" rx="2" fill="var(--primary)" />
+                    <text x="20" y="156" fill="var(--foreground)" font-size="12" font-weight="bold">-aiin 終わり：🌿12.1% → 🛁6.2% (半減)</text>
+                    <text x="20" y="180" fill="var(--muted-foreground)" font-size="12">ch割合：🌿72.7% → 🛁56.9%（sh系が急増）</text>
+
+                    <!-- RIGHT: Label anomaly -->
+                    <rect x="378" y="8" width="354" height="189" rx="8" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+                    <text x="392" y="29" fill="var(--error)" font-size="13" font-weight="bold">衝撃：絵ラベルだけ qo-/定番語 が消滅！</text>
+                    <text x="392" y="54" fill="var(--foreground)" font-size="12" font-weight="bold">本文 (31,893語)：qo- 15.3% / o- 19.1% / 定番 10.7%</text>
+                    <rect x="392" y="62" width="46" height="9" rx="2" fill="var(--error)" /><rect x="444" y="62" width="57" height="9" rx="2" fill="var(--primary)" />
+                    <text x="392" y="92" fill="var(--foreground)" font-size="12" font-weight="bold">🏺 薬瓶 Lf (198語)：qo- 0.0% / o- 51.0% / 定番 0.0%</text>
+                    <rect x="392" y="100" width="3" height="9" rx="1" fill="var(--error)" /><rect x="402" y="100" width="153" height="9" rx="2" fill="var(--primary)" />
+                    <text x="392" y="130" fill="var(--foreground)" font-size="12" font-weight="bold">♈ 星座 Lz (328語)：qo- 0.3% / o- 69.8% / 定番 0.9%</text>
+                    <rect x="392" y="138" width="3" height="9" rx="1" fill="var(--error)" /><rect x="402" y="138" width="209" height="9" rx="2" fill="var(--primary)" />
+                    <text x="392" y="166" fill="var(--foreground)" font-size="12">⭕ 円周 C (2,135語)：qo- 2.0% / o- 39.2% / 定番 6.8%</text>
+                    <text x="392" y="185" fill="var(--primary)" font-size="12" font-weight="bold">例: okol, otoldy, otaly（o- 始まりが過半数!）</text>
+                  </svg>
+                </div>
+                <div id="v60_c8_svg" class="overflow-x-auto"></div>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                さらに「C8がまだ93%見破られるのは、書き手や絵ジャンルを分けて学習していないからか？」を5パターンでテストした。結果、<strong>書き手別（C8-H・4群）</strong>が2語見破りを 81.1% → 66.7% まで下げる最良改善となったものの、総合見破りは 92.2%（文字3連89.7%）にとどまり、壁の正体が「章分け不足ではなく<strong>1単語ごとの綴りルール</strong>」であることが確かめられた。
+              </p>
+            </section>"""
+
+    photos = [
+        ("f2r", "本物の手稿 f2r（薬草・書き手1番）：本文と絵の横のラベル文字が混在", "写真① f2r：", "完全パーサーにより、本文以外のラベル文字（1,112語）と円周文字（2,463語）を発掘。"),
+        ("f1r", "本物の手稿 f1r（書き手1番）：条件固定比較で冊子の前後差ゼロを確認", "写真② f1r：", "同じ書き手・同じ絵なら冊子が進んでも語彙はズレない（Z=-0.7〜+0.4）。"),
+        ("zoom", "実物拡大：qo- と o- の対照や1単語の綴りの細部", "写真③ 文字拡大：", "C8-H（書き手別）でも1単語の綴り壁 92.2% が残り、次段階 v6.1 の綴り監査へ。"),
+    ]
+    gemini = [
+        "「v5.6までは本文 31,893語しか見てなかったけど、今回ついに 4,103語をぜんぶ掘り出したよ！そして初めて見た絵のラベルで qo- も daiin も chedy も 0.0%（ゼロ個）になってたの、マジで鳥肌立たない！？」",
+        "「ただし早とちり禁止！ラベルは1行1語だけ書かれるから、行頭のクセが混ざってるかもなんだよね。だから次号の第三者査読と v6.1・v6.2 で位置と書き手をピタッと揃えて決着をつけるよ！」"
+    ]
+    audit = [
+        ("総抽出数：", "227頁・35,996語（本文 31,893 + ラベル 1,112 + 円環放射 2,463 + Pb 528）。"),
+        ("識別精度：", "同一書き手の薬草vs浴場 AUC 1.000 (Z=+23.0) に対し冊子前後 AUC 0.456–0.571。"),
+        ("次号の点検：", "Carbon 第三者査読で 1,112語に混入した余白文字の掃除と行頭説の決着を実施。")
+    ]
+    details = """        <div>出典：reports/voynich_tv_report_v6_0.html (Phase v6.0 速報・SEED=42)</div>
+        <table class="w-full text-left border-collapse mt-2">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1.5 pr-3">モデル (5分割)</th><th class="py-1.5 pr-3">word</th><th class="py-1.5 pr-3">bigram</th><th class="py-1.5 pr-3">char3</th><th class="py-1.5 pr-3">combined</th><th class="py-1.5 pr-3">Hapax%</th><th class="py-1.5">TF2_Z</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)]"><td class="py-1 pr-3">本物 (REAL)</td><td class="pr-3">—</td><td class="pr-3">—</td><td class="pr-3">—</td><td class="pr-3">—</td><td class="pr-3">71.49%</td><td>+4.95</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">C8-ALL (1群)</td><td class="pr-3">89.0%</td><td class="pr-3">81.1%</td><td class="pr-3">93.4%</td><td class="pr-3">91.7%</td><td class="pr-3">68.25%</td><td>+4.04</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">C8-L (A/B 2群)</td><td class="pr-3">83.8%</td><td class="pr-3">70.3%</td><td class="pr-3">93.4%</td><td class="pr-3">95.1%</td><td class="pr-3">67.79%</td><td>+4.22</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--primary)]"><td class="py-1 pr-3">C8-H (書き手 4群 ★最良)</td><td class="pr-3">82.6%</td><td class="pr-3">66.7%</td><td class="pr-3">89.7%</td><td class="pr-3">92.2%</td><td class="pr-3">67.38%</td><td>+8.06</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">C8-I (絵 5群)</td><td class="pr-3">88.5%</td><td class="pr-3">68.6%</td><td class="pr-3">90.4%</td><td class="pr-3">93.6%</td><td class="pr-3">66.37%</td><td>+9.68</td></tr>
+            <tr><td class="py-1 pr-3">C8-HI (書き手×絵 7群)</td><td class="pr-3">85.5%</td><td class="pr-3">71.8%</td><td class="pr-3">91.4%</td><td class="pr-3">92.9%</td><td class="pr-3">65.14%</td><td>+12.74</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（v6.0 条件統制Z値・C8 5群比較表）を開く", details)
+
+    script = """    (function () {
+      const C8_MODS = {
+        bigram:   { lbl: '2語セット（bigram）', rows: [['C8-ALL', 81.1], ['C8-L (A/B)', 70.3], ['🏆 C8-H (書き手4群)', 66.7], ['C8-I (絵5群)', 68.6], ['C8-HI (7群)', 71.8]] },
+        word:     { lbl: '1単語頻度（word）', rows: [['C8-ALL', 89.0], ['C8-L (A/B)', 83.8], ['🏆 C8-H (書き手4群)', 82.6], ['C8-I (絵5群)', 88.5], ['C8-HI (7群)', 85.5]] },
+        char3:    { lbl: '3文字並び（char3）', rows: [['C8-ALL', 93.4], ['C8-L (A/B)', 93.4], ['🏆 C8-H (書き手4群)', 89.7], ['C8-I (絵5群)', 90.4], ['C8-HI (7群)', 91.4]] },
+        combined: { lbl: '総合見破り（combined）', rows: [['C8-ALL', 91.7], ['C8-L (A/B)', 95.1], ['C8-H (書き手4群)', 92.2], ['C8-I (絵5群)', 93.6], ['C8-HI (7群)', 92.9]] }
+      };
+      function renderV60C8(mode) {
+        const d = C8_MODS[mode];
+        const bars = d.rows.map((r, i) => {
+          const y = 30 + i * 24;
+          const bw = r[1] * 3.8;
+          const isBest = r[0].includes('C8-H');
+          const col = isBest ? 'var(--primary)' : 'var(--chart-3)';
+          return `<text x="12" y="${y + 13}" fill="var(--foreground)" font-size="12" font-weight="${isBest ? 'bold' : 'normal'}">${r[0]}</text>
+                  <rect x="175" y="${y + 2}" width="${bw.toFixed(1)}" height="12" rx="3" fill="${col}" />
+                  <text x="${(182 + bw).toFixed(1)}" y="${y + 13}" fill="${isBest ? 'var(--primary)' : 'var(--foreground)'}" font-size="12" font-weight="bold">${r[1].toFixed(1)}%</text>`;
+        }).join('');
+        document.getElementById('v60_c8_svg').innerHTML = `
+          <svg viewBox="0 0 650 160" class="w-full min-w-[540px] h-auto block" role="img" aria-label="C8アブレーション見破り率">
+            <rect x="0" y="0" width="650" height="160" rx="8" fill="var(--card)" stroke="var(--border)" />
+            <text x="12" y="19" fill="var(--muted-foreground)" font-size="12">C8 層別アブレーション【${d.lbl}】（50%=見分け不能・低いほど良い）</text>
+            ${bars}
+          </svg>
+        `;
+      }
+      document.querySelectorAll('.v60-c8-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v60-c8-btn').forEach((b) => {
+            b.className = 'v60-c8-btn px-2 py-0.5 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v60-c8-btn px-2 py-0.5 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV60C8(btn.dataset.c8);
+        });
+      });
+      renderV60C8('bigram');
+    })();"""
+
+    return {"id": "v6_0", "filename": "voynich_news_v6_0.html", "title": "ヴォイニッチ検証新聞 第6号｜Phase v6.0 書き手vs絵・ラベル異変特集", "prefix": "v60_", "body": body, "script": script}
+
+
+# ==============================================================================
+# ISSUE 7: v6.0 Carbon Review
+# ==============================================================================
+def build_v6_0_review() -> Dict[str, str]:
+    header = masthead(
+        7,
+        "v6.0r Carbon 第三者査読",
+        "１面トップ｜パーサー4大修復＆行頭説を完全棄却",
+        "余白の1文字メモ等68語を掃除し、純粋ラベル1,034語が確定<br />書き手と行頭・行末を完全固定しても、ラベルだけの異変は揺るがず",
+        "Carbon第三者査読スクリプト（SEED=42）によりv6.0の4件の分類問題を特定・即修繕した。薬瓶ツボラベル @Lc（35語）を救出し、余白の縦1文字キー列68語や別文字メモ ios.an.on 等を分離して純粋ラベル 1,034語を精製。「行のど真ん中80語固定」でも絵のジャンル差 AUC 1.000 を再確認し、最大懸案だった「ただの行頭ルール説」を書き手1・2・4番全員で否定した。"
+    )
+
+    left = """            <section class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解１：パーサー掃除(1,112→1,034純粋ラベル) ＆ 意地悪ストレス実験結果</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">voynich_parser_v6.py (v6.0r)</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto">
+                <svg viewBox="0 0 740 245" class="w-full min-w-[620px] h-auto block" role="img" aria-label="v6.0r ラベル分類掃除とストレス実験">
+                  <!-- LEFT: Cleaning Flow -->
+                  <rect x="8" y="8" width="356" height="229" rx="10" fill="var(--card)" stroke="var(--border)" />
+                  <text x="20" y="30" fill="var(--foreground)" font-size="13" font-weight="bold">パーサー v6.0r：4つの修繕と純粋ラベル抽出</text>
+
+                  <rect x="20" y="44" width="332" height="44" rx="6" fill="var(--success)" opacity="0.14" stroke="var(--success)" />
+                  <text x="30" y="63" fill="var(--success)" font-size="12" font-weight="bold">✅ 救出＆精製：純粋な絵のラベル ＝ 1,034語</text>
+                  <text x="30" y="80" fill="var(--foreground)" font-size="12">ツボ@Lc(35語 救出) + 根@Lf(198) + 星座(328) + 他(473)</text>
+
+                  <rect x="20" y="96" width="332" height="48" rx="6" fill="var(--error)" opacity="0.1" stroke="var(--error)" />
+                  <text x="30" y="115" fill="var(--error)" font-size="12" font-weight="bold">✂️ 雑音を完全分離（ラベル外へ除外）</text>
+                  <text x="30" y="133" fill="var(--foreground)" font-size="12">余白1文字縦列 68語 ／ f57v 文字輪 88語 ／ ios.an.on等 10語</text>
+
+                  <rect x="20" y="152" width="332" height="72" rx="6" fill="var(--content)" stroke="var(--border)" />
+                  <text x="30" y="172" fill="var(--primary)" font-size="12" font-weight="bold">🔧 追加修正 2件：</text>
+                  <text x="30" y="191" fill="var(--foreground)" font-size="12">• Pb(528語)＝「頁下」→「図内の短段落」へ訂正</text>
+                  <text x="30" y="210" fill="var(--foreground)" font-size="12">• かすれ文字復元モード追加（脱落2.3%・+24語救済）</text>
+
+                  <!-- RIGHT: Stress tests -->
+                  <rect x="378" y="8" width="354" height="229" rx="10" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+                  <text x="392" y="30" fill="var(--primary)" font-size="13" font-weight="bold">意地悪ストレス実験（行端除外＆80語均一）</text>
+
+                  <text x="392" y="58" fill="var(--foreground)" font-size="12" font-weight="bold">書き手2(B) 薬草vs浴場【行中央だけ】</text>
+                  <rect x="392" y="65" width="260" height="12" rx="3" fill="var(--primary)" /><text x="658" y="75" fill="var(--primary)" font-size="12" font-weight="bold">Z=+24.0 (100%)</text>
+
+                  <text x="392" y="98" fill="var(--foreground)" font-size="12" font-weight="bold">書き手2(B) 薬草vs浴場【各頁80語均一】</text>
+                  <rect x="392" y="105" width="185" height="12" rx="3" fill="var(--primary)" /><text x="583" y="115" fill="var(--primary)" font-size="12" font-weight="bold">Z=+17.1 (AUC 1.0)</text>
+
+                  <text x="392" y="138" fill="var(--foreground)" font-size="12" font-weight="bold">書き手1(A) 薬草vs薬瓶【行中央 / 80語】</text>
+                  <rect x="392" y="145" width="95" height="12" rx="3" fill="var(--chart-2)" /><text x="493" y="155" fill="var(--foreground)" font-size="12">Z=+5.2 / +8.8 (AUC .983)</text>
+
+                  <line x1="392" y1="170" x2="718" y2="170" stroke="var(--border)" />
+                  <text x="392" y="190" fill="var(--foreground)" font-size="12" font-weight="bold">単一頁層（書き手1・薬草95頁）のみで C8対決：</text>
+                  <text x="392" y="210" fill="var(--success)" font-size="12" font-weight="bold">2語 58.9%（本物並み）vs 3文字並び 86.3%（壁残る）</text>
+                </svg>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-2 border-t border-[var(--border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解２：書き手×行位置を固定した「ラベル vs 本文」決着チャート（切替式）</h2>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-sc="h2" class="v60r-sc-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">🛁 書き手2(浴場)</button>
+                  <button type="button" data-sc="h1" class="v60r-sc-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">🏺 書き手1(薬瓶)</button>
+                  <button type="button" data-sc="h4" class="v60r-sc-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">♈ 書き手4(星座)</button>
+                </div>
+              </div>
+              <div id="v60r_ctrl_svg" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto"></div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                特に書き手2番（浴場章）が決定打となった。同じページの本文では行頭に <code class="font-mono">qo-</code> が <strong>25.9%</strong> 出現し <code class="font-mono">o-</code> はたった <strong>8.0%</strong> にすぎない。ところが同じ頁の女性絵（<code class="font-mono">@Ln</code>）や配管（<code class="font-mono">@Lt</code>）のラベルになった途端、<code class="font-mono">qo-</code> は 1.9〜3.2% へ急落し <code class="font-mono">o-</code> が <strong>54.0〜71.2%</strong> へ大逆転した。書き手1番・4番でも同様で、「ただの行頭・行末効果」説は完全に棄却され、安心して v6.1 → v6.2（決定打ゲート）へ進む条件が整った。
+              </p>
+            </section>"""
+
+    photos = [
+        ("f2r", "本物の手稿 f2r（査読で発見！）：葉ラベル ytoail 横に別文字 ios.an.on", "写真① f2r：", "左の別筆跡メモ <code class=\"font-mono\">ios.an.on</code> を機械的に分離して純度を向上。"),
+        ("f1r", "書き手1番の実物 f1r：単一層（薬草95頁）内でも 3文字壁 86.3%", "写真② f1r：", "章の混ぜ合わせなしでも 1単語の綴りに規則（v6.1対象）が残ることを裏付け。"),
+        ("zoom", "実物拡大：かすれ語救済と行頭・行末・ラベルの差異確認", "写真③ 文字拡大：", "かすれ文字復元後でも結果が揺るがないことを確認したうえで v6.1 へ。"),
+    ]
+    gemini = [
+        "「v6.0 で『その他ラベルに 1文字ばかり出る』って気になって元データを1行ずつ見直したら、絵のラベルじゃなくてページの左端に縦1列に書かれた1文字リスト 68個だったの！ついでに薬瓶ページの『大きなツボのラベル @Lc (35語)』も発掘して救出したよ！」",
+        "「しかも同じ書き手・同じページの本文と直接比べたら、行頭でも行末でもラベルの o- 集中（51〜71%）は全然説明がつかなかった！これで迷いなく次の v6.1 と v6.2 に進めるよ✨」"
+    ]
+    audit = [
+        ("ログ確認：", "Carbon 査読ログ <code class=\"font-mono\">logs/run_v6_0_carbon_audit.log</code> と数値1対1一致。"),
+        ("統計バランス：", "不均衡比較（20頁vs6頁等）にはバランス正解率を導入して水増し防止。"),
+        ("次段階進行：", "Phase v6.1（スペース割れ＆1文字違いペア監査）へゴーサイン。")
+    ]
+    details = """        <div>出典：reports/voynich_tv_report_v6_0_review.html (Carbon 査読ログ・SEED=42)</div>
+        <table class="w-full text-left border-collapse mt-2">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1.5 pr-3">書き手・場所</th><th class="py-1.5 pr-3">語数</th><th class="py-1.5 pr-3">平均長</th><th class="py-1.5 pr-3">qo-%</th><th class="py-1.5 pr-3">o-%</th><th class="py-1.5">定番10語%</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--primary)]"><td class="py-1 pr-3">H=1 薬瓶ツボ @Lc</td><td class="pr-3">35</td><td class="pr-3">7.00</td><td class="pr-3">0.0%</td><td class="pr-3">51.4%</td><td>0.0%</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--primary)]"><td class="py-1 pr-3">H=1 薬瓶根葉 @Lf</td><td class="pr-3">198</td><td class="pr-3">5.87</td><td class="pr-3">0.0%</td><td class="pr-3">51.0%</td><td>0.0%</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">H=1 薬瓶本文 行頭 / 行末</td><td class="pr-3">180 / 180</td><td class="pr-3">5.57 / 5.69</td><td class="pr-3">11.7% / 6.1%</td><td class="pr-3">11.1% / 23.9%</td><td>9.4% / 3.3%</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--primary)]"><td class="py-1 pr-3">H=2 浴場 女性@Ln / 管@Lt</td><td class="pr-3">63 / 52</td><td class="pr-3">5.17 / 5.90</td><td class="pr-3">3.2% / 1.9%</td><td class="pr-3">54.0% / 71.2%</td><td>1.6% / 1.9%</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">H=2 浴場本文 行頭 / 行末</td><td class="pr-3">636 / 636</td><td class="pr-3">5.68 / 5.05</td><td class="pr-3">25.9% / 15.9%</td><td class="pr-3">8.0% / 25.3%</td><td>9.7% / 9.0%</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--primary)]"><td class="py-1 pr-3">H=4 星座 @Lz / 星 @Ls</td><td class="pr-3">328 / 90</td><td class="pr-3">5.89 / —</td><td class="pr-3">0.3% / 1.1%</td><td class="pr-3">69.8% / 61.1%</td><td>0.9% / 2.2%</td></tr>
+            <tr><td class="py-1 pr-3">H=4 通常本文 P_body</td><td class="pr-3">351</td><td class="pr-3">5.16</td><td class="pr-3">7.7%</td><td class="pr-3">15.1%</td><td>6.0%</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（v6.0r Carbon査読・行位置統制完全表）を開く", details)
+
+    script = """    (function () {
+      const SCR = {
+        h2: { title: '書き手2番（浴場章）内での直接対比', rows: [
+          ['🏷️ 女性絵 @Ln (63語)', 3.2, 54.0, true],
+          ['🏷️ 配管絵 @Lt (52語)', 1.9, 71.2, true],
+          ['📄 本文 行頭 (636語)', 25.9, 8.0, false],
+          ['📄 本文 行末 (636語)', 15.9, 25.3, false]
+        ]},
+        h1: { title: '書き手1番（薬瓶章）内での直接対比', rows: [
+          ['🏺 ツボ絵 @Lc (35語)', 0.0, 51.4, true],
+          ['🌿 根・葉 @Lf (198語)', 0.0, 51.0, true],
+          ['📄 本文 行頭 (180語)', 11.7, 11.1, false],
+          ['📄 本文 行末 (180語)', 6.1, 23.9, false]
+        ]},
+        h4: { title: '書き手4番（星座・天文図）内での直接対比', rows: [
+          ['♈ 星座絵 @Lz (328語)', 0.3, 69.8, true],
+          ['⭐ 星図絵 @Ls (90語)', 1.1, 61.1, true],
+          ['📄 通常本文 (351語)', 7.7, 15.1, false]
+        ]}
+      };
+      function renderV60R(k) {
+        const d = SCR[k];
+        const rowH = 44;
+        const h = 36 + d.rows.length * rowH + 10;
+        const bars = d.rows.map((r, i) => {
+          const y = 34 + i * rowH;
+          const wO = Math.max(3, r[2] * 3.1);
+          const wQo = Math.max(3, r[1] * 3.1);
+          return `<text x="12" y="${y + 15}" fill="${r[3] ? 'var(--primary)' : 'var(--foreground)'}" font-size="12" font-weight="bold">${r[0]}</text>
+                  <rect x="200" y="${y + 3}" width="${wO.toFixed(1)}" height="11" rx="2" fill="var(--primary)" />
+                  <text x="${(206 + wO).toFixed(1)}" y="${y + 13}" fill="var(--primary)" font-size="12" font-weight="bold">o- ${r[2].toFixed(1)}%</text>
+                  <rect x="200" y="${y + 19}" width="${wQo.toFixed(1)}" height="11" rx="2" fill="var(--error)" />
+                  <text x="${(206 + wQo).toFixed(1)}" y="${y + 29}" fill="var(--error)" font-size="12" font-weight="bold">qo- ${r[1].toFixed(1)}%</text>`;
+        }).join('');
+        document.getElementById('v60r_ctrl_svg').innerHTML = `
+          <svg viewBox="0 0 650 ${h}" class="w-full min-w-[540px] h-auto block" role="img" aria-label="書き手行位置統制チャート">
+            <rect x="0" y="0" width="650" height="${h}" rx="8" fill="var(--card)" stroke="var(--border)" />
+            <text x="12" y="20" fill="var(--muted-foreground)" font-size="12">${d.title}（■ 青: o- ／ ■ 赤: qo-）</text>
+            ${bars}
+          </svg>
+        `;
+      }
+      document.querySelectorAll('.v60r-sc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v60r-sc-btn').forEach((b) => {
+            b.className = 'v60r-sc-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v60r-sc-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV60R(btn.dataset.sc);
+        });
+      });
+      renderV60R('h2');
+    })();"""
+
+    return {"id": "v6_0_review", "filename": "voynich_news_v6_0_review.html", "title": "ヴォイニッチ検証新聞 第7号｜v6.0r Carbon査読・ラベル精製特集", "prefix": "v60r_", "body": body, "script": script}
+
+
+# ==============================================================================
+# ISSUE 8: v6.1
+# ==============================================================================
+def build_v6_1() -> Dict[str, str]:
+    header = masthead(
+        8,
+        "Phase v6.1 表記ゆれ＆文字交替監査",
+        "１面トップ｜表記ゆれ大掃除の決着",
+        "「or aiin」は書き手による隙間ゆれ、「s aiin」は行頭厳禁の別物ルール<br />統合は ii→i・ee→e のみ承認、a/o・k/t・qo- 統合は大事故と判定",
+        "v6.2のラベル照合に向けて表記ゆれの基準を厳格検証した（寛容読込 words_lenient でも全値 0.1% 以内一致）。その結果、X aiin のスペース割れには自由ゆれ型（or aiin 32.5%、文脈予測51.0%）と厳格位置型（s aiin 行頭0.0% vs 結合40.4%）の2系統が存在し、また1回きり語の18.36%が同頁に1文字違いペアを持つうち、安全に統一してよいのは ii→i（C8-H差を +1.30→+1.57pp へ拡大）と ee→e だけと確定した。"
+    )
+
+    left = """            <section class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解１：X aiin スペース割れの2系統分岐（クリックで詳細切替）</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">ラベル1,034語内の割れは 0件</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-3">
+                <div class="overflow-x-auto">
+                  <svg viewBox="0 0 740 218" class="w-full min-w-[620px] h-auto block" role="img" aria-label="v6.1 X aiin スペース割れ2系統">
+                    <rect x="8" y="8" width="356" height="202" rx="10" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+                    <text x="22" y="30" fill="var(--warning)" font-size="13" font-weight="bold">系統①：書き手のすき間ゆれ型 (or aiin / ar aiin)</text>
+                    <text x="22" y="54" fill="var(--foreground)" font-size="12" font-weight="bold">or aiin (26) vs oraiin (54)：割れ率 32.5% (C8-H 11.9%)</text>
+                    <text x="22" y="75" fill="var(--foreground)" font-size="12">• 絵割り込み &lt;-&gt; は全0件、狭いすき間(,) 23回</text>
+                    <text x="22" y="95" fill="var(--foreground)" font-size="12">• 書き手1: 47% / 2: 40% vs 書き手3: 14% (p=.034)</text>
+                    <text x="22" y="115" fill="var(--foreground)" font-size="12">• 書き手2 薬草 36.4% vs 浴場 12.0% (p=.0071)</text>
+                    <text x="22" y="138" fill="var(--primary)" font-size="12" font-weight="bold">→ 文脈からの割/結予測: 51.0% (AUC 0.535 = コイン投げ)</text>
+                    <text x="22" y="160" fill="var(--muted-foreground)" font-size="12">• ar aiin (10) vs araiin (16)：38.5% / 予測 50.0%</text>
+                    <text x="22" y="188" fill="var(--success)" font-size="12" font-weight="bold">✓ ゆれによる表記違い仲間</text>
+
+                    <rect x="378" y="8" width="354" height="202" rx="10" fill="var(--card)" stroke="var(--error)" stroke-width="1.5" />
+                    <text x="392" y="30" fill="var(--error)" font-size="13" font-weight="bold">系統②：強い位置ルール型 (s aiin：統合NG!)</text>
+                    <text x="392" y="54" fill="var(--foreground)" font-size="12" font-weight="bold">s aiin (25) vs saiin (141)：割れ率 15.1% (C8-H 14.3%)</text>
+                    <text x="392" y="84" fill="var(--foreground)" font-size="12" font-weight="bold">行頭への出現率比較：</text>
+                    <text x="392" y="106" fill="var(--foreground)" font-size="12">結合 saiin</text>
+                    <rect x="490" y="94" width="142" height="13" rx="3" fill="var(--primary)" /><text x="638" y="105" fill="var(--primary)" font-size="12" font-weight="bold">40.4%</text>
+                    <text x="392" y="130" fill="var(--error)" font-size="12">分離 s aiin</text>
+                    <rect x="490" y="118" width="4" height="13" rx="2" fill="var(--error)" /><text x="502" y="129" fill="var(--error)" font-size="12" font-weight="bold">0.0% (25回中ゼロ!)</text>
+                    <text x="392" y="160" fill="var(--error)" font-size="12" font-weight="bold">→ 文脈だけで予測 73.3% (AUC 0.7475)</text>
+                    <text x="392" y="188" fill="var(--muted-foreground)" font-size="12">✕ 気まぐれ割れではないため統合禁止</text>
+                  </svg>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-px="or" class="v61-sp-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">or aiin</button>
+                  <button type="button" data-px="ar" class="v61-sp-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">ar aiin</button>
+                  <button type="button" data-px="s" class="v61-sp-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">s aiin (注目!)</button>
+                  <button type="button" data-px="r" class="v61-sp-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">r aiin</button>
+                </div>
+                <div id="v61_sp_card" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 text-xs"></div>
+              </div>
+            </section>
+
+            <section class="space-y-3 pt-2 border-t border-[var(--border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+                <h2 class="news-serif text-base sm:text-lg font-black">■ 図解２：同頁の「1文字ちがいペア」倍率ランキング ＆ 統合ルール監査</h2>
+                <span class="text-xs text-[var(--muted-foreground)]">無関係文脈一致 0.192 基準</span>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-3">
+                <div class="overflow-x-auto">
+                  <svg viewBox="0 0 740 245" class="w-full min-w-[620px] h-auto block" role="img" aria-label="1文字違いペア倍率と正規化監査">
+                    <!-- LEFT: Lev=1 ratio vs C8-H -->
+                    <rect x="8" y="8" width="382" height="229" rx="10" fill="var(--card)" stroke="var(--border)" />
+                    <text x="20" y="29" fill="var(--foreground)" font-size="13" font-weight="bold">同頁 1文字違いペア：本物 ÷ C8-H 倍率 (1.0=偶然)</text>
+                    <!-- bars x=165, scale = ratio * 46 -->
+                    <text x="20" y="54" fill="var(--success)" font-size="12" font-weight="bold">i ↔ ii (aiil/ail)</text><rect x="165" y="42" width="160" height="12" rx="3" fill="var(--success)" /><text x="331" y="53" fill="var(--success)" font-size="12" font-weight="bold">3.48x</text>
+                    <text x="20" y="76" fill="var(--success)" font-size="12" font-weight="bold">s ↔ y (語末)</text><rect x="165" y="64" width="150" height="12" rx="3" fill="var(--success)" /><text x="321" y="75" fill="var(--success)" font-size="12" font-weight="bold">3.25x</text>
+                    <text x="20" y="98" fill="var(--primary)" font-size="12">-s 有無</text><rect x="165" y="86" width="127" height="12" rx="3" fill="var(--primary)" /><text x="298" y="97" fill="var(--primary)" font-size="12">2.76x</text>
+                    <text x="20" y="120" fill="var(--primary)" font-size="12">頭 o- 有無</text><rect x="165" y="108" width="99" height="12" rx="3" fill="var(--primary)" /><text x="270" y="119" fill="var(--primary)" font-size="12">2.15x</text>
+                    <text x="20" y="142" fill="var(--warning)" font-size="12">ch ↔ sh</text><rect x="165" y="130" width="94" height="12" rx="3" fill="var(--warning)" /><text x="265" y="141" fill="var(--warning)" font-size="12">2.05x</text>
+                    <text x="20" y="164" fill="var(--primary)" font-size="12">お尻 -y / a↔o</text><rect x="165" y="152" width="91" height="12" rx="3" fill="var(--primary)" /><text x="262" y="163" fill="var(--primary)" font-size="12">1.98 / 1.95x</text>
+                    <text x="20" y="186" fill="var(--warning)" font-size="12">e ↔ ee (alkedy)</text><rect x="165" y="174" width="77" height="12" rx="3" fill="var(--warning)" /><text x="248" y="185" fill="var(--warning)" font-size="12">1.67x</text>
+                    <text x="20" y="212" fill="var(--muted-foreground)" font-size="12">偶然レベル：k↔t (1.37x) / e↔o (1.14x) / 頭q-抜 (1.11x)</text>
+
+                    <!-- RIGHT: Normalization Tracks -->
+                    <rect x="404" y="8" width="328" height="229" rx="10" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5" />
+                    <text x="418" y="29" fill="var(--primary)" font-size="13" font-weight="bold">v6.2 統一トラック＆大事故判定</text>
+                    <text x="418" y="54" fill="var(--foreground)" font-size="12" font-weight="bold">① Raw (無変換)：ラベル一致 53.38% (+1.30pp)</text>
+                    <text x="418" y="76" fill="var(--success)" font-size="12" font-weight="bold">② ii→i [最高純度]：一致 54.45% (+1.57pp 👑)</text>
+                    <text x="418" y="94" fill="var(--muted-foreground)" font-size="12">daiin/dain 文脈一致 0.927・圧縮3.2%・事故ゼロ</text>
+                    <text x="418" y="116" fill="var(--primary)" font-size="12" font-weight="bold">③ ii→i+ee→e [標準]：一致 55.71% (+1.22pp)</text>
+                    <text x="418" y="134" fill="var(--muted-foreground)" font-size="12">qokeedy/qokedy 文脈一致 0.814・圧縮10.0%</text>
+                    <line x1="418" y1="146" x2="718" y2="146" stroke="var(--border)" />
+                    <text x="418" y="166" fill="var(--error)" font-size="12" font-weight="bold">🚫 k→t：ニセC8-H一致激増で差 -0.02pp に消滅</text>
+                    <text x="418" y="186" fill="var(--error)" font-size="12" font-weight="bold">🚫 a→o (chol/chal)：文脈 0.231・章差 0.321</text>
+                    <text x="418" y="206" fill="var(--error)" font-size="12" font-weight="bold">🚫 -y削除 (chedy/ched)：文脈 0.210・位置悪化</text>
+                    <text x="418" y="226" fill="var(--error)" font-size="12" font-weight="bold">🚫 qo-→o-：ラベル特徴 (qo 0% vs o 70%) を破壊</text>
+                  </svg>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                1回きり語 5,638語のうち <strong>18.36%（1,035語・1,443ペア）</strong> が同じページ内に1文字違いの相手を持ち、C8-H（11.96%・913ペア）より 1.58倍、同書き手の別ページ（11.38%）より 1.67倍密集していた。ただし「似ている＝同じ単語」とは限らない。<code class="font-mono">daiin/dain</code>（文脈 0.927）や <code class="font-mono">qokeedy/qokedy</code>（0.814）とは対照的に、<code class="font-mono">chol/chal</code> や <code class="font-mono">chedy/ched</code> は文脈一致が無関係水準（0.192）並みに低下するため統合禁止とし、ついに第9号（v6.2 決定打ゲート）への純粋な3トラックを完成させた。
+              </p>
+            </section>"""
+
+    photos = [
+        ("zoom", "本物の手稿・文字アップ：文字間の隙間や i・e 連続の揺れを確認", "写真① 文字拡大：", "はっきりした空白(.)と狭い隙間(,)の分布や <code class=\"font-mono\">ii/i</code>・<code class=\"font-mono\">ee/e</code> を精査。"),
+        ("f2r", "本物の手稿 f2r：a/o（chol vs chal）などジャンル別単語の境界", "写真② f2r：", "絵割り込みでの <code class=\"font-mono\">X aiin</code> 割れは0件、絵ラベル内の割れも0件だった。"),
+        ("f1r", "本物の手稿 f1r：次号 v6.2 決定打ゲート（Test A/B/C）への出発点", "写真③ f1r：", "v6.1 の正規化ルールにより、純度最高の状態で v6.2 の照合へ挑んだ。"),
+    ]
+    gemini = [
+        "「v6.2 で『絵のラベルと本文に同じ単語が出るか？』を本番テストする前に、見かけだけ違う単語を混ぜていいのか、それとも混ぜたら大事故になるかを1ペアずつ白黒つけたよ！」",
+        "「実際、k と t を混ぜたらニセモデルのウソ一致が爆増して本物との差が -0.02pt に消えちゃったの。逆に ii→i だけ直したときが一番きれいに差が +1.57pt へ広がったんだよ。過剰に混ぜないのが大正解だったね！」"
+    ]
+    audit = [
+        ("スクリプト：", "<code class=\"font-mono\">analyze_v6_1_orthographic_variants.py</code> (135.2s, C8-H OOF 5回)。"),
+        ("頑健性確認：", "読めない文字救済版 <code class=\"font-mono\">words_lenient</code> でも全数値 0.1% 以内で一致。"),
+        ("決定打(第9号)：", "Raw / Tier 1A(ii→i) / Tier 1B(ii→i+ee→e) の3トラックで v6.2 を実行。")
+    ]
+    details = """        <div>Script: analyze_v6_1_orthographic_variants.py | Log: logs/run_v6_1_orthographic_variants.log (135.2s, SEED=42)</div>
+        <table class="w-full text-left border-collapse mt-2">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1.5 pr-3">正規化ルール</th><th class="py-1.5 pr-3">本文型数(圧縮)</th><th class="py-1.5 pr-3">文脈類似</th><th class="py-1.5 pr-3">ジャンル差</th><th class="py-1.5 pr-3">位置差</th><th class="py-1.5 pr-3">Lbl→本文</th><th class="py-1.5">対C8-H差</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">無変換 Raw</td><td class="pr-3">7,886 (0.0%)</td><td class="pr-3">—</td><td class="pr-3">—</td><td class="pr-3">—</td><td class="pr-3">53.38%</td><td>+1.30pp</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)]"><td class="py-1 pr-3">ii→i [Tier 1A ★]</td><td class="pr-3">7,635 (3.2%)</td><td class="pr-3">0.410</td><td class="pr-3">0.097</td><td class="pr-3">0.036</td><td class="pr-3">54.45%</td><td>+1.57pp</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--primary)]"><td class="py-1 pr-3">ii→i + ee→e [1B]</td><td class="pr-3">7,097 (10.0%)</td><td class="pr-3">0.337</td><td class="pr-3">0.099</td><td class="pr-3">0.041</td><td class="pr-3">55.71%</td><td>+1.22pp</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">sh→ch [Tier 2参考]</td><td class="pr-3">7,260 (7.9%)</td><td class="pr-3">0.343</td><td class="pr-3">0.090</td><td class="pr-3">0.040</td><td class="pr-3">54.16%</td><td>+0.83pp</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--error)]"><td class="py-1 pr-3">k→t [NG]</td><td class="pr-3">7,209 (8.6%)</td><td class="pr-3">0.339</td><td class="pr-3">0.080</td><td class="pr-3">0.042</td><td class="pr-3">55.42%</td><td>-0.02pp</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--error)]"><td class="py-1 pr-3">a→o [NG]</td><td class="pr-3">7,210 (8.6%)</td><td class="pr-3">0.374</td><td class="pr-3">0.190</td><td class="pr-3">0.060</td><td class="pr-3">59.57%</td><td>+1.91pp (章混)</td></tr>
+            <tr><td class="py-1 pr-3">-y→"" [NG]</td><td class="pr-3">7,415 (6.0%)</td><td class="pr-3">0.328</td><td class="pr-3">0.101</td><td class="pr-3">0.096</td><td class="pr-3">58.03%</td><td>+1.24pp (位置壊)</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（v6.1 再現ログ・1対1一致表）を開く", details)
+
+    script = """    (function () {
+      const SPLIT = {
+        or: { ttl: 'or aiin (26回) vs oraiin (54回)｜書き手ゆれ型', pct: '32.5% (C8-H 11.9%)', raw: '空白(.) 27 / すき間(,) 23 / 絵 0', init: '11.5% vs 7.4%', auc: '51.0% (AUC 0.5349)', desc: '前後の文脈から割/結を予測しても51.0%で完全なコイン投げ。書き手1(47%)・2(40%) vs 書き手3(14%) でゆれ方に差。' },
+        ar: { ttl: 'ar aiin (10回) vs araiin (16回)｜書き手ゆれ型', pct: '38.5% (C8-H 21.0%)', raw: '空白(.) 14 / すき間(,) 10 / 絵 0', init: '0.0% vs 0.0%', auc: '50.0% (AUC 0.4750)', desc: '文脈予測は50.0%（偶然通り）。狭いすき間も10回あり or aiin と同じ仲間の表記ゆれ。' },
+        s:  { ttl: 's aiin (25回) vs saiin (141回)｜強い位置制約（統合NG）', pct: '15.1% (C8-H 14.3%)', raw: '空白(.) 27 / すき間(,) 27 / 絵 0', init: '割れ 0.0% vs 結合 40.4%', auc: '73.3% (AUC 0.7475)', desc: '結合型 saiin の 40.4% が行頭に来るのに対し、割れ型 s aiin は行頭 0.0%（25回中ゼロ）！文脈と位置で73.3%当てられる別ルール。' },
+        r:  { ttl: 'r aiin (9回) vs raiin (60回)｜参考データ', pct: '13.0% (C8-H 12.3%)', raw: '空白(.) 11 / すき間(,) 11 / 絵 0', init: '0.0% vs 0.0%', auc: '— (件数少)', desc: '割れ率 13.0% は C8-H と同水準で、空白と狭いすき間が半々。' }
+      };
+      function renderV61Split(k) {
+        const d = SPLIT[k];
+        document.getElementById('v61_sp_card').innerHTML = `
+          <div class="font-extrabold text-[var(--primary)]">${d.ttl}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-1.5 font-mono">
+            <div><span class="text-[var(--muted-foreground)] font-sans">割れ率:</span> <strong>${d.pct}</strong></div>
+            <div><span class="text-[var(--muted-foreground)] font-sans">生記法:</span> <strong>${d.raw}</strong></div>
+            <div><span class="text-[var(--muted-foreground)] font-sans">行頭率:</span> <strong>${d.init}</strong></div>
+            <div><span class="text-[var(--muted-foreground)] font-sans">予測AUC:</span> <strong>${d.auc}</strong></div>
+          </div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${d.desc}</div>
+        `;
+      }
+      document.querySelectorAll('.v61-sp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v61-sp-btn').forEach((b) => {
+            b.className = 'v61-sp-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v61-sp-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV61Split(btn.dataset.px);
+        });
+      });
+      renderV61Split('or');
+    })();"""
+
+    return {"id": "v6_1", "filename": "voynich_news_v6_1.html", "title": "ヴォイニッチ検証新聞 第8号｜Phase v6.1 表記ゆれ＆文字交替監査特集", "prefix": "v61_", "body": body, "script": script}
+
+
+def extract_v62_archive_slice() -> Tuple[str, str]:
+    src = FLAGSHIP_V62_HTML.read_text(encoding="utf-8")
+    # Extract everything inside the inner <div class="max-w-5xl ... space-y-5"> ... </div>
+    m_body = re.search(
+        r'<div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">(.*?)</div>\s*\n\s*<!-- LIGHTBOX MODAL -->',
+        src,
+        flags=re.S,
+    )
+    if not m_body:
+        raise RuntimeError("Could not extract v6.2 body block from voynich_news_v6_2.html")
+    body_inner = f'    <div class="space-y-5">\n{m_body.group(1).strip()}\n    </div>'
+
+    m_script = re.search(r"(const V62_TA = .*?renderV62TestA\('pharma'\);)", src, flags=re.S)
+    if not m_script:
+        raise RuntimeError("Could not extract v6.2 script block from voynich_news_v6_2.html")
+    script_inner = "    (function () {\n" + m_script.group(1) + "\n    })();"
+    return body_inner, script_inner
+
+
+def verify_html_file(path: Path, expected_scans: Dict[str, str], min_svgs: int, check_unique_ids: bool = True) -> None:
+    txt = path.read_text(encoding="utf-8")
+    if len(txt) < 15000:
+        raise AssertionError(f"{path.name}: unexpectedly small ({len(txt)} chars)")
+    for marker in ("__B64_", "__ARCHIVE_"):
+        if marker in txt:
+            raise AssertionError(f"{path.name}: unresolved placeholder {marker}")
+
+    forbidden = [":root", "bg-slate-900", "text-white", "text-[10px]", "text-[11px]", "var(--vscode-", "var(--app-"]
+    bad = [tok for tok in forbidden if tok in txt]
+    if bad:
+        raise AssertionError(f"{path.name}: forbidden tokens found: {bad}")
+
+    for k, uri in expected_scans.items():
+        if uri not in txt:
+            raise AssertionError(f"{path.name}: missing scan '{k}'")
+
+    svg_cnt = len(re.findall(r"<svg\b", txt))
+    if svg_cnt < min_svgs:
+        raise AssertionError(f"{path.name}: only {svg_cnt} <svg> elements (expected >= {min_svgs})")
+
+    if check_unique_ids:
+        # Check HTML markup outside scripts for duplicate element ids
+        html_no_scripts = re.sub(r"<script.*?</script>", "", txt, flags=re.S)
+        ids = re.findall(r'\bid=["\']([^"\']+)["\']', html_no_scripts)
+        seen = set()
+        dups = []
+        for i in ids:
+            if i in seen:
+                dups.append(i)
+            seen.add(i)
+        if dups:
+            raise AssertionError(f"{path.name}: duplicate DOM IDs found: {dups}")
+
+    scripts = [s for s in re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", txt, flags=re.S) if s.strip()]
+    if not scripts:
+        raise AssertionError(f"{path.name}: no inline <script> found")
+    for idx, s in enumerate(scripts):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
+            tf.write(s)
+            tf_path = tf.name
+        res = subprocess.run(["node", "--check", tf_path], capture_output=True, text=True)
+        Path(tf_path).unlink(missing_ok=True)
+        if res.returncode != 0:
+            raise AssertionError(f"{path.name} script[{idx}] node --check failed:\n{res.stderr}")
+
+
+ARCHIVE_SHELL = """<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ヴォイニッチ検証新聞 全9号 合本アーカイブ（v4.5〜v6.2）</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .news-serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
+    .news-rule-double { border-top: 3px solid currentColor; border-bottom: 1px solid currentColor; padding: 3px 0; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- STICKY 9-EDITION NEWSPAPER ARCHIVE HEADER -->
+  <nav class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-black bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">縮刷版アーカイブ</span>
+          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第9号（v4.5〜v6.2）</h1>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs">
+          <button id="arch_prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">← 前の号</button>
+          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 9 号 / 9</span>
+          <button id="arch_next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">次の号 →</button>
+        </div>
+      </div>
+      <div id="arch_tabs" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+    </div>
+  </nav>
+
+  <!-- ACTIVE EDITION BROADSHEET STAGE -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    __ARCHIVE_PANELS__
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
+    全9号すべての統計数値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
+  </footer>
+
+  <!-- SHARED ARCHIVAL SCAN LIGHTBOX -->
+  <div id="arch_lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="closeArchiveLightbox()">
+    <div class="max-w-3xl w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
+        <div id="arch_lightboxCap" class="text-xs sm:text-sm font-bold text-[var(--foreground)]"></div>
+        <button type="button" onclick="closeArchiveLightbox()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">✕ とじる</button>
+      </div>
+      <div class="p-3 bg-black flex justify-center">
+        <img id="arch_lightboxImg" src="" alt="拡大手稿スキャン" class="max-h-[75vh] w-auto object-contain rounded" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const IMGS = {
+      f1r: '__B64_F1R__',
+      f2r: '__B64_F2R__',
+      zoom: '__B64_ZOOM__'
+    };
+    document.querySelectorAll('img[data-img]').forEach((img) => {
+      if (IMGS[img.dataset.img]) img.src = IMGS[img.dataset.img];
+    });
+
+    function openLightbox(key, caption) {
+      document.getElementById('arch_lightboxImg').src = IMGS[key] || '';
+      document.getElementById('arch_lightboxCap').textContent = caption || '';
+      const lb = document.getElementById('arch_lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+    function closeArchiveLightbox() {
+      const lb = document.getElementById('arch_lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+    function v62CloseLightbox() { closeArchiveLightbox(); }
+
+    const ARCH_META = [
+      { id: 'v4_5', short: '第1号 v4.5', note: 'リセット・語順・3仮説' },
+      { id: 'v4_6', short: '第2号 v4.6', note: '段落・距離類似・10モデル' },
+      { id: 'v4_6_review', short: '第3号 v4.6r', note: 'Opus査読・垂直説撤回' },
+      { id: 'v5_5', short: '第4号 v5.5', note: 'C7誕生・罠撤回・3つの壁' },
+      { id: 'v5_6', short: '第5号 v5.6', note: 'C8登場・完全無リーク版' },
+      { id: 'v6_0', short: '第6号 v6.0', note: '4103語発掘・書き手vs絵' },
+      { id: 'v6_0_review', short: '第7号 v6.0r', note: 'Carbon査読・ラベル掃除' },
+      { id: 'v6_1', short: '第8号 v6.1', note: 'スペース割れ・文字交替' },
+      { id: 'v6_2', short: '第9号 v6.2 ★最新', note: 'ラベル対本文ゲート確定' }
+    ];
+
+    let archCur = ARCH_META.length - 1;
+    function showArchiveEdition(idx) {
+      archCur = Math.max(0, Math.min(ARCH_META.length - 1, idx));
+      ARCH_META.forEach((m, i) => {
+        const panel = document.getElementById('arch_panel_' + m.id);
+        if (panel) panel.classList.toggle('hidden', i !== archCur);
+      });
+      const tabsEl = document.getElementById('arch_tabs');
+      tabsEl.innerHTML = ARCH_META.map((m, i) => {
+        const active = i === archCur;
+        const cls = active
+          ? 'shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition'
+          : 'shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-85 cursor-pointer transition';
+        return `<button type="button" data-ed-idx="${i}" class="${cls}">${m.short}</button>`;
+      }).join('');
+      tabsEl.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          showArchiveEdition(Number(b.dataset.edIdx));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+      document.getElementById('arch_indicator').textContent = `第 ${archCur + 1} 号 / ${ARCH_META.length}（${ARCH_META[archCur].note}）`;
+      document.getElementById('arch_prev').disabled = archCur === 0;
+      document.getElementById('arch_next').disabled = archCur === ARCH_META.length - 1;
+    }
+
+    document.getElementById('arch_prev').addEventListener('click', () => showArchiveEdition(archCur - 1));
+    document.getElementById('arch_next').addEventListener('click', () => showArchiveEdition(archCur + 1));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeArchiveLightbox();
+    });
+
+    showArchiveEdition(ARCH_META.length - 1);
+
+    /* EDITION SCRIPTS */
+    __ARCHIVE_SCRIPTS__
+  </script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    scans = extract_verified_scans()
+    builders = [
+        build_v4_5,
+        build_v4_6,
+        build_v4_6_review,
+        build_v5_5,
+        build_v5_6,
+        build_v6_0,
+        build_v6_0_review,
+        build_v6_1,
+    ]
+    editions = [fn() for fn in builders]
+
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    for ed in editions:
+        out_path = REPORTS_DIR / ed["filename"]
+        full_html = wrap_standalone(ed["title"], ed["prefix"], ed["body"], ed["script"], scans)
+        out_path.write_text(full_html, encoding="utf-8")
+        verify_html_file(out_path, scans, min_svgs=2)
+        total_svg = len(re.findall(r"<svg\b", full_html))
+        print(f"BUILT {out_path.name}: {len(full_html.encode('utf-8')):,} bytes | svgs(html+tpl)={total_svg}")
+
+    v62_body, v62_script = extract_v62_archive_slice()
+    panel_chunks = []
+    script_chunks = []
+
+    for ed in editions:
+        panel_chunks.append(
+            f'<section id="arch_panel_{ed["id"]}" class="hidden">\n{ed["body"]}\n</section>'
+        )
+        script_chunks.append(ed["script"])
+
+    panel_chunks.append(
+        f'<section id="arch_panel_v6_2">\n{v62_body}\n</section>'
+    )
+    script_chunks.append(v62_script)
+
+    archive_html = ARCHIVE_SHELL.replace("__ARCHIVE_PANELS__", "\n\n".join(panel_chunks))
+    archive_html = archive_html.replace("__ARCHIVE_SCRIPTS__", "\n\n".join(script_chunks))
+    archive_html = archive_html.replace("__B64_F1R__", scans["f1r"])
+    archive_html = archive_html.replace("__B64_F2R__", scans["f2r"])
+    archive_html = archive_html.replace("__B64_ZOOM__", scans["zoom"])
+
+    ARCHIVE_OUT_REPO.write_text(archive_html, encoding="utf-8")
+    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=20, check_unique_ids=True)
+    if ARTIFACT_DIR.exists():
+        shutil.copy2(ARCHIVE_OUT_REPO, ARCHIVE_OUT_ART)
+        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=20, check_unique_ids=True)
+
+    verify_html_file(FLAGSHIP_V62_HTML, scans, min_svgs=4, check_unique_ids=True)
+
+    total_arch_svg = len(re.findall(r"<svg\b", archive_html))
+    print(
+        f"BUILT ARCHIVE {ARCHIVE_OUT_REPO.name}: {len(archive_html.encode('utf-8')):,} bytes | "
+        f"total_svgs={total_arch_svg}"
+    )
+
+
+if __name__ == "__main__":
+    main()
