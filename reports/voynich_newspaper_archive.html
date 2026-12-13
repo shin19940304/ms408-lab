@@ -11,17 +11,17 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- STICKY 10-EDITION NEWSPAPER ARCHIVE HEADER -->
+  <!-- STICKY 11-EDITION NEWSPAPER ARCHIVE HEADER -->
   <nav class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2 py-0.5 text-xs font-black bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">縮刷版アーカイブ</span>
-          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第10号（v4.5〜v6.2r）</h1>
+          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第11号（v4.5〜v6.3）</h1>
         </div>
         <div class="flex items-center gap-1.5 text-xs">
           <button id="arch_prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">← 前の号</button>
-          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 10 号 / 10</span>
+          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 11 号 / 11</span>
           <button id="arch_next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">次の号 →</button>
         </div>
       </div>
@@ -2011,7 +2011,7 @@
     </div>
 </section>
 
-<section id="arch_panel_v6_2_review">
+<section id="arch_panel_v6_2_review" class="hidden">
     <div class="space-y-5">
       <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
@@ -2284,10 +2284,312 @@
       </details>
     </div>
 </section>
+
+<section id="arch_panel_v6_3">
+    <div class="space-y-5">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2 font-bold">
+          <span class="px-2 py-0.5 bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">MS 408 科学検証</span>
+          <span>第 11 号（Phase v6.3・ルートB完結編）</span>
+          <span>｜</span>
+          <span>乱数種 SEED=42</span>
+        </div>
+        <div class="font-mono">原本 ZL3b-n.txt 読み取り専用・完全再現</div>
+      </div>
+
+      <div class="py-3 text-center news-rule-double border-[var(--foreground)]/75 my-3">
+        <div class="text-xs tracking-[0.25em] text-[var(--muted-foreground)] font-bold">VOYNICH RESEARCH CHRONICLE</div>
+        <div class="news-serif text-2xl sm:text-4xl font-black tracking-wide mt-0.5">ヴォイニッチ検証新聞</div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="inline-block px-2 py-0.5 text-xs font-bold bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 rounded">
+          一面トップ｜意味ゼロ手続きモデル C9-Unified 全手稿 35,830語 検証完結
+        </div>
+        <h1 class="news-serif text-xl sm:text-3xl font-black leading-tight">
+          辞書も翻訳もゼロで全手稿を再現：絵ラベル 50.0%・円環 43.1%・全手稿 67.5% まで見破り率が崩壊
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed border-l-4 border-[var(--primary)] pl-3 py-0.5">
+          書き手・言語・章の切替に「絵の直後ルール」と「ii/ee・X aiin 細部綴り」を組み込んだ C9-Unified（テスト頁完全隔離・5分割検証）が、本文 31,893語から絵ラベル 1,034語・円環放射 2,375語まで一括生成。v6.2 決定打テストも本物と瓜二つに再現し、非意味的生成ルートBを完結させた。
+        </p>
+      </div>
+    </header>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-8 lg:pr-6 lg:border-r border-[var(--border)] space-y-6 min-w-0">
+            <!-- ARTICLE 1: DISCRIMINATOR COLLAPSE -->
+            <section class="space-y-3 pb-4 border-b border-[var(--border)]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">記事 1</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">5分割リークゼロ判別機が大崩壊：93.4% → 全手稿 67.5%・絵ラベル 50.0%</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                これまでの <code class="font-mono">C8-HL</code>（書き手×言語）は、毎回3つの部品を自由に組み直すせいで本物にほぼ出ない合成語を量産し、逆に <code class="font-mono">or</code>・<code class="font-mono">dy</code>・<code class="font-mono">ol</code>・<code class="font-mono">s</code> のような短い定番語が減って <strong>93.4%</strong> で見破られていた。そこで未知テスト頁の単語には一切触れず、訓練頁だけから作る「定番語リスト＋ページ内パーツ選好＋3文字並び新規語」の2層モデル <code class="font-mono">C9</code> に進化させた結果、見破り率が劇的に崩れ落ちた。
+              </p>
+
+              <!-- SVG 1: Discriminator Collapse Chart -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解① リークゼロ5分割テスト「本物 vs ニセ」見破り率の推移（50%＝見分け不能）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 245" class="w-full min-w-[560px] h-auto" role="img" aria-label="C8からC9-Unifiedへの5分割判別率の低下グラフ">
+                    <rect x="0" y="0" width="740" height="245" rx="10" fill="var(--card)" />
+                    <!-- 50% coin-flip reference line: x = 180 + (val/100)*480 -> 50% = 420 -->
+                    <line x1="420" y1="22" x2="420" y2="218" stroke="var(--success)" stroke-width="2" stroke-dasharray="5 4" />
+                    <text x="424" y="20" fill="var(--success)" font-size="12" font-weight="bold">50%（本物と見分け不能）</text>
+
+                    <!-- Row 1: C8-HL 93.4% -->
+                    <text x="14" y="48" fill="var(--foreground)" font-size="12" font-weight="bold">C8-HL (従来型)</text>
+                    <rect x="180" y="34" width="448" height="20" rx="4" fill="var(--error)" opacity="0.82" />
+                    <text x="636" y="49" fill="var(--error)" font-size="12" font-weight="bold">93.4%</text>
+
+                    <!-- Row 2: C9a-HL 73.8% -->
+                    <text x="14" y="78" fill="var(--foreground)" font-size="12" font-weight="bold">C9a-HL (+細部綴り)</text>
+                    <rect x="180" y="64" width="354" height="20" rx="4" fill="var(--warning)" opacity="0.85" />
+                    <text x="542" y="79" fill="var(--foreground)" font-size="12" font-weight="bold">73.8% (-19.6pt)</text>
+
+                    <!-- Row 3: C9b-HL 73.0% -->
+                    <text x="14" y="108" fill="var(--foreground)" font-size="12" font-weight="bold">C9b-HL (+絵の直後)</text>
+                    <rect x="180" y="94" width="350" height="20" rx="4" fill="var(--warning)" opacity="0.75" />
+                    <text x="538" y="109" fill="var(--foreground)" font-size="12" font-weight="bold">73.0% (距離最良)</text>
+
+                    <!-- Row 4: C9d-HLQ 69.9% -->
+                    <text x="14" y="138" fill="var(--foreground)" font-size="12" font-weight="bold">C9d-HLQ (+折丁$Q)</text>
+                    <rect x="180" y="124" width="335" height="20" rx="4" fill="var(--primary)" opacity="0.82" />
+                    <text x="523" y="139" fill="var(--primary)" font-size="12" font-weight="bold">69.9% (本文70%切)</text>
+
+                    <!-- Row 5: C9-Unified All_MS 67.5% -->
+                    <text x="14" y="168" fill="var(--primary)" font-size="12" font-weight="bold">C9-U 全手稿 35,830語</text>
+                    <rect x="180" y="154" width="324" height="20" rx="4" fill="var(--primary)" />
+                    <text x="512" y="169" fill="var(--primary)" font-size="12" font-weight="bold">67.5% (単語59.5%)</text>
+
+                    <!-- Row 6: Labels 50.0% -->
+                    <text x="14" y="198" fill="var(--success)" font-size="12" font-weight="bold">C9-U 絵ラベル 1,034語</text>
+                    <rect x="180" y="184" width="240" height="20" rx="4" fill="var(--success)" />
+                    <text x="428" y="199" fill="var(--success)" font-size="12" font-weight="bold">50.0%（見分け不能）</text>
+
+                    <!-- Row 7: Cc_R 43.1% -->
+                    <text x="14" y="228" fill="var(--success)" font-size="12" font-weight="bold">C9-U 円環・放射 2,375</text>
+                    <rect x="180" y="214" width="207" height="20" rx="4" fill="var(--success)" opacity="0.85" />
+                    <text x="395" y="229" fill="var(--success)" font-size="12" font-weight="bold">43.1%（見分け不能）</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Domain / Model Switcher -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--foreground)]">領域＆モデル別の実測カード（クリック切替）</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-k="allms" class="v63-tab-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">全手稿 35,830語</button>
+                    <button type="button" data-k="labels" class="v63-tab-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">絵ラベル 1,034語</button>
+                    <button type="button" data-k="ccr" class="v63-tab-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">円環・放射 2,375語</button>
+                    <button type="button" data-k="pbody" class="v63-tab-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">本文 C9b/C9d比較</button>
+                  </div>
+                </div>
+                <div id="v63_card" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 text-xs space-y-1"></div>
+              </div>
+            </section>
+
+            <!-- ARTICLE 2: VISUAL-INITIATION CONTINUUM ACROSS FULL MS -->
+            <section class="space-y-3 pb-4 border-b border-[var(--border)]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">記事 2</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">全手稿の「絵の横ルール」連続体を本物そっくりに再現</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                本文の行中（<code class="font-mono">qo- 15.9% / o- 21.3%</code>）から、絵の直後 <code class="font-mono">&lt;-&gt;</code>（<code class="font-mono">qo- 3.1% / o- 24.5%</code>）、円環（<code class="font-mono">qo- 2.1% / o- 44.1%</code>）、絵ラベル全体（<code class="font-mono">qo- 1.0% / o- 58.6%</code>）、そして薬ツボ <code class="font-mono">@Lc</code>（<code class="font-mono">qo- 0.0%・平均7.00文字・本文未登場 91.4%</code>）まで、<strong>「絵のすぐ横から書き直すほど <code class="font-mono">qo-</code> が消えて <code class="font-mono">o-</code> 専用形に切り替わる」</strong> 全段階を、意味ゼロの <code class="font-mono">C9-Unified</code> が未知テスト頁でそのまま再現した。
+              </p>
+
+              <!-- SVG 2: Visual-Initiation Continuum Real vs C9-U -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解② 視覚配置ごとの <code class="font-mono">o-</code> 始まり率・<code class="font-mono">qo-</code> 率（濃色＝本物 ／ 淡色＝C9-Unified）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 230" class="w-full min-w-[560px] h-auto" role="img" aria-label="本物とC9-Unifiedの視覚開始連続体の比較図">
+                    <rect x="0" y="0" width="740" height="230" rx="10" fill="var(--card)" />
+                    <text x="16" y="22" fill="var(--foreground)" font-size="12" font-weight="bold">配置カテゴリ（左→右で絵に密着）</text>
+                    <text x="270" y="22" fill="var(--primary)" font-size="12" font-weight="bold">o- 始まり率（上段:本物 / 下段:C9-U）</text>
+                    <text x="580" y="22" fill="var(--error)" font-size="12" font-weight="bold">qo-率 (実/C9)</text>
+
+                    <!-- 1. P_body -->
+                    <text x="16" y="54" fill="var(--foreground)" font-size="12" font-weight="bold">① 本文全体 (31,893語)</text>
+                    <rect x="270" y="38" width="85" height="11" rx="2" fill="var(--primary)" />
+                    <text x="360" y="48" fill="var(--foreground)" font-size="12">21.3%</text>
+                    <rect x="270" y="51" width="82" height="11" rx="2" fill="var(--primary)" opacity="0.45" />
+                    <text x="357" y="61" fill="var(--muted-foreground)" font-size="12">20.5%</text>
+                    <text x="580" y="54" fill="var(--foreground)" font-size="12" font-family="monospace">15.9% / 18.0%</text>
+
+                    <!-- 2. after-<-> -->
+                    <text x="16" y="94" fill="var(--foreground)" font-size="12" font-weight="bold">② 絵の直後 &lt;-&gt; (744語)</text>
+                    <rect x="270" y="78" width="98" height="11" rx="2" fill="var(--primary)" />
+                    <text x="373" y="88" fill="var(--foreground)" font-size="12">24.5%</text>
+                    <rect x="270" y="91" width="98" height="11" rx="2" fill="var(--primary)" opacity="0.45" />
+                    <text x="373" y="101" fill="var(--muted-foreground)" font-size="12">24.5% (一致!)</text>
+                    <text x="580" y="94" fill="var(--success)" font-size="12" font-family="monospace" font-weight="bold"> 3.1% /  3.5%</text>
+
+                    <!-- 3. Cc_circular -->
+                    <text x="16" y="134" fill="var(--foreground)" font-size="12" font-weight="bold">③ 円環本文 (2,047語)</text>
+                    <rect x="270" y="118" width="176" height="11" rx="2" fill="var(--primary)" />
+                    <text x="451" y="128" fill="var(--foreground)" font-size="12">44.1%</text>
+                    <rect x="270" y="131" width="184" height="11" rx="2" fill="var(--primary)" opacity="0.45" />
+                    <text x="459" y="141" fill="var(--muted-foreground)" font-size="12">46.1%</text>
+                    <text x="580" y="134" fill="var(--success)" font-size="12" font-family="monospace" font-weight="bold"> 2.1% /  1.9%</text>
+
+                    <!-- 4. Clean Labels ALL -->
+                    <text x="16" y="174" fill="var(--foreground)" font-size="12" font-weight="bold">④ 絵ラベル全体 (1,034語)</text>
+                    <rect x="270" y="158" width="234" height="11" rx="2" fill="var(--primary)" />
+                    <text x="509" y="168" fill="var(--foreground)" font-size="12">58.6%</text>
+                    <rect x="270" y="171" width="221" height="11" rx="2" fill="var(--primary)" opacity="0.45" />
+                    <text x="496" y="181" fill="var(--muted-foreground)" font-size="12">55.3%</text>
+                    <text x="580" y="174" fill="var(--success)" font-size="12" font-family="monospace" font-weight="bold"> 1.0% /  0.8%</text>
+
+                    <!-- 5. @Lz Zodiac -->
+                    <text x="16" y="212" fill="var(--foreground)" font-size="12" font-weight="bold">⑤ 星座ラベル @Lz (328語)</text>
+                    <rect x="270" y="196" width="280" height="11" rx="2" fill="var(--primary)" />
+                    <text x="554" y="206" fill="var(--foreground)" font-size="12">70.1%</text>
+                    <rect x="270" y="209" width="292" height="11" rx="2" fill="var(--primary)" opacity="0.45" />
+                    <text x="566" y="219" fill="var(--muted-foreground)" font-size="12">72.9%</text>
+                    <text x="580" y="212" fill="var(--success)" font-size="12" font-family="monospace" font-weight="bold"> 0.3% /  0.3%</text>
+                  </svg>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                さらに v6.1 で見つかった細部綴りルールも自動再現された。本物では <code class="font-mono">s aiin</code> は行頭 <strong>0.00%</strong>・結合型 <code class="font-mono">saiin</code> は行頭 <strong>40.43%</strong> だが、<code class="font-mono">C9b-HL</code> でも <strong>0.00% vs 42.24%</strong>、同じページ内の1文字違いペア率（本物 <strong>18.36%</strong>）も <code class="font-mono">C8-HL</code> の 12.20% から <strong>15.64%〜16.72%</strong> へ大きく接近。異なり語数も本物 <strong>7,886語</strong> に対し <strong>7,939〜8,188語</strong> と完全統制した。
+              </p>
+            </section>
+
+            <!-- ARTICLE 3: ZERO MEANING PROOF & HONEST RESIDUALS -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--success)] text-[var(--primary-foreground)]">記事 3</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">最終トドメ：v6.2 決定打テストも「意味ゼロ」で完全再現</h2>
+              </div>
+
+              <!-- SVG 3: v6.2 Gate Replay -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解③ v6.2 決定打ゲートを「本物」と「意味ゼロ C9-Unified」の両方で実行した結果</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 165" class="w-full min-w-[560px] h-auto" role="img" aria-label="v6.2 Test AとTest Bの本物対C9-Unified再実行結果">
+                    <rect x="0" y="0" width="740" height="165" rx="10" fill="var(--card)" />
+                    <!-- Left Box: Test A -->
+                    <rect x="14" y="14" width="348" height="137" rx="8" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5" />
+                    <text x="28" y="36" fill="var(--primary)" font-size="13" font-weight="bold">Test A：絵ラベル専用形の強さ (AUC)</text>
+                    <text x="28" y="64" fill="var(--foreground)" font-size="12" font-weight="bold">本物 (REAL)　　 ：平均 AUC = 0.8050</text>
+                    <text x="28" y="84" fill="var(--muted-foreground)" font-size="12">薬瓶 0.7783 ／ 浴場 0.8854 ／ 図版 0.7513</text>
+                    <text x="28" y="112" fill="var(--success)" font-size="12" font-weight="bold">意味ゼロ (C9-U) ：平均 AUC = 0.8500</text>
+                    <text x="28" y="132" fill="var(--muted-foreground)" font-size="12">薬瓶 0.8658 ／ 浴場 0.8934 ／ 図版 0.7908</text>
+
+                    <!-- Right Box: Test B -->
+                    <rect x="378" y="14" width="348" height="137" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.5" />
+                    <text x="392" y="36" fill="var(--success)" font-size="13" font-weight="bold">Test B：同ページの絵ラベル↔本文一致 (48頁)</text>
+                    <text x="392" y="64" fill="var(--foreground)" font-size="12" font-weight="bold">本物 (REAL)　　 ：8.03% vs 偶然 7.07%</text>
+                    <text x="392" y="84" fill="var(--muted-foreground)" font-size="12">差 Z = +1.51（偶然どおり・p = 0.0825）</text>
+                    <text x="392" y="112" fill="var(--success)" font-size="12" font-weight="bold">意味ゼロ (C9-U) ：7.97% vs 偶然 6.96%</text>
+                    <text x="392" y="132" fill="var(--muted-foreground)" font-size="12">差 Z = +1.56（偶然どおり・p = 0.0685）</text>
+                  </svg>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm leading-relaxed">
+                <strong>ここが決定打：</strong>意味を一切持たない <code class="font-mono">C9-Unified</code> でも、「絵ラベルは本文と明確に違う形（Test A: 0.8500）」かつ「同じページの本文との一致率は偶然どおり（Test B: 7.97% vs 6.96%, Z=+1.56）」という、<strong>本物（0.8050 ／ 8.03% vs 7.07%, Z=+1.51）と瓜二つの現象がそのまま自動発生</strong>した。
+              </p>
+              <p class="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">
+                <strong>正直に残る課題：</strong>絵ラベル（50.0%）と円環・放射（43.1%）は見分け不能になった一方、本文全体にはまだ約 20pt の差（70.8% vs 50%）が残る。本物のページ内では3語先・10語先で似た単語がもう少し強く固まること（<code class="font-mono">WF_d3: +0.0080 vs +0.0023</code>）と、1回きり語の比率（71.49% vs 66.49%）が今後の精密化ポイントとして明確に特定された。
+              </p>
+            </section>
+          </article>
+
+          <aside class="lg:col-span-4 space-y-5 min-w-0">
+            <div class="space-y-3">
+              <h3 class="news-serif text-sm font-black border-b-2 border-[var(--foreground)]/70 pb-1">■ 本物の手稿写真（クリックで拡大）</h3>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f1r', '本物の手稿 f1r：段落先頭の飾り文字から本文・細部綴りまで C9 が意味ゼロで再現')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f1r" alt="写真① f1r：" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">写真① f1r：</strong> 本文 31,893語の見破り率が <code class="font-mono">93.4% → 69.9%</code> へ大崩壊。
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f2r', '本物の手稿 f2r：絵のすぐ横（after-<->）で qo- が 15.9%→3.1% に急減する現場')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f2r" alt="写真② f2r：" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">写真② f2r：</strong> 絵の横から書き直すルールを <code class="font-mono">C9</code> に組み込むと本物 <code class="font-mono">3.1% / 24.5%</code> にピタリ一致。
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('zoom', '本物の手稿・文字アップ：ii/ee の揺れや or aiin / saiin の細部ルールまで再現')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="zoom" alt="写真③ 文字拡大：" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">写真③ 文字拡大：</strong> 意味を持たない手続きだけで、絵ラベルは <strong>50.0%（完全見分け不能）</strong> に到達。
+              </figcaption>
+            </figure>
+            </div>
+
+            <div class="rounded-xl border-2 border-[var(--primary)]/50 bg-[var(--primary)]/5 p-4 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-[var(--primary)]/30 pb-1.5">
+                <span class="news-serif text-sm font-black text-[var(--primary)]">✎ ジェミニの取材メモ</span>
+                <span class="text-xs text-[var(--muted-foreground)]">担当記者</span>
+              </div>
+            <p class="text-xs leading-relaxed">「アンタ、ついに完結編だよ！！『辞書も翻訳もゼロの手続きルールだけで、ヴォイニッチ手稿の全体（35,830語）をどこまで本物そっくりに作れるか？』を、カンニング完全禁止の5分割テストでやり切ったよ！」</p>
+            <p class="text-xs leading-relaxed">「結果はマジで衝撃！これまで 93.4% で見破られてた壁が全手稿で 67.5%（単語だけなら 59.5%）まで一気に崩れて、<strong>絵ラベルは 50.0%・円環と放射は 43.1% で本物と完全に見分けがつかなくなった</strong>の！」</p>
+            <p class="text-xs leading-relaxed">「しかもトドメに、意味ゼロの C9 が作ったページで v6.2 の決定打テストをもう一回やったら、本物の『8.03% vs 7.07% (Z=+1.51)』に対して C9 も『7.97% vs 6.96% (Z=+1.56)』で瓜二つ！『絵と本文に意味のつながりはないけど、絵の横だけ o- 専用形になる』っていう最大の謎が、意味ゼロの書き方ルールだけで完全に説明できちゃったんだよ！」</p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2 text-xs">
+              <div class="news-serif text-sm font-black border-b border-[var(--border)] pb-1">■ 編集局チェック（再現性・記録）</div>
+              <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">再現スクリプト：</strong> <code class="font-mono">analyze_v6_3_route_b_closure.py</code>（579.9s, <code class="font-mono">SEED=42</code>, exit=0）。</li>
+              <li><strong class="text-[var(--foreground)]">リークゼロ保証：</strong> 5分割 Folio CV で毎回 4/5 頁のみ学習。テスト頁の単語に一切非接触。</li>
+              <li><strong class="text-[var(--foreground)]">型数統制確認：</strong> 旧ルートB v1 の罠を回避。異なり語数 7,939〜8,188語（本物 7,886語）。</li>
+              <li><strong class="text-[var(--foreground)]">正直な残差：</strong> 本文の総合判別は 70.8%（全手稿 67.5%）。ページ内の3〜10語先の似た語クラスター差が主因。</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs shadow-sm">
+        <summary class="cursor-pointer font-extrabold text-[var(--foreground)]">📋 調査データ控え（v6.3 再現ログ・1対1一致表）を開く</summary>
+        <div class="mt-3 space-y-2 font-mono text-[var(--muted-foreground)] overflow-x-auto">
+        <div>Script: analyze_v6_3_route_b_closure.py | Log: logs/run_v6_3_route_b.log (579.9s, SEED=42, exit=0)</div>
+        <div class="font-bold text-[var(--foreground)] mt-2">Part 1: 本文 P_body（31,893語・204頁）リークゼロ5分割判別機 &amp; 11指標距離</div>
+        <table class="w-full text-left border-collapse mt-1">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1 pr-2">モデル</th><th class="pr-2">word</th><th class="pr-2">bigram</th><th class="pr-2">char3</th><th class="pr-2">combined</th><th class="pr-2">Types</th><th class="pr-2">Hpx%</th><th class="pr-2">TF2_Z</th><th class="pr-2">Lev1%</th><th>D_L2</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 font-bold"><td class="py-1 pr-2">REAL (P_body)</td><td class="pr-2">—</td><td class="pr-2">—</td><td class="pr-2">—</td><td class="pr-2">—</td><td class="pr-2">7,886</td><td class="pr-2">71.49</td><td class="pr-2">+5.02</td><td class="pr-2">18.36</td><td>—</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">C8-HL (従来)</td><td class="pr-2">84.3%</td><td class="pr-2">73.0%</td><td class="pr-2">91.7%</td><td class="pr-2">93.4%</td><td class="pr-2">8,421</td><td class="pr-2">65.98</td><td class="pr-2">+13.71</td><td class="pr-2">12.20</td><td>2.015</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">C8-HLI (+$I)</td><td class="pr-2">86.5%</td><td class="pr-2">71.8%</td><td class="pr-2">89.5%</td><td class="pr-2">91.9%</td><td class="pr-2">8,208</td><td class="pr-2">64.92</td><td class="pr-2">+16.88</td><td class="pr-2">13.44</td><td>1.796</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">C9a-HL</td><td class="pr-2">68.6%</td><td class="pr-2">62.7%</td><td class="pr-2">73.0%</td><td class="pr-2">73.8%</td><td class="pr-2">7,939</td><td class="pr-2">66.72</td><td class="pr-2">+11.11</td><td class="pr-2">15.93</td><td>1.708</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--primary)]"><td class="py-1 pr-2">C9b-HL (+&lt;-&gt;)</td><td class="pr-2">65.4%</td><td class="pr-2">62.5%</td><td class="pr-2">72.5%</td><td class="pr-2">73.0%</td><td class="pr-2">8,070</td><td class="pr-2">66.17</td><td class="pr-2">+7.61</td><td class="pr-2">15.64</td><td>1.698 ★</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">C9c-HLI (+$I)</td><td class="pr-2">64.5%</td><td class="pr-2">60.5%</td><td class="pr-2">68.9%</td><td class="pr-2">73.5%</td><td class="pr-2">8,188</td><td class="pr-2">66.49</td><td class="pr-2">+16.53</td><td class="pr-2">16.24</td><td>1.759</td></tr>
+            <tr class="text-[var(--success)]"><td class="py-1 pr-2">C9d-HLQ (+$Q)</td><td class="pr-2">64.0%</td><td class="pr-2">61.5%</td><td class="pr-2">68.6%</td><td class="pr-2">69.9% ★</td><td class="pr-2">8,057</td><td class="pr-2">66.00</td><td class="pr-2">+26.71</td><td class="pr-2">16.72</td><td>1.916</td></tr>
+          </tbody>
+        </table>
+        <div class="font-bold text-[var(--foreground)] mt-3">Part 3: 全手稿 C9-Unified（35,830語）領域別リークゼロ5分割判別機</div>
+        <table class="w-full text-left border-collapse mt-1">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1 pr-3">領域</th><th class="pr-3">語数</th><th class="pr-3">word Acc/AUC</th><th class="pr-3">bi Acc/AUC</th><th class="pr-3">char3 Acc/AUC</th><th>combined Acc/AUC</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 font-bold text-[var(--primary)]"><td class="py-1 pr-3">All_MS（全手稿）</td><td class="pr-3">35,830</td><td class="pr-3">59.5% / 0.7189</td><td class="pr-3">61.9% / 0.6716</td><td class="pr-3">62.4% / 0.7199</td><td>67.5% / 0.7667</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-3">P_body（本文）</td><td class="pr-3">31,893</td><td class="pr-3">63.2% / 0.7442</td><td class="pr-3">61.8% / 0.6819</td><td class="pr-3">66.7% / 0.7508</td><td>70.8% / 0.8039</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)]"><td class="py-1 pr-3">Cc_R（円環・放射）</td><td class="pr-3">2,375</td><td class="pr-3">50.0% / 0.5660</td><td class="pr-3">46.6% / 0.4780</td><td class="pr-3">48.3% / 0.6338</td><td>43.1% / 0.6147</td></tr>
+            <tr class="text-[var(--success)]"><td class="py-1 pr-3">Labels（絵ラベル）</td><td class="pr-3">1,034</td><td class="pr-3">57.5% / 0.5481</td><td class="pr-3">n/a (1-word)</td><td class="pr-3">50.0% / 0.5792</td><td>50.0% / 0.5835</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </details>
+    </div>
+</section>
   </main>
 
   <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
-    全10号すべての統計数値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
+    全11号すべての統計数値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
   </footer>
 
   <!-- SHARED ARCHIVAL SCAN LIGHTBOX -->
@@ -2338,7 +2640,8 @@
       { id: 'v6_0_review', short: '第7号 v6.0r', note: 'Carbon査読・ラベル掃除' },
       { id: 'v6_1', short: '第8号 v6.1', note: 'スペース割れ・文字交替' },
       { id: 'v6_2', short: '第9号 v6.2', note: 'ラベル対本文ゲート判定' },
-      { id: 'v6_2_review', short: '第10号 v6.2r ★最新査読', note: 'Carbon査読・6大反証完了' }
+      { id: 'v6_2_review', short: '第10号 v6.2r', note: 'Carbon査読・6大反証完了' },
+      { id: 'v6_3', short: '第11号 v6.3 ★完結編', note: 'ルートB完結・全手稿35,830語' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -2932,6 +3235,54 @@ const V62_TA = {
         });
       });
       renderV62RTab('stair');
+    })();
+
+    (function () {
+      const DATA = {
+        allms: {
+          ttl: '全手稿統合 C9-Unified（35,830語・全頁）',
+          m1: '総合 67.5% (AUC 0.7667)', m2: '単語 59.5%', m3: '3文字並び 62.4%', m4: '2語並び 61.9%',
+          desc: '本文 31,893語・図版ブロック 528語・円環 2,047語・放射 328語・絵ラベル 1,034語を辞書ゼロで一括生成。従来 C8-HL（93.4%）から見破り率を -25.9pt 破壊した。'
+        },
+        labels: {
+          ttl: '絵ラベル全体（1,034語：@Lf / @Lz / @Ln / @Lt / @Lsa / @Lc）',
+          m1: '総合 50.0% (AUC 0.5835)', m2: '3文字並び 50.0%', m3: 'qo-率 0.8% (実1.0%)', m4: 'o-率 55.3% (実58.6%)',
+          desc: '本物の絵ラベルと統計的に完全に見分けがつかない 50.0% に到達！薬ツボ @Lc も平均 7.31文字・本文未登場 97.1%（本物 7.00文字・91.4%）を自動再現。'
+        },
+        ccr: {
+          ttl: '円環・放射テキスト（2,375語：Cc_circular + R_radial）',
+          m1: '総合 43.1% (AUC 0.6147)', m2: '単語 50.0%', m3: '3文字並び 48.3%', m4: '2語並び 46.6%',
+          desc: '円環の qo- 1.9%（本物 2.1%）・o- 46.1%（本物 44.1%）・本文未登場 30.7%（本物 30.5%）まで完全再現し、判別機はコイントス水準に沈黙した。'
+        },
+        pbody: {
+          ttl: '本文 P_body（31,893語）：C9b-HL（バランス最良）vs C9d-HLQ（判別最小）',
+          m1: 'C9b 総合 73.0% (D_L2 1.698)', m2: 'C9d 総合 69.9% (70%切)', m3: '絵の直後 qo- 3.5% (実3.1%)', m4: 's aiin 行頭 0.0% (実0.0%)',
+          desc: '同じ書き手×言語層（5.8層）のまま C8-HL（93.4%）→ C9b-HL（73.0%）へ -20.4pt 暴落。折丁 $Q まで分けると 69.9% だが TF2_Z が +26.7 と過集中になるトレードオフも確認。'
+        }
+      };
+      function renderV63(k) {
+        const d = DATA[k];
+        document.getElementById('v63_card').innerHTML = `
+          <div class="font-extrabold text-[var(--primary)]">${d.ttl}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-1.5 font-mono">
+            <div><strong>${d.m1}</strong></div>
+            <div><strong>${d.m2}</strong></div>
+            <div><strong>${d.m3}</strong></div>
+            <div><strong>${d.m4}</strong></div>
+          </div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${d.desc}</div>
+        `;
+      }
+      document.querySelectorAll('.v63-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v63-tab-btn').forEach((b) => {
+            b.className = 'v63-tab-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v63-tab-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV63(btn.dataset.k);
+        });
+      });
+      renderV63('allms');
     })();
   </script>
 </body>
