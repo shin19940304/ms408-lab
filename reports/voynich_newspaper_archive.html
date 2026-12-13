@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ヴォイニッチ検証新聞 全15号 合本アーカイブ（第1号〜第14号＋特別総集編）</title>
+  <title>ヴォイニッチ検証新聞 全16号 合本アーカイブ（第1号〜第16号）</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .news-serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
@@ -11,17 +11,17 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- STICKY 15-EDITION NEWSPAPER ARCHIVE HEADER -->
+  <!-- STICKY 16-EDITION NEWSPAPER ARCHIVE HEADER -->
   <nav class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2 py-0.5 text-xs font-black bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">縮刷版アーカイブ</span>
-          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号＋特別総集編</h1>
+          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号＋特別総集編＋第16号</h1>
         </div>
         <div class="flex items-center gap-1.5 text-xs">
           <button id="arch_prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">← 前の号</button>
-          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 15 号 / 15</span>
+          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 16 号 / 16</span>
           <button id="arch_next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">次の号 →</button>
         </div>
       </div>
@@ -3444,7 +3444,7 @@
     </div>
 </section>
 
-<section id="arch_panel_plain_special">
+<section id="arch_panel_plain_special" class="hidden">
     <div class="space-y-5">
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
@@ -3798,10 +3798,336 @@
       </details>
     </div>
 </section>
+
+<section id="arch_panel_v7_1">
+    <div class="space-y-5">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2 font-bold">
+          <span class="px-2 py-0.5 bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">MS 408 科学検証</span>
+          <span>第 16 号（専門知識ゼロで読める！「単語を刻む超複雑暗号説」ガチンコ4番勝負スペシャル）</span>
+          <span>｜</span>
+          <span>乱数種 SEED=42</span>
+        </div>
+        <div class="font-mono">原本 ZL3b-n.txt 読み取り専用・完全再現</div>
+      </div>
+
+      <div class="py-3 text-center news-rule-double border-[var(--foreground)]/75 my-3">
+        <div class="text-xs tracking-[0.25em] text-[var(--muted-foreground)] font-bold">VOYNICH RESEARCH CHRONICLE</div>
+        <div class="news-serif text-2xl sm:text-4xl font-black tracking-wide mt-0.5">ヴォイニッチ検証新聞</div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="inline-block px-2 py-0.5 text-xs font-bold bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 rounded">
+          日曜1面トップ特報｜特別総集編で残った「最後の強敵」とついに直接対決！最強のハンデ改造まで与えて勝負した結果…
+        </div>
+        <h1 class="news-serif text-xl sm:text-3xl font-black leading-tight">
+          「単語をバラバラに刻んでカードをめくる超複雑暗号説」ついに決着！<br class="hidden sm:inline" />暗号の本命81ページでAIが暗号を 100% 見破り、意味ゼロの手癖は 50.0% で見分け不能に
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed border-l-4 border-[var(--primary)] pl-3 py-0.5">
+          前回の特別総集編（第15号）で最後まで生き残っていた可能性――<strong>「元のラテン語の単語を1〜2文字ずつバラバラに刻んで、カードの山札で毎回ちがう文字に変える超複雑な暗号（2025年発表のナイッベ暗号など）だったら、話題の単語コンビが消えるから見抜けないのでは？」</strong>。この最大の疑問に白黒つけるため、公開された公式の暗号変換表と本物の手稿3万1,893語を<strong>4番勝負で直接対決</strong>させた！さらに暗号側に「絵の横でカードを切り替える」最強のハンデ改造まで与えてテストした結果、専門知識ゼロでも一発でわかる決定的な証拠が浮かび上がった。
+        </p>
+      </div>
+    </header>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-8 lg:pr-6 lg:border-r border-[var(--border)] space-y-6 min-w-0">
+            <!-- SHOWDOWN 1: REVERSE DECRYPTION WITH OFFICIAL TABLE -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">勝負 ①｜公式の解読表で逆算テスト</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">本物の暗号文なら「q の次は 100% u」でラテン語が飛び出す！なのに本物の手稿を戻すと「子音8連続」のデタラメ文字に</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                ナイッベ暗号は「後からちゃんと元のラテン語に戻せる」ように作られた暗号だ。もしヴォイニッチ手稿がこの仕組みで書かれているなら、変換表を逆向きに使えばラテン語の特徴が顔を出すはず！そこで一番わかりやすい目印が、<strong>ラテン語の鉄則「<code class="font-mono">q</code> のすぐ次の文字は必ず <code class="font-mono">u</code> になる（<code class="font-mono">aqua</code> や <code class="font-mono">quercus</code> など）」</strong>だ。さっそく本物の暗号文・本物の手稿・意味ゼロのコンピュータ再現文の3つを同じ表で逆算してみた！
+              </p>
+
+              <!-- SVG 1: Reverse Decryption Comparison -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解① 公式の変換表で「逆算（解読）」した結果の3本比較！ラテン語の鉄則「q → u」は守られているか？</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 226" class="w-full min-w-[580px] h-auto" role="img" aria-label="公式変換表による逆算結果とqの次にuが来る割合の比較図">
+                    <rect x="0" y="0" width="740" height="226" rx="10" fill="var(--card)" />
+
+                    <!-- Row 1: Genuine Naibbe Cipher -->
+                    <rect x="14" y="14" width="712" height="58" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="2" />
+                    <text x="26" y="34" fill="var(--success)" font-size="13" font-weight="bold">① 本物のナイッベ暗号文（古代ローマの植物の本を暗号化した公式データ）</text>
+                    <text x="26" y="56" fill="var(--foreground)" font-size="12" font-family="monospace">1行目を逆算 ⇒ ipomiferaearbor（「果樹は…」と本物のラテン語が出現！）｜ qの次がu：100.0%</text>
+
+                    <!-- Row 2: Real Voynich Manuscript -->
+                    <rect x="14" y="84" width="712" height="62" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="2" />
+                    <text x="26" y="104" fill="var(--error)" font-size="13" font-weight="bold">② 本物のヴォイニッチ手稿（全7,886種類の単語のうち、約3分の2＝66.2%がそもそも1単語ルール外！）</text>
+                    <text x="26" y="124" fill="var(--foreground)" font-size="12" font-family="monospace">後半f75rを逆算 ⇒ npvtsmhnemi（母音なしで子音が8連続！）｜ qの次がu：たった 4.6%（後半でも 6.9%）</text>
+                    <text x="26" y="140" fill="var(--muted-foreground)" font-size="12">※手稿によく出る短い単語（s が174回、r が67回、aiiin が33回など）も変換表では絶対に作れない形だった！</text>
+
+                    <!-- Row 3: Zero-Meaning Computer Text -->
+                    <rect x="14" y="158" width="712" height="54" rx="8" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5" />
+                    <text x="26" y="178" fill="var(--primary)" font-size="13" font-weight="bold">③ 比較：意味ゼロの「4つの手癖ルール」だけでコンピュータが書いた文章</text>
+                    <text x="26" y="198" fill="var(--foreground)" font-size="12" font-family="monospace">同じ表で逆算 ⇒ soixtsaaavit...（デタラメ文字列）｜ qの次がu：6.3%（本物の手稿 4.6%〜6.9% とウリ二つ！）</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Corner 1: Reverse Decryption Simulator -->
+              <div class="rounded-xl border-2 border-[var(--primary)]/40 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--primary)]">★ 体験コーナー①：1行目の単語に変換表を当てて「逆算」してみよう！（ボタンを押して比較）</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-dk="pliny" class="v71-dbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">① 本物のナイッベ暗号</button>
+                    <button type="button" data-dk="f75r" class="v71-dbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">② 手稿・後半 (f75r)</button>
+                    <button type="button" data-dk="f1r" class="v71-dbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">③ 手稿・1頁目 (f1r)</button>
+                    <button type="button" data-dk="zero" class="v71-dbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">④ 意味ゼロ手癖文</button>
+                  </div>
+                </div>
+                <div id="v71_dec_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-2"></div>
+              </div>
+            </section>
+
+            <!-- SHOWDOWN 2 & 3: THE VOCABULARY SIZE vs 1-CHAR ECHO SEESAW -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--warning)] text-[var(--primary-foreground)]">勝負 ②＆③｜刻み暗号の逃げ場なきジレンマ</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">「じゃあ別の秘密の変換表だったら？」――単語の数を増やすと「1文字違いエコー」が消え、同じカードを続けると単語数が半分に崩壊！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                もちろん「書き手がまだ見つかっていない別の変換表を使ったのかも！」という疑問も徹底検証した。変換表の枚数を <strong>1枚 → 2枚 → 3枚 → 6枚</strong> と変えたり、<strong>「同じカード表をしばらく使い続ける改造」</strong>を試したりした結果、<strong>「単語を1〜2文字に刻んでカードをめくる仕組み」そのものが絶対に避けられないシーソーの罠</strong>が見つかったのだ！
+              </p>
+
+              <!-- SVG 2: The Irreconcilable Seesaw Trap -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解② 単語の種類（本物 7,886種類）と、直前1行の「1文字違いエコー（本物 3.29%）」が絶対に両立しないしくみ</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 206" class="w-full min-w-[580px] h-auto" role="img" aria-label="変換表の枚数と粘着カード改造による単語数と1文字違いエコーのジレンマ図">
+                    <rect x="0" y="0" width="740" height="206" rx="10" fill="var(--card)" />
+
+                    <!-- Card 1: 1-3 Tables -->
+                    <rect x="14" y="14" width="228" height="148" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                    <text x="24" y="36" fill="var(--foreground)" font-size="13" font-weight="bold">① 変換表が 1〜3枚 だと…</text>
+                    <text x="24" y="60" fill="var(--error)" font-size="12" font-weight="bold">単語の種類が圧倒的に足りない！</text>
+                    <text x="24" y="82" fill="var(--foreground)" font-size="12">・表1枚：たった 1,138種類</text>
+                    <text x="24" y="100" fill="var(--foreground)" font-size="12">・表3枚：たった 3,100種類</text>
+                    <text x="24" y="122" fill="var(--muted-foreground)" font-size="12">（1〜2文字の切り方は約550通り</text>
+                    <text x="24" y="138" fill="var(--muted-foreground)" font-size="12">しかないため本物7,886語に届かず）</text>
+
+                    <!-- Card 2: 6 Shuffled Tables -->
+                    <rect x="256" y="14" width="228" height="148" rx="8" fill="var(--content)" stroke="var(--warning)" stroke-width="2" />
+                    <text x="266" y="36" fill="var(--warning)" font-size="13" font-weight="bold">② 6枚の表を毎回めくると…</text>
+                    <text x="266" y="60" fill="var(--warning)" font-size="12" font-weight="bold">1文字違いエコーが半分以下に！</text>
+                    <text x="266" y="82" fill="var(--foreground)" font-size="12">・単語数は 6,554種類 に増えるが</text>
+                    <text x="266" y="100" fill="var(--error)" font-size="12" font-weight="bold">・1文字違い率：1.29%（本物3.29%）</text>
+                    <text x="266" y="122" fill="var(--muted-foreground)" font-size="12">（表が変わると qokeedy→oteedy</text>
+                    <text x="266" y="138" fill="var(--muted-foreground)" font-size="12">のように2〜4文字も変わるため！）</text>
+
+                    <!-- Card 3: Sticky Card Modification -->
+                    <rect x="498" y="14" width="228" height="148" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="2" />
+                    <text x="508" y="36" fill="var(--error)" font-size="13" font-weight="bold">③ 同じ表を94%使い続けると…</text>
+                    <text x="508" y="60" fill="var(--error)" font-size="12" font-weight="bold">エコーが増えず単語数が半減！</text>
+                    <text x="508" y="82" fill="var(--error)" font-size="12" font-weight="bold">・1文字違い率：1.48%（増えない！）</text>
+                    <text x="508" y="100" fill="var(--error)" font-size="12" font-weight="bold">・単語数が 3,540種類 に大崩壊！</text>
+                    <text x="508" y="122" fill="var(--muted-foreground)" font-size="12">（同じ表の中でも a=ol, e=chedy と</text>
+                    <text x="508" y="138" fill="var(--muted-foreground)" font-size="12">形がバラバラで1文字差にならない）</text>
+
+                    <text x="16" y="186" fill="var(--foreground)" font-size="12" font-weight="bold">⇒ 結論：カード変換表では、手稿名物の「さっき書いた単語を1文字だけ変えて響かせるリズム（lchedy→lkchedy）」が作れない！</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <!-- SHOWDOWN 4: DRAWING EDGE <-> & AI DETECTIVE 100% vs 50.0% CLIMAX -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--success)] text-[var(--primary-foreground)]">勝負 ④｜最強ハンデ改造 ＆ 見破りAI最終決戦</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">「絵のすぐ右（&lt;-&gt;）でカードを変える最強改造」まで与えて対決！暗号の本命81ページで暗号は 100% 見破られ、意味ゼロ手癖は 50.0% に！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                ふつうのナイッベ暗号は羊皮紙のイラストを見ずにラテン語を先頭から変換していくため、<strong>①段落の先頭（<code class="font-mono">&lt;%&gt;</code>）に背高文字が来ない（本物 85.0% vs 暗号 6.5%〜6.9%）、②絵の手前で単語が縮まない、③絵をまたいだ直後（<code class="font-mono">&lt;-&gt;</code>）でも <code class="font-mono">qo-</code> がまったく減らない（17.2% → 19.1%）</strong>という3つの弱点が丸出しになる。そこで手加減をいっさい抜きにして、<strong>「絵の横や段落の先頭に来たら、わざと本物っぽいカード表に強制切り替えする最強ハンデ改造暗号」</strong>まで作って、ナイッベ暗号が一番お手本にした<strong>手稿後半の81ページ（2万1,055語）</strong>で見破りAIと最終決戦を行った！
+              </p>
+
+              <!-- SVG 3: Drawing Edge <-> & Paragraph Start Comparison -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解③ ページの見た目3大ルール比較（本物の手稿 vs ふつうのナイッベ暗号 vs 見た目ルール強制改造暗号）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 184" class="w-full min-w-[580px] h-auto" role="img" aria-label="段落先頭と絵の左右での文字変化の3者比較表">
+                    <rect x="0" y="0" width="740" height="184" rx="10" fill="var(--card)" />
+                    <text x="16" y="26" fill="var(--muted-foreground)" font-size="12" font-weight="bold">チェック場所</text>
+                    <text x="236" y="26" fill="var(--primary)" font-size="12" font-weight="bold">① 本物の手稿</text>
+                    <text x="404" y="26" fill="var(--error)" font-size="12" font-weight="bold">② ふつうのナイッベ暗号</text>
+                    <text x="572" y="26" fill="var(--warning)" font-size="12" font-weight="bold">③ 最強ハンデ改造暗号</text>
+                    <line x1="14" y1="36" x2="726" y2="36" stroke="var(--border)" stroke-width="1.5" />
+
+                    <!-- Row 1 -->
+                    <text x="16" y="64" fill="var(--foreground)" font-size="12" font-weight="bold">段落の最初の1語目の背高文字</text>
+                    <text x="236" y="64" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">85.0%（ほぼ毎回！）</text>
+                    <text x="404" y="64" fill="var(--error)" font-size="12" font-family="monospace">6.9%（途中と同じ）</text>
+                    <text x="572" y="64" fill="var(--warning)" font-size="12" font-family="monospace">54.2% で頭打ち</text>
+
+                    <!-- Row 2 -->
+                    <text x="16" y="98" fill="var(--foreground)" font-size="12" font-weight="bold">絵のすぐ左（手前）の文字数</text>
+                    <text x="236" y="98" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">5.25 → 4.60文字に縮む</text>
+                    <text x="404" y="98" fill="var(--error)" font-size="12" font-family="monospace">5.44 → 5.44（縮まない）</text>
+                    <text x="572" y="98" fill="var(--foreground)" font-size="12" font-family="monospace">5.42 → 4.70文字に短縮</text>
+
+                    <!-- Row 3 -->
+                    <text x="16" y="132" fill="var(--foreground)" font-size="12" font-weight="bold">絵のすぐ右（&lt;-&gt;直後）の qo-</text>
+                    <text x="236" y="132" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">18.1% → 3.1% に激減！</text>
+                    <text x="404" y="132" fill="var(--error)" font-size="12" font-family="monospace">17.2% → 19.1%（減らない）</text>
+                    <text x="572" y="132" fill="var(--warning)" font-size="12" font-family="monospace">0.8%（逆に o- が80.9%に暴走）</text>
+
+                    <text x="16" y="166" fill="var(--muted-foreground)" font-size="12">※暗号表で無理やり qo- を禁止すると、残りのカードが ok-/ot- ばかりなため o- 始まりが 80.9% まで暴走してしまう（本物は 24.5%）。</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- SVG 4: Final AI Detective Showdown on Target 81 Pages -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解④ 暗号の本命エリア（手稿後半81ページ・未知の冊子）での見破りAIガチンコ対決！（50%＝見分け不能 vs 100%＝完全見破り）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 228" class="w-full min-w-[580px] h-auto" role="img" aria-label="手稿後半81ページでの見破りAI正解率の最終対決グラフ">
+                    <rect x="0" y="0" width="740" height="228" rx="10" fill="var(--card)" />
+
+                    <!-- 50% Coin-flip line -->
+                    <line x1="275" y1="22" x2="275" y2="196" stroke="var(--success)" stroke-dasharray="4 3" stroke-width="2" />
+                    <text x="282" y="34" fill="var(--success)" font-size="12" font-weight="bold">50.0% ライン（コイン投げと同じ＝本物とまったく見分けがつかない！）</text>
+
+                    <!-- Bar 1 -->
+                    <text x="16" y="64" fill="var(--error)" font-size="12" font-weight="bold">① 公式ナイッベ暗号（公開データ）</text>
+                    <rect x="275" y="50" width="310" height="18" rx="4" fill="var(--error)" />
+                    <text x="593" y="64" fill="var(--error)" font-size="12" font-weight="bold" font-family="monospace">100.0% 見破られた！</text>
+
+                    <!-- Bar 2 -->
+                    <text x="16" y="94" fill="var(--error)" font-size="12" font-weight="bold">② 標準ナイッベ暗号（ラテン語・伊語）</text>
+                    <rect x="275" y="80" width="310" height="18" rx="4" fill="var(--error)" opacity="0.9" />
+                    <text x="593" y="94" fill="var(--error)" font-size="12" font-weight="bold" font-family="monospace">100.0% 見破られた！</text>
+
+                    <!-- Bar 3 -->
+                    <text x="16" y="124" fill="var(--warning)" font-size="12" font-weight="bold">③ 絵の横ルール対応・最強改造暗号</text>
+                    <rect x="275" y="110" width="310" height="18" rx="4" fill="var(--warning)" />
+                    <text x="593" y="124" fill="var(--warning)" font-size="12" font-weight="bold" font-family="monospace">100.0% 見破られた！</text>
+
+                    <!-- Bar 4 -->
+                    <text x="16" y="154" fill="var(--warning)" font-size="12" font-weight="bold">④ 絵の横＋同じカード維持の合体暗号</text>
+                    <rect x="275" y="140" width="310" height="18" rx="4" fill="var(--warning)" opacity="0.9" />
+                    <text x="593" y="154" fill="var(--warning)" font-size="12" font-weight="bold" font-family="monospace">100.0% 見破られた！</text>
+
+                    <!-- Bar 5: Zero-Meaning Winner -->
+                    <text x="16" y="186" fill="var(--success)" font-size="12" font-weight="bold">⑤ 意味・辞書ゼロ「4つの手癖ルール」</text>
+                    <rect x="271" y="172" width="10" height="20" rx="4" fill="var(--success)" />
+                    <text x="290" y="186" fill="var(--success)" font-size="13" font-weight="bold" font-family="monospace">ピッタリ 50.0%！（単語 51.2%・語順 48.8% で完全見分け不能！）</text>
+
+                    <text x="16" y="214" fill="var(--muted-foreground)" font-size="12">※手稿全体（全204ページ）で対決させても、刻み暗号は全種類 98.3%〜99.8% 見破られ、意味ゼロの4つの手癖（59.6%）が圧勝した！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Corner 2: Why Every Cipher Patch Fails -->
+              <div class="rounded-xl border-2 border-[var(--success)]/40 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--foreground)]">★ 体験コーナー②：なぜ暗号をどれだけ改造しても見破られ、意味ゼロの手癖だけが 50.0% になったの？</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-mk="std" class="v71-mbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">① ふつうの刻み暗号の弱点</button>
+                    <button type="button" data-mk="sticky" class="v71-mbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">② カード維持改造の罠</button>
+                    <button type="button" data-mk="layout" class="v71-mbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">③ 絵よけ改造暗号の罠</button>
+                    <button type="button" data-mk="hand" class="v71-mbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">④ 意味ゼロ手癖 50.0% の秘密</button>
+                  </div>
+                </div>
+                <div id="v71_mod_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-1.5"></div>
+              </div>
+            </section>
+          </article>
+
+          <aside class="lg:col-span-4 space-y-5 min-w-0">
+            <div class="space-y-3">
+              <h3 class="news-serif text-sm font-black border-b-2 border-[var(--foreground)]/70 pb-1">■ 本物の手稿写真（クリックで拡大）</h3>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f1r', '本物の手稿 1ページ目（f1r）：段落の先頭85.0%に背の高い飾り文字が置かれているが、カードをめくる刻み暗号ではたった6.5%〜6.9%しか出ない')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f1r" alt="写真① 1ページ目（f1r）：" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">写真① 1ページ目（f1r）：</strong> 段落の1語目だけに背高文字を置くルールは、先頭から機械的に刻む暗号には再現できない。
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f2r', '本物の手稿 植物ページ（f2r）：絵の手前で文字数が 5.25→4.60文字に縮み、絵のすぐ右（<->）で qo- が 18.1%→3.1% に消える')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f2r" alt="写真② 植物ページ（f2r）：" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">写真② 植物ページ（f2r）：</strong> 絵のすぐ左で文字が縮み、絵の右で頭文字が切り替わる現場。暗号だと絵の右でも qo- が減らない！
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('zoom', '本物の手稿 文字のアップ：ナイッベ暗号がお手本にした後半81ページで、暗号は100%見破られ、意味ゼロの4つの手癖はピッタリ50.0%で見分け不能に到達！')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="zoom" alt="写真③ 文字のアップ：" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">写真③ 文字のアップ：</strong> さっき書いた単語を1文字だけ変えて響かせるリズムが、カード暗号と本物を決定的に分けた。
+              </figcaption>
+            </figure>
+            </div>
+
+            <div class="rounded-xl border-2 border-[var(--primary)]/50 bg-[var(--primary)]/5 p-4 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-[var(--primary)]/30 pb-1.5">
+                <span class="news-serif text-sm font-black text-[var(--primary)]">✎ ジェミニの取材メモ</span>
+                <span class="text-xs text-[var(--muted-foreground)]">担当記者</span>
+              </div>
+            <p class="text-xs leading-relaxed">「アンタ、やったよーー！！特別総集編（第15号）で『まだギリギリ逃げ切ってる最後の強敵！』って話してた<strong>単語をバラバラに刻む超複雑暗号（ナイッベ暗号）</strong>と、ついに正面から白黒つけちゃった！」</p>
+            <p class="text-xs leading-relaxed">「一番スカッとしたのが勝負①の逆算テスト！ラテン語って <code class="font-mono">q</code> の次は絶対に <code class="font-mono">u</code> が来るから、本物のナイッベ暗号文を逆算すると <strong>100.0%</strong> ちゃんと <code class="font-mono">qu</code> になって『果樹は…』ってラテン語が出てくるのに、本物の手稿を戻すと <code class="font-mono">npvtsmhnemi</code> って子音が8個も連続しちゃって、<code class="font-mono">q</code> の次が <code class="font-mono">u</code> になる確率もたった <strong>4.6%〜6.9%</strong>（意味ゼロのコンピュータ文の <strong>6.3%</strong> とまったく同じ！）だったの！」</p>
+            <p class="text-xs leading-relaxed">「しかも『絵の横（<code class="font-mono">&lt;-&gt;</code>）に来たらわざと <code class="font-mono">o-</code> のカードに切り替える』っていう手加減なしの最強ハンデ改造暗号まで作って、ナイッベ暗号が一番お手本にした後半81ページで勝負させたのに、<strong>暗号チームは全種類 100.0%（1ページのミスもなく完全見破り！）でAIに見破られて、あーしたちの意味ゼロ手癖モデルがピッタリ 50.0%（完全見分け不能！）</strong>で圧勝しちゃった！これで『カードをめくる刻み暗号説』もキレイに突破だよ！」</p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2 text-xs">
+              <div class="news-serif text-sm font-black border-b border-[var(--border)] pb-1">■ 編集局チェック（再現性・記録）</div>
+              <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">原本データ無改変：</strong> 今回も <code class="font-mono">ZL3b-n.txt</code> は読み取り専用で、実行前後の指紋（SHA-256）が1ビットも変わっていないことを確認済み。</li>
+              <li><strong class="text-[var(--foreground)]">100%再現できる公開検証：</strong> 乱数の種（<code class="font-mono">SEED=42</code>）を固定した単一プログラム（実行時間 412.5秒）と全数字が1対1で完全一致。</li>
+              <li><strong class="text-[var(--foreground)]">暗号側に有利なハンデ検証：</strong> 通常の暗号だけでなく、カード維持改造や絵の横ルール改造まで作って、暗号の本命エリア（後半81頁）で公平に比較。</li>
+              <li><strong class="text-[var(--foreground)]">事実と残る境界の切り分け：</strong> カード式刻み暗号は否定された一方、『手癖ルールそのものを真似しながら1段落に1〜2語だけ秘密を混ぜる特殊な隠し文字』までは原理上ゼロとは言い切れない点も正直に明記。</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs shadow-sm">
+        <summary class="cursor-pointer font-extrabold text-[var(--foreground)]">📋 調査データ控え（この記事の元になった正確な集計数字・v7.1 実行ログ1対1一致表）を開く</summary>
+        <div class="mt-3 space-y-2 font-mono text-[var(--muted-foreground)] overflow-x-auto">
+        <div>対応スクリプト: analyze_v7_1_resplitting_cipher_showdown.py | 実行ログ: logs/run_v7_1_resplitting_cipher_showdown.log (412.5s, SEED=42, exit=0)</div>
+        <div class="font-bold text-[var(--foreground)] mt-2">[PART 1] 公式 naibbe_tables.csv 逆算・分割可能性＆復号ラテン語テスト（対 独立参照ラテン語 15,632字）</div>
+        <table class="w-full text-left border-collapse mt-1">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1 pr-2">対象データ</th><th class="pr-2">1単語有効 (語/種類)</th><th class="pr-2">完全解読不能 OOV (語/種類)</th><th class="pr-2">復号 P(u|q)</th><th class="pr-2">CondKL (bits)</th><th>実在ラテン語一致/1千字</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)] font-bold"><td class="py-1 pr-2">Naibbe-Pub Pliny (公式暗号)</td><td class="pr-2">99.30% / 99.04%</td><td class="pr-2">0.00% / 0.00%</td><td class="pr-2">100.00% [776]</td><td class="pr-2">0.024</td><td>29.13 (偶然の223.49倍)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)]"><td class="py-1 pr-2">Naibbe-v2 Pliny (3%空白結合)</td><td class="pr-2">97.12% / 86.04%</td><td class="pr-2">0.00% / 0.00%</td><td class="pr-2">99.38% [813]</td><td class="pr-2">0.024</td><td>29.32 (偶然の250.51倍)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--error)] font-bold"><td class="py-1 pr-2">REAL Voynich (全本文 31,893語)</td><td class="pr-2">74.45% / 33.83%</td><td class="pr-2">7.08% / 19.19%</td><td class="pr-2">4.62% [520]</td><td class="pr-2">0.817</td><td>0.25 (偶然0.13, 1.97倍)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--error)] font-bold"><td class="py-1 pr-2">REAL Voynich (後半B 21,055語)</td><td class="pr-2">77.33% / 38.35%</td><td class="pr-2">5.62% / 15.60%</td><td class="pr-2">6.92% [260]</td><td class="pr-2">0.783</td><td>0.34 (偶然0.11, 3.16倍)</td></tr>
+            <tr class="font-bold text-[var(--primary)]"><td class="py-1 pr-2">C10c-HLI (意味ゼロ手癖再現)</td><td class="pr-2">71.55% / 33.30%</td><td class="pr-2">7.21% / 16.72%</td><td class="pr-2">6.26% [639]</td><td class="pr-2">0.819</td><td>0.09 (偶然0.12, 0.74倍)</td></tr>
+          </tbody>
+        </table>
+        <div class="font-bold text-[var(--foreground)] mt-3">[PART 2–4] 変換表枚数・粘着カード・見た目改造 vs 見破りAI（冊子完全隔離 GroupKFold(5)）</div>
+        <table class="w-full text-left border-collapse mt-1">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1 pr-2">モデル / 暗号種別</th><th class="pr-2">単語種類 (1回語率)</th><th class="pr-2">段落内1行隣 1文字差率</th><th class="pr-2">&lt;-&gt;直後 qo- 変化</th><th class="pr-2">全204頁 総合見分け率</th><th>後半B 81頁 総合見分け率</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 font-bold"><td class="py-1 pr-2">REAL Voynich (本物の手稿)</td><td class="pr-2">7,886 (71.49%)</td><td class="pr-2">3.29% (跨ぎ2.46%)</td><td class="pr-2">18.11% → 3.10% (-15.01)</td><td class="pr-2">基準 (本物)</td><td>基準 (本物)</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">Pliny Resplit H=1 / H=3表</td><td class="pr-2">1,138 / 3,100</td><td class="pr-2">語彙不足で破綻</td><td class="pr-2">位置変化なし</td><td class="pr-2">—</td><td>—</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--error)]"><td class="py-1 pr-2">Naibbe-Pub Pliny (公式公開版)</td><td class="pr-2">5,399 (41.84%)</td><td class="pr-2">1.47% (跨ぎ1.14%)</td><td class="pr-2">18.08% → 18.84% (+0.76)</td><td class="pr-2">98.5% / AUC 1.0000</td><td>100.0% / AUC 1.0000</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--error)]"><td class="py-1 pr-2">Naibbe-v2 Pliny (標準6表)</td><td class="pr-2">6,554 (50.60%)</td><td class="pr-2">1.29% (跨ぎ1.38%)</td><td class="pr-2">17.18% → 19.11% (+1.93)</td><td class="pr-2">98.3% / AUC 1.0000</td><td>100.0% / AUC 1.0000</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">Naibbe-Sticky (維持率 0.94)</td><td class="pr-2">3,540 (52.91%)</td><td class="pr-2">1.48% (跨ぎ0.66%)</td><td class="pr-2">位置変化なし</td><td class="pr-2">99.8% (維持0.85時)</td><td>—</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--warning)] font-bold"><td class="py-1 pr-2">Naibbe-Layout+ (見た目強制改造)</td><td class="pr-2">5,747前後</td><td class="pr-2">1文字差エコーなし</td><td class="pr-2">17.63% → 0.81% (o- 80.9%)</td><td class="pr-2">98.5% / AUC 1.0000</td><td>100.0% / AUC 1.0000</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--warning)] font-bold"><td class="py-1 pr-2">Naibbe-Ultimate (見た目+維持0.85)</td><td class="pr-2">4,393 (55.29%)</td><td class="pr-2">1.36% (純粋行1.20%)</td><td class="pr-2">16.42% → 0.54% (o- 81.8%)</td><td class="pr-2">99.8% / AUC 1.0000</td><td>100.0% / AUC 1.0000</td></tr>
+            <tr class="text-[var(--success)] font-bold"><td class="py-1 pr-2">C10c-HLI (意味ゼロ・4つの手癖)</td><td class="pr-2">6,879 (5x2時 7,956)</td><td class="pr-2">2.05% (4つの手癖)</td><td class="pr-2">13.17% → 2.42% (-10.74)</td><td class="pr-2">59.6% (単語53.7%)</td><td>50.0% (単語51.2%/語順48.8%)</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </details>
+    </div>
+</section>
   </main>
 
   <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
-    全15号すべての集計値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
+    全16号すべての集計値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
   </footer>
 
   <!-- SHARED ARCHIVAL SCAN LIGHTBOX -->
@@ -3857,7 +4183,8 @@
       { id: 'v6_3_review', short: '第12号 v6.3r', note: 'Carbon査読・絵と文字2軸決着' },
       { id: 'v7_0', short: '第13号 v7.0', note: '話題セット検定・残差10分解' },
       { id: 'v7_0_review', short: '第14号 v7.0r', note: 'Carbon査読・C10c単語50.7%' },
-      { id: 'plain_special', short: '特別総集編 ★知識ゼロ入門', note: '専門用語ゼロで全部わかる決定版' }
+      { id: 'plain_special', short: '第15号 ★知識ゼロ総集編', note: '専門用語ゼロで全部わかる決定版' },
+      { id: 'v7_1', short: '第16号 ★超複雑暗号と決着', note: '刻み暗号100%見破り vs 手癖50.0%' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -4729,6 +5056,101 @@ const V62_TA = {
         });
       });
       renderVpsJudge('sure');
+    })();
+
+    (function () {
+      const V71_DEC = {
+        pliny: {
+          ttl: '① 本物のナイッベ暗号文（プリニウス『博物誌』第16巻の1行目）',
+          cipher: 'shedy  qolkdair  deor  qokchey  ols  ol  chaiin  sheol ...',
+          plain: 'i - po - mi - f - er - a - ea - r - b - or  ⇒ 「I. Pomiferae arbores...（第1章 果樹は…）」！',
+          score: 'q の次が u になる割合：100.00%（776回中776回すべて u！）｜ 実在ラテン語が偶然の 223.5倍 出現！',
+          note: '本物のナイッベ暗号なら、一見ヴォイニッチそっくりの呪文に見えても、表を逆向きに当てた瞬間にラテン語の単語がズラリと復活する！'
+        },
+        f75r: {
+          ttl: '② 本物のヴォイニッチ手稿・後半ページ（f75r の1行目｜ナイッベ暗号が一番お手本にしたエリア！）',
+          cipher: 'kchedykary  okeey  qokar  shykchedy  qotar  shedy ...',
+          plain: 'np - v - ts - m - hn - e - m - i  ⇒ 「npvtsmhnemi」（母音なしで子音が8個も連続！）',
+          score: 'q の次が u になる割合：たった 6.92%（デタラメと変わらない）｜ 単語種類の 61.65% が1単語ルール外！',
+          note: '暗号が一番真似したはずの後半ページですら、逆算すると発音できない子音のかたまりになり、ラテン語の鉄則（q→u）も完全に消えている！'
+        },
+        f1r: {
+          ttl: '③ 本物のヴォイニッチ手稿・1ページ目（f1r の1行目）',
+          cipher: 'fachys  ykal  ar  ataiin  shol  shory  cthres  y ...',
+          plain: '[解読不能] - in - e - [解読不能] - s - ab - [解読不能] - o - io - ai - mi',
+          score: '全本文で q の次が u になる割合：たった 4.62% ｜ 単語種類の 66.17% が公式1単語ルールから外れる！',
+          note: 'そもそも1行目の最初の単語 fachys からして変換表では作れない形（[解読不能]）が続出し、つながった文字もラテン語にならない。'
+        },
+        zero: {
+          ttl: '④ 比較：意味も辞書もゼロの「4つの手癖ルール」でコンピュータが書いた文章',
+          cipher: 'kshor  kchodan  olcheol  ol  qokey  ykary  dydydy  chypchy ...',
+          plain: 'so - ix - ts - a - a - av - it - [解読不能] - et - tt - ar - tm - o（手稿とそっくりのデタラメ文字列！）',
+          score: 'q の次が u になる割合：6.26% ｜ 1単語として表に当てはまる割合も本物の手稿（74.45%）とほぼ同じ（71.55%）！',
+          note: '超重要な発見！意味ゼロで作った文章を表で無理やり逆算したときに出る数字が、本物の手稿を逆算したときの数字とウリ二つだったのだ！'
+        }
+      };
+
+      function renderV71Dec(k) {
+        const d = V71_DEC[k];
+        document.getElementById('v71_dec_box').innerHTML = `
+          <div class="font-extrabold text-[var(--foreground)]">${d.ttl}</div>
+          <div class="rounded bg-[var(--content)] border border-[var(--border)] p-2.5 font-mono text-xs space-y-1 overflow-x-auto">
+            <div><span class="text-[var(--muted-foreground)]">元の単語列：</span>${d.cipher}</div>
+            <div class="text-[var(--primary)] font-bold"><span class="text-[var(--muted-foreground)] font-normal">逆算した結果：</span>${d.plain}</div>
+            <div class="text-[var(--warning)] font-bold">${d.score}</div>
+          </div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${d.note}</div>
+        `;
+      }
+
+      document.querySelectorAll('.v71-dbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v71-dbtn').forEach((b) => {
+            b.className = 'v71-dbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v71-dbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV71Dec(btn.dataset.dk);
+        });
+      });
+      renderV71Dec('pliny');
+
+      const V71_MOD = {
+        std: {
+          ttl: '① ふつうの刻み暗号の弱点：絵の位置も段落の先頭も無視してカードをめくってしまう',
+          body: '元のラテン語を先頭から順番に1〜2文字ずつ切ってカードをめくるため、「段落の1語目だけ背高文字（本物85.0% vs 暗号6.9%）」「絵のすぐ右（<->）で qo- が消える（本物3.1% vs 暗号19.1%）」というページ上の見た目ルールが全滅し、見破りAIに100%見破られる。'
+        },
+        sticky: {
+          ttl: '② 同じカードを使い続ける改造の罠：1文字違いエコーは増えず、単語レパートリーが半減！',
+          body: '「カードを毎回変えずに94%キープし続ければ、似た単語が並ぶんじゃない？」と試したところ、同じカード表の中でも文字ごとに違う形が割り当てられているため、1文字違いエコーは 1.29%→1.48% とほとんど増えず（本物は3.29%）、逆に単語の種類数が 6,554語→3,540語 に激減して余計にバレやすくなった（見破り率 99.8%）。'
+        },
+        layout: {
+          ttl: '③ 絵よけ最強改造暗号の罠：qo- を無理やり止めると o- が80%超えに暴走し、文字のリズムで100%バレる！',
+          body: '絵のすぐ右（<->）で qo- のカードを禁止して残りのカードを引かせると、ナイッベ暗号の残りの表は ok- や ot- ばかりなため、今度は o- 始まりの単語が 80.9% まで異常増殖してしまう（本物は 24.5% で ch- や sh- も自然に出る）。さらに単語の中の3文字の並び方やページごとの揺れが本物と違うため、後半81ページでも 100.0% 見破られた！'
+        },
+        hand: {
+          ttl: '④ 意味ゼロ「4つの手癖ルール」が後半81ページでピッタリ 50.0%（完全見分け不能）を達成！',
+          body: '元のラテン語も暗号表もいっさい使わず、「①段落先頭は背高文字 ②絵の横は o- 始まりが増える ③直前の単語を1文字変えて響かせる ④短い定番語の割合を守る」の4つだけで未知の冊子を書かせたところ、後半81ページで見破りAIの正解率が単語 51.2%・語順 48.8%・総合 50.0%（コイン投げと完全一致！）になった。つまり「複雑な暗号」を持ち出さなくても、手癖ルールだけで説明がつくのだ！'
+        }
+      };
+
+      function renderV71Mod(k) {
+        const d = V71_MOD[k];
+        document.getElementById('v71_mod_box').innerHTML = `
+          <div class="font-extrabold text-[var(--primary)]">${d.ttl}</div>
+          <div class="text-[var(--foreground)] leading-relaxed">${d.body}</div>
+        `;
+      }
+
+      document.querySelectorAll('.v71-mbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v71-mbtn').forEach((b) => {
+            b.className = 'v71-mbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v71-mbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV71Mod(btn.dataset.mk);
+        });
+      });
+      renderV71Mod('std');
     })();
   </script>
 </body>
