@@ -3968,7 +3968,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ヴォイニッチ検証新聞 全17号 合本アーカイブ（第1号〜第17号）</title>
+  <title>ヴォイニッチ検証新聞 全18号 合本アーカイブ（第1号〜第18号）</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .news-serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
@@ -3976,17 +3976,17 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- STICKY 17-EDITION NEWSPAPER ARCHIVE HEADER -->
+  <!-- STICKY 18-EDITION NEWSPAPER ARCHIVE HEADER -->
   <nav class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2 py-0.5 text-xs font-black bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">縮刷版アーカイブ</span>
-          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号＋特別総集編＋第16号〜第17号</h1>
+          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号＋特別総集編＋第16号〜第18号</h1>
         </div>
         <div class="flex items-center gap-1.5 text-xs">
           <button id="arch_prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">← 前の号</button>
-          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 17 号 / 17</span>
+          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 18 号 / 18</span>
           <button id="arch_next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">次の号 →</button>
         </div>
       </div>
@@ -4000,7 +4000,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </main>
 
   <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
-    全17号すべての集計値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
+    全18号すべての集計値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
   </footer>
 
   <!-- SHARED ARCHIVAL SCAN LIGHTBOX -->
@@ -4058,7 +4058,8 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
       { id: 'v7_0_review', short: '第14号 v7.0r', note: 'Carbon査読・C10c単語50.7%' },
       { id: 'plain_special', short: '第15号 ★知識ゼロ総集編', note: '専門用語ゼロで全部わかる決定版' },
       { id: 'v7_1', short: '第16号 ★超複雑暗号と決着', note: '刻み暗号100%見破り vs 手癖50.0%' },
-      { id: 'v7_2', short: '第17号 ★マイブーム波と全頁決着', note: '表裏連動波・全手稿52.4%見分け不能' }
+      { id: 'v7_2', short: '第17号 ★マイブーム波と全頁決着', note: '表裏連動波・全手稿52.4%見分け不能' },
+      { id: 'v7_3', short: '第18号 ★絵先行と大判シート制作順', note: '背高クッション・大判シート執筆復元' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -4103,6 +4104,11 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
 """
 
 
+def build_v7_3() -> Dict[str, str]:
+    from newspaper_v7_3 import build_v7_3_edition
+    return build_v7_3_edition(masthead, wrap_broadsheet, sidebar_photos)
+
+
 def main() -> None:
     scans = extract_verified_scans()
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -4126,8 +4132,9 @@ def main() -> None:
     ed_plain = build_plain_special()
     ed_v71 = build_v7_1()
     ed_v72 = build_v7_2()
+    ed_v73 = build_v7_3()
 
-    for ed in editions + [ed_v63, ed_v63r, ed_v70, ed_v70r, ed_plain, ed_v71, ed_v72]:
+    for ed in editions + [ed_v63, ed_v63r, ed_v70, ed_v70r, ed_plain, ed_v71, ed_v72, ed_v73]:
         out_path = REPORTS_DIR / ed["filename"]
         full_html = wrap_standalone(ed["title"], ed["prefix"], ed["body"], ed["script"], scans)
         out_path.write_text(full_html, encoding="utf-8")
@@ -4198,9 +4205,14 @@ def main() -> None:
     script_chunks.append(ed_v71["script"])
 
     panel_chunks.append(
-        f'<section id="arch_panel_v7_2">\n{ed_v72["body"]}\n</section>'
+        f'<section id="arch_panel_v7_2" class="hidden">\n{ed_v72["body"]}\n</section>'
     )
     script_chunks.append(ed_v72["script"])
+
+    panel_chunks.append(
+        f'<section id="arch_panel_v7_3">\n{ed_v73["body"]}\n</section>'
+    )
+    script_chunks.append(ed_v73["script"])
 
     archive_html = ARCHIVE_SHELL.replace("__ARCHIVE_PANELS__", "\n\n".join(panel_chunks))
     archive_html = archive_html.replace("__ARCHIVE_SCRIPTS__", "\n\n".join(script_chunks))
