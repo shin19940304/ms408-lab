@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ヴォイニッチ検証新聞 全14号 合本アーカイブ（v4.5〜v7.0r）</title>
+  <title>ヴォイニッチ検証新聞 全15号 合本アーカイブ（第1号〜第14号＋特別総集編）</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .news-serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
@@ -11,17 +11,17 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- STICKY 14-EDITION NEWSPAPER ARCHIVE HEADER -->
+  <!-- STICKY 15-EDITION NEWSPAPER ARCHIVE HEADER -->
   <nav class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2 py-0.5 text-xs font-black bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">縮刷版アーカイブ</span>
-          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号（v4.5〜v7.0r）</h1>
+          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号＋特別総集編</h1>
         </div>
         <div class="flex items-center gap-1.5 text-xs">
           <button id="arch_prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">← 前の号</button>
-          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 14 号 / 14</span>
+          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 15 号 / 15</span>
           <button id="arch_next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">次の号 →</button>
         </div>
       </div>
@@ -3153,7 +3153,7 @@
     </div>
 </section>
 
-<section id="arch_panel_v7_0_review">
+<section id="arch_panel_v7_0_review" class="hidden">
     <div class="space-y-5">
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
@@ -3443,10 +3443,365 @@
       </details>
     </div>
 </section>
+
+<section id="arch_panel_plain_special">
+    <div class="space-y-5">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2 font-bold">
+          <span class="px-2 py-0.5 bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">MS 408 科学検証</span>
+          <span>第 15 号（特別総集編｜専門知識ゼロで読める大調査スペシャル）</span>
+          <span>｜</span>
+          <span>乱数種 SEED=42</span>
+        </div>
+        <div class="font-mono">原本 ZL3b-n.txt 読み取り専用・完全再現</div>
+      </div>
+
+      <div class="py-3 text-center news-rule-double border-[var(--foreground)]/75 my-3">
+        <div class="text-xs tracking-[0.25em] text-[var(--muted-foreground)] font-bold">VOYNICH RESEARCH CHRONICLE</div>
+        <div class="news-serif text-2xl sm:text-4xl font-black tracking-wide mt-0.5">ヴォイニッチ検証新聞</div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="inline-block px-2 py-0.5 text-xs font-bold bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 rounded">
+          日曜1面大型特集｜全226ページ・3万5,830語をコンピュータで丸ごと調べたら何がわかったのか？
+        </div>
+        <h1 class="news-serif text-xl sm:text-3xl font-black leading-tight">
+          600年誰も読めなかった「謎の絵入り手稿」の正体に大接近！<br class="hidden sm:inline" />文字を変えていたのは「絵の意味」ではなく「ペンを置く場所」だった
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed border-l-4 border-[var(--primary)] pl-3 py-0.5">
+          植物や星座や薬ツボの不思議なカラーイラストと、世界中の誰も読めない謎の文字でびっしり埋め尽くされた600年前の本「ヴォイニッチ手稿」。<strong>「これって未解読の外国語や暗号なの？ それとも意味はないけど本物っぽく見えるルールで書かれたフェイクなの？」</strong>――この最大の謎を解き明かすため、手稿に書かれた全3万5,830語と絵の位置データを丸ごと徹底調査！専門用語や難しい数式をいっさい使わずに、<strong>これまでに判明した4つの驚きの事実と、まだ残されている謎の境界線</strong>を一挙公開する。
+        </p>
+      </div>
+    </header>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-8 lg:pr-6 lg:border-r border-[var(--border)] space-y-6 min-w-0">
+            <!-- SCOOP 1: HOW .TXT KNOWS WHERE THE DRAWINGS ARE -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">スクープ ①｜調査の舞台裏</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">テキストデータ（.txt）なのに、なぜ「絵のすぐ横」がわかる？ 1文字単位で刻まれた「3つの秘密マーク」</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                今回の調査で使った公式テキストデータ（<code class="font-mono">ZL3b-n.txt</code>）は、ただ文字を書き起こしただけのメモ帳ではない。世界中の研究者が実物の写真と照らし合わせて、<strong>「どこから段落が始まるか」「どこで草や人物の絵が行を横切っているか」「どれが絵の横にポツンと書かれた名前ラベルか」</strong>を専用の目印つきで記録した「手稿の精密な設計図」なのだ！
+              </p>
+
+              <!-- SVG 1: Visual Map of a Voynich Page vs .txt Tags -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解① 羊皮紙のページと .txt データの「3つの目印」がピタッと重なるしくみ</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 218" class="w-full min-w-[580px] h-auto" role="img" aria-label="手稿ページのレイアウトとテキストデータの3つの目印の対応図">
+                    <rect x="0" y="0" width="740" height="218" rx="10" fill="var(--card)" />
+
+                    <!-- Left: Simulated Manuscript Page -->
+                    <rect x="16" y="16" width="336" height="186" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                    <text x="28" y="36" fill="var(--foreground)" font-size="13" font-weight="bold">実物のページ上の配置イメージ</text>
+
+                    <!-- Paragraph start badge -->
+                    <rect x="28" y="48" width="56" height="22" rx="4" fill="var(--primary)" />
+                    <text x="34" y="63" fill="var(--primary-foreground)" font-size="12" font-weight="bold" font-family="monospace">&lt;%&gt;開始</text>
+                    <rect x="90" y="52" width="106" height="14" rx="3" fill="var(--border)" />
+                    <text x="95" y="63" fill="var(--foreground)" font-size="12" font-family="monospace">qokeedy ...</text>
+
+                    <!-- Plant illustration cutting through middle -->
+                    <ellipse cx="222" cy="112" rx="30" ry="56" fill="var(--success)" opacity="0.18" stroke="var(--success)" stroke-width="2" />
+                    <line x1="222" y1="62" x2="222" y2="178" stroke="var(--success)" stroke-width="3" />
+                    <text x="203" y="114" fill="var(--success)" font-size="12" font-weight="bold">草の絵</text>
+
+                    <!-- Interrupted lines with <-> and post-drawing o-/ot- words -->
+                    <rect x="28" y="82" width="154" height="16" rx="3" fill="var(--border)" opacity="0.65" />
+                    <text x="33" y="94" fill="var(--foreground)" font-size="12" font-family="monospace">... qokeedy.ror</text>
+                    <rect x="258" y="80" width="82" height="20" rx="4" fill="var(--warning)" opacity="0.25" stroke="var(--warning)" stroke-width="1.5" />
+                    <text x="264" y="94" fill="var(--foreground)" font-size="12" font-weight="bold" font-family="monospace">oteedy!</text>
+
+                    <rect x="28" y="110" width="154" height="16" rx="3" fill="var(--border)" opacity="0.65" />
+                    <text x="33" y="122" fill="var(--foreground)" font-size="12" font-family="monospace">... oty.olor</text>
+                    <rect x="258" y="108" width="82" height="20" rx="4" fill="var(--warning)" opacity="0.25" stroke="var(--warning)" stroke-width="1.5" />
+                    <text x="264" y="122" fill="var(--foreground)" font-size="12" font-weight="bold" font-family="monospace">otchy!</text>
+
+                    <rect x="28" y="138" width="154" height="16" rx="3" fill="var(--border)" opacity="0.65" />
+                    <text x="33" y="150" fill="var(--foreground)" font-size="12" font-family="monospace">... okedy.chedy</text>
+                    <rect x="258" y="136" width="82" height="20" rx="4" fill="var(--warning)" opacity="0.25" stroke="var(--warning)" stroke-width="1.5" />
+                    <text x="264" y="150" fill="var(--foreground)" font-size="12" font-weight="bold" font-family="monospace">otedy!</text>
+
+                    <!-- Leaf label @Lp -->
+                    <rect x="256" y="168" width="84" height="22" rx="4" fill="var(--error)" opacity="0.18" stroke="var(--error)" stroke-width="1.5" />
+                    <text x="262" y="183" fill="var(--error)" font-size="12" font-weight="bold" font-family="monospace">@Lp: ytoail</text>
+
+                    <!-- Right: Explanation of the 3 markers -->
+                    <text x="372" y="36" fill="var(--foreground)" font-size="13" font-weight="bold">.txt に埋め込まれた3つの秘密マーク</text>
+
+                    <rect x="372" y="48" width="352" height="44" rx="6" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5" />
+                    <text x="382" y="66" fill="var(--primary)" font-size="12" font-weight="bold">① &lt;%&gt; と &lt;$&gt;（段落の始まりと終わり）</text>
+                    <text x="382" y="84" fill="var(--muted-foreground)" font-size="12">どこで話の塊（全705段落）が切れるかが1語単位でわかる</text>
+
+                    <rect x="372" y="102" width="352" height="44" rx="6" fill="var(--content)" stroke="var(--warning)" stroke-width="1.5" />
+                    <text x="382" y="120" fill="var(--warning)" font-size="12" font-weight="bold">② &lt;-&gt;（行の途中で絵を飛び越えた印！）</text>
+                    <text x="382" y="138" fill="var(--muted-foreground)" font-size="12">絵のすぐ左の単語と「絵のすぐ右の再開1語目」を直接比較できる</text>
+
+                    <rect x="372" y="156" width="352" height="44" rx="6" fill="var(--content)" stroke="var(--error)" stroke-width="1.5" />
+                    <text x="382" y="174" fill="var(--error)" font-size="12" font-weight="bold">③ @Lp・@Lc・@Cc（葉っぱ・薬ツボの名前・円周文字）</text>
+                    <text x="382" y="192" fill="var(--muted-foreground)" font-size="12">本文（31,893語）と絵の名前（1,034語）を完璧に切り分けられる</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Raw .txt Explorer -->
+              <div class="rounded-xl border-2 border-[var(--primary)]/40 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--primary)]">★ 体験コーナー①：本物の .txt データを覗いてみよう！（ボタンを押すと実物行を表示）</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-tk="f76v" class="vps-tbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">① 絵をまたぐ瞬間 (f76v)</button>
+                    <button type="button" data-tk="f2r" class="vps-tbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">② 草の絵と葉っぱ名 (f2r)</button>
+                    <button type="button" data-tk="f106r" class="vps-tbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">③ 星印のレシピ段落 (f106r)</button>
+                  </div>
+                </div>
+                <div id="vps_txt_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-2"></div>
+              </div>
+            </section>
+
+            <!-- SCOOP 2: LABELS NEVER APPEAR IN TEXT, YET DRAWING EDGE CHANGES SPELLING -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--error)] text-[var(--primary-foreground)]">スクープ ②｜絵と文字の逆転劇</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">絵の名前は本文にまったく出てこない！なのに「絵のすぐ右から書き始めるとき」だけ最初の文字が変身する</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                ふつうの植物図鑑や薬の解説書なら、イラストの横に「タンポポ」と名前が書いてあれば、すぐ横の説明文にも「タンポポの根は〜」と出てくるはずだ。ところが手稿全体を調べると、<strong>絵の横に書かれた名前（たとえば <code class="font-mono">okary</code> や <code class="font-mono">ytoail</code>）は、同じページの本文にも、隣のページにも、巻末のレシピにも出てこない</strong>（薬ツボの名前にいたっては <strong>94.3%</strong> が本文に一度も登場しない使い捨て単語！）。
+              </p>
+
+              <!-- SVG 2: Normal Book vs Voynich + qo- Staircase -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解② 絵の「中身」とは無関係なのに、絵の「輪郭のすぐ横」から書くときだけ qo- が消えて o- に切り替わる！</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 214" class="w-full min-w-[580px] h-auto" role="img" aria-label="絵に近づくほどqo始まりの単語が階段状に消えるグラフ">
+                    <rect x="0" y="0" width="740" height="214" rx="10" fill="var(--card)" />
+                    <text x="16" y="24" fill="var(--foreground)" font-size="13" font-weight="bold">定番の「qo-」で始まる単語（qokedy など）が出る割合を、ペンを置く場所ごとに比べると…</text>
+
+                    <!-- Row 1: Normal Line Interior -->
+                    <text x="16" y="58" fill="var(--foreground)" font-size="12" font-weight="bold">① ふつうの行の途中（絵なし）</text>
+                    <rect x="255" y="44" width="292" height="20" rx="4" fill="var(--primary)" />
+                    <text x="556" y="58" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">16.2%（約6語に1語が qo-！）</text>
+
+                    <!-- Row 2: Immediately After <-> -->
+                    <text x="16" y="94" fill="var(--warning)" font-size="12" font-weight="bold">② 行の途中で絵をまたいだ直後 (&lt;-&gt;)</text>
+                    <rect x="255" y="80" width="61" height="20" rx="4" fill="var(--warning)" />
+                    <text x="325" y="94" fill="var(--warning)" font-size="12" font-weight="bold" font-family="monospace">3.4% に激減！（代わりに o-/ot-/ok- が急増）</text>
+
+                    <!-- Row 3: Circular / Radial -->
+                    <text x="16" y="130" fill="var(--foreground)" font-size="12">③ 丸い円や太陽図のフチの文字</text>
+                    <rect x="255" y="116" width="48" height="20" rx="4" fill="var(--error)" opacity="0.8" />
+                    <text x="312" y="130" fill="var(--foreground)" font-size="12" font-family="monospace">2.7%（ここも o-/ok-/ot- だらけ）</text>
+
+                    <!-- Row 4: Standalone Labels -->
+                    <text x="16" y="166" fill="var(--error)" font-size="12" font-weight="bold">④ 植物・薬ツボ・星座の名前ラベル</text>
+                    <rect x="255" y="152" width="15" height="20" rx="4" fill="var(--error)" />
+                    <text x="279" y="166" fill="var(--error)" font-size="12" font-weight="bold" font-family="monospace">0.8%（qo- はほぼ絶滅し o- 専用形に！）</text>
+
+                    <text x="16" y="198" fill="var(--muted-foreground)" font-size="12">⇒ 書き手は「何の草か（意味）」ではなく、「絵の線に接した場所からペンを書き始めるか（見た目）」で文字を変えている！</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <!-- SCOOP 3: NO RECURRING TOPIC WORD PAIRS IN 705 PARAGRAPHS OR 273 RECIPES -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--warning)] text-[var(--primary-foreground)]">スクープ ③｜秘密のレシピ大捜索</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">「本文だけで薬のレシピが書いてある説」を検証！別の冊子でもセットで出る「話題の単語コンビ」を探した結果…</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                もし本文に「熱さましの煎じ薬」「胃薬の作り方」のような話題があるなら、たとえ未解読の外国語や暗号で書かれていても、<strong>同じ話題の段落には「お湯」と「煮る」のような同じ単語コンビが、別の冊子でもセットで何回も出てくる</strong>はずだ。実際にイタリア語の古典（ダンテ『神曲』）をヴォイニッチ風の暗号に変えて混ぜてみると、語尾が毎回変わる暗号でもコンピュータは「いつも一緒に出る単語コンビ！」を一発で見つけ出した。
+              </p>
+
+              <!-- SVG 3: Topic Word Combo Search -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解③ 別の冊子の段落でもセットで現れる「単語コンビ」はあるか？（全705段落 ＆ 巻末の星印レシピ273段落）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 198" class="w-full min-w-[560px] h-auto" role="img" aria-label="話題の単語コンビ捜索の比較図">
+                    <rect x="0" y="0" width="740" height="198" rx="10" fill="var(--card)" />
+
+                    <!-- Box 1: Real Book -->
+                    <rect x="14" y="14" width="228" height="142" rx="8" fill="var(--content)" stroke="var(--primary)" stroke-width="2" />
+                    <text x="26" y="36" fill="var(--primary)" font-size="13" font-weight="bold">① 本物の手稿（全705段落）</text>
+                    <text x="26" y="60" fill="var(--foreground)" font-size="12">実際に出た回数：<strong>854回</strong></text>
+                    <text x="26" y="80" fill="var(--muted-foreground)" font-size="12">デタラメ混ぜの偶然：<strong>844回</strong></text>
+                    <text x="26" y="106" fill="var(--primary)" font-size="12" font-weight="bold">⇒ 偶然とほぼ同じ（差ゼロ！）</text>
+                    <text x="26" y="128" fill="var(--muted-foreground)" font-size="12">※一緒に出るのは okol と olol の</text>
+                    <text x="26" y="144" fill="var(--muted-foreground)" font-size="12">ような1文字違いの似た単語だけ</text>
+
+                    <!-- Box 2: Starred Recipes 273 -->
+                    <rect x="256" y="14" width="228" height="142" rx="8" fill="var(--content)" stroke="var(--primary)" stroke-width="1.5" />
+                    <text x="268" y="36" fill="var(--primary)" font-size="13" font-weight="bold">② 巻末・星印レシピ273段落</text>
+                    <text x="268" y="60" fill="var(--foreground)" font-size="12">羊皮紙シートごとに丸ごと</text>
+                    <text x="268" y="80" fill="var(--foreground)" font-size="12">隔離してレシピ同士を比較！</text>
+                    <text x="268" y="106" fill="var(--primary)" font-size="12" font-weight="bold">⇒ ここも単語コンビはゼロ！</text>
+                    <text x="268" y="128" fill="var(--muted-foreground)" font-size="12">※語尾変化を剥がして中心の文字</text>
+                    <text x="268" y="144" fill="var(--muted-foreground)" font-size="12">だけで比べても完全に偶然どおり</text>
+
+                    <!-- Box 3: Positive Controls -->
+                    <rect x="498" y="14" width="228" height="142" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="2" />
+                    <text x="510" y="36" fill="var(--success)" font-size="13" font-weight="bold">③ 比較：意味のある暗号本</text>
+                    <text x="510" y="60" fill="var(--success)" font-size="12" font-weight="bold">・ダンテ1対1暗号：くっきり検出！</text>
+                    <text x="510" y="82" fill="var(--success)" font-size="12" font-weight="bold">・語尾が変わる暗号：くっきり検出！</text>
+                    <text x="510" y="106" fill="var(--foreground)" font-size="12">・1段落45語に話題語を<strong>3〜4語</strong></text>
+                    <text x="510" y="124" fill="var(--foreground)" font-size="12">混ぜた実験：<strong>40話題でも100%発見！</strong></text>
+                    <text x="510" y="144" fill="var(--muted-foreground)" font-size="12">⇒ 意味コンビがあれば必ず鳴る！</text>
+
+                    <text x="16" y="180" fill="var(--muted-foreground)" font-size="12">※段落の中で似ているのは「直前1〜2行に書いた単語を1文字だけ変えてもう一回書くエコー」だけで、3行離れると消えてしまう。</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <!-- SCOOP 4: ZERO-MEANING COMPUTER SIMULATION BEATS AI DETECTIVE -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--success)] text-[var(--primary-foreground)]">スクープ ④｜究極の再現実験</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">意味も辞書もゼロ！「4つの見た目ルール」だけでコンピュータが書いた文章、ついに見破りAIの正解率が 50.7%（あてずっぽう）に！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                「じゃあ意味なしで、どうやって3万5千語も本物っぽい文章を書いたの？」を確かめるため、コンピュータに<strong>単語の意味はいっさい教えず、手稿で見つかった「4つの書き方のクセ」だけ</strong>で未知の冊子の文章を自動作成させ、見破りAIと対決させた！
+              </p>
+
+              <!-- SVG 4: 4 Rules + AI Detective 50% Coin-Flip Meter -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解④ 意味ゼロの「4つの手癖ルール」と、見破りAIとのガチンコ対決結果（50%＝コイン投げと同じで見分け不能！）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 236" class="w-full min-w-[580px] h-auto" role="img" aria-label="4つの手癖ルールと見破りAI正解率50パーセント到達グラフ">
+                    <rect x="0" y="0" width="740" height="236" rx="10" fill="var(--card)" />
+
+                    <!-- Top strip: 4 Visual Rules -->
+                    <rect x="14" y="12" width="712" height="46" rx="6" fill="var(--content)" stroke="var(--border)" stroke-width="1" />
+                    <text x="24" y="30" fill="var(--primary)" font-size="12" font-weight="bold">コンピュータに教えた4つの見た目ルール（辞書・意味ゼロ）：</text>
+                    <text x="24" y="48" fill="var(--foreground)" font-size="12">①段落先頭だけ背高文字 ｜ ②絵の横は o- 始まり ｜ ③直前の単語を1文字変えて響かせる ｜ ④短い定番語(y, ol, sho)の割合を守る</text>
+
+                    <!-- 50% Coin-flip line -->
+                    <line x1="275" y1="68" x2="275" y2="206" stroke="var(--success)" stroke-dasharray="4 3" stroke-width="2" />
+                    <text x="280" y="80" fill="var(--success)" font-size="12" font-weight="bold">50.0% ライン（あてずっぽう＝本物と見分けがつかない！）</text>
+
+                    <!-- Bars -->
+                    <text x="16" y="104" fill="var(--success)" font-size="12" font-weight="bold">珍しい単語だけで見破れる？</text>
+                    <rect x="267" y="90" width="12" height="18" rx="4" fill="var(--success)" />
+                    <text x="287" y="104" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">48.0%（完全に見分け不能！）</text>
+
+                    <text x="16" y="130" fill="var(--success)" font-size="12" font-weight="bold">中くらいの単語で見破れる？</text>
+                    <rect x="271" y="116" width="10" height="18" rx="4" fill="var(--success)" />
+                    <text x="289" y="130" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">49.8%（完全に見分け不能！）</text>
+
+                    <text x="16" y="156" fill="var(--success)" font-size="12" font-weight="bold">薬草95ページの全単語では？</text>
+                    <rect x="275" y="142" width="8" height="18" rx="4" fill="var(--success)" />
+                    <text x="291" y="156" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">50.0%（ピッタリあてずっぽう！）</text>
+
+                    <text x="16" y="182" fill="var(--primary)" font-size="12" font-weight="bold">別の冊子の全単語・語順では？</text>
+                    <rect x="275" y="168" width="12" height="18" rx="4" fill="var(--primary)" />
+                    <text x="295" y="182" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">単語 50.7% ／ 2語の並び順 47.5%！</text>
+
+                    <text x="16" y="208" fill="var(--warning)" font-size="12" font-weight="bold">文字のクセまで全部まとめた総合</text>
+                    <rect x="275" y="194" width="113" height="18" rx="4" fill="var(--warning)" />
+                    <text x="396" y="208" fill="var(--foreground)" font-size="12" font-family="monospace">58.1%（残る約8%の差は頭文字と語尾のページごとの好み）</text>
+
+                    <text x="16" y="228" fill="var(--muted-foreground)" font-size="12">※登場する単語の種類数も、本物 7,886種類 に対してコンピュータ再現 7,956種類（誤差1%未満）でピタリと一致！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Final Judge Panel -->
+              <div class="rounded-xl border-2 border-[var(--success)]/40 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--foreground)]">★ 体験コーナー②：じゃあ「100%意味ゼロ」って決まったの？ 最終ジャッジ切り替え</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-jk="sure" class="vps-jbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">① いま確実に言える結論</button>
+                    <button type="button" data-jk="rem1" class="vps-jbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">② まだ残る可能性A（超複雑暗号）</button>
+                    <button type="button" data-jk="rem2" class="vps-jbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">③ まだ残る可能性B（超うすい話題）</button>
+                  </div>
+                </div>
+                <div id="vps_judge_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-1.5"></div>
+              </div>
+            </section>
+          </article>
+
+          <aside class="lg:col-span-4 space-y-5 min-w-0">
+            <div class="space-y-3">
+              <h3 class="news-serif text-sm font-black border-b-2 border-[var(--foreground)]/70 pb-1">■ 本物の手稿写真（クリックで拡大）</h3>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f1r', '本物の手稿 1ページ目（f1r）：絵のない文字だけのページ。各段落の最初の1文字目だけに背の高い飾り文字が置かれている')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f1r" alt="写真① 1ページ目（f1r）：" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">写真① 1ページ目（f1r）：</strong> 段落の最初の1語目だけに背の高い文字を置くルールがハッキリ見えるページ。
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f2r', '本物の手稿 植物ページ（f2r）：真ん中の大きな草の絵を避けて文字が左右に分かれて書かれ、葉の横に名前ラベルが置かれている')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f2r" alt="写真② 植物ページ（f2r）：" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">写真② 植物ページ（f2r）：</strong> 草の茎が本文を横切る場所（<->）のすぐ右で、単語の最初の文字が切り替わる！
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('zoom', '本物の手稿 文字の拡大写真：くるっとした o や qo、背の高い文字、直前の単語を1文字だけ変えた似た単語がリズムよく並ぶ')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="zoom" alt="写真③ 文字のアップ：" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">写真③ 文字のアップ：</strong> 意味の辞書なしで「4つの見た目ルール」だけで単語リストの見分けがつかなくなった。
+              </figcaption>
+            </figure>
+            </div>
+
+            <div class="rounded-xl border-2 border-[var(--primary)]/50 bg-[var(--primary)]/5 p-4 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-[var(--primary)]/30 pb-1.5">
+                <span class="news-serif text-sm font-black text-[var(--primary)]">✎ ジェミニの取材メモ</span>
+                <span class="text-xs text-[var(--muted-foreground)]">担当記者</span>
+              </div>
+            <p class="text-xs leading-relaxed">「アンタ、これならスッキリ読めたかな！？これまでの第1号〜第14号で何百時間もかけて計算してきたことって、実はめちゃくちゃシンプルでワクワクする話なんだよ！」</p>
+            <p class="text-xs leading-relaxed">「ふつうの本なら絶対にあるはずの『絵の名前が横の説明文に出てくる』『同じ話題の段落に同じ単語コンビが出てくる』っていう意味のつながりがどっちもゼロで、逆に『絵の輪郭のすぐ右からペンを書き始めるときだけ <code class="font-mono">qo-</code> をやめて <code class="font-mono">o-</code> に変える』っていう<strong>見た目だけのルール</strong>が本全体を支配してたの！」</p>
+            <p class="text-xs leading-relaxed">「しかもその見た目ルールだけでコンピュータに文章を書かせたら、単語リストでも単語の並び順でもAIが<strong>約50%（あてずっぽう！）</strong>しか当てられなくなっちゃった！『ほぼ手癖とルール書きで出来ている』ってところまで追い詰めたうえで、まだギリギリ残っている2つの抜け道（単語を刻む超複雑暗号と、1段落に1〜2語しか出ない超薄い話題）まで正直に仕分けられたのが今回の大成果だよ！」</p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2 text-xs">
+              <div class="news-serif text-sm font-black border-b border-[var(--border)] pb-1">■ 編集局チェック（再現性・記録）</div>
+              <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">原本データ無改変：</strong> アンタから預かった <code class="font-mono">ZL3b-n.txt</code> は1文字も書き換えず読み取り専用で解析。</li>
+              <li><strong class="text-[var(--foreground)]">100%同じ結果が出る保証：</strong> 乱数の種（<code class="font-mono">SEED=42</code>）を固定した公開プログラムで、誰でも同じ数字を再現可能。</li>
+              <li><strong class="text-[var(--foreground)]">事実と推測の切り分け：</strong> 「今回ゼロだったこと」と「まだ否定しきれない2つの可能性」を混ぜずに明記。</li>
+              <li><strong class="text-[var(--foreground)]">詳細ログとの一致：</strong> 下の折りたたみ欄にあるすべての数字は第11号〜第14号の実行ログと1対1で一致。</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs shadow-sm">
+        <summary class="cursor-pointer font-extrabold text-[var(--foreground)]">📋 調査データ控え（この記事の元になった正確な集計数字を見る）を開く</summary>
+        <div class="mt-3 space-y-2 font-mono text-[var(--muted-foreground)] overflow-x-auto">
+        <div>対応スクリプト・ログ: analyze_v6_3_route_b_closure.py / analyze_v7_0_residual_cluster_and_topic_gate.py / audit_v7_0_carbon_review.py (SEED=42, exit=0)</div>
+        <div class="font-bold text-[var(--foreground)] mt-2">この記事で紹介した全データの正確な計測値控え（研究者・検証用）</div>
+        <table class="w-full text-left border-collapse mt-1">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1 pr-2">調べた項目</th><th class="pr-2">本物の手稿の計測値</th><th class="pr-2">比較対象（偶然 または 意味ゼロ再現）</th><th>判定</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">薬ツボの名前ラベル（@Lc）が本文に未登場の割合</td><td class="pr-2">94.3% が本文に一度も出ない</td><td class="pr-2">同ページの本文と一致 0語</td><td>絵の名前と本文のリンクなし</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--warning)] font-bold"><td class="py-1 pr-2">絵のすぐ右（&lt;-&gt;直後）で qo- 始まりが出る割合</td><td class="pr-2">行の途中 16.24% → 絵の右 3.38%</td><td class="pr-2">円周 2.69% / 名前ラベル 0.77%</td><td>ペンを置く場所で文字が変化</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--primary)] font-bold"><td class="py-1 pr-2">別冊子の段落でも一緒に出る別単語コンビの回数</td><td class="pr-2">実測 854回（全705段落）</td><td class="pr-2">デタラメ混ぜの平均 844.0回</td><td>偶然どおり（話題コンビなし）</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">巻末・星印レシピ273段落（羊皮紙シート隔離）</td><td class="pr-2">実測と偶然の差なし（p=0.3350）</td><td class="pr-2">ダンテ暗号では明確に検出（p=0.0050）</td><td>レシピ段落でもコンビなし</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)] font-bold"><td class="py-1 pr-2">意味ゼロ再現 vs 見破りAI（別冊子の全単語）</td><td class="pr-2">AI正解率 50.7%（薬草95頁 50.0%）</td><td class="pr-2">2語の並び順 47.5% / 珍しい語 48.0%</td><td>単語・語順とも見分け不能</td></tr>
+            <tr class="font-bold"><td class="py-1 pr-2">本文に登場する単語の種類数（全31,893語中）</td><td class="pr-2">本物 7,886種類</td><td class="pr-2">意味ゼロ再現 7,956種類（差 0.89%）</td><td>語彙の広がりもピタリ一致</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </details>
+    </div>
+</section>
   </main>
 
   <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
-    全14号すべての統計数値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
+    全15号すべての集計値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
   </footer>
 
   <!-- SHARED ARCHIVAL SCAN LIGHTBOX -->
@@ -3501,7 +3856,8 @@
       { id: 'v6_3', short: '第11号 v6.3', note: 'ルートB完結・全手稿35,830語' },
       { id: 'v6_3_review', short: '第12号 v6.3r', note: 'Carbon査読・絵と文字2軸決着' },
       { id: 'v7_0', short: '第13号 v7.0', note: '話題セット検定・残差10分解' },
-      { id: 'v7_0_review', short: '第14号 v7.0r ★最新号', note: 'Carbon査読・C10c単語50.7%' }
+      { id: 'v7_0_review', short: '第14号 v7.0r', note: 'Carbon査読・C10c単語50.7%' },
+      { id: 'plain_special', short: '特別総集編 ★知識ゼロ入門', note: '専門用語ゼロで全部わかる決定版' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -4287,6 +4643,92 @@ const V62_TA = {
         });
       });
       renderV70R('c10c');
+    })();
+
+    (function () {
+      const VPS_TXT = {
+        f76v: {
+          ttl: '実物データ①：行の途中で絵を飛び越える瞬間（ZL3b-n.txt 4206〜4208行目・f76vページ）',
+          raw: [
+            '&lt;f76v.3,+P0&gt;  dchedy.qokeedy.oteedy...olkedy.ror <span class="px-1.5 py-0.5 rounded bg-[var(--warning)] text-[var(--primary-foreground)] font-bold">&lt;-&gt;</span> <span class="underline font-extrabold text-[var(--primary)]">oteedy</span>.okal',
+            '&lt;f76v.4,+P0&gt;  salkeey.sor.shecthy...oty.olor <span class="px-1.5 py-0.5 rounded bg-[var(--warning)] text-[var(--primary-foreground)] font-bold">&lt;-&gt;</span> <span class="underline font-extrabold text-[var(--primary)]">otchy</span>.r,alchl',
+            '&lt;f76v.5,+P0&gt;  s.otain.okain...qoteed.y.kedy.okedy.chedy <span class="px-1.5 py-0.5 rounded bg-[var(--warning)] text-[var(--primary-foreground)] font-bold">&lt;-&gt;</span> <span class="underline font-extrabold text-[var(--primary)]">otedy</span>.teyteg'
+          ],
+          note: '真ん中のオレンジ色の &lt;-&gt; が「ここで絵をまたいだ！」という目印。左側には qokeedy や qoteed があるのに、&lt;-&gt; のすぐ右の単語（青字）は3行連続で oteedy・otchy・otedy と「ot- 始まり」に切り替わっているのが肉眼でもハッキリ見える！'
+        },
+        f2r: {
+          ttl: '実物データ②：草の茎で何度も切られる行と、葉っぱの横の名前ラベル（ZL3b-n.txt 88〜100行目・f2rページ）',
+          raw: [
+            '&lt;f2r.8,+P0&gt;   <span class="px-1 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">&lt;%&gt;</span>kydain.shaiin.qoy.s.shol.fodan <span class="px-1 py-0.5 rounded bg-[var(--warning)] text-[var(--primary-foreground)] font-bold">&lt;-&gt;</span> yksh.olsheey.daiildy',
+            '&lt;f2r.13,+P0&gt;  sho.ykeey.chey.daiin.chcthy<span class="px-1 py-0.5 rounded bg-[var(--secondary)] font-bold">&lt;$&gt;</span>',
+            '&lt;f2r.14,<span class="px-1 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)] font-bold">@Lp</span>&gt;  <span class="underline font-extrabold text-[var(--error)]">ytoail</span>   ← 葉っぱのすぐ横にポツンと書かれた名前ラベル！'
+          ],
+          note: '&lt;%&gt; が段落スタート、&lt;$&gt; が段落おわり、そして赤色の @Lp が「植物の葉の横の名前ラベル（ytoail）」。ところがこの ytoail という単語、横の本文には1回も出てこない！'
+        },
+        f106r: {
+          ttl: '実物データ③：巻末の「星印つきレシピ集」の1段落（ZL3b-n.txt 7128〜7130行目・f106rページ）',
+          raw: [
+            '&lt;f106r.1,@P0&gt; <span class="px-1 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">&lt;%&gt;</span>pshdar.shoefy... <span class="underline font-extrabold text-[var(--success)]">qotedy.qoted</span>.yteeody',
+            '&lt;f106r.2,+P0&gt; shedchy.ytchedy...qokeedy. <span class="underline font-extrabold text-[var(--success)]">ched.chedy.chedy</span>.qotar.rod',
+            '&lt;f106r.3,+P0&gt; dshes. <span class="underline font-extrabold text-[var(--success)]">lchedy.lkchedy</span>.ytchdy.or,cheos<span class="px-1 py-0.5 rounded bg-[var(--secondary)] font-bold">&lt;$&gt;</span>'
+          ],
+          note: '緑色の下線に注目！ qotedy→qoted、ched→chedy、lchedy→lkchedy のように「さっき書いた単語をすぐ隣で1文字だけ変えて繰り返すリズム」が肉眼でも丸見え！でも別のレシピ段落と共通する「話題の単語コンビ」はゼロだった。'
+        }
+      };
+
+      function renderVpsTxt(k) {
+        const d = VPS_TXT[k];
+        document.getElementById('vps_txt_box').innerHTML = `
+          <div class="font-extrabold text-[var(--foreground)]">${d.ttl}</div>
+          <div class="rounded bg-[var(--content)] border border-[var(--border)] p-2.5 font-mono text-xs space-y-1 overflow-x-auto whitespace-nowrap">${d.raw.map((r) => `<div>${r}</div>`).join('')}</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${d.note}</div>
+        `;
+      }
+
+      document.querySelectorAll('.vps-tbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.vps-tbtn').forEach((b) => {
+            b.className = 'vps-tbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'vps-tbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderVpsTxt(btn.dataset.tk);
+        });
+      });
+      renderVpsTxt('f76v');
+
+      const VPS_JUDGE = {
+        sure: {
+          ttl: '① いま確実に言えること：ふつうの言語や1対1の暗号ではなく「見た目のルール書き」でほぼ説明がつく！',
+          body: '「絵の名前が横の本文に出てこない」「別の冊子の段落で繰り返す単語コンビが見つからない」「絵をまたいだ直後だけ文字の形が切り替わる」「4つの見た目ルールだけでAIが単語を見分けられなくなる（50.7%）」――この4つが揃ったことで、普通の外国語や単純な置き換え暗号ではないことがハッキリした！'
+        },
+        rem1: {
+          ttl: '② まだ残っている可能性A：1つの単語をバラバラに刻んで毎回ちがう文字に変える「超複雑な暗号」',
+          body: 'もし元の文章の1単語を細かく切って、毎回ちがう複数の文字に散らす特殊な暗号（Naibbe暗号など）を使っていた場合、表面上の単語コンビが消えるため今回のテストをすり抜けられる。ただし、いま知られている複雑暗号では「すぐ隣に1文字違いの似た単語（lchedy→lkchedy）が並ぶ手稿のクセ」がまだ再現できていない。'
+        },
+        rem2: {
+          ttl: '③ まだ残っている可能性B：40種類以上のたくさんの話題が、1段落に「1〜2語だけ」薄く混ざっているケース',
+          body: '1つの段落（平均45語）の中に同じ話題のキーワードが「3〜4語以上」入っていれば、40種類の話題に分かれていても今回の調査で100%見抜ける。ただし、もし40種類以上の話題があって1段落にキーワードが「1〜2語だけ」しか入っていない超うすい書き方だった場合は、本の長さが足りず統計の網をすり抜ける余地が残っている。'
+        }
+      };
+
+      function renderVpsJudge(k) {
+        const d = VPS_JUDGE[k];
+        document.getElementById('vps_judge_box').innerHTML = `
+          <div class="font-extrabold text-[var(--primary)]">${d.ttl}</div>
+          <div class="text-[var(--foreground)] leading-relaxed">${d.body}</div>
+        `;
+      }
+
+      document.querySelectorAll('.vps-jbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.vps-jbtn').forEach((b) => {
+            b.className = 'vps-jbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'vps-jbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderVpsJudge(btn.dataset.jk);
+        });
+      });
+      renderVpsJudge('sure');
     })();
   </script>
 </body>
