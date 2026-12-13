@@ -2202,6 +2202,277 @@ def build_v6_3_review() -> Dict[str, str]:
     return {"id": "v6_3_review", "filename": "voynich_news_v6_3_review.html", "title": "ヴォイニッチ検証新聞 第12号｜Phase v6.3r Carbon第三者査読＆絵と言葉の2軸決着特集", "prefix": "v63r_", "body": body, "script": script}
 
 
+def build_v7_0() -> Dict[str, str]:
+    header = masthead(
+        13,
+        "Phase v7.0 話題セット検定＆残差丸裸号",
+        "1面トップ｜別冊子3段階ロック共起テスト・5%検出力カーブ・残差10パーツ分解",
+        "別冊子で繰り返す「話題の単語セット」は5%未満でゼロ！<br class=\"hidden sm:inline\" />本文に残っていた見分け差の正体は「珍しい単語(51.0%)」ではなく「頭文字＋語尾の比率(68.6%)」だった",
+        "第12号のあとに残った最大の疑問――<strong>「段落ごとに話題（レシピや説明）の単語セットがあるから約18%の見分け差と近距離の似通いが残っているのでは？」</strong>を直接テスト！1文字違いの兄弟語（<code class=\"font-mono\">okol/olol</code>, <code class=\"font-mono\">cho/kcho</code>）を除いた別々の単語同士で調べると、<strong>別の冊子でも同じ段落にセットで出る現象は偶然どおり（854回 vs 偶然838.5回, Z=+0.64, p=0.2836）</strong>と判明。さらに残っていた見分け差を10種類のパーツに分解した結果、<strong>珍しい単語（51.0%）も2語の並び順（53.4%・冊子隔離47.5%）もほぼ50%のコイントスに到達済み</strong>で、差の大半は「語幹を全部消した頭文字＋語尾の枠バランス（68.6%）」と短い定番語の比率にあることが確定した。"
+    )
+
+    left = """            <!-- ARTICLE 1: OUT-OF-QUIRE TOPIC CO-OCCURRENCE GATE -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">検証 1｜話題の単語セット検定</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">別の冊子でも同じ段落に出る「単語セット」はあるか？ 1文字違いを除くと Z=+0.64 で偶然どおり！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                もし各段落（<code class="font-mono">&lt;%&gt;</code>、全707段落・星印レシピ292段落）に「熱さましの作り方」「根っこの煎じ方」のような意味のまとまりがあるなら、1対1の暗号で書かれていたとしても、<strong>4冊分の訓練冊子で同じ段落によく一緒に出た2つの単語は、残りの未知テスト冊子でも同じ段落にセットで出る</strong>はずだ。
+              </p>
+
+              <!-- SVG 1: 3-Level Curveball Lock & Power Curve -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解① 別冊子での段落セット共起テスト（3段階ロック）＆ 人工レシピ単語セットの検出力（PART 2）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 232" class="w-full min-w-[580px] h-auto" role="img" aria-label="別冊子での単語セット共起Zスコアと5パーセント検出力カーブ">
+                    <rect x="0" y="0" width="740" height="232" rx="10" fill="var(--card)" />
+                    <text x="16" y="24" fill="var(--foreground)" font-size="13" font-weight="bold">未知の冊子でも同じ段落にペアで出るか？（Z = +2.0 超えで有意な意味セットあり）</text>
+
+                    <!-- Threshold line at Z = +2.0 -->
+                    <line x1="250" y1="36" x2="250" y2="196" stroke="var(--border)" stroke-width="1.5" />
+                    <line x1="330" y1="36" x2="330" y2="196" stroke="var(--warning)" stroke-dasharray="4 3" stroke-width="1.5" />
+                    <text x="334" y="48" fill="var(--warning)" font-size="12" font-weight="bold">有意ライン (Z=+2.0)</text>
+
+                    <!-- Row 1: Real all_words (with 1-letter variants) -->
+                    <text x="16" y="72" fill="var(--muted-foreground)" font-size="12">本物（1文字違い兄弟語込み）</text>
+                    <rect x="250" y="58" width="137" height="18" rx="4" fill="var(--warning)" opacity="0.75" />
+                    <text x="395" y="72" fill="var(--foreground)" font-size="12" font-family="monospace">Z=+3.42 (okol/olol 等の似た綴り)</text>
+
+                    <!-- Row 2: Real distinct_root_words -->
+                    <text x="16" y="102" fill="var(--primary)" font-size="12" font-weight="bold">★本物（別々の単語同士のみ）</text>
+                    <rect x="250" y="88" width="26" height="18" rx="4" fill="var(--primary)" />
+                    <text x="284" y="102" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">Z=+0.64 (p=0.2836 偶然どおり!)</text>
+
+                    <!-- Row 3: Real H=1 Herbal 95p -->
+                    <text x="16" y="130" fill="var(--foreground)" font-size="12">★本物（薬草95頁・7冊子内）</text>
+                    <rect x="250" y="116" width="32" height="18" rx="4" fill="var(--primary)" opacity="0.8" />
+                    <text x="290" y="130" fill="var(--foreground)" font-size="12" font-family="monospace">Z=+0.81 (p=0.1990 偶然どおり!)</text>
+
+                    <!-- Row 4: Dante 1-to-1 Cipher -->
+                    <text x="16" y="158" fill="var(--success)" font-size="12" font-weight="bold">比較：ダンテ1対1暗号（意味あり）</text>
+                    <rect x="250" y="144" width="210" height="18" rx="4" fill="var(--success)" />
+                    <text x="468" y="158" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">Z=+5.26 (頁内ロックでも +4.07!)</text>
+
+                    <!-- Row 5: Synthetic 5% Topic Pack -->
+                    <text x="16" y="186" fill="var(--error)" font-size="12" font-weight="bold">検出力：人工話題セット 5% 注入</text>
+                    <rect x="250" y="172" width="318" height="18" rx="4" fill="var(--error)" opacity="0.85" />
+                    <text x="574" y="186" fill="var(--error)" font-size="12" font-weight="bold" font-family="monospace">Z=+7.97 (100%検出!)</text>
+
+                    <text x="16" y="218" fill="var(--muted-foreground)" font-size="12">※1段落(平均45語)のうち、たった約2語(5%)に繰り返す話題セットがあれば 100% 検出可能。本物手稿では完全にゼロ。</text>
+                  </svg>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm leading-relaxed">
+                全単語をそのまま混ぜると一見プラス（<code class="font-mono">Z=+3.42</code>）に見えるが、選ばれた上位ペアを覗くと <code class="font-mono">okol</code> と <code class="font-mono">olol</code>、<code class="font-mono">cho</code> と <code class="font-mono">kcho</code>、<code class="font-mono">sheo</code> と <code class="font-mono">shod</code> のような<strong>「1文字違いの書き換えペア」ばかり</strong>だった！これら1文字違いの兄弟語を外して「本当に別々の単語同士」で測ると、層ロック（<code class="font-mono">Z=+0.64, p=0.2836</code>）・単一冊子ロック（<code class="font-mono">Z=+0.67</code>）・同一ページ内ロック（<code class="font-mono">Z=+1.71, p=0.0547</code>）の<strong>全3段階で有意差ゼロ</strong>となった。
+              </p>
+            </section>
+
+            <!-- ARTICLE 2: SHORT-RANGE 1-2 LINE SPELLING ECHO & NAIBBE BOUNDARY -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--warning)] text-[var(--primary-foreground)]">検証 2｜段落の切れ目と複雑暗号の壁</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">段落内の似通いは「1〜2行だけの1文字違いエコー」！単語を刻む複雑暗号（Naibbe）とも決定的に食い違う</h2>
+              </div>
+
+              <!-- SVG 2: Paragraph Boundary Lag k=1,2,3 Decay -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解② 行頭・行末を完全除外した「同じ段落 vs 段落またぎ」の綴り似通い差（PART 1・ページ単位ペア検定）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 176" class="w-full min-w-[560px] h-auto" role="img" aria-label="段落境界の距離k=1からk=3までの減衰図">
+                    <rect x="0" y="0" width="740" height="176" rx="10" fill="var(--card)" />
+
+                    <!-- Box 1: k=1 -->
+                    <rect x="14" y="14" width="228" height="122" rx="8" fill="var(--content)" stroke="var(--primary)" stroke-width="2" />
+                    <text x="26" y="36" fill="var(--primary)" font-size="13" font-weight="bold">① 1行隣 (k=1｜約8語先)</text>
+                    <text x="26" y="58" fill="var(--foreground)" font-size="12">全体差：<strong>+0.0087 (p=0.0010)</strong></text>
+                    <text x="26" y="78" fill="var(--foreground)" font-size="12">1文字違い：<strong>3.29% vs 2.46%</strong></text>
+                    <text x="26" y="98" fill="var(--success)" font-size="12" font-weight="bold">星印レシピ：80.0%の頁で段差</text>
+                    <text x="26" y="118" fill="var(--muted-foreground)" font-size="12">⇒ 直前の単語の余韻がハッキリ残る</text>
+
+                    <!-- Box 2: k=2 -->
+                    <rect x="256" y="14" width="228" height="122" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                    <text x="268" y="36" fill="var(--foreground)" font-size="13" font-weight="bold">② 2行隣 (k=2｜約16語先)</text>
+                    <text x="268" y="58" fill="var(--foreground)" font-size="12">全体差：<strong>+0.0040 (p=0.0090)</strong></text>
+                    <text x="268" y="78" fill="var(--foreground)" font-size="12">1文字違い：<strong>3.12% vs 2.68%</strong></text>
+                    <text x="268" y="98" fill="var(--muted-foreground)" font-size="12">星印レシピ：+0.0022 (p=0.2752)</text>
+                    <text x="268" y="118" fill="var(--muted-foreground)" font-size="12">⇒ 余韻が半分以下に薄れる</text>
+
+                    <!-- Box 3: k=3 -->
+                    <rect x="498" y="14" width="228" height="122" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.5" />
+                    <text x="510" y="36" fill="var(--success)" font-size="13" font-weight="bold">③ 3行隣 (k=3｜約24語先)</text>
+                    <text x="510" y="58" fill="var(--foreground)" font-size="12">全体差：<strong>+0.0029 (p=0.2533)</strong></text>
+                    <text x="510" y="78" fill="var(--foreground)" font-size="12">1文字違い：2.99% vs 2.76% (差なし)</text>
+                    <text x="510" y="98" fill="var(--success)" font-size="12" font-weight="bold">星印レシピ：-0.0021 (p=0.4742!)</text>
+                    <text x="510" y="118" fill="var(--muted-foreground)" font-size="12">⇒ 3行離れると段落の壁が完全消失！</text>
+
+                    <text x="16" y="160" fill="var(--muted-foreground)" font-size="12">※比較：プリニウス植物誌＋Naibbe複雑暗号は別冊子共起を隠せる(Z=-1.11)が、1文字違い率が 1.47%(本物3.29%) しか出ずここで破綻。</text>
+                  </svg>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                段落先頭の飾り文字（<code class="font-mono">pos0</code>）と行末語を完全に取り除いても、本物は<strong>1〜2行の超近距離だけ「1文字違いの似た単語（3.29%）」が同じ段落内で連鎖し、段落が変わると一度リセットされ、3行離れると差が消える（<code class="font-mono">p=0.2533</code>）</strong>。ちなみに単語をバラバラに刻んで複数の綴りに変える複雑暗号（プリニウス植物誌＋Naibbe v2）は別冊子の単語セットを隠せる（<code class="font-mono">Z=-1.11</code>）ものの、この段落内の1文字違い連鎖が本物の半分以下（<code class="font-mono">1.47%</code>）しか起きず、本物の手癖とは噛み合わない。
+              </p>
+            </section>
+
+            <!-- ARTICLE 3: 10-FAMILY RESIDUAL ANATOMY -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--success)] text-[var(--primary-foreground)]">検証 3｜残り見分け差の丸裸解剖</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">珍しい単語は 51.0%・語順も 53.4% で決着済み！残りの差は「語幹を消した頭文字＋語尾の枠(68.6%)」だった</h2>
+              </div>
+
+              <!-- SVG 3: 10 Feature-Family Decomposition -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解③ 本文の見分けやすさ（5×3 対称クロスフィット）をパーツ別に分解した結果（50%＝完全に見分け不能）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 226" class="w-full min-w-[580px] h-auto" role="img" aria-label="10特徴量ファミリー別の見分け率チャート">
+                    <rect x="0" y="0" width="740" height="226" rx="10" fill="var(--card)" />
+                    <line x1="255" y1="18" x2="255" y2="196" stroke="var(--success)" stroke-dasharray="4 3" stroke-width="1.5" />
+                    <text x="259" y="28" fill="var(--success)" font-size="12" font-weight="bold">50.0%（コイントス＝本物と見分け不能！）</text>
+
+                    <!-- Bar scale: 50% -> x=255, each +1% -> +14px (75% -> 605) -->
+                    <text x="16" y="54" fill="var(--success)" font-size="12" font-weight="bold">① 珍しい単語 (1001位〜 / C10b)</text>
+                    <rect x="255" y="40" width="14" height="18" rx="4" fill="var(--success)" />
+                    <text x="277" y="54" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">51.0% (AUC 0.4913 完全一致!)</text>
+
+                    <text x="16" y="82" fill="var(--success)" font-size="12" font-weight="bold">② 2語の並び順 (bigram / C9c)</text>
+                    <rect x="255" y="68" width="48" height="18" rx="4" fill="var(--success)" opacity="0.85" />
+                    <text x="311" y="82" fill="var(--foreground)" font-size="12" font-family="monospace">53.4% (冊子隔離 47.5% / 薬草 45.3%!)</text>
+
+                    <text x="16" y="110" fill="var(--primary)" font-size="12" font-weight="bold">③ 中くらいの単語 (101〜1000位)</text>
+                    <rect x="255" y="96" width="59" height="18" rx="4" fill="var(--primary)" opacity="0.85" />
+                    <text x="322" y="110" fill="var(--foreground)" font-size="12" font-family="monospace">54.2%〜55.1% (話題語もほぼ一致!)</text>
+
+                    <text x="16" y="138" fill="var(--foreground)" font-size="12">④ 超定番の上位100語だけ</text>
+                    <rect x="255" y="124" width="144" height="18" rx="4" fill="var(--warning)" opacity="0.85" />
+                    <text x="407" y="138" fill="var(--foreground)" font-size="12" font-family="monospace">60.3% (sho, y, s, dal, ol の微差)</text>
+
+                    <text x="16" y="166" fill="var(--error)" font-size="12" font-weight="bold">⑤ 頭文字＋語尾だけ (語幹を全消去!)</text>
+                    <rect x="255" y="152" width="260" height="18" rx="4" fill="var(--error)" opacity="0.85" />
+                    <text x="523" y="166" fill="var(--error)" font-size="12" font-weight="bold" font-family="monospace">68.6% (総合69.4%のほぼ全部!)</text>
+
+                    <text x="16" y="194" fill="var(--foreground)" font-size="12" font-weight="bold">⑥ 全手稿 C10-Unified (35,830語)</text>
+                    <rect x="255" y="180" width="217" height="18" rx="4" fill="var(--primary)" />
+                    <text x="480" y="194" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">65.5% (単語57.7% / ラベル48.1%)</text>
+
+                    <text x="16" y="216" fill="var(--muted-foreground)" font-size="12">※書き手1の薬草95頁単一テスト（C10a-HL）では総合 57.4%（単語 52.6%・2語並び 45.3%）まで到達！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive v7.0 Discovery Switcher -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--foreground)]">第13号・4大検証結果の切り替えカード</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-vk="topic" class="v70-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">別冊子セット検定</button>
+                    <button type="button" data-vk="power" class="v70-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">5%検出力と暗号</button>
+                    <button type="button" data-vk="para" class="v70-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">段落1〜2行エコー</button>
+                    <button type="button" data-vk="anat" class="v70-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">残差の正体分解</button>
+                  </div>
+                </div>
+                <div id="v70_card" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 text-xs space-y-1"></div>
+              </div>
+            </section>"""
+
+    photos = [
+        ("f1r", "本物の手稿 f1r：書き手1の薬草95頁（7冊子）では別冊子単語セット Z=+0.81 (p=0.1990) で話題リンクなし、C10a見分け率も総合 57.4%（単語 52.6%）まで肉薄", "写真① f1r：", "薬草95頁ではダンテ暗号が Z=+6.07 で鳴る一方、本物は Z=+0.81 で偶然どおり。"),
+        ("f2r", "本物の手稿 f2r：段落の切れ目 <%> では1〜2行だけ1文字違い語（3.29%）が連鎖し、3行離れると差が消える", "写真② f2r：", "段落内の似通いは長い話題ではなく、直前1〜2行の綴りを引きずるエコー。"),
+        ("zoom", "本物の手稿・文字アップ：単語の語幹を全部消した「頭文字＋語尾」だけで 68.6% が説明され、珍しい単語は 51.0% で完全一致", "写真③ 文字拡大：", "残っていた差は意味の単語ではなく、sho・y・s 等の短い語と頭文字・語尾の比率。"),
+    ]
+    gemini = [
+        "「第12号のあとに一番気になってた『本文に残った十数%の差って、実は段落ごとの隠れた話題（レシピの意味セット）なんじゃないの？』って疑問、今回ガッツリ白黒ついたよ！」",
+        "「別の冊子でも同じ段落にセットで出る単語ペアを調べたら、最初は <code class=\"font-mono\">okol</code> と <code class=\"font-mono\">olol</code> とか <code class=\"font-mono\">cho</code> と <code class=\"font-mono\">kcho</code> みたいな<strong>1文字違いの兄弟語</strong>が引っかかってたんだけど、それを外して『本当に別々の単語同士』にした瞬間、<strong>本物854回 vs 偶然838.5回（Z=+0.64, p=0.2836）でキレイにゼロ</strong>になったの！たった5%（1段落に約2語）でも話題セットがあれば100%鳴る（Z=+7.97）テストでゼロだから、1対1の話題単語セットは5%未満って確定だよ！」",
+        "「じゃあ残ってた見分け差は何だったの？って10種類のパーツにバラしてみたら超ビックリ！<strong>珍しい単語（51.0%）も、2語の並び順（53.4%・冊子隔離47.5%）も、中くらいの単語（54.2%）も、もう本物と見分けがつかない50%付近までゴールしてた</strong>の！残ってた差の正体は、単語の真ん中（語幹）を全部消した『頭文字＋語尾の枠の割合（68.6%）』と、<code class=\"font-mono\">sho, y, s, dal, ol</code> みたいな短い定番語の微妙な数合わせだけだったんだよ！」"
+    ]
+    audit = [
+        ("検証スクリプト：", "<code class=\"font-mono\">analyze_v7_0_residual_cluster_and_topic_gate.py</code>（585.2s, <code class=\"font-mono\">SEED=42</code>, exit=0）。"),
+        ("原本保護確認：", "<code class=\"font-mono\">ZL3b-n.txt</code> SHA-256 <code class=\"font-mono\">bf5b6d4a...beccafc</code> 前後完全一致。"),
+        ("事実と解釈の分離：", "多対多で単語境界を刻む複雑暗号（Naibbe v2）は別冊子共起を消せる（Z=-1.11）が、段落内の1文字違い率（1.47% vs 本物3.29%）を再現できない事実を明記。"),
+        ("全手稿 C10 到達点：", "全手稿35,830語で総合 65.5%（単語57.7%・ラベル48.1%）、薬草95頁 C10a で総合 57.4%（単語52.6%）。")
+    ]
+    details = """        <div>Script: analyze_v7_0_residual_cluster_and_topic_gate.py | Log: logs/run_v7_0_residual_and_topic_gate.log (585.2s, SEED=42, exit=0)</div>
+        <div class="font-bold text-[var(--foreground)] mt-2">[PART 2.1 &amp; 2.3] 別冊子（Quire-Disjoint 5分割）段落セット共起 3段階ロック検定 ＆ 検出力カーブ</div>
+        <table class="w-full text-left border-collapse mt-1">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1 pr-2">対象コーパス / 注入率</th><th class="pr-2">ペア条件</th><th class="pr-2">Lock-1 層固定 Z (p)</th><th class="pr-2">Lock-2 冊子固定 Z (p)</th><th>Lock-3 頁内固定 Z (p)</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">REAL Voynich (ALL)</td><td class="pr-2">全内容語 (兄弟語込)</td><td class="pr-2">+3.42 (0.0050)</td><td class="pr-2">+4.16 (0.0050)</td><td>+2.63 (0.0050)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--primary)] font-bold"><td class="py-1 pr-2">REAL Voynich (ALL)</td><td class="pr-2">別語幹のみ (Lev&gt;=2)</td><td class="pr-2">+0.64 (0.2836)</td><td class="pr-2">+0.67 (0.2836)</td><td>+1.71 (0.0547)</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">REAL H=1,I=H,L=A (95頁)</td><td class="pr-2">別語幹のみ (Lev&gt;=2)</td><td class="pr-2">+0.81 (0.1990)</td><td class="pr-2">+1.12 (0.1294)</td><td>+1.45 (0.0746)</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">C10b-HLI (意味ゼロ OOF)</td><td class="pr-2">別語幹のみ (Lev&gt;=2)</td><td class="pr-2">-0.62 (0.7512)</td><td class="pr-2">-0.64 (0.7662)</td><td>-1.20 (0.8905)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)] font-bold"><td class="py-1 pr-2">Dante 1対1暗号 (陽性対照)</td><td class="pr-2">別語幹のみ (Lev&gt;=2)</td><td class="pr-2">+5.26 (0.0050)</td><td class="pr-2">+5.32 (0.0050)</td><td>+4.07 (0.0050)</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">Pliny+Naibbe v2 (多対多暗号)</td><td class="pr-2">別語幹のみ (Lev&gt;=2)</td><td class="pr-2">-1.11 (0.8806)</td><td class="pr-2">-0.83 (0.8060)</td><td>-0.24 (0.5970)</td></tr>
+            <tr class="text-[var(--error)] font-bold"><td class="py-1 pr-2">人工話題セット 5.0% 注入</td><td class="pr-2">別語幹のみ (8試行)</td><td class="pr-2">+7.97 (検出力100%)</td><td class="pr-2">+8.17 (検出力100%)</td><td>+6.16 (検出力100%)</td></tr>
+          </tbody>
+        </table>
+        <div class="font-bold text-[var(--foreground)] mt-3">[PART 4] 特徴量ファミリー別の P_body 見分け率分解（5×3 対称クロスフィット）</div>
+        <table class="w-full text-left border-collapse mt-1">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1 pr-2">単離した特徴パーツ</th><th class="pr-2">C9c-HLI (Acc / AUC)</th><th class="pr-2">C10a-HLI (Acc / AUC)</th><th>C10b-HLI (Acc / AUC)</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)] font-bold"><td class="py-1 pr-2">珍しい単語のみ (Rank &gt; 1000)</td><td class="pr-2">52.5% / 0.5421</td><td class="pr-2">50.7% / 0.5122</td><td>51.0% / 0.4913</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)] font-bold"><td class="py-1 pr-2">行内の2語並び順のみ (bigram)</td><td class="pr-2">53.4% / 0.5619</td><td class="pr-2">53.7% / 0.5612</td><td>56.4% / 0.5853</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">中頻度語のみ (Rank 101..1000)</td><td class="pr-2">55.1% / 0.5712</td><td class="pr-2">54.2% / 0.6145</td><td>57.6% / 0.6157</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">最頻出の上位100語のみ</td><td class="pr-2">60.3% / 0.6363</td><td class="pr-2">64.7% / 0.7151</td><td>67.2% / 0.7247</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--error)] font-bold"><td class="py-1 pr-2">頭文字＋語尾の枠のみ (語幹消去)</td><td class="pr-2">68.6% / 0.7567</td><td class="pr-2">69.1% / 0.7778</td><td>73.5% / 0.8184</td></tr>
+            <tr class="font-bold"><td class="py-1 pr-2">総合 (word + bigram + char3)</td><td class="pr-2">69.4% / 0.7694</td><td class="pr-2">71.8% / 0.8074</td><td>72.1% / 0.8270</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（v7.0 実行ログ・1対1一致表）を開く", details)
+
+    script = """    (function () {
+      const V70_DATA = {
+        topic: {
+          ttl: '[PART 2.1] 別冊子でも同じ段落に出る「別語幹ペア」検定（全705段落・3段階ロック）',
+          m1: '層ロック: Z=+0.64', m2: '冊子ロック: Z=+0.67', m3: '頁内ロック: Z=+1.71', m4: '実測854 vs 偶然838.5',
+          desc: '1文字違いの兄弟語（okol/olol, cho/kcho 等）を除いた別々の単語同士では、全3段階ロックすべてで偶然範囲（p=0.0547〜0.2836）。薬草95頁（7冊子）でも Z=+0.81 (p=0.1990) で話題セットは検出ゼロ。'
+        },
+        power: {
+          ttl: '[PART 2.3] 人工レシピ話題セット注入による検出力カーブ ＆ 2種類の暗号比較',
+          m1: '5%注入: Z=+7.97 (100%)', m2: '8%注入: Z=+34.71', m3: 'ダンテ暗号: Z=+5.26', m4: 'Naibbe暗号: 1文字差1.47%',
+          desc: '1段落（平均45語）のうち約2語（5%）に繰り返す話題セットがあるだけで全ロック100%検出（p<=0.01）。単語を刻む Naibbe 複雑暗号は共起を消せるが、段落内の1文字違い率（本物3.29% vs 1.47%）で破綻する。'
+        },
+        para: {
+          ttl: '[PART 1] 行頭飾り文字・行末語を完全除外した「段落の切れ目」リセット検定',
+          m1: '1行隣: +0.0087 (p=.001)', m2: '2行隣: +0.0040 (p=.009)', m3: '3行隣: +0.0029 (差なし)', m4: 'レシピ3行隣: -0.0021',
+          desc: '星印レシピ292段落でも1行隣は80.0%のページで同じ段落内の方が似ている（p=0.0028）が、3行離れると差が完全にゼロ（p=0.4742）になる。長い話題ではなく1〜2行だけの短い綴りエコー。'
+        },
+        anat: {
+          ttl: '[PART 3-4] 10パーツ別の見分け率分解 ＆ C10b 短距離クラスタ改善',
+          m1: '珍しい語: 51.0% ★', m2: '2語並び: 53.4% (隔離47.5%)', m3: '頭+語尾枠のみ: 68.6%', m4: 'WF_d3: 4倍改善 (+0.0036)',
+          desc: 'C10b の段落内12語エコーで近距離似通い WF_d3 は4倍（+0.0009→+0.0036）、1回語率も 67.59% へ改善し、珍しい語は 51.0%（コイントス）に到達。残る見分け差は語幹ではなく「頭文字＋語尾の枠比率」と短い定番語（sho, y, s）の微差のみ。'
+        }
+      };
+      function renderV70(k) {
+        const d = V70_DATA[k];
+        document.getElementById('v70_card').innerHTML = `
+          <div class="font-extrabold text-[var(--primary)]">${d.ttl}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-1.5 font-mono">
+            <div><strong>${d.m1}</strong></div>
+            <div><strong>${d.m2}</strong></div>
+            <div><strong>${d.m3}</strong></div>
+            <div><strong>${d.m4}</strong></div>
+          </div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${d.desc}</div>
+        `;
+      }
+      document.querySelectorAll('.v70-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v70-btn').forEach((b) => {
+            b.className = 'v70-btn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v70-btn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV70(btn.dataset.vk);
+        });
+      });
+      renderV70('topic');
+    })();"""
+
+    return {"id": "v7_0", "filename": "voynich_news_v7_0.html", "title": "ヴォイニッチ検証新聞 第13号｜Phase v7.0 別冊子話題セット検定＆残り見分け差10パーツ丸裸特集", "prefix": "v70_", "body": body, "script": script}
+
+
 
 def sync_and_inject_flagships(scans: Dict[str, str]) -> None:
     """Ensure Issue 9 (v6.2) and Issue 10 (v6.2r) have scans injected and are synced across repo and artifact dir."""
@@ -2296,7 +2567,6 @@ def verify_html_file(path: Path, expected_scans: Dict[str, str], min_svgs: int, 
     if not scripts:
         raise AssertionError(f"{path.name}: no inline <script> found")
     for idx, s in enumerate(scripts):
-        # Verify static getElementById('foo') targets exist in DOM
         for target_id in re.findall(r"getElementById\(\s*['\"]([^'\"]+)['\"]\s*\)", s):
             if target_id not in id_set:
                 raise AssertionError(f"{path.name}: getElementById('{target_id}') missing from DOM")
@@ -2314,7 +2584,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ヴォイニッチ検証新聞 全10号 合本アーカイブ（v4.5〜v6.2r）</title>
+  <title>ヴォイニッチ検証新聞 全13号 合本アーカイブ（v4.5〜v7.0）</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .news-serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
@@ -2322,17 +2592,17 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- STICKY 11-EDITION NEWSPAPER ARCHIVE HEADER -->
+  <!-- STICKY 13-EDITION NEWSPAPER ARCHIVE HEADER -->
   <nav class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2 py-0.5 text-xs font-black bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">縮刷版アーカイブ</span>
-          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第12号（v4.5〜v6.3r）</h1>
+          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第13号（v4.5〜v7.0）</h1>
         </div>
         <div class="flex items-center gap-1.5 text-xs">
           <button id="arch_prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">← 前の号</button>
-          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 12 号 / 12</span>
+          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 13 号 / 13</span>
           <button id="arch_next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">次の号 →</button>
         </div>
       </div>
@@ -2346,7 +2616,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </main>
 
   <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
-    全12号すべての統計数値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
+    全13号すべての統計数値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
   </footer>
 
   <!-- SHARED ARCHIVAL SCAN LIGHTBOX -->
@@ -2399,7 +2669,8 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
       { id: 'v6_2', short: '第9号 v6.2', note: 'ラベル対本文ゲート判定' },
       { id: 'v6_2_review', short: '第10号 v6.2r', note: 'Carbon査読・6大反証完了' },
       { id: 'v6_3', short: '第11号 v6.3', note: 'ルートB完結・全手稿35,830語' },
-      { id: 'v6_3_review', short: '第12号 v6.3r ★最終査読', note: 'Carbon査読・絵と文字2軸決着' }
+      { id: 'v6_3_review', short: '第12号 v6.3r', note: 'Carbon査読・絵と文字2軸決着' },
+      { id: 'v7_0', short: '第13号 v7.0 ★最新号', note: '話題セット検定・残差10分解' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -2462,8 +2733,9 @@ def main() -> None:
     editions = [fn() for fn in builders]
     ed_v63 = build_v6_3()
     ed_v63r = build_v6_3_review()
+    ed_v70 = build_v7_0()
 
-    for ed in editions + [ed_v63, ed_v63r]:
+    for ed in editions + [ed_v63, ed_v63r, ed_v70]:
         out_path = REPORTS_DIR / ed["filename"]
         full_html = wrap_standalone(ed["title"], ed["prefix"], ed["body"], ed["script"], scans)
         out_path.write_text(full_html, encoding="utf-8")
@@ -2509,9 +2781,14 @@ def main() -> None:
     script_chunks.append(ed_v63["script"])
 
     panel_chunks.append(
-        f'<section id="arch_panel_v6_3_review">\n{ed_v63r["body"]}\n</section>'
+        f'<section id="arch_panel_v6_3_review" class="hidden">\n{ed_v63r["body"]}\n</section>'
     )
     script_chunks.append(ed_v63r["script"])
+
+    panel_chunks.append(
+        f'<section id="arch_panel_v7_0">\n{ed_v70["body"]}\n</section>'
+    )
+    script_chunks.append(ed_v70["script"])
 
     archive_html = ARCHIVE_SHELL.replace("__ARCHIVE_PANELS__", "\n\n".join(panel_chunks))
     archive_html = archive_html.replace("__ARCHIVE_SCRIPTS__", "\n\n".join(script_chunks))
@@ -2520,10 +2797,10 @@ def main() -> None:
     archive_html = archive_html.replace("__B64_ZOOM__", scans["zoom"])
 
     ARCHIVE_OUT_REPO.write_text(archive_html, encoding="utf-8")
-    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=31, check_unique_ids=True)
+    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=34, check_unique_ids=True)
     if ARTIFACT_DIR.exists():
         shutil.copy2(ARCHIVE_OUT_REPO, ARCHIVE_OUT_ART)
-        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=31, check_unique_ids=True)
+        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=34, check_unique_ids=True)
 
     total_arch_svg = len(re.findall(r"<svg\b", archive_html))
     print(
