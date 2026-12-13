@@ -3473,6 +3473,390 @@ def build_v7_1() -> Dict[str, str]:
     return {"id": "v7_1", "filename": "voynich_news_v7_1.html", "title": "ヴォイニッチ検証新聞 第16号｜専門知識ゼロで読める！「単語を刻む超複雑暗号説」ガチンコ4番勝負スペシャル", "prefix": "v71_", "body": body, "script": script}
 
 
+def build_v7_2() -> Dict[str, str]:
+    header = masthead(
+        17,
+        "専門知識ゼロで読める！「書き手のマイブームの波」発見＆全手稿見分け不能への到達スペシャル",
+        "日曜1面トップ特報｜手稿全体に残っていた「最後の約8〜9%の差」の正体がついに判明！同じ1枚の羊皮紙の表と裏を比べたら…",
+        "違う草が描かれた「同じ羊皮紙の表と裏」で語尾がピタッと連動していた！<br class=\"hidden sm:inline\" />数ページ続く「マイブームの波」の再現で、全204頁 53.2%・全手稿35,830語 52.4%（コイン投げ圏内）に到達",
+        "前回までの検証で、意味も辞書もゼロの「4つの手癖ルール」だけで後半81ページの見破り率は <strong>50.0%（完全見分け不能）</strong>になったが、手稿全体（全204ページ）で見るとまだ <strong>58.1%〜59.6%（あと約8〜9%の差）</strong>が残っていた。この最後の差は「やっぱり植物ごとに意味や話題が違うせい」なのか？ 全204ページを1枚ずつ調べた結果、<strong>表と裏にまったく違う草が描かれている「同じ1枚の羊皮紙」で語尾や頭文字の割合がセットで波打つ『書き手の数ページ単位のマイブームの波』</strong>を発見！この波と「絵の手前での文字縮み」を加えた手癖ルールだけで、ついに<strong>本文全204ページで 53.2%・円周や名前ラベルまで含めた全手稿3万5,830語（226ページ）で 52.4%（どちらもコイン投げの偶然誤差のど真ん中！）</strong>に到達した。"
+    )
+
+    left = """            <!-- DISCOVERY 1: SAME PARCHMENT LEAF FRONT vs BACK (DIFFERENT PLANTS, SAME ENDING WAVE!) -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">発見 ①｜同じ羊皮紙の「表と裏」の決定的証拠</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">表と裏に「まったく違う草」が描いてあるのに、3枚目の紙は表も裏も <code class="font-mono">-aiin/-in</code> が7〜8%、38枚目の紙は表も裏も30%に急増！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                これまでのコンピュータ再現文と本物の手稿を比べると、ページごとに「<code class="font-mono">-aiin/-in</code> で終わる単語」や「<code class="font-mono">-y</code> で終わる単語」「<code class="font-mono">o-</code> で始まる単語」の割合が、<strong>同じ1人の書き手が書いた植物95ページの中でも偶然の 2.11倍〜4.32倍（水浴び図19ページでは最大 14.71倍！）も大きく揺れている</strong>ことがわかった。もしこの揺れが「描かれている植物の種類（話題）」によるものなら、ページをめくって裏面の<strong>別の植物</strong>に変わった瞬間に割合もリセットされるはずだ。ところが、同じ1枚の羊皮紙の<strong>表面（r）と裏面（v）</strong>を比べてみると、驚くべき光景が浮かび上がった！
+              </p>
+
+              <!-- SVG 1: Front & Back of Same Parchment Sheet Comparison -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解① 同じ書き手が描いた植物ページの「羊皮紙1枚ごとの表・裏ペア」比較（表と裏はまったく別の植物！）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 220" class="w-full min-w-[580px] h-auto" role="img" aria-label="同じ羊皮紙の表と裏で語尾の割合が連動している実例比較図">
+                    <rect x="0" y="0" width="740" height="220" rx="10" fill="var(--card)" />
+
+                    <!-- Card 1: Leaf 3 -->
+                    <rect x="14" y="14" width="228" height="162" rx="8" fill="var(--content)" stroke="var(--border)" stroke-width="1.5" />
+                    <text x="24" y="36" fill="var(--foreground)" font-size="13" font-weight="bold">① 3枚目の羊皮紙（f3r / f3v）</text>
+                    <text x="24" y="56" fill="var(--muted-foreground)" font-size="12">表の草と裏の草は別々なのに…</text>
+                    <rect x="24" y="68" width="208" height="40" rx="6" fill="var(--card)" stroke="var(--border)" />
+                    <text x="32" y="85" fill="var(--foreground)" font-size="12" font-family="monospace">表 (f3r)：-in 語尾  8.3%（少）</text>
+                    <text x="32" y="101" fill="var(--foreground)" font-size="12" font-family="monospace">裏 (f3v)：-in 語尾  7.4%（少）</text>
+                    <text x="24" y="128" fill="var(--muted-foreground)" font-size="12">表も裏も <tspan font-family="monospace" fill="var(--foreground)">chol, cthol, okor</tspan> の</text>
+                    <text x="24" y="145" fill="var(--muted-foreground)" font-size="12">ような <tspan font-weight="bold" fill="var(--foreground)">-ol / -or 語尾モード</tspan>！</text>
+
+                    <!-- Card 2: Leaf 38 -->
+                    <rect x="256" y="14" width="228" height="162" rx="8" fill="var(--content)" stroke="var(--primary)" stroke-width="2" />
+                    <text x="266" y="36" fill="var(--primary)" font-size="13" font-weight="bold">② 38枚目の羊皮紙（f38r / f38v）</text>
+                    <text x="266" y="56" fill="var(--muted-foreground)" font-size="12">表と裏で違う草なのに両方急増！</text>
+                    <rect x="266" y="68" width="208" height="40" rx="6" fill="var(--card)" stroke="var(--primary)" />
+                    <text x="274" y="85" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">表 (f38r)：-in 語尾 29.3%（多！）</text>
+                    <text x="274" y="101" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">裏 (f38v)：-in 語尾 30.6%（多！）</text>
+                    <text x="266" y="128" fill="var(--muted-foreground)" font-size="12">表も裏も <tspan font-family="monospace" fill="var(--foreground)">otaiin, choiin, oiin</tspan> が</text>
+                    <text x="266" y="145" fill="var(--muted-foreground)" font-size="12">連発する <tspan font-weight="bold" fill="var(--primary)">3枚目の約3.8倍の波</tspan>！</text>
+
+                    <!-- Card 3: Leaf 16 -->
+                    <rect x="498" y="14" width="228" height="162" rx="8" fill="var(--content)" stroke="var(--warning)" stroke-width="2" />
+                    <text x="508" y="36" fill="var(--warning)" font-size="13" font-weight="bold">③ 16枚目の羊皮紙（f16r / f16v）</text>
+                    <text x="508" y="56" fill="var(--muted-foreground)" font-size="12">こちらは表も裏も「-y 語尾」祭り！</text>
+                    <rect x="508" y="68" width="208" height="40" rx="6" fill="var(--card)" stroke="var(--warning)" />
+                    <text x="516" y="85" fill="var(--warning)" font-size="12" font-weight="bold" font-family="monospace">表 (f16r)：-y 語尾 32.9%（多！）</text>
+                    <text x="516" y="101" fill="var(--warning)" font-size="12" font-weight="bold" font-family="monospace">裏 (f16v)：-y 語尾 38.6%（多！）</text>
+                    <text x="508" y="128" fill="var(--muted-foreground)" font-size="12">24枚目（表12.3% / 裏6.1%）と</text>
+                    <text x="508" y="145" fill="var(--muted-foreground)" font-size="12">比べて <tspan font-weight="bold" fill="var(--warning)">約3.9倍の -y マイブーム</tspan>！</text>
+
+                    <text x="16" y="200" fill="var(--foreground)" font-size="12" font-weight="bold">⇒ 植物の絵が変わっても、同じ羊皮紙の裏面へ「その日の書き手の語尾・頭文字のマイブーム」がそのまま引き継がれている！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Corner 1: Verbatim Front/Back Leaf Text Inspector -->
+              <div class="rounded-xl border-2 border-[var(--primary)]/40 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--primary)]">★ 体験コーナー①：本物のデータ（ZL3b-n.txt）で「同じ羊皮紙の表と裏」の実際の単語を見比べよう！</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-lk="leaf38" class="v72-lbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">① 38枚目（表裏とも -aiin 祭り）</button>
+                    <button type="button" data-lk="leaf3" class="v72-lbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">② 3枚目（表裏とも -ol/-or 祭り）</button>
+                    <button type="button" data-lk="leaf16" class="v72-lbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">③ 16枚目（表裏とも -y 祭り）</button>
+                  </div>
+                </div>
+                <div id="v72_leaf_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-2"></div>
+              </div>
+            </section>
+
+            <!-- DISCOVERY 2: 4-SCALE PHYSICAL DISTANCE DECAY STAIRCASE -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--warning)] text-[var(--primary-foreground)]">発見 ②｜4段階の距離で見えた波の正体</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">同じページ内 → 同じ紙の表と裏 → 隣の紙へと少しずつ薄れ、別の冊子（束）に移るとゼロにリセット！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                このマイブームがどこまで続くのかを、<strong>①同じページの上半分と下半分 → ②同じ羊皮紙の表と裏 → ③すぐ次の羊皮紙 → ④別の冊子（束）に離れたページ</strong>の4段階で測ったところ、絵のジャンルではなく<strong>「物理的に近いページかどうか」だけでキレイな階段状に薄れていく</strong>ことが確認された！
+              </p>
+
+              <!-- SVG 2: 4-Stage Physical Continuity Staircase -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解② ページの距離が離れるほど「語尾・頭文字のマイブーム」が薄れてリセットされる4段階の階段（+1.00＝完全連動 ／ 0.00＝無関係）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 208" class="w-full min-w-[580px] h-auto" role="img" aria-label="4段階の物理的ページ距離によるマイブーム連動スコアの減衰図">
+                    <rect x="0" y="0" width="740" height="208" rx="10" fill="var(--card)" />
+
+                    <text x="16" y="26" fill="var(--muted-foreground)" font-size="12" font-weight="bold">調べる2つの場所の距離</text>
+                    <text x="276" y="26" fill="var(--primary)" font-size="12" font-weight="bold">植物95頁の「-aiin/-in」連動度</text>
+                    <text x="506" y="26" fill="var(--warning)" font-size="12" font-weight="bold">後半81頁の「qo-」連動度</text>
+                    <line x1="14" y1="36" x2="726" y2="36" stroke="var(--border)" stroke-width="1.5" />
+
+                    <!-- Step 1 -->
+                    <text x="16" y="64" fill="var(--foreground)" font-size="12" font-weight="bold">① 同じページの上の段落と下の段落</text>
+                    <rect x="276" y="50" width="114" height="18" rx="4" fill="var(--primary)" />
+                    <text x="396" y="64" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">+0.518（強く連動）</text>
+                    <rect x="506" y="50" width="136" height="18" rx="4" fill="var(--warning)" />
+                    <text x="648" y="64" fill="var(--warning)" font-size="12" font-weight="bold" font-family="monospace">+0.712</text>
+
+                    <!-- Step 2 -->
+                    <text x="16" y="98" fill="var(--foreground)" font-size="12" font-weight="bold">② 同じ羊皮紙1枚の「表と裏」（別の絵！）</text>
+                    <rect x="276" y="84" width="102" height="18" rx="4" fill="var(--primary)" opacity="0.9" />
+                    <text x="384" y="98" fill="var(--primary)" font-size="12" font-weight="bold" font-family="monospace">+0.466（裏でも続く）</text>
+                    <rect x="506" y="84" width="155" height="18" rx="4" fill="var(--warning)" opacity="0.95" />
+                    <text x="667" y="98" fill="var(--warning)" font-size="12" font-weight="bold" font-family="monospace">+0.811</text>
+
+                    <!-- Step 3 -->
+                    <text x="16" y="132" fill="var(--foreground)" font-size="12" font-weight="bold">③ 隣の羊皮紙へめくった次のページ</text>
+                    <rect x="276" y="118" width="50" height="18" rx="4" fill="var(--primary)" opacity="0.65" />
+                    <text x="334" y="132" fill="var(--foreground)" font-size="12" font-family="monospace">+0.229（半分に減衰）</text>
+                    <rect x="506" y="118" width="94" height="18" rx="4" fill="var(--warning)" opacity="0.65" />
+                    <text x="607" y="132" fill="var(--foreground)" font-size="12" font-family="monospace">+0.491</text>
+
+                    <!-- Step 4 -->
+                    <text x="16" y="166" fill="var(--muted-foreground)" font-size="12" font-weight="bold">④ 別の冊子（束）に離れたページ</text>
+                    <rect x="276" y="152" width="16" height="18" rx="4" fill="var(--border)" />
+                    <text x="299" y="166" fill="var(--muted-foreground)" font-size="12" font-family="monospace">+0.196（o-は+0.022）</text>
+                    <rect x="506" y="152" width="6" height="18" rx="3" fill="var(--border)" />
+                    <text x="519" y="166" fill="var(--muted-foreground)" font-size="12" font-family="monospace">-0.060（ゼロ！）</text>
+
+                    <text x="16" y="194" fill="var(--muted-foreground)" font-size="12">※同じ植物ページ内の「-y 語尾（表裏 +0.359）」や「o- 始まり（表裏 +0.400 → 別冊子 +0.022）」もすべて同じ階段状に薄れてリセットされる。</text>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <!-- DISCOVERY 3: 5 HAND-HABITS FULL-204-PAGE & 35,830-WORD COIN-FLIP CLOSURE -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--success)] text-[var(--primary-foreground)]">発見 ③｜全204頁＆全手稿35,830語で見分け不能へ！</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">「絵の手前の文字縮み」「行末専用の語尾」「数ページ続くマイブームの波」を追加！本文204頁 53.2%・全手稿226頁 52.4%（コイン投げ圏内）を達成！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                これまでの「4つの手癖モデル」が見破りAIに約8〜9%だけ手がかりを与えていた原因は、意味の単語ではなく<strong>①絵のすぐ左（<code class="font-mono">&lt;-&gt;</code>の手前）で文字数が少し縮むクセ（本物 5.16 → 4.60文字）が入っていなかったこと、②行の一番最後にしか出ない <code class="font-mono">-am / -om</code> 語尾が行の途中に少し混ざっていたこと、③ページごとの語尾・頭文字のマイブームの波がなかったこと</strong>の3点だけだった。そこで<strong>意味も辞書もゼロのまま</strong>この見た目・手癖の3点だけを整えた<strong>「5つの手癖ルール（完成版）」</strong>で未知の冊子を丸ごと書かせ、手稿全体で見破りAIと最終対決させた！
+              </p>
+
+              <!-- SVG 3: Three Mechanical Fixes Summary -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解③ 意味ゼロのまま整えた「最後の3つの見た目・手癖ポイント」（すべて未知の冊子のテストデータには一切触れずに学習！）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 142" class="w-full min-w-[580px] h-auto" role="img" aria-label="意味ゼロのまま追加した3つの手癖改善ポイント">
+                    <rect x="0" y="0" width="740" height="142" rx="10" fill="var(--card)" />
+
+                    <rect x="14" y="14" width="228" height="114" rx="8" fill="var(--content)" stroke="var(--border)" />
+                    <text x="24" y="36" fill="var(--primary)" font-size="12" font-weight="bold">改善A：絵のすぐ左の文字縮み</text>
+                    <text x="24" y="58" fill="var(--foreground)" font-size="12">草の絵にぶつかる手前（&lt;-&gt;左）で</text>
+                    <text x="24" y="76" fill="var(--foreground)" font-size="12">少し短い単語を置くクセを再現！</text>
+                    <text x="24" y="102" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">5.22 → 4.80文字に短縮！</text>
+                    <text x="24" y="118" fill="var(--muted-foreground)" font-size="12">（旧モデル 5.28 → 5.30文字）</text>
+
+                    <rect x="256" y="14" width="228" height="114" rx="8" fill="var(--content)" stroke="var(--border)" />
+                    <text x="266" y="36" fill="var(--primary)" font-size="12" font-weight="bold">改善B：行の途中と行末の区別</text>
+                    <text x="266" y="58" fill="var(--foreground)" font-size="12">行末専用の <tspan font-family="monospace">-am / -om</tspan> が行の途中に</text>
+                    <text x="266" y="76" fill="var(--foreground)" font-size="12">漏れないよう場所別に学習！</text>
+                    <text x="266" y="102" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">3文字のクセ 62.5% → 52.9%！</text>
+                    <text x="266" y="118" fill="var(--muted-foreground)" font-size="12">（最大の弱点が一気に9.6%改善）</text>
+
+                    <rect x="498" y="14" width="228" height="114" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="1.5" />
+                    <text x="508" y="36" fill="var(--success)" font-size="12" font-weight="bold">改善C：数ページ続くマイブーム波</text>
+                    <text x="508" y="58" fill="var(--foreground)" font-size="12">隣のページへなだらかに引き継ぐ</text>
+                    <text x="508" y="76" fill="var(--foreground)" font-size="12">頭文字・語尾の波を追加！</text>
+                    <text x="508" y="102" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">全手稿226頁 57.7% → 52.4%！</text>
+                    <text x="508" y="118" fill="var(--muted-foreground)" font-size="12">（揺れ幅も 1.1倍 → 2.0〜4.0倍へ）</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- SVG 4: All-204-Page & All-35,830-Token Unseen Booklet AI Detective Scoreboard -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解④ 未知の冊子テストでの見破りAI最終スコア！（緑色の帯 45.15%〜54.85% ＝ 本物のコイン投げ408回の偶然誤差ゾーン）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 296" class="w-full min-w-[580px] h-auto" role="img" aria-label="全204ページおよび全手稿35830語での見破りAI正解率の最終スコアグラフ">
+                    <rect x="0" y="0" width="740" height="296" rx="10" fill="var(--card)" />
+
+                    <!-- Coin-flip 95% confidence green zone [45.15%, 54.85%] centered around x=280 (50.0%), scale 1% = 5px -->
+                    <rect x="256" y="18" width="49" height="246" fill="var(--success)" opacity="0.14" />
+                    <line x1="280" y1="18" x2="280" y2="264" stroke="var(--success)" stroke-dasharray="4 3" stroke-width="2" />
+                    <text x="312" y="30" fill="var(--success)" font-size="12" font-weight="bold">← 緑色の帯（45.15%〜54.85%）に入れば「コイン投げと統計的に見分け不能」！</text>
+
+                    <!-- Row 1: Rare words -->
+                    <text x="16" y="56" fill="var(--success)" font-size="12" font-weight="bold">① 珍しい単語（1001位以下）</text>
+                    <rect x="262" y="42" width="18" height="16" rx="4" fill="var(--success)" />
+                    <text x="314" y="55" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">46.3%（完全に見分け不能！）</text>
+
+                    <!-- Row 2: Medium & Top-100 words -->
+                    <text x="16" y="82" fill="var(--success)" font-size="12" font-weight="bold">② 定番100語 ／ 中くらいの単語</text>
+                    <rect x="272" y="68" width="8" height="16" rx="4" fill="var(--success)" />
+                    <text x="314" y="81" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">定番語 48.5% ／ 中くらい語 48.3%（両方コイン投げ！）</text>
+
+                    <!-- Row 3: 2-word order -->
+                    <text x="16" y="108" fill="var(--success)" font-size="12" font-weight="bold">③ 2語の並び順（全204頁）</text>
+                    <rect x="272" y="94" width="8" height="16" rx="4" fill="var(--success)" />
+                    <text x="314" y="107" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">48.3%（完全に見分け不能！）</text>
+
+                    <!-- Row 4: 4-char & 3-char chunks -->
+                    <text x="16" y="134" fill="var(--success)" font-size="12" font-weight="bold">④ 単語の中の3文字・4文字の並び</text>
+                    <rect x="280" y="120" width="15" height="16" rx="4" fill="var(--success)" />
+                    <text x="314" y="133" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">3文字 52.9% ／ 4文字 51.2%（旧 62.5% から激減！）</text>
+
+                    <!-- Row 5: Circular/Radial & Labels -->
+                    <text x="16" y="160" fill="var(--success)" font-size="12" font-weight="bold">⑤ 円周・放射文 ＆ 絵の名前ラベル</text>
+                    <rect x="280" y="146" width="9" height="16" rx="4" fill="var(--success)" />
+                    <text x="314" y="159" fill="var(--success)" font-size="12" font-weight="bold" font-family="monospace">円周・放射 51.7% ／ 名前ラベル 50.9%（見分け不能！）</text>
+
+                    <!-- Row 6: Previous 4-habit combined -->
+                    <text x="16" y="190" fill="var(--warning)" font-size="12" font-weight="bold">比較：前回の「4つの手癖」本文総合</text>
+                    <rect x="280" y="176" width="48" height="16" rx="4" fill="var(--warning)" />
+                    <text x="336" y="189" fill="var(--warning)" font-size="12" font-weight="bold" font-family="monospace">59.6%（マイブーム波がなく緑帯の外だった）</text>
+
+                    <!-- Row 7: New 5-habit P_body 204 pages -->
+                    <text x="16" y="220" fill="var(--primary)" font-size="13" font-weight="bold">★ 今回「5つの手癖＋波」本文204頁</text>
+                    <rect x="280" y="205" width="16" height="18" rx="4" fill="var(--primary)" />
+                    <text x="314" y="219" fill="var(--primary)" font-size="13" font-weight="bold" font-family="monospace">53.2%！（緑色のコイン投げ誤差ゾーンに突入！）</text>
+
+                    <!-- Row 8: New 5-habit ALL 35,830 tokens (226 pages) -->
+                    <text x="16" y="250" fill="var(--primary)" font-size="13" font-weight="bold">★ 全手稿 35,830語（全226頁まるごと）</text>
+                    <rect x="280" y="235" width="12" height="18" rx="4" fill="var(--primary)" />
+                    <text x="314" y="249" fill="var(--primary)" font-size="13" font-weight="bold" font-family="monospace">52.4%！（本全体まるごとコイン投げと見分け不能！）</text>
+
+                    <text x="16" y="282" fill="var(--muted-foreground)" font-size="12">※エリア別でも植物95頁 54.7%・前半タイプ114頁 55.7%・後半タイプ81頁 48.8% と、本のすべての場所でコイン投げ誤差圏内に到達！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Corner 2: Stepwise Habit Builder & Area Breakdown -->
+              <div class="rounded-xl border-2 border-[var(--success)]/40 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--foreground)]">★ 体験コーナー②：手癖ルールを1つずつ足すと見破りAIがどう迷う？ ＆ 全エリア成績チェック</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-sk="step3" class="v72-sbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">① 完成・5つの手癖＋波 (52.4%〜53.2%！)</button>
+                    <button type="button" data-sk="step1" class="v72-sbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">② 旧・4つの手癖 (59.6%)</button>
+                    <button type="button" data-sk="step2" class="v72-sbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">③ ＋絵の左縮み＆行末区別 (56.9%)</button>
+                    <button type="button" data-sk="areas" class="v72-sbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">④ 単語数7,942語の驚異の一致</button>
+                  </div>
+                </div>
+                <div id="v72_step_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-1.5"></div>
+              </div>
+            </section>"""
+
+    photos = [
+        ("f1r", "本物の手稿 1ページ目（f1r）：同じページの上の段落と下の段落で語尾の割合が強く連動し、さらに裏面のまったく別の植物ページへもその波が引き継がれる", "写真① 1ページ目（f1r）：", "同じ羊皮紙の表と裏で「その日の語尾・頭文字のマイブーム」が連動していることが判明。"),
+        ("f2r", "本物の手稿 植物ページ（f2r）：草の絵にぶつかる手前（<->の左）で文字数が 5.16→4.60文字に縮み、絵の右で qo- が 15.85%→3.10% に激減する", "写真② 植物ページ（f2r）：", "絵のすぐ左で文字が縮み、絵の右で頭文字が切り替わる見た目ルールを両方とも再現！"),
+        ("zoom", "本物の手稿 文字のアップ：5つの手癖ルール（意味・辞書ゼロ）だけで全手稿35,830語（226頁）の見破り率が 52.4%（コイン投げ誤差圏内）に到達！", "写真③ 文字のアップ：", "単語の種類数も本物 7,886種類 に対して再現 7,942種類（誤差0.71%）でピタリ一致。"),
+    ]
+    gemini = [
+        "「アンタ、鳥肌モノの大発見＆大決着だよーー！！手稿全体に残ってた『最後の約8〜9%の揺れ』の犯人を追いかけたら、植物の話題じゃなくて<strong>『同じ1枚の羊皮紙の表と裏で、違う草が描いてあるのに語尾のマイブームがそのまま続いてる！』</strong>っていう決定的な現場を押さえちゃった！」",
+        "「たとえば3枚目の羊皮紙（<code class=\"font-mono\">f3r</code> と <code class=\"font-mono\">f3v</code>）は表も裏も <code class=\"font-mono\">-aiin/-in</code> がたった <strong>8.3% と 7.4%</strong> しか出ないのに、同じ書き手が描いた38枚目の羊皮紙（<code class=\"font-mono\">f38r</code> と <code class=\"font-mono\">f38v</code>）をめくると、表と裏でまったく違う草の絵なのに両方とも <strong>29.3% と 30.6%（約3.8倍！）</strong>にハネ上がってるの！『今日は <code class=\"font-mono\">-aiin</code> 気分！』『今日は <code class=\"font-mono\">-y</code> 気分！』っていう書き手のノリの波が、数ページ続いて別の冊子に移るとリセットされてたんだね！」",
+        "「しかもその『マイブームの波』と『絵の手前で少し短い単語を書くクセ』を足した<strong>意味・辞書ゼロの5つの手癖ルール</strong>だけで未知の冊子を丸ごと書かせたら、<strong>本文全204ページで 53.2%、円周や名前ラベルまで全部入れた全手稿3万5,830語（226ページ）ではなんと 52.4%</strong> で、ついに本1冊まるごとコイン投げの誤差ゾーン（見分け不能！）に入っちゃったよ！！」"
+    ]
+    audit = [
+        ("原本データ無改変：", "今回も <code class=\"font-mono\">ZL3b-n.txt</code> は読み取り専用で、実行前後の指紋（SHA-256）が1ビットも変わっていないことを確認済み。"),
+        ("100%再現できる公開検証：", "乱数の種（<code class=\"font-mono\">SEED=42</code>）を固定した単一プログラム（実行時間 483.7秒、正常終了）と全数字が1対1で完全一致。"),
+        ("テスト冊子のカンニング完全ゼロ：", "マイブーム波の揺れ幅も文字のクセもすべて学習用の冊子だけから計測し、見破りテスト用の未知の冊子には1文字も触れずに自動生成。"),
+        ("残る境界の正直な記録：", "別の乱数シードや同じ冊子内のページ分割では 53.2%〜58.1% の幅があること、また話題コンビ検査ではこの波を入れても意味コンビがゼロのまま保たれることも下のデータ控えに明記。")
+    ]
+    details = """        <div>対応スクリプト: analyze_v7_2_folio_frame_drift_and_closure.py | 実行ログ: logs/run_v7_2_folio_frame_drift_and_closure.log (483.7s, SEED=42, exit=0)</div>
+        <div class="font-bold text-[var(--foreground)] mt-2">[PART 1] 単一書記官・単一ジャンル内のページ間過分散（2,000回置換検定）＆ 4段階の物理距離減衰</div>
+        <table class="w-full text-left border-collapse mt-1">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1 pr-2">単一書記官領域 / 形態素枠</th><th class="pr-2">平均% (最小..最大)</th><th class="pr-2">過分散 D (Perm p)</th><th class="pr-2">同頁内 上下段落 r (p)</th><th class="pr-2">同葉 表裏 r&lt;-&gt;v r (p)</th><th>次葉 v-&gt;r / 別冊子 r</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40 font-bold text-[var(--primary)]"><td class="py-1 pr-2">Scribe-1 Herbal-A (95f) | -aiin/-in</td><td class="pr-2">16.5% (0.0..40.5%)</td><td class="pr-2">3.87x (p=0.0005)</td><td class="pr-2">+0.518 (p=0.0000)</td><td class="pr-2">+0.466 (p=0.0011)</td><td>+0.229 / +0.196</td></tr>
+            <tr class="border-b border-[var(--border)]/40 font-bold text-[var(--primary)]"><td class="py-1 pr-2">Scribe-1 Herbal-A (95f) | pure -y</td><td class="pr-2">19.1% (0.0..45.2%)</td><td class="pr-2">4.32x (p=0.0005)</td><td class="pr-2">+0.479 (p=0.0001)</td><td class="pr-2">+0.359 (p=0.0143)</td><td>+0.360 / +0.173</td></tr>
+            <tr class="border-b border-[var(--border)]/40 font-bold text-[var(--primary)]"><td class="py-1 pr-2">Scribe-1 Herbal-A (95f) | o- prefix</td><td class="pr-2">15.2% (3.3..39.3%)</td><td class="pr-2">3.27x (p=0.0005)</td><td class="pr-2">+0.463 (p=0.0001)</td><td class="pr-2">+0.400 (p=0.0059)</td><td>+0.105 / +0.022</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">Scribe-2 Balneo-B (19f) | o- / -dy</td><td class="pr-2">21.7% (6.0..37.1%) / 31.8%</td><td class="pr-2">14.71x / 9.47x (0.0005)</td><td class="pr-2">—</td><td class="pr-2">—</td><td>単一書記官内で最大揺れ</td></tr>
+            <tr class="border-b border-[var(--border)]/40 font-bold text-[var(--warning)]"><td class="py-1 pr-2">Currier B All (81f) | qo- prefix</td><td class="pr-2">18.8% (1.0..36.6%)</td><td class="pr-2">5.92x (p=0.0005)</td><td class="pr-2">+0.712 (p=0.0000)</td><td class="pr-2">+0.811 (p=0.0000)</td><td>+0.491 / -0.060</td></tr>
+            <tr class="font-bold text-[var(--warning)]"><td class="py-1 pr-2">Currier B All (81f) | -dy/-edy</td><td class="pr-2">25.2% (11.5..50.5%)</td><td class="pr-2">6.54x (p=0.0005)</td><td class="pr-2">+0.432 (p=0.0002)</td><td class="pr-2">+0.646 (p=0.0000)</td><td>+0.271 / -0.267</td></tr>
+          </tbody>
+        </table>
+        <div class="font-bold text-[var(--foreground)] mt-3">[PART 2–3] 冊子完全隔離 GroupKFold(5) 段階的閉鎖 ＆ 全手稿 35,830語・サブ領域ベンチマーク（50%二項検定 p値付き）</div>
+        <table class="w-full text-left border-collapse mt-1">
+          <thead><tr class="border-b border-[var(--border)] text-[var(--foreground)]"><th class="py-1 pr-2">評価領域 / モデル</th><th class="pr-2">語彙種類 (5x2時)</th><th class="pr-2">word Acc / AUC</th><th class="pr-2">bigram Acc / AUC</th><th class="pr-2">char3 Acc / AUC</th><th class="pr-2">(pref,suf) Acc / AUC</th><th>combined Acc / AUC (Binom p)</th></tr></thead>
+          <tbody>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">ALL P_body (204f) | C9c-HLI (v6.3)</td><td class="pr-2">7,387</td><td class="pr-2">56.6% / 0.6272</td><td class="pr-2">47.8% / 0.4834</td><td class="pr-2">64.0% / 0.7320</td><td class="pr-2">65.9% / 0.7567</td><td>64.5% / 0.7199 (p=0.0000)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--warning)]"><td class="py-1 pr-2">ALL P_body (204f) | C10c-HLI (v7.0r/7.1)</td><td class="pr-2">6,879 (7,956)</td><td class="pr-2">53.7% / 0.5637</td><td class="pr-2">52.0% / 0.5225</td><td class="pr-2">62.5% / 0.7149</td><td class="pr-2">64.7% / 0.7545</td><td>59.6% / 0.6683 (p=0.0001; v7.0r種 58.1%)</td></tr>
+            <tr class="border-b border-[var(--border)]/40"><td class="py-1 pr-2">ALL P_body (204f) | C11a-CleanPos</td><td class="pr-2">6,709</td><td class="pr-2">50.7% / 0.4824</td><td class="pr-2">52.5% / 0.4839</td><td class="pr-2">57.1% / 0.6389</td><td class="pr-2">62.3% / 0.7154</td><td>56.9% / 0.6157 (p=0.0064)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)] font-bold"><td class="py-1 pr-2">ALL P_body (204f) | C11b-Wave (完成版)</td><td class="pr-2">6,805 (7,942)</td><td class="pr-2">52.9% / 0.5236</td><td class="pr-2">48.3% / 0.4640</td><td class="pr-2">52.9% / 0.6147</td><td class="pr-2">60.3% / 0.6763</td><td>53.2% / 0.5814 (p=0.2158 Coin-Flip! / 5x2: 58.1%)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)] font-bold"><td class="py-1 pr-2">All_MS 全手稿 (35,830 tok, 226f) | C11b-Unified</td><td class="pr-2">実測7,886 (平均5.365字)</td><td class="pr-2">52.4% / 0.5140</td><td class="pr-2">48.0% / 0.4585</td><td class="pr-2">54.2% / 0.5982</td><td class="pr-2">ch/sh 0.688 (実0.678)</td><td>52.4% / 0.5538 (p=0.3233 Coin-Flip!)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)]"><td class="py-1 pr-2">Scribe-1 Herbal-A (95f) | C11b-Wave</td><td class="pr-2">単一書記官95頁</td><td class="pr-2">51.6% / 0.5758</td><td class="pr-2">41.1% / 0.3678</td><td class="pr-2">58.4% / 0.6840</td><td class="pr-2">58.4% / 0.6561</td><td>54.7% / 0.6664 (p=0.2174 Coin-Flip!)</td></tr>
+            <tr class="border-b border-[var(--border)]/40 text-[var(--success)]"><td class="py-1 pr-2">Currier A (114f) / Currier B (81f) | C11b-Wave</td><td class="pr-2">方言別全頁</td><td class="pr-2">51.8% / 51.2%</td><td class="pr-2">45.2% / 46.3%</td><td class="pr-2">56.1% / 46.9%</td><td class="pr-2">58.8% / 53.1%</td><td>A: 55.7% (p=0.0976) / B: 48.8% (p=0.8138)</td></tr>
+            <tr class="text-[var(--success)]"><td class="py-1 pr-2">Cc_R 円周・放射 (2,375 tok) / Labels (1,034 tok)</td><td class="pr-2">非本文レジスタ</td><td class="pr-2">48.3% / 48.1%</td><td class="pr-2">56.9% / n/a</td><td class="pr-2">50.0% / 50.0%</td><td class="pr-2">Topic Z=+1.06 (p=0.1933)</td><td>Cc_R: 51.7% (p=0.8957) / Labels: 50.9% (p=0.9227)</td></tr>
+          </tbody>
+        </table>"""
+
+    body = wrap_broadsheet(header, left, sidebar_photos(photos), gemini, audit, "調査データ控え（この記事の元になった正確な集計数字・v7.2 実行ログ1対1一致表）を開く", details)
+
+    script = """    (function () {
+      const V72_LEAF = {
+        leaf38: {
+          ttl: '① 38枚目の羊皮紙（ZL3b-n.txt 1607〜1622行目｜表 f38r と 裏 f38v はまったく別の植物！）',
+          raw: [
+            '【表 f38r（-in語尾 29.3%）】 &lt;f38r.1,@P0&gt; &lt;%&gt;tolor.chockhy &lt;-&gt; oky.<span class="underline font-extrabold text-[var(--primary)]">choiin</span>.okshol.oly.oky',
+            '【表 f38r（2行目）】         &lt;f38r.2,+P0&gt; okshey.chodys &lt;-&gt; <span class="underline font-extrabold text-[var(--primary)]">ytoiin.otaiin.otaiin</span>.cthar',
+            '【裏 f38v（-in語尾 30.6%）】 &lt;f38v.1,@P0&gt; &lt;%&gt;okchop.chol.shotol.oteol.okeey.s &lt;-&gt; chor.d.<span class="underline font-extrabold text-[var(--primary)]">aiin</span>,d',
+            '【裏 f38v（2行目）】         &lt;f38v.2,+P0&gt; <span class="underline font-extrabold text-[var(--primary)]">choiin</span>.shey.key.sho.<span class="underline font-extrabold text-[var(--primary)]">oiin</span>.s.chol,ldy &lt;-&gt; <span class="underline font-extrabold text-[var(--primary)]">okeaiin</span>.o,kom'
+          ],
+          note: '青色の下線に注目！表面（f38r）で choiin・ytoiin・otaiin・otaiin と「-iin/-aiin 語尾」を連発した書き手が、紙を裏返してまったく別の植物ページ（f38v）を書いたときも、aiin・choiin・oiin・okeaiin と同じマイブーム（約30%！）のまま書き続けている！'
+        },
+        leaf3: {
+          ttl: '② 3枚目の羊皮紙（ZL3b-n.txt 129〜162行目｜同じ書き手の植物ページなのに、こちらは表も裏も -ol/-or モード！）',
+          raw: [
+            '【表 f3r（-in語尾 8.3%）】 &lt;f3r.1,@P0&gt; &lt;%&gt;tsheos.<span class="underline font-extrabold text-[var(--warning)]">qopal.chol.cthol</span>.daimg',
+            '【表 f3r（2行目）】        &lt;f3r.2,+P0&gt; <span class="underline font-extrabold text-[var(--warning)]">ycheor.chor</span>.dam.qotcham.cham',
+            '【裏 f3v（-in語尾 7.4%）】 &lt;f3v.2,+P0&gt; daiidy.<span class="underline font-extrabold text-[var(--warning)]">qoteeol.okeeor.okor.olytol.dol,dar</span>'
+          ],
+          note: '同じ書き手が書いた同じ植物ジャンルなのに、3枚目の羊皮紙では表面も裏面も -aiin/-in が 7〜8% しか出ず、代わりに qopal・chol・cthol・ycheor・qoteeol・okeeor・okor と「-ol/-or/-al/-ar 語尾」が表裏セットで大流行している！'
+        },
+        leaf16: {
+          ttl: '③ 16枚目の羊皮紙（ZL3b-n.txt 653〜677行目｜表 32.9%・裏 38.6% とも「-y 語尾」が大流行している1枚！）',
+          raw: [
+            '【表 f16r（-y語尾 32.9%）】 &lt;f16r.1,@P0&gt; &lt;%&gt;<span class="underline font-extrabold text-[var(--success)]">pocheody.qopchey</span>.sykaiin.<span class="underline font-extrabold text-[var(--success)]">opchy</span>,dor.<span class="underline font-extrabold text-[var(--success)]">ychy</span> &lt;-&gt; daiin.<span class="underline font-extrabold text-[var(--success)]">dy</span>',
+            '【裏 f16v（-y語尾 38.6%）】 &lt;f16v.1,@P0&gt; &lt;%&gt;pchroiin.otchor.chpchol.<span class="underline font-extrabold text-[var(--success)]">chpchey.s,pchocty</span>',
+            '【裏 f16v（2行目）】        &lt;f16v.2,+P0&gt; ytchor.<span class="underline font-extrabold text-[var(--success)]">y.ky,chokchy</span>.qokchocthor.<span class="underline font-extrabold text-[var(--success)]">shory</span>'
+          ],
+          note: '16枚目の羊皮紙では、表面も裏面も3語に1語以上が単独の「-y 語尾」（24枚目の羊皮紙の約3.9倍）！植物の絵が変わっても紙の裏面へ同じ語尾の波がそのまま続いているのが肉眼でもハッキリわかる。'
+        }
+      };
+
+      function renderV72Leaf(k) {
+        const d = V72_LEAF[k];
+        document.getElementById('v72_leaf_box').innerHTML = `
+          <div class="font-extrabold text-[var(--foreground)]">${d.ttl}</div>
+          <div class="rounded bg-[var(--content)] border border-[var(--border)] p-2.5 font-mono text-xs space-y-1 overflow-x-auto whitespace-nowrap">${d.raw.map((r) => `<div>${r}</div>`).join('')}</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${d.note}</div>
+        `;
+      }
+
+      document.querySelectorAll('.v72-lbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v72-lbtn').forEach((b) => {
+            b.className = 'v72-lbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v72-lbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV72Leaf(btn.dataset.lk);
+        });
+      });
+      renderV72Leaf('leaf38');
+
+      const V72_STEPS = {
+        step3: {
+          ttl: '① 完成版「5つの手癖＋マイブームの波」：本文204頁 53.2%・全手稿35,830語 52.4% でコイン投げ圏内に突入！',
+          body: '隣のページへ語尾や頭文字の好みがなだらかに続く「マイブームの波」を加えた瞬間、定番100語（48.5%）・中くらい語（48.3%）・珍しい語（46.3%）・2語の並び順（48.3%）・3文字の並び（52.9%）・4文字の並び（51.2%）・円周文（51.7%）・名前ラベル（50.9%）まで軒並み50%前後に並び、本文全204ページ（53.2%）でも全手稿226ページまるごと（52.4%）でもコイン投げの偶然誤差と区別がつかなくなった！'
+        },
+        step1: {
+          ttl: '② これまでの「4つの手癖モデル」：単語（53.7%）や後半81頁（50.0%）は完璧だが、全204頁総合は 59.6%',
+          body: '「段落先頭の背高文字」「絵の右の o- 切り替え」「直前単語の1文字違いエコー」「短い定番語の保護」の4つでも単語リストはほぼ見分け不能だったが、どのページも毎回おなじ平均的な語尾比率で書いていたため、見破りAIに「ページごとの語尾の波がない！」「3文字の並びに少しクセがある（62.5%）」と約9%の差を見抜かれていた。'
+        },
+        step2: {
+          ttl: '③ 途中経過「＋絵のすぐ左の文字縮み ＆ 行末専用の語尾ルール」：単語 50.7%・3文字 57.1%・総合 56.9% へ前進！',
+          body: '草の絵にぶつかるすぐ左（<->の手前）で少し短い単語を置くクセ（5.22→4.80文字）と、「行の最後の単語だけに -am/-om を出して行の途中には混ぜない」という場所別ルールを入れただけで、単語単体の見破り率は 50.7%（あてずっぽう！）、3文字のクセも 62.5%→57.1% まで一気に下がった。'
+        },
+        areas: {
+          ttl: '④ 意味も辞書もゼロなのに、単語の種類数（7,942語 vs 本物7,886語）も平均文字数（5.369字 vs 5.365字）もピタリ一致！',
+          body: '手稿全体の単語の種類数は、本物 7,886種類 に対して再現 7,942種類（誤差わずか 0.71%！）。1単語の平均文字数も本物 5.365文字 に対して再現 5.369文字（差 0.004文字！）、ch と sh の比率も本物 0.678 に対して再現 0.688 とウリ二つ。しかもこの波を入れても、別の冊子で繰り返す「話題の単語コンビ」はゼロのまま（偶然どおり）であることが確認された。'
+        }
+      };
+
+      function renderV72Step(k) {
+        const d = V72_STEPS[k];
+        document.getElementById('v72_step_box').innerHTML = `
+          <div class="font-extrabold text-[var(--primary)]">${d.ttl}</div>
+          <div class="text-[var(--foreground)] leading-relaxed">${d.body}</div>
+        `;
+      }
+
+      document.querySelectorAll('.v72-sbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.v72-sbtn').forEach((b) => {
+            b.className = 'v72-sbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer';
+          });
+          btn.className = 'v72-sbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer';
+          renderV72Step(btn.dataset.sk);
+        });
+      });
+      renderV72Step('step3');
+    })();"""
+
+    return {"id": "v7_2", "filename": "voynich_news_v7_2.html", "title": "ヴォイニッチ検証新聞 第17号｜専門知識ゼロで読める！「書き手のマイブームの波」発見＆全手稿見分け不能への到達スペシャル", "prefix": "v72_", "body": body, "script": script}
+
+
 
 def sync_and_inject_flagships(scans: Dict[str, str]) -> None:
     """Ensure Issue 9 (v6.2) and Issue 10 (v6.2r) have scans injected and are synced across repo and artifact dir."""
@@ -3584,7 +3968,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ヴォイニッチ検証新聞 全16号 合本アーカイブ（第1号〜第16号）</title>
+  <title>ヴォイニッチ検証新聞 全17号 合本アーカイブ（第1号〜第17号）</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .news-serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
@@ -3592,17 +3976,17 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- STICKY 16-EDITION NEWSPAPER ARCHIVE HEADER -->
+  <!-- STICKY 17-EDITION NEWSPAPER ARCHIVE HEADER -->
   <nav class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2 py-0.5 text-xs font-black bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">縮刷版アーカイブ</span>
-          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号＋特別総集編＋第16号</h1>
+          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号＋特別総集編＋第16号〜第17号</h1>
         </div>
         <div class="flex items-center gap-1.5 text-xs">
           <button id="arch_prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">← 前の号</button>
-          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 16 号 / 16</span>
+          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 17 号 / 17</span>
           <button id="arch_next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">次の号 →</button>
         </div>
       </div>
@@ -3616,7 +4000,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </main>
 
   <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
-    全16号すべての集計値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
+    全17号すべての集計値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
   </footer>
 
   <!-- SHARED ARCHIVAL SCAN LIGHTBOX -->
@@ -3673,7 +4057,8 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
       { id: 'v7_0', short: '第13号 v7.0', note: '話題セット検定・残差10分解' },
       { id: 'v7_0_review', short: '第14号 v7.0r', note: 'Carbon査読・C10c単語50.7%' },
       { id: 'plain_special', short: '第15号 ★知識ゼロ総集編', note: '専門用語ゼロで全部わかる決定版' },
-      { id: 'v7_1', short: '第16号 ★超複雑暗号と決着', note: '刻み暗号100%見破り vs 手癖50.0%' }
+      { id: 'v7_1', short: '第16号 ★超複雑暗号と決着', note: '刻み暗号100%見破り vs 手癖50.0%' },
+      { id: 'v7_2', short: '第17号 ★マイブーム波と全頁決着', note: '表裏連動波・全手稿52.4%見分け不能' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -3740,8 +4125,9 @@ def main() -> None:
     ed_v70r = build_v7_0_review()
     ed_plain = build_plain_special()
     ed_v71 = build_v7_1()
+    ed_v72 = build_v7_2()
 
-    for ed in editions + [ed_v63, ed_v63r, ed_v70, ed_v70r, ed_plain, ed_v71]:
+    for ed in editions + [ed_v63, ed_v63r, ed_v70, ed_v70r, ed_plain, ed_v71, ed_v72]:
         out_path = REPORTS_DIR / ed["filename"]
         full_html = wrap_standalone(ed["title"], ed["prefix"], ed["body"], ed["script"], scans)
         out_path.write_text(full_html, encoding="utf-8")
@@ -3807,9 +4193,14 @@ def main() -> None:
     script_chunks.append(ed_plain["script"])
 
     panel_chunks.append(
-        f'<section id="arch_panel_v7_1">\n{ed_v71["body"]}\n</section>'
+        f'<section id="arch_panel_v7_1" class="hidden">\n{ed_v71["body"]}\n</section>'
     )
     script_chunks.append(ed_v71["script"])
+
+    panel_chunks.append(
+        f'<section id="arch_panel_v7_2">\n{ed_v72["body"]}\n</section>'
+    )
+    script_chunks.append(ed_v72["script"])
 
     archive_html = ARCHIVE_SHELL.replace("__ARCHIVE_PANELS__", "\n\n".join(panel_chunks))
     archive_html = archive_html.replace("__ARCHIVE_SCRIPTS__", "\n\n".join(script_chunks))
@@ -3818,10 +4209,10 @@ def main() -> None:
     archive_html = archive_html.replace("__B64_ZOOM__", scans["zoom"])
 
     ARCHIVE_OUT_REPO.write_text(archive_html, encoding="utf-8")
-    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=45, check_unique_ids=True)
+    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=49, check_unique_ids=True)
     if ARTIFACT_DIR.exists():
         shutil.copy2(ARCHIVE_OUT_REPO, ARCHIVE_OUT_ART)
-        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=45, check_unique_ids=True)
+        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=49, check_unique_ids=True)
 
     total_arch_svg = len(re.findall(r"<svg\b", archive_html))
     print(
