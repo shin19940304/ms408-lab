@@ -32,9 +32,7 @@ REPORTS_DIR = REPO_DIR / "reports"
 SRC_SCAN_HTML = REPORTS_DIR / "voynich_tv_report_v6_1.html"
 FLAGSHIP_V62_HTML = REPORTS_DIR / "voynich_news_v6_2.html"
 FLAGSHIP_V62R_HTML = REPORTS_DIR / "voynich_news_v6_2_review.html"
-ARTIFACT_DIR = Path(
-    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/1d51f029-b5d3-445d-8917-348bdd73c853"
-)
+ARTIFACT_DIR = Path(__file__).resolve().parent / "reports"
 FLAGSHIP_V62_ART = ARTIFACT_DIR / "voynich_news_v6_2.html"
 FLAGSHIP_V62R_ART = ARTIFACT_DIR / "voynich_news_v6_2_review.html"
 ARCHIVE_OUT_REPO = REPORTS_DIR / "voynich_newspaper_archive.html"
