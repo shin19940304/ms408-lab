@@ -1,0 +1,213 @@
+================================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) PHASE v6.1: ORTHOGRAPHIC VARIANTS & NORMALIZATION AUDIT
+================================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Parameters  : SEED=42 | C8_H_OOF_REPS=5 | C8_HP={'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.85, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.22, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+================================================================================================
+Parser v6.0r verified: 227 folios | 3996 P_body lines (31,893 canonical tok / 32,053 lenient tok) | 1,034 clean object-label tok
+Generated 5 leak-free 5-fold OOF C8-H corpora in 126.5s.
+
+================================================================================================
+PART 1: 'X aiin' SPACE-SPLIT DIAGNOSTIC (SCRIBE $H vs ILLUS $I vs SOFT-SPACE vs CONTEXT)
+================================================================================================
+
+[1.1] OVERVIEW: 'X aiin' vs 'Xaiin' (P_body Canonical vs Lenient vs C8-H OOF vs IVTFF Soft-Space `,`)
+  X    | X aiin |  Xaiin | Split% | Lenient% |       C8-H% | raw . raw , <-> | Tot(X) P(aiin|X)  Lift
+  ------------------------------------------------------------------------------------------------
+  ar   |     10 |     16 |  38.5% |    38.5% | 21.0+/-12.6% |    14    10   0 |    226      4.4%   5.1x
+  or   |     26 |     54 |  32.5% |    32.5% | 11.9+/-6.1% |    27    23   0 |    247     10.5%  12.1x
+  s    |     25 |    141 |  15.1% |    15.0% | 14.3+/-4.4% |    27    27   0 |    174     14.4%  16.5x
+  r    |      9 |     60 |  13.0% |    13.0% | 12.3+/-7.6% |    11    11   0 |     67     13.4%  15.5x
+  ol   |      5 |     47 |   9.6% |     9.6% |  0.6+/-0.8% |     5     7   0 |    355      1.4%   1.6x
+  d    |      1 |    752 |   0.1% |     0.1% |  0.0+/-0.0% |     3     4   0 |     17      5.9%   6.8x
+  o    |      3 |     28 |   9.7% |     9.7% |  0.0+/-0.0% |     3     3   0 |     40      7.5%   8.6x
+  l    |      0 |     10 |   0.0% |     0.0% |  0.0+/-0.0% |     0     0   0 |     39      0.0%   0.0x
+  y    |      0 |      5 |   0.0% |     0.0% |  1.7+/-3.3% |     0     1   0 |     67      0.0%   0.0x
+  ch   |      0 |     42 |   0.0% |     0.0% |  0.0+/-0.0% |     0     0   0 |      3      0.0%   0.0x
+  sh   |      0 |     19 |   0.0% |     0.0% |  0.0+/-0.0% |     0     0   0 |      8      0.0%   0.0x
+
+[1.2] SPLIT RATE BY SCRIBE ($H=1,2,3,4,5) FOR MAJOR PREFIXES (Split / Total = %)
+  X    | H=1           | H=2           | H=3           | H=4           | H=5           | Chi2 p-val
+  ---------------------------------------------------------------------------------------------------
+  ar   |            -- |  5/11 (  45%) |  4/14 (  29%) |            -- |            -- | 0.6504
+  or   |  8/17 (  47%) | 14/35 (  40%) |  4/28 (  14%) |            -- |            -- | 0.0338
+  s    | 10/49 (  20%) |  9/65 (  14%) |  6/48 (  12%) |            -- |  0/2  (   0%) | 0.5038
+  r    |  2/7  (  29%) |  4/17 (  24%) |  3/39 (   8%) |            -- |  0/1  (   0%) | 0.1543
+  ol   |  1/11 (   9%) |  2/20 (  10%) |  2/20 (  10%) |            -- |  0/1  (   0%) | 0.996
+  al   |            -- |  0/1  (   0%) |  0/2  (   0%) |            -- |            -- | n/a
+  d    |  1/459(   0%) |  0/143(   0%) |  0/123(   0%) |  0/7  (   0%) |  0/15 (   0%) | 0.9599
+  o    |  1/16 (   6%) |  0/2  (   0%) |  1/10 (  10%) |  1/2  (  50%) |            -- | 1
+
+[1.3] CONTROLLED SCRIBE-FIXED ($I shift) vs SECTION-FIXED ($H shift) FOR POOLED {ar,or,s,r} aiin
+  PURE $I #1 (H=2,L=B): Herbal vs Balneo     | A:  16/44  ( 36.4%) vs B:   6/50  ( 12.0%) | Fisher p=0.007117
+  PURE $I #2 (H=1,L=A): Herbal vs Pharma     | A:   8/39  ( 20.5%) vs B:  12/34  ( 35.3%) | Fisher p=0.1936
+  PURE $I #3 (H=3,L=B): Stars vs Herbal      | A:  14/117 ( 12.0%) vs B:   2/7   ( 28.6%) | Fisher p=0.2229
+  PURE $H #1 (I=H,L=B): Hand 2 vs Hand 3     | A:  16/44  ( 36.4%) vs B:   2/7   ( 28.6%) | Fisher p=1
+  CROSS-$L $H (I=H): Hand 1(A) vs Hand 2(B)  | A:   8/39  ( 20.5%) vs B:  16/44  ( 36.4%) | Fisher p=0.1472
+  ALL Lang A vs Lang B                       | A:  21/78  ( 26.9%) vs B:  49/263 ( 18.6%) | Fisher p=0.1137
+
+[1.4] POSITION, '<->' BREAK, AND CONTEXT TEST: 'X aiin' (Split) vs 'Xaiin' (Joined)
+  X    |   Split Init/Int/Fin% |   Join  Init/Int/Fin% |   Pos p | FigAdj Sp/Jn% | PrevJSD NextJSD |  Ctx BalAcc / AUC
+  --------------------------------------------------------------------------------------------------------------------
+  ar   |   0.0/100.0/  0.0%  |   0.0/ 93.8/  6.2%  |       1 |   0.0%/  6.2% |   1.000   1.000 |    50.0% / 0.4750
+  or   |  11.5/ 88.5/  0.0%  |   7.4/ 77.8/ 14.8%  |  0.1086 |   0.0%/  3.7% |   0.767   0.910 |    51.0% / 0.5349
+  s    |   0.0/ 92.0/  8.0%  |  40.4/ 49.6/  9.9%  | 0.0002047 |  12.0%/  5.7% |   0.915   0.802 |    73.3% / 0.7475
+  r    |   0.0/ 88.9/ 11.1%  |   0.0/ 90.0/ 10.0%  |       1 |   0.0%/  0.0% |   0.929   0.751 |         n/a (<10)
+  ol   |  20.0/ 60.0/ 20.0%  |   8.5/ 87.2/  4.3%  |  0.2278 |   0.0%/  2.1% |   0.875   0.818 |         n/a (<10)
+  POOLED {ar,or,s,r} context-only 5-fold CV: BalAcc = 58.4%, AUC = 0.5872
+
+[1.5] NON-BODY CHECK: Clean Labels (1,034 tok) X aiin split=0, joined=2 | Circular prose (2,047 tok) split=5, joined=32
+
+================================================================================================
+PART 2: SAME-FOLIO LEV<=1 HAPAX PAIRS vs C8-H OOF NULL & WITHIN-SCRIBE CROSS-FOLIO CONTROL
+================================================================================================
+
+[2.1] MACRO SUMMARY: SAME-FOLIO LEV==1 HAPAX-TO-(TF>=2) PAIRS
+  REAL (P_body canonical)       : Hapax=5,638 | Lev1-Hapax=1,035 (18.36%) | Total Pairs=1,443
+  REAL (P_body words_lenient)   : Hapax=5,708 | Lev1-Hapax=1,054 (18.47%) | Total Pairs=1,473
+  REAL Cross-Folio (same $H,5x) : Lev1-Hapax=11.38% +/- 0.33% | Pairs=866.0 +/- 38.6  (Local Enrichment = 1.67x)
+  C8-H OOF Null (5 seeds)       : Lev1-Hapax=11.96% +/- 0.57% | Pairs=913.0 +/- 49.6  (Real/C8-H = 1.58x)
+  C8-H Cross-Folio (same $H,5x) : Lev1-Hapax=9.92% +/- 0.22%  (C8-H Local Enrichment = 1.21x)
+
+[2.2] EDIT OPERATION, POSITION, AND MORPHOLOGICAL SLOT BREAKDOWN (Share% of Pairs & Count)
+  -- Operation --
+    SUB           | Real= 674 ( 46.7%, Len= 46.9%) | C8-H= 453.2+/-30.6 ( 49.6%) | Real/C8H=1.49x | LocalEnr=1.60x
+    GEM           | Real=  63 (  4.4%, Len=  4.4%) | C8-H=  37.6+/- 7.3 (  4.1%) | Real/C8H=1.68x | LocalEnr=2.11x
+    INDEL         | Real= 706 ( 48.9%, Len= 48.7%) | C8-H= 422.2+/-16.8 ( 46.3%) | Real/C8H=1.67x | LocalEnr=1.71x
+  -- Word Pos --
+    initial       | Real= 416 ( 28.8%, Len= 28.6%) | C8-H= 236.2+/-17.0 ( 25.9%) | Real/C8H=1.76x | LocalEnr=1.70x
+    interior      | Real= 689 ( 47.7%, Len= 47.9%) | C8-H= 488.2+/-46.3 ( 53.4%) | Real/C8H=1.41x | LocalEnr=1.66x
+    final         | Real= 338 ( 23.4%, Len= 23.5%) | C8-H= 188.6+/-21.1 ( 20.7%) | Real/C8H=1.79x | LocalEnr=1.63x
+  -- PCS Slot --
+    Prefix_only   | Real= 133 (  9.2%, Len=  9.0%) | C8-H=  74.6+/- 7.0 (  8.2%) | Real/C8H=1.78x | LocalEnr=2.06x
+    Core_only     | Real= 538 ( 37.3%, Len= 37.6%) | C8-H= 358.4+/-19.1 ( 39.3%) | Real/C8H=1.50x | LocalEnr=1.70x
+    Suffix_only   | Real= 120 (  8.3%, Len=  8.4%) | C8-H=  73.6+/-10.8 (  8.0%) | Real/C8H=1.63x | LocalEnr=1.84x
+    Multi_slot    | Real= 652 ( 45.2%, Len= 45.0%) | C8-H= 406.4+/-29.3 ( 44.5%) | Real/C8H=1.60x | LocalEnr=1.55x
+
+[2.3] SPECIFIC CHARACTER ALTERNATION PATTERNS (Top 28 by Real Count, Benchmarked vs C8-H OOF & Cross-Folio)
+  Pattern          | Real  Len |   C8-H(5x) |  R/C8 ShareR |   Z_c8    q_FDR |  XFol LocEnr  Z_loc
+  ------------------------------------------------------------------------------------------------------
+  INDEL:+/-o       |   84   85 |  53.2+/-8.1 | 1.58x  1.00x |  +2.83  0.0149* |  53.0  1.58x  +2.98
+  INDEL:+/-y       |   80   81 |  45.8+/-5.8 | 1.75x  1.10x |  +3.85 0.001518* |  45.6  1.75x  +4.94
+  INDEL:+/-l       |   74   75 |  44.0+/-8.1 | 1.68x  1.06x |  +2.87  0.0149* |  39.6  1.87x  +4.58
+  INDEL:+/-d       |   72   74 |  38.8+/-7.3 | 1.86x  1.17x |  +3.46 0.004031* |  42.2  1.71x  +3.64
+  INDEL:+/-s       |   58   58 |  27.6+/-6.1 | 2.10x  1.33x |  +3.79 0.001518* |  27.0  2.15x  +4.04
+  INDEL:+/-e       |   53   54 |  34.6+/-2.9 | 1.53x  0.97x |  +2.81  0.0149* |  31.2  1.70x  +2.89
+  INDEL:+/-k       |   51   52 |  33.0+/-6.1 | 1.55x  0.98x |  +2.14 0.07169  |  27.6  1.85x  +3.35
+  INDEL:+/-t       |   42   42 |  27.6+/-4.7 | 1.52x  0.96x |  +2.04 0.07781  |  24.8  1.69x  +2.97
+  INDEL:+/-p       |   39   39 |  21.8+/-3.5 | 1.79x  1.12x |  +2.95  0.0149* |  23.4  1.67x  +2.54
+  INDEL:+/-r       |   34   34 |  23.4+/-2.6 | 1.45x  0.92x |  +1.93 0.08958  |  25.0  1.36x  +1.55
+  SUB:a<->o        |   30   29 |  15.4+/-3.1 | 1.95x  1.23x |  +2.91  0.0149* |  15.8  1.90x  +2.66
+  INDEL:+/-a       |   27   28 |  14.8+/-3.3 | 1.82x  1.16x |  +2.39 0.04562* |  15.8  1.71x  +2.06
+  SUB:s<->y        |   26   26 |   8.0+/-1.6 | 3.25x  2.06x |  +5.55 8.332e-07* |  10.8  2.41x  +3.24
+  SUB:o<->y        |   23   23 |  13.8+/-6.9 | 1.67x  1.06x |  +1.17  0.2696  |  13.4  1.72x  +2.42
+  GEM:e<->ee       |   23   22 |  13.8+/-2.0 | 1.67x  1.05x |  +2.17 0.07169  |  12.4  1.85x  +2.05
+  INDEL:+/-f       |   22   22 |  11.2+/-4.4 | 1.96x  1.26x |  +1.94 0.08958  |  13.8  1.59x  +1.93
+  SUB:d<->e        |   22   24 |  11.4+/-5.1 | 1.93x  1.24x |  +1.73  0.1149  |  11.0  2.00x  +2.84
+  SUB:e<->o        |   21   21 |  18.4+/-5.2 | 1.14x  0.73x |  +0.39  0.7231  |  15.2  1.38x  +1.17
+  SUB:c<->s        |   20   21 |   8.8+/-4.6 | 2.27x  1.42x |  +2.04 0.07781  |   7.2  2.78x  +4.71
+  SUB:l<->r        |   18   18 |  11.2+/-1.3 | 1.61x  1.02x |  +1.89 0.09209  |   8.0  2.25x  +2.36
+  INDEL:+/-i       |   18   18 |   9.6+/-4.4 | 1.88x  1.20x |  +1.56  0.1418  |   7.4  2.43x  +3.24
+  SUB:d<->o        |   17   17 |  11.4+/-1.1 | 1.49x  0.94x |  +1.57  0.1418  |   9.6  1.77x  +1.45
+  GEM:i<->ii       |   16   16 |   4.6+/-2.6 | 3.48x  2.25x |  +3.38 0.004407* |   5.2  3.08x  +4.45
+  SUB:d<->s        |   15   15 |   9.0+/-1.4 | 1.67x  1.05x |  +1.81  0.1006  |   7.4  2.03x  +1.42
+  INDEL:+/-c       |   14   16 |   6.8+/-2.9 | 2.06x  1.30x |  +1.83  0.1006  |  10.0  1.40x  +1.09
+  SUB:k<->t        |   14   14 |  10.2+/-4.8 | 1.37x  0.88x |  +0.66  0.5439  |   4.2  3.33x  +3.60
+  SUB:d<->y        |   14   14 |   8.2+/-2.3 | 1.71x  1.07x |  +1.58  0.1418  |   7.2  1.94x  +2.28
+  INDEL:+/-q       |   14   14 |  13.0+/-4.2 | 1.08x  0.68x |  +0.18  0.8563  |   8.4  1.67x  +1.26
+  SUB:k<->p        |   13   13 |   6.8+/-1.3 | 1.91x  1.21x |  +2.13 0.07169  |   3.2  4.06x  +3.28
+  SUB:d<->t        |   12   12 |   6.8+/-2.6 | 1.76x  1.11x |  +1.42  0.1811  |   5.2  2.31x  +1.97
+
+[2.4] TARGETED ORTHOGRAPHIC CANDIDATES (POSITION-RESOLVED vs C8-H OOF & LOCAL ENRICHMENT)
+  Candidate Rule                 | Real  Len |   C8-H(5x) |  R/C8   Z_c8 |  XFol LocEnr  Z_loc | Examples (Real)
+  ----------------------------------------------------------------------------------------------------------------------------
+  ch <-> sh (c<->s before h)     |   18   18 |   8.8+/-4.6 | 2.05x  +1.68 |   6.6  2.73x  +4.19 | chotshy<->chotchy, dchees<->dshees, kshaiin<->kchaiin
+  e <-> ee (interior geminate)   |   23   22 |  13.8+/-2.0 | 1.67x  +2.17 |  12.4  1.85x  +2.05 | alkedy<->alkeedy, cheeckhey<->checkhey, cheees<->chees
+  i <-> ii (interior geminate)   |   16   16 |   4.6+/-2.6 | 3.48x  +3.38 |   5.2  3.08x  +4.45 | aiil<->ail, aiiral<->airal, aiirody<->airody
+  a <-> o (all positions)        |   30   29 |  15.4+/-3.1 | 1.95x  +2.91 |  15.8  1.90x  +2.66 | acthy<->octhy, akaiin<->okaiin, akcheey<->okcheey
+  k <-> t (all positions)        |   14   14 |  10.2+/-4.8 | 1.37x  +0.66 |   4.2  3.33x  +3.60 | cheoltain<->cheolkain, chotchedy<->chokchedy, ckheor<->ctheor
+  e <-> o (all positions)        |   21   21 |  18.4+/-5.2 | 1.14x  +0.39 |  15.2  1.38x  +1.17 | ekedy<->okedy, etar<->otar, lcheed<->lcheod
+  d <-> l (all positions)        |   11   11 |   5.4+/-1.1 | 2.04x  +2.16 |   7.2  1.53x  +0.95 | chly<->chdy, dched<->lched, dkar<->lkar
+  l <-> r (all positions)        |   18   18 |  11.2+/-1.3 | 1.61x  +1.89 |   8.0  2.25x  +2.36 | aiil<->aiir, oltar<->oltal, opail<->opair
+  n <-> r (all positions)        |   11   11 |   4.4+/-1.5 | 2.50x  +2.55 |   5.4  2.04x  +2.09 | aiiry<->aiiny, alair<->alain, chekair<->chekain
+  q- initial (+/-q @initial)     |   14   14 |  12.6+/-3.9 | 1.11x  +0.27 |   8.0  1.75x  +1.36 | okchod<->qokchod, okod<->qokod, qchar<->char
+  y- initial (+/-y @initial)     |   21   21 |  10.4+/-5.7 | 2.02x  +1.62 |   8.8  2.39x  +3.45 | koaiin<->ykoaiin, ychdy<->chdy, ychedain<->chedain
+  -y final (+/-y @final)         |   42   43 |  21.2+/-2.3 | 1.98x  +4.05 |  26.6  1.58x  +2.77 | ainy<->ain, asy<->as, che<->chey
+  -d final (+/-d @final)         |   15   15 |   7.6+/-3.6 | 1.97x  +1.62 |   8.0  1.88x  +1.84 | chaiind<->chaiin, cheeod<->cheeo, chsd<->chs
+  -l final (+/-l @final)         |   14   14 |   9.0+/-1.9 | 1.56x  +1.41 |   7.2  1.94x  +2.11 | chedyl<->chedy, ckho<->ckhol, dairl<->dair
+  -r final (+/-r @final)         |    8    8 |   6.6+/-3.8 | 1.21x  +0.30 |   5.4  1.48x  +1.00 | cheda<->chedar, chedyr<->chedy, lkai<->lkair
+  -s final (+/-s @final)         |   21   21 |   7.6+/-3.1 | 2.76x  +3.21 |   7.6  2.76x  +3.47 | cheodys<->cheody, chotals<->chotal, ckho<->ckhos
+  o- initial (+/-o @initial)     |   37   37 |  17.2+/-4.6 | 2.15x  +3.20 |  19.0  1.95x  +3.26 | ithy<->oithy, kedal<->okedal, lair<->olair
+
+[2.5] SCRIBE ($H) DISTRIBUTION OF KEY SAME-FOLIO LEV==1 ALTERNATIONS (Count & % of Hand's Hapax)
+  Candidate          | H=1           | H=2           | H=3           | H=4           | H=5          
+  ----------------------------------------------------------------------------------------------
+  ANY Lev==1         |   282 (14.5%) |   256 (19.8%) |   443 (21.6%) |    11 (14.7%) |    26 (13.5%)
+  e <-> ee           |     5 ( 0.3%) |     3 ( 0.2%) |    14 ( 0.7%) |     0 ( 0.0%) |     0 ( 0.0%)
+  i <-> ii           |     2 ( 0.1%) |     4 ( 0.3%) |     9 ( 0.4%) |     0 ( 0.0%) |     1 ( 0.5%)
+  ch <-> sh          |     3 ( 0.2%) |     9 ( 0.7%) |     6 ( 0.3%) |     0 ( 0.0%) |     0 ( 0.0%)
+  a <-> o            |     7 ( 0.4%) |     8 ( 0.6%) |    15 ( 0.7%) |     0 ( 0.0%) |     0 ( 0.0%)
+  k <-> t            |     3 ( 0.2%) |     6 ( 0.5%) |     5 ( 0.2%) |     0 ( 0.0%) |     0 ( 0.0%)
+  -y final           |    10 ( 0.5%) |    12 ( 0.9%) |    15 ( 0.7%) |     1 ( 1.3%) |     3 ( 1.6%)
+  q- initial         |     4 ( 0.2%) |     2 ( 0.2%) |     8 ( 0.4%) |     0 ( 0.0%) |     0 ( 0.0%)
+
+================================================================================================
+PART 3: NORMALIZATION RULE AUDIT, OVER-NORMALIZATION (COLLISION) TEST & v6.2 LABEL READINESS
+================================================================================================
+
+[3.1] RANDOM DISTINCT-WORD BASELINE (500 pairs, TF>=10): CtxCos=0.192 | IllusJSD=0.275 | PosJSD=0.155
+
+[3.2] CANDIDATE NORMALIZATION RULES: COMPRESSION & HIGH-FREQ MERGE COLLISION AUDIT (TF>=10)
+  Rule                     | Types  Comp% | HF_Prs | CtxCos | IllusJSD | PosJSD | Top Merged Pairs (w1/w2: cos, ilJSD)
+  ----------------------------------------------------------------------------------------------------------------------------------
+  ee -> e (elongation)     |  7353   6.8% |     41 |  0.289 |    0.101 |  0.045 | qokeedy(302)/qokedy(268)[0.81,0.06]; chedy(432)/cheedy(54)[0.59,0.04]
+  ii -> i (elongation)     |  7635   3.2% |     27 |  0.410 |    0.097 |  0.036 | daiin(752)/dain(190)[0.93,0.04]; qokain(277)/qokaiin(260)[0.79,0.07]
+  ee->e + ii->i [Tier 1]   |  7097  10.0% |     68 |  0.337 |    0.099 |  0.041 | daiin(752)/dain(190)[0.93,0.04]; qokeedy(302)/qokedy(268)[0.81,0.06]
+  sh -> ch (digraph)       |  7260   7.9% |     43 |  0.343 |    0.090 |  0.040 | chedy(432)/shedy(364)[0.78,0.02]; chey(282)/shey(230)[0.63,0.03]
+  k -> t (gallows)         |  7209   8.6% |     78 |  0.339 |    0.080 |  0.042 | qokeedy(302)/qoteedy(74)[0.67,0.00]; qokedy(268)/qotedy(86)[0.51,0.01]
+  a -> o (vowel)           |  7210   8.6% |     44 |  0.374 |    0.190 |  0.060 | daiin(752)/doiin(12)[0.61,0.17]; ol(355)/al(137)[0.62,0.19]
+  qo- -> o- (prefix)       |  7485   5.1% |     58 |  0.327 |    0.094 |  0.038 | ol(355)/qol(109)[0.62,0.10]; qokaiin(260)/okaiin(203)[0.60,0.05]
+  -y -> "" (final y)       |  7415   6.0% |     12 |  0.328 |    0.101 |  0.096 | chedy(432)/ched(11)[0.21,0.07]; shedy(364)/shed(14)[0.22,0.19]
+  ee->e + ii->i + sh->ch   |  6501  17.6% |    107 |  0.339 |    0.097 |  0.040 | daiin(752)/dain(190)[0.93,0.04]; chedy(432)/shedy(364)[0.78,0.02]
+
+[3.3] v6.2 READINESS CHECK: CLEAN OBJECT LABELS (1,034 tok) MATCH RATE IN REAL P_body vs C8-H OOF
+  (Measures whether normalization increases True Real-Body matches faster than C8-H random-vocab matches)
+  Rule                     | Lbl->Real% (Lenient%) |  Lbl->C8-H% | Real-C8H Gap | LblTypes
+  ------------------------------------------------------------------------------------------
+  Raw (No Norm)            |     53.38% (  53.28%) |      52.09% |       +1.30pp |      821
+  ee -> e (elongation)     |     54.64% (  54.54%) |      53.73% |       +0.91pp |      799
+  ii -> i (elongation)     |     54.45% (  54.34%) |      52.88% |       +1.57pp |      817
+  ee->e + ii->i [Tier 1]   |     55.71% (  55.60%) |      54.49% |       +1.22pp |      795
+  sh -> ch (digraph)       |     54.16% (  54.05%) |      53.33% |       +0.83pp |      812
+  k -> t (gallows)         |     55.42% (  55.31%) |      55.44% |       -0.02pp |      773
+  a -> o (vowel)           |     59.57% (  59.46%) |      57.66% |       +1.91pp |      771
+  qo- -> o- (prefix)       |     54.45% (  54.34%) |      53.95% |       +0.50pp |      817
+  -y -> "" (final y)       |     58.03% (  57.92%) |      56.79% |       +1.24pp |      776
+  ee->e + ii->i + sh->ch   |     56.38% (  56.27%) |      55.53% |       +0.85pp |      786
+
+[3.4] INDIVIDUAL HIGH-FREQUENCY PAIR CONTEXT & GENRE AUDIT (Why Tier 1 is Safe & Why ch/sh, a/o, qo- are Risky)
+  Pair               | Rule     |  TF1  TF2 | CtxCos | IllusJSD | PosJSD
+  ----------------------------------------------------------------------
+  qokeedy / qokedy   | ee<->e   |  302  268 |  0.814 |    0.057 |  0.003
+  cheedy / chedy     | ee<->e   |   54  432 |  0.589 |    0.044 |  0.007
+  sheedy / shedy     | ee<->e   |   71  364 |  0.588 |    0.010 |  0.025
+  okeey / okey       | ee<->e   |  153   54 |  0.405 |    0.072 |  0.007
+  daiin / dain       | ii<->i   |  752  190 |  0.927 |    0.042 |  0.003
+  aiin / ain         | ii<->i   |  277   61 |  0.471 |    0.026 |  0.000
+  qokaiin / qokain   | ii<->i   |  260  277 |  0.793 |    0.070 |  0.001
+  okaiin / okain     | ii<->i   |  203  133 |  0.592 |    0.050 |  0.001
+  chedy / shedy      | ch<->sh  |  432  364 |  0.780 |    0.019 |  0.004
+  chey / shey        | ch<->sh  |  282  230 |  0.631 |    0.027 |  0.000
+  chol / shol        | ch<->sh  |  321  165 |  0.571 |    0.033 |  0.007
+  qokedy / qotedy    | k<->t    |  268   86 |  0.510 |    0.006 |  0.011
+  okal / otal        | k<->t    |  118  108 |  0.540 |    0.017 |  0.003
+  chol / chal        | o<->a    |  321   40 |  0.231 |    0.321 |  0.068
+  or / ar            | o<->a    |  247  226 |  0.595 |    0.157 |  0.027
+  ol / al            | o<->a    |  355  137 |  0.620 |    0.190 |  0.019
+  qokedy / okedy     | qo-<->o- |  268  107 |  0.544 |    0.046 |  0.039
+  qokaiin / okaiin   | qo-<->o- |  260  203 |  0.604 |    0.051 |  0.004
+
+================================================================================================
+DONE: Phase v6.1 completed cleanly in 135.2s (SEED=42).
+================================================================================================

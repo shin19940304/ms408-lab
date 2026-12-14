@@ -1,0 +1,124 @@
+============================================================================================================
+CARBON INDEPENDENT THIRD-PARTY PEER REVIEW & ADVERSARIAL STRESS-TEST: PHASES v7.1 - v7.3
+============================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Random Seed : SEED = 42 | Corpus ZL3b-n.txt strictly read-only
+
+============================================================================================================
+[AUDIT 1] CODE INTEGRITY, POISON-CANARY LEAKAGE PROOF, 1-TO-1 PARITY & 4 CODE/DOC DEFECTS
+============================================================================================================
+  [1.1] ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+        Canonical P_body         : 3996 lines, 31893 tokens, 7886 types across 204 folios
+  [1.2] 1-to-1 Log/MD/HTML Anchor Parity `Phase v7.1`: 9/9 exact matches
+  [1.2] 1-to-1 Log/MD/HTML Anchor Parity `Phase v7.2`: 10/10 exact matches
+  [1.2] 1-to-1 Log/MD/HTML Anchor Parity `Phase v7.3`: 12/12 exact matches
+  [1.3] Active Poison-Canary Test `C11a-CleanPos (v7.2)`: 2487/2487 tokens 100.000% bit-identical (ZERO test leakage)
+  [1.3] Active Poison-Canary Test `C11b-Wave (v7.2)    `: 2487/2487 tokens 100.000% bit-identical (ZERO test leakage)
+  [1.3] Active Poison-Canary Test `C11c-Bifolio (v7.3) `: 2487/2487 tokens 100.000% bit-identical (ZERO test leakage)
+
+  [1.4] QUANTITATIVE AUDIT OF 4 CODE / DOCUMENTATION DEFECTS CAUGHT:
+    Defect 1A (`v7.1 [1.2]` Pliny 70%/30% Overlap): `full_pliny_stream`=52640 chars (`70%`=37008, `30%`=15632);
+              `Naibbe-v2` consumed 50,414 chars (85.8% overlap with Ref-30%). Re-tested with STRICT ZERO OVERLAP (`Pliny-70%` -> `Ref-30%`):
+              P(u|q)=99.14% [n=584], CondKL=0.040 bits, LatW5/1k=24.64 (190.0x) -> Conclusion unchanged.
+    Defect 1B (`v7.3` `vec6_frames` `pure -y` Drift): `v7.3` omitted `'ey'` from `not w.endswith(('dy','ey'))`, merging `-ey/-eey` into `pure -y`:
+              Quire-T f103r: v7.3_merged_y= 37.0% == `-ey/-eey`  22.7% + strict_`pure -y`  14.3% (BOTH track bifolio sheets!)
+              Quire-T f116r: v7.3_merged_y= 31.8% == `-ey/-eey`  18.3% + strict_`pure -y`  13.6% (BOTH track bifolio sheets!)
+              Quire-T f104r: v7.3_merged_y= 14.7% == `-ey/-eey`   7.2% + strict_`pure -y`   7.5% (BOTH track bifolio sheets!)
+              Quire-T f115r: v7.3_merged_y= 16.9% == `-ey/-eey`   9.3% + strict_`pure -y`   7.7% (BOTH track bifolio sheets!)
+              Quire-T f105v: v7.3_merged_y= 11.0% == `-ey/-eey`   7.0% + strict_`pure -y`   4.0% (BOTH track bifolio sheets!)
+              Quire-T f114r: v7.3_merged_y= 10.9% == `-ey/-eey`   5.1% + strict_`pure -y`   5.8% (BOTH track bifolio sheets!)
+    Defect 1C (`voynich_news_v7_1.html` unlogged estimate): HTML `<details>` wrote `5,747前後` for `Naibbe-Layout+`; exact `SEED+41` Types = 6524 (Hapax 49.80%).
+    Defect 1D (`v7.3` `after-<->` N=741 vs N=744): 3 lines (`f2r.4`, `f17r.7`, `f36r.4`) have plume tokens (`{c'o}aiidy`, `d{c'a}`, `{c'y}`) before `<->` dropped by `clean_voynich_v4`.
+
+============================================================================================================
+[AUDIT 2] v7.1 CIPHER FAIRNESS STRESS-TEST: UNCUT DANTE (808k) & VOYNICH-EMPIRICAL SLOT CIPHERS
+============================================================================================================
+  Model / Steel-Man Cipher           | Types |  Hpx% |  k=1 Lev1(Cr) |   WF_d3 |  CoreMI | Aft<->qo |   204f w / bi / (p,s) / comb | CurB81 comb
+  --------------------------------------------------------------------------------------------------------------------------------------------
+  REAL Voynich (P_body 204f)         |  7886 | 71.49 | 3.29%(2.46%) | +0.0080 | +0.0305 |   3.10%  |    (Reference Corpus)        |     ---    
+  Naibbe-v2 Uncut Dante (808k)       |  6192 | 45.80 | 1.28%(1.89%) | -0.0002 | +0.0053 |  14.13%  |         96.3/89.5/95.3/99.3% |   100.0%   
+  Cipher-Opt1 (Voynich 8-Slot H=Inf) |  5856 | 38.61 | 1.80%(1.81%) | -0.0002 | +0.0028 |   4.98%  |         54.9/66.7/72.8/58.3% |    57.4%   
+  Cipher-Opt2 (+Lev1-Sticky 0.80)    |  6036 | 31.86 | 1.14%(0.79%) | +0.0003 | +0.0058 |   4.31%  |         83.1/81.4/89.5/87.0% |    87.0%   
+  C11b-Wave (Zero-Meaning OOF)       |  6805 | 60.85 | 2.10%(2.20%) | +0.0019 | +0.0096 |   1.75%  |         52.9/48.3/60.3/53.2% |    48.8%   
+
+============================================================================================================
+[AUDIT 3] v7.2 WAVE OUTLIER/LENGTH ROBUSTNESS, 3-SEED GKF(5) vs 5x2 GAP & TOP-K MEMORY BUDGET
+============================================================================================================
+  [3.1] SAME-LEAF FRONT/BACK (`r <-> v`) RANK, PARTIAL-LENGTH, TRIMMED & SINGLE-SCRIBE AUDIT:
+  Stratum (Paired Leaves)          | Frame           |    Pearson r(p) |  Spearman rho(p) |  Partial(lnN)(p) |   DropTop2 r(p) | Eq25Sub r
+  ------------------------------------------------------------------------------------------------------------------------------------
+  Scribe-1 Herbal-A (46 leaves)    | -aiin/-in       | +0.469(0.0010) | +0.435 (0.0025) | +0.420 (0.0036) | +0.393(0.0083) |   +0.260
+  Scribe-1 Herbal-A (46 leaves)    | o- prefix       | +0.400(0.0059) | +0.436 (0.0025) | +0.423 (0.0034) | +0.374(0.0123) |   +0.197
+  Scribe-1 Herbal-A (46 leaves)    | pure -y         | +0.352(0.0165) | +0.351 (0.0169) | +0.378 (0.0095) | +0.269(0.0773) |   +0.375
+  Currier B POOLED (36 leaves)     | qo- prefix      | +0.805(0.0000) | +0.788 (0.0000) | +0.729 (0.0000) | +0.754(0.0000) |   +0.382
+  Currier B POOLED (36 leaves)     | -dy/-edy        | +0.650(0.0000) | +0.671 (0.0000) | +0.635 (0.0000) | +0.585(0.0003) |   +0.339
+  Currier B POOLED (36 leaves)     | o- prefix       | +0.392(0.0181) | +0.352 (0.0355) | +0.369 (0.0268) | +0.253(0.1491) |   +0.347
+  Scribe-2 Balneo-B ONLY (9 lvs)   | -dy/-edy        | +0.782(0.0128) | +0.783 (0.0125) | +0.910 (0.0007) | +0.537(0.2136) |   -0.169
+  Scribe-2 Balneo-B ONLY (9 lvs)   | qo- prefix      | +0.732(0.0248) | +0.717 (0.0298) | +0.819 (0.0070) | +0.705(0.0770) |   +0.645
+  Scribe-2 Balneo-B ONLY (9 lvs)   | o- prefix       | +0.747(0.0207) | +0.700 (0.0358) | +0.807 (0.0085) | +0.591(0.1622) |   +0.791
+  Scribe-2 Balneo-B ONLY (9 lvs)   | ch/(ch+sh)      | +0.678(0.0447) | +0.817 (0.0072) | +0.558 (0.1185) | +0.478(0.2781) |   +0.397
+  Scribe-3 Recipe-B ONLY (10 lvs)  | pure -y         | +0.765(0.0100) | +0.588 (0.0739) | +0.749 (0.0127) | +0.426(0.2923) |   +0.386
+  Scribe-3 Recipe-B ONLY (10 lvs)  | -ey/-eey        | +0.631(0.0506) | +0.564 (0.0897) | +0.545 (0.1036) | +0.298(0.4739) |   +0.469
+  Scribe-3 Recipe-B ONLY (10 lvs)  | ch/(ch+sh)      | +0.722(0.0183) | +0.455 (0.1869) | +0.696 (0.0255) | +0.276(0.5077) |   +0.805
+  Scribe-3 Recipe-B ONLY (10 lvs)  | o- prefix       | -0.144(0.6923) | -0.139 (0.7009) | -0.182 (0.6158) | -0.004(0.9929) |   +0.003
+
+  [3.2] MULTI-SEED VARIANCE AUDIT (`3` Seeds = `1,224` Docs/Regime): QUIRE-DISJOINT `GKF(5)` VS WITHIN-QUIRE `5x2` CV:
+    Quire-Disjoint GKF(5)  (3 seeds): word=52.70%+-0.35% [52.2..52.9%] | bi=49.75% | c3=56.13% | (p,s)=58.58% | comb=54.58%+-2.32% [52.7..57.8%, AUC=0.6120, p>.05 on 2/3]
+    Within-Quire 5x2 CV    (3 seeds): word=55.15%+-1.78% [53.4..57.6%] | bi=52.12% | c3=63.15% | (p,s)=64.54% | comb=62.17%+-3.06% [58.1..65.4%, AUC=0.7098, p>.05 on 0/3]
+
+  [3.3] HUMAN SCRIBAL MEMORY BUDGET SWEEP ON `C11b-Wave` (`Top-K` Memorized Lexicon + `char4` Novel Fallback):
+  Memorized Lexicon Budget     | OOF Types |    word Acc/AUC |      bi Acc/AUC |      c3 Acc/AUC |   comb Acc/AUC (Binom p)
+  ----------------------------------------------------------------------------------------------------------------------
+  Top-100  Words/Stratum      |      7195 |  81.4% / 0.9007 |  61.0% / 0.6460 |  69.9% / 0.8407 |  80.6% / 0.9312 (p=0.0000)
+  Top-300  Words/Stratum      |      7211 |  77.2% / 0.8007 |  56.4% / 0.5646 |  67.9% / 0.7729 |  76.0% / 0.8463 (p=0.0000)
+  Top-800  Words/Stratum      |      7169 |  54.2% / 0.5849 |  47.1% / 0.4694 |  60.0% / 0.6840 |  64.0% / 0.6916 (p=0.0000)
+  Full TRAIN Lexicon (v7.2)    |      6805 |  52.9% / 0.5236 |  48.3% / 0.4640 |  52.9% / 0.6147 |  53.2% / 0.5814 (p=0.2158)
+
+============================================================================================================
+[AUDIT 4] v7.3 DRAWING-FIRST CONFOUNDER AUDIT: IVTFF PARSER, CLEAN LINES & UNIQUE WORD TYPES
+============================================================================================================
+  Preprocessing / Lexical Control Tier     |   Mid->Bef Len |   Mid->Bef <=3ch% |   Mid->Aft 1st_tkpf% |   Mid->Aft o+tkpf%
+  --------------------------------------------------------------------------------------------------------------------------
+  Canonical `clean_voynich_v4` (Tokens)    |  5.16 ->  4.56 | 14.52% -> 32.97%  |  6.12% -> 0.19%(1/539) | 11.29% -> 19.11%
+  Lenient Cleaner (Keeps Plumes `'`, `?`)  |  5.16 ->  4.56 | 14.49% -> 33.15%  |  6.11% -> 0.19%(1/540) | 11.30% -> 19.07%
+  Raw Uncleaned IVTFF (`.` & `,` Split)    |  4.85 ->  4.30 | 19.64% -> 37.86%  |  7.49% -> 0.18%(1/566) | 10.33% -> 18.73%
+  Ultra-Clean Lines Only (Zero `?[]{},'`)  |  5.11 ->  4.35 | 13.91% -> 36.95%  |  6.54% -> 0.00%(0/205) | 10.83% -> 19.51%
+  Excl. 18 Short Staples & Top-15 `ok/ot`  |  5.48 ->  5.05 |  6.80% -> 20.81%  |  7.10% -> 0.20%(1/507) |  7.41% -> 14.00%
+  Unique Word TYPES Only (1 Vote / Type)   |  6.18 ->  5.32 |  6.01% -> 18.16%  |  9.49% -> 0.31%(1/325) | 11.10% -> 20.62%
+
+============================================================================================================
+[AUDIT 5] v7.3 BIFOLIO ROBUSTNESS, FLAT-VS-FOLDED GEOMETRY, DAVIS REBINDING & `C11c-TrainRho`
+============================================================================================================
+  [5.1] NON-CENTER BIFOLIO METRIC, NORMALIZATION & QUIRE-EXCLUSION ROBUSTNESS (`10,000` Perms):
+    v7.3 Baseline L2 (6-frame)                       | n=27 | Same=1.811 vs ReadAdj=2.448 vs Oth=2.506 | Z=-4.06, p=0.0001
+    L1 Manhattan (6-frame)                           | n=27 | Same=3.619 vs ReadAdj=4.874 vs Oth=5.045 | Z=-4.04, p=0.0001
+    Centered Cosine Distance (6-frame)               | n=27 | Same=0.290 vs ReadAdj=0.571 vs Oth=0.589 | Z=-4.51, p=0.0001
+    Within-Quire Z-Scored L2 (zero cross-quire SD)   | n=27 | Same=2.924 vs ReadAdj=3.801 vs Oth=3.675 | Z=-4.45, p=0.0001
+    Strict 7-Frame (`-ey` & `pure -y` separated) L2  | n=27 | Same=1.876 vs ReadAdj=2.606 vs Oth=2.603 | Z=-4.69, p=0.0001
+    Strict 7-Frame L1 Manhattan                      | n=27 | Same=3.987 vs ReadAdj=5.476 vs Oth=5.560 | Z=-4.61, p=0.0001
+    Drop Quire T (exclude 24p Starred Recipes)       | n=23 | Same=1.908 vs ReadAdj=2.707 vs Oth=2.717 | Z=-4.24, p=0.0002
+    Drop Quire M (exclude 20p Balneological)         | n=23 | Same=2.076 vs ReadAdj=2.708 vs Oth=2.731 | Z=-3.68, p=0.0003
+    Drop BOTH Quire T & Quire M (Herbal/Pharma ONLY) | n=19 | Same=2.256 vs ReadAdj=2.949 vs Oth=3.019 | Z=-3.00, p=0.0019
+    11-Quire Leave-One-Out Jackknife (`Strict 7-Frame`): -QA:Z=-4.26(p=0.0002), -QB:Z=-4.43(p=0.0002), -QC:Z=-4.53(p=0.0002), -QD:Z=-4.59(p=0.0002), -QE:Z=-4.78(p=0.0002), -QF:Z=-4.38(p=0.0002), -QG:Z=-4.63(p=0.0002), -QM:Z=-3.67(p=0.0002), -QO:Z=-4.58(p=0.0002), -QS:Z=-4.50(p=0.0002), -QT:Z=-4.22(p=0.0004)
+
+  [5.2] 4-PAGE BIFOLIO CHOREOGRAPHY (`N=29` Complete Non-Center Single-Scribe Bifolia, Strict 7-Frame):
+    Same-Leaf (`Ar<->Av, Zr<->Zv`) = 2.278 | Outer Face (`Ar<->Zv`) = 2.245 | Inner Face (`Av<->Zr`) = 2.328 | Diagonal (`Ar<->Zr, Av<->Zv`) = 2.313
+    Paired Wilcoxon: Outer vs Inner p=0.9321 | Flat(Outer+Inner)/2 vs Diagonal p=0.9152 | Same-Leaf vs Flat p=0.8314
+    -> OVERCLAIM RECALIBRATION: All 4 pages of a bifolio cohere tightly vs other sheets (2.21-2.32 vs 2.61),
+       proving BIFOLIO-UNIT PRODUCTION BEFORE QUIRE NESTING, but flat-sheet (`Ar-Zv`) is NOT closer than
+       folded-singulion order (`Ar->Av->Zr->Zv`), so 'unfolded flat sheet' vs 'single pre-folded bifolio' cannot be separated from text alone.
+    MC 500-Trial [Reading-Order Quire (Unshuffled)                       ]: Same=3.055 vs ReadAdj=1.807 (Delta<=-0.60 rate:   0.0%)
+    MC 500-Trial [Reading-Order Quire + Random Bifolio Rebinding (Davis H2)]: Same=2.725 vs ReadAdj=2.549 (Delta<=-0.60 rate:   0.0%)
+    MC 500-Trial [Bifolio-Unit Production Prior to Quire Nesting (H1)    ]: Same=2.165 vs ReadAdj=3.440 (Delta<=-0.60 rate: 100.0%)
+
+  [5.3] ZERO-MAGIC-NUMBER `C11c-TrainRho` (`rho_sheet, rho_inter` Estimated Strictly on `TRAIN` Quires):
+    Fold-by-Fold TRAIN Disattenuated Estimates: F0:(rho_s=0.535, rho_i=0.225), F1:(rho_s=0.426, rho_i=0.078), F2:(rho_s=0.516, rho_i=0.233), F3:(rho_s=0.533, rho_i=0.218), F4:(rho_s=0.515, rho_i=0.315)
+    Canonical GKF(5) `C11c-TrainRho`: word=53.9%/0.5187 | bi=48.0%/0.4990 | c3=54.7%/0.6328 | (p,s)=58.3%/0.6540 | comb=56.9%/0.5994 (Binom p=0.0064)
+    Physical Fidelity `C11c-TrainRho`: OOF Types=6811 | After-`<->` 1st-tkpf=0/744 (0.00%) | SameSheet=1.911 vs ReadAdj=2.119 vs Other=2.200 (WithinQuire Z=-2.81, p=0.0038)
+    3-Seed `C11c-TrainRho` Summary : word=52.29%+-1.30% [50.7..53.9%] | comb=56.37%+-1.44% [54.4..57.8%, AUC=0.6160] | Bifolio Z=-2.67+-0.26 (all 3 seeds Z <= -2.31!)
+
+============================================================================================================
+[INTEGRITY] ZL3b-n.txt SHA-256 (Post) = bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED)
+CARBON PEER REVIEW SUITE COMPLETED SUCCESSFULLY in 577.8s (SEED=42, exit=0)
+============================================================================================================

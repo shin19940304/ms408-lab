@@ -1,0 +1,21 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v5.6 FULL-JUNCTION C8 & LEAK-FREE AUDIT LOG
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Parameters  : SEED=42 | SEEDS_PER_FOLD=6 (x2 folds, symmetric n_shuf=60)
+========================================================================================
+Loaded ZL3b-n.txt: 3996 lines, 31893 tokens
+Total ambiguity retries: 0
+
+========================================================================================
+PART I: 6-LEAF BLOCK 2-FOLD CV — C8 vs C7 vs C6 vs C5 vs C4 vs C3b vs BASELINES
+========================================================================================
+
+  [Fold0->Fold1] C8 fresh 2-seed TRAIN-only validation selection:
+    C8 (A, val=0.853): {'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.5, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.2, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+    C8 (B, val=1.109): {'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.85, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.3, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+
+  [Fold1->Fold0] C8 fresh 2-seed TRAIN-only validation selection:
+    C8 (A, val=1.232): {'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.85, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.22, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+    C8 (B, val=0.932): {'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.85, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.22, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}

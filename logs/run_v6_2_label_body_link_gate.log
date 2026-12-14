@@ -1,0 +1,817 @@
+====================================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) PHASE v6.2: LABEL-VS-BODY REFERENTIAL LINK & POS GATE
+====================================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Parameters  : SEED=42 | N_PERM=10,000 | C8_H_OOF_REPS=5 | C8_HP={'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.85, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.22, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+====================================================================================================
+Generated 5 leak-free 5-fold OOF C8-H corpora in 119.2s.
+
+====================================================================================================
+PART 0: COMPLETE v6.2 DATA INVENTORY (v6.0r CANONICAL vs LENIENT & CLEAN LABEL STRATA)
+====================================================================================================
+
+[0.1] SUBTYPE INVENTORY (Canonical vs Parser words_lenient vs Full Rescued Lenient)
+  Subtype                | CleanLbl | Fols |  CanTok | CanTyp | ParLenTok | ResLenTok | Rescued
+  --------------------------------------------------------------------------------------------
+  Lf_pharma_plant        |      YES |   15 |     198 |    186 |       198 |       202 |       4
+  Lc_pharma_jar          |      YES |   12 |      35 |     35 |        35 |        40 |       5
+  Lz_zodiac              |      YES |   12 |     328 |    273 |       328 |       335 |       7
+  Ln_balneo_nymph        |      YES |    8 |      63 |     60 |        63 |        64 |       1
+  Lt_balneo_tube         |      YES |   10 |      52 |     50 |        53 |        53 |       0
+  Lsa_astro_star         |      YES |    5 |      90 |     89 |        90 |        91 |       1
+  Lp_herbal_plant        |      YES |    3 |       4 |      4 |         4 |         4 |       0
+  L0_diagram_or_margin   |      YES |    8 |     264 |    236 |       265 |       271 |       6
+  Cc_1char_key_ring      |       no |    1 |      88 |     22 |        88 |        88 |       0
+  Cc_circular_prose      |       no |   27 |    2047 |   1160 |      2075 |      2075 |       0
+  L0_1char_key_seq       |       no |    5 |      68 |     14 |        68 |        68 |       0
+  L0_non_voynich_note    |       no |    1 |       3 |      3 |         3 |         3 |       0
+  Lx_extraneous          |       no |    3 |       7 |      7 |         7 |         7 |       0
+  P_body                 |       no |  204 |   31893 |   7886 |     32053 |     32053 |       0
+  Pb_diagram_block       |       no |   11 |     528 |    359 |       537 |       538 |       1
+  R_radial               |       no |   11 |     328 |    274 |       331 |       332 |       1
+  --------------------------------------------------------------------------------------------
+  TOTAL CLEAN OBJECT LABELS: Canonical=1,034 | ParserLenient=1,036 | FullRescuedLenient=1,060 (+24 dropped 1-word label loci recovered)
+
+[0.2] CLEAN OBJECT-LABEL FOLIOS BY ($I, $H, $L) & QUIRE ($Q) — TEST B ELIGIBILITY
+  ($I,$H,$L)         | LblFols | LblTok | w/Pbody | w/AnyProse | Quires     | Test B Role
+  --------------------------------------------------------------------------------------------------
+  I=Z  H=4  L=None |      12 |    328 |       0 |         12 | J,K,L      | INCLUDED: B3_Zodiac_Cc (12 folios)
+  I=P  H=1  L=A    |      15 |    233 |      15 |         15 | O,S        | INCLUDED: B1_Pharma_Pbody (15 folios)
+  I=A  H=4  L=None |       5 |    143 |       3 |          5 | I          | INCLUDED: B4_Astro (3 Pbody / 5 AllProse)
+  I=C  H=4  L=B    |       1 |    142 |       0 |          1 | N          | EXCLUDED (1-folio stratum: fRos)
+  I=B  H=2  L=B    |      11 |    115 |      11 |         11 | M          | INCLUDED: B2_Balneo_Pbody (11 folios)
+  I=C  H=4  L=None |       3 |     45 |       2 |          3 | I,J        | INCLUDED: B5_Cosmo (2 Pbody / 3 AllProse)
+  I=T  H=5  L=B    |       1 |     18 |       1 |          1 | H          | EXCLUDED (1-folio stratum: f66r)
+  I=C  H=1  L=None |       1 |      5 |       0 |          1 | H          | EXCLUDED (1-folio stratum: f57v)
+  I=H  H=1  L=A    |       2 |      2 |       2 |          2 | A,B        | TINY/NOTE (f2r,f11v: 1 tok/fol)
+  I=H  H=3  L=None |       1 |      2 |       0 |          0 | H          | EXCLUDED (1-folio stratum: f65r)
+  I=H  H=5  L=B    |       1 |      1 |       1 |          1 | F          | EXCLUDED (1-folio stratum: f41v)
+
+====================================================================================================
+PART 1 — TEST A: PART-OF-SPEECH & FUNCTIONAL DIFFERENTIATION (POSITION & SCRIBE CONTROLLED)
+====================================================================================================
+
+[A.1] WITHIN-SCRIBE & WITHIN-SECTION POSITION-CONTROLLED PROFILES (Clean Labels vs Body Slots)
+
+  --- H=1, I=P, L=A (Pharmaceutical) ---
+  Stratum          |  Tok  Typ   Len TTR30 |   qo-   ok-   ot-  othO  allO ch/sh |   -dy -aiin -ol/al |   F10 Top20   OOV
+  -----------------------------------------------------------------------------------------------------------------------
+  @Lf_plant_root   |  198  186  5.87 0.989 |  0.0% 14.1% 17.2% 20.2% 51.5% 12.1% | 11.1%  2.5%  13.1% |  0.0%  3.0% 49.5%
+  @Lc_jar          |   35   35  7.00 1.000 |  0.0% 25.7% 11.4% 14.3% 51.4%  2.9% | 14.3%  0.0%   8.6% |  0.0%  0.0% 91.4%
+  P1_first         |   44   43  6.50 0.985 |  6.8%  0.0%  2.3%  2.3%  4.5%  4.5% | 13.6% 13.6%  22.7% |  4.5%  4.5%  0.0%
+  P2+_init         |  180  136  5.57 0.920 | 11.7%  3.3%  0.6%  9.4% 13.3%  6.1% |  6.1% 16.7%  18.9% |  9.4% 18.9%  0.0%
+  P2+_int          | 1350  563  5.09 0.912 | 14.4% 11.5%  1.9%  9.9% 23.3% 31.1% |  9.1% 10.7%  26.1% | 11.1% 30.9%  0.0%
+  P2+_fin          |  179  151  5.64 0.961 |  6.1%  9.5%  3.4% 11.2% 24.0% 26.3% | 12.8% 10.1%  13.4% |  3.4% 10.6%  0.0%
+  short_<=4        |   34   32  6.09 0.949 |  5.9%  2.9%  0.0% 17.6% 20.6% 32.4% | 11.8% 23.5%   8.8% |  5.9% 17.6%  0.0%
+
+  Fisher / MWU vs Same-Stratum P2+_init & P2+_fin (BH-FDR q):
+    @Lf_plant_root   vs P2+_init  [qo           ]:   0.0 vs  11.7 | p=8.96e-08, q=8.06e-07 (***)
+    @Lf_plant_root   vs P2+_init  [ok           ]:  14.1 vs   3.3 | p=0.000229, q=0.000602 (***)
+    @Lf_plant_root   vs P2+_init  [ot           ]:  17.2 vs   0.6 | p=2.09e-09, q=3.76e-08 (***)
+    @Lf_plant_root   vs P2+_init  [all_o        ]:  51.5 vs  13.3 | p=1.02e-15, q=3.66e-14 (***)
+    @Lf_plant_root   vs P2+_init  [func10       ]:   0.0 vs   9.4 | p=2.2e-06, q=9.9e-06 (***)
+    @Lf_plant_root   vs P2+_init  [top20_stratum]:   3.0 vs  18.9 | p=3.95e-07, q=2.84e-06 (***)
+    @Lf_plant_root   vs P2+_init  [suf_aiin     ]:   2.5 vs  16.7 | p=1.45e-06, q=7.45e-06 (***)
+    @Lf_plant_root   vs P2+_fin   [qo           ]:   0.0 vs   6.1 | p=0.000234, q=0.000602 (***)
+    @Lf_plant_root   vs P2+_fin   [ok           ]:  14.1 vs   9.5 | p=0.203, q=0.229 (ns)
+    @Lf_plant_root   vs P2+_fin   [ot           ]:  17.2 vs   3.4 | p=7.95e-06, q=2.86e-05 (***)
+    @Lf_plant_root   vs P2+_fin   [all_o        ]:  51.5 vs  24.0 | p=5.09e-08, q=6.11e-07 (***)
+    @Lf_plant_root   vs P2+_fin   [func10       ]:   0.0 vs   3.4 | p=0.011, q=0.0188 (*)
+    @Lf_plant_root   vs P2+_fin   [top20_stratum]:   3.0 vs  10.6 | p=0.00345, q=0.00653 (**)
+    @Lf_plant_root   vs P2+_fin   [suf_aiin     ]:   2.5 vs  10.1 | p=0.00239, q=0.00505 (**)
+    @Lc_jar          vs P2+_init  [qo           ]:   0.0 vs  11.7 | p=0.029, q=0.0454 (*)
+    @Lc_jar          vs P2+_init  [ok           ]:  25.7 vs   3.3 | p=7.46e-05, q=0.000224 (***)
+    @Lc_jar          vs P2+_init  [ot           ]:  11.4 vs   0.6 | p=0.00267, q=0.00534 (**)
+    @Lc_jar          vs P2+_init  [all_o        ]:  51.4 vs  13.3 | p=2.54e-06, q=1.02e-05 (***)
+    @Lc_jar          vs P2+_init  [func10       ]:   0.0 vs   9.4 | p=0.0816, q=0.109 (ns)
+    @Lc_jar          vs P2+_init  [top20_stratum]:   0.0 vs  18.9 | p=0.00191, q=0.0043 (**)
+    @Lc_jar          vs P2+_init  [suf_aiin     ]:   0.0 vs  16.7 | p=0.00588, q=0.0106 (*)
+    @Lc_jar          vs P2+_init  [len_MWU      ]:   7.0 vs   5.6 | p=5.55e-07, q=3.33e-06 (***)
+    @Lc_jar          vs P2+_fin   [qo           ]:   0.0 vs   6.1 | p=0.218, q=0.238 (ns)
+    @Lc_jar          vs P2+_fin   [ok           ]:  25.7 vs   9.5 | p=0.0192, q=0.0313 (*)
+    @Lc_jar          vs P2+_fin   [ot           ]:  11.4 vs   3.4 | p=0.0611, q=0.0847 (ns)
+    @Lc_jar          vs P2+_fin   [all_o        ]:  51.4 vs  24.0 | p=0.00186, q=0.0043 (**)
+    @Lc_jar          vs P2+_fin   [func10       ]:   0.0 vs   3.4 | p=0.592, q=0.627 (ns)
+    @Lc_jar          vs P2+_fin   [top20_stratum]:   0.0 vs  10.6 | p=0.0483, q=0.0704 (ns)
+    @Lc_jar          vs P2+_fin   [len_MWU      ]:   7.0 vs   5.6 | p=4.13e-05, q=0.000135 (***)
+  Direct Subtype Contrast (@Lf_plant_root vs @Lc_jar): Len 5.87 vs 7.00 (MWU p=6.49e-05) | BodyOOV 49.5% vs 91.4% (p=1.548e-06) | ok- 14.1% vs 25.7% (p=0.1281) | ot- 17.2% vs 11.4% (p=0.4681) | -dy 11.1% vs 14.3% (p=0.5706)
+
+  --- H=2, I=B, L=B (Balneological Q=M) ---
+  Stratum          |  Tok  Typ   Len TTR30 |   qo-   ok-   ot-  othO  allO ch/sh |   -dy -aiin -ol/al |   F10 Top20   OOV
+  -----------------------------------------------------------------------------------------------------------------------
+  @Ln_nymph        |   63   60  5.17 0.978 |  3.2% 27.0% 12.7% 15.9% 55.6%  1.6% | 27.0%  1.6%  17.5% |  1.6%  6.3% 22.2%
+  @Lt_tube         |   52   50  5.90 0.978 |  1.9% 21.2% 26.9% 23.1% 71.2%  3.8% | 17.3%  3.8%  36.5% |  1.9%  7.7% 40.4%
+  P1_first         |   82   74  6.44 0.958 |  8.5%  0.0%  2.4%  1.2%  3.7%  2.4% | 34.1%  2.4%  24.4% |  1.2%  3.7%  0.0%
+  P2+_init         |  636  312  5.68 0.903 | 28.1%  1.7%  0.9%  6.0%  8.6%  5.7% | 29.9%  8.6%  16.8% |  9.7% 22.5%  0.0%
+  P2+_int          | 3801  940  5.30 0.879 | 27.4%  5.3%  5.2% 11.4% 21.9% 27.3% | 32.7%  6.5%  15.5% | 19.4% 37.0%  0.0%
+  P2+_fin          |  636  372  5.05 0.943 | 16.8%  4.2%  4.1% 20.1% 28.5% 13.8% | 24.5%  4.4%  15.7% |  9.0% 17.9%  0.0%
+  short_<=4        |  141  116  5.81 0.948 | 22.0%  4.3%  3.5% 16.3% 24.1% 18.4% | 33.3%  7.8%  10.6% |  5.0% 22.7%  0.0%
+
+  Fisher / MWU vs Same-Stratum P2+_init & P2+_fin (BH-FDR q):
+    @Ln_nymph        vs P2+_init  [qo           ]:   3.2 vs  28.1 | p=1.29e-06, q=5.14e-06 (***)
+    @Ln_nymph        vs P2+_init  [ok           ]:  27.0 vs   1.7 | p=2e-12, q=1.8e-11 (***)
+    @Ln_nymph        vs P2+_init  [ot           ]:  12.7 vs   0.9 | p=5.51e-06, q=1.8e-05 (***)
+    @Ln_nymph        vs P2+_init  [all_o        ]:  55.6 vs   8.6 | p=4.41e-18, q=7.95e-17 (***)
+    @Ln_nymph        vs P2+_init  [func10       ]:   1.6 vs   9.7 | p=0.0341, q=0.0559 (ns)
+    @Ln_nymph        vs P2+_init  [top20_stratum]:   6.3 vs  22.5 | p=0.00176, q=0.00422 (**)
+    @Ln_nymph        vs P2+_init  [len_MWU      ]:   5.2 vs   5.7 | p=0.00549, q=0.011 (*)
+    @Ln_nymph        vs P2+_fin   [qo           ]:   3.2 vs  16.8 | p=0.00291, q=0.00616 (**)
+    @Ln_nymph        vs P2+_fin   [ok           ]:  27.0 vs   4.2 | p=2.18e-08, q=1.31e-07 (***)
+    @Ln_nymph        vs P2+_fin   [ot           ]:  12.7 vs   4.1 | p=0.00765, q=0.0145 (*)
+    @Ln_nymph        vs P2+_fin   [all_o        ]:  55.6 vs  28.5 | p=2.32e-05, q=6.97e-05 (***)
+    @Ln_nymph        vs P2+_fin   [func10       ]:   1.6 vs   9.0 | p=0.0511, q=0.0767 (ns)
+    @Ln_nymph        vs P2+_fin   [top20_stratum]:   6.3 vs  17.9 | p=0.0204, q=0.035 (*)
+    @Lt_tube         vs P2+_init  [qo           ]:   1.9 vs  28.1 | p=1.99e-06, q=7.16e-06 (***)
+    @Lt_tube         vs P2+_init  [ok           ]:  21.2 vs   1.7 | p=6e-08, q=3.08e-07 (***)
+    @Lt_tube         vs P2+_init  [ot           ]:  26.9 vs   0.9 | p=9.26e-13, q=1.11e-11 (***)
+    @Lt_tube         vs P2+_init  [all_o        ]:  71.2 vs   8.6 | p=3.27e-24, q=1.18e-22 (***)
+    @Lt_tube         vs P2+_init  [func10       ]:   1.9 vs   9.7 | p=0.0756, q=0.105 (ns)
+    @Lt_tube         vs P2+_init  [top20_stratum]:   7.7 vs  22.5 | p=0.0126, q=0.0226 (*)
+    @Lt_tube         vs P2+_fin   [qo           ]:   1.9 vs  16.8 | p=0.00227, q=0.0051 (**)
+    @Lt_tube         vs P2+_fin   [ok           ]:  21.2 vs   4.2 | p=4.04e-05, q=0.000112 (***)
+    @Lt_tube         vs P2+_fin   [ot           ]:  26.9 vs   4.1 | p=1.85e-07, q=8.3e-07 (***)
+    @Lt_tube         vs P2+_fin   [all_o        ]:  71.2 vs  28.5 | p=2.3e-09, q=1.65e-08 (***)
+    @Lt_tube         vs P2+_fin   [func10       ]:   1.9 vs   9.0 | p=0.114, q=0.146 (ns)
+    @Lt_tube         vs P2+_fin   [top20_stratum]:   7.7 vs  17.9 | p=0.0823, q=0.11 (ns)
+    @Lt_tube         vs P2+_fin   [len_MWU      ]:   5.9 vs   5.1 | p=0.000593, q=0.00152 (**)
+  Direct Subtype Contrast (@Ln_nymph vs @Lt_tube): Len 5.17 vs 5.90 (MWU p=0.01475) | BodyOOV 22.2% vs 40.4% (p=0.04283) | ok- 27.0% vs 21.2% (p=0.5182) | ot- 12.7% vs 26.9% (p=0.06092) | -dy 27.0% vs 17.3% (p=0.2658)
+
+  --- H=4 Diagrams (I=Z, A, C) ---
+  Stratum          |  Tok  Typ   Len TTR30 |   qo-   ok-   ot-  othO  allO ch/sh |   -dy -aiin -ol/al |   F10 Top20   OOV
+  -----------------------------------------------------------------------------------------------------------------------
+  @Lz_zodiac       |  328  273  5.89 0.979 |  0.3% 23.2% 25.6% 21.3% 70.1%  7.9% | 15.9%  6.1%  11.9% |  0.9%  3.0% 45.1%
+  @Lsa_astro_star  |   90   89  6.09 0.996 |  1.1% 17.8% 22.2% 22.2% 62.2% 10.0% | 15.6%  4.4%  13.3% |  2.2%  2.2% 47.8%
+  L0_diag_H4       |  240  216  5.61 0.987 |  0.4% 11.7% 13.8% 25.8% 51.2%  8.3% | 20.8%  2.9%   9.2% |  1.2%  4.2% 46.7%
+  H4_Cc_circ       | 1791 1047  5.49 0.969 |  1.7% 13.6% 20.2% 11.3% 45.0% 23.9% | 13.2%  9.1%  15.2% |  6.6%  8.8% 31.0%
+  H4_Pb_diag       |  169  142  4.78 0.956 |  3.0%  6.5%  4.7% 21.9% 33.1%  8.3% | 10.1% 11.8%  13.6% | 10.1% 11.2% 30.2%
+  H4_P_init        |   43   39  5.86 0.924 |  7.0%  4.7%  2.3%  0.0%  7.0% 14.0% |  4.7% 23.3%   9.3% |  9.3% 18.6%  0.0%
+  H4_P_int         |  265  209  5.10 0.956 |  8.7%  6.0%  4.2%  5.7% 15.8% 36.2% |  9.4%  7.2%  19.6% |  6.0% 24.2%  0.0%
+  H4_P_fin         |   43   40  4.84 0.946 |  2.3%  9.3%  9.3%  9.3% 27.9% 23.3% | 11.6%  2.3%  18.6% |  2.3% 18.6%  0.0%
+
+  Fisher / MWU vs Same-Stratum H4_P_init & H4_P_fin (BH-FDR q):
+    @Lz_zodiac       vs H4_P_init [qo           ]:   0.3 vs   7.0 | p=0.00537, q=0.0132 (*)
+    @Lz_zodiac       vs H4_P_init [ok           ]:  23.2 vs   4.7 | p=0.00271, q=0.00769 (**)
+    @Lz_zodiac       vs H4_P_init [ot           ]:  25.6 vs   2.3 | p=0.00016, q=0.00144 (**)
+    @Lz_zodiac       vs H4_P_init [all_o        ]:  70.1 vs   7.0 | p=4.83e-16, q=2.61e-14 (***)
+    @Lz_zodiac       vs H4_P_init [func10       ]:   0.9 vs   9.3 | p=0.00426, q=0.0115 (*)
+    @Lz_zodiac       vs H4_P_init [top20_stratum]:   3.0 vs  18.6 | p=0.000312, q=0.00187 (**)
+    @Lz_zodiac       vs H4_P_init [suf_aiin     ]:   6.1 vs  23.3 | p=0.000819, q=0.00369 (**)
+    @Lz_zodiac       vs H4_P_fin  [qo           ]:   0.3 vs   2.3 | p=0.219, q=0.311 (ns)
+    @Lz_zodiac       vs H4_P_fin  [ok           ]:  23.2 vs   9.3 | p=0.0468, q=0.0872 (ns)
+    @Lz_zodiac       vs H4_P_fin  [ot           ]:  25.6 vs   9.3 | p=0.0207, q=0.0415 (*)
+    @Lz_zodiac       vs H4_P_fin  [all_o        ]:  70.1 vs  27.9 | p=1.93e-07, q=2.6e-06 (***)
+    @Lz_zodiac       vs H4_P_fin  [func10       ]:   0.9 vs   2.3 | p=0.39, q=0.502 (ns)
+    @Lz_zodiac       vs H4_P_fin  [top20_stratum]:   3.0 vs  18.6 | p=0.000312, q=0.00187 (**)
+    @Lz_zodiac       vs H4_P_fin  [len_MWU      ]:   5.9 vs   4.8 | p=0.000395, q=0.00194 (**)
+    @Lsa_astro_star  vs H4_P_init [qo           ]:   1.1 vs   7.0 | p=0.0991, q=0.153 (ns)
+    @Lsa_astro_star  vs H4_P_init [ok           ]:  17.8 vs   4.7 | p=0.0555, q=0.0999 (ns)
+    @Lsa_astro_star  vs H4_P_init [ot           ]:  22.2 vs   2.3 | p=0.00207, q=0.00622 (**)
+    @Lsa_astro_star  vs H4_P_init [all_o        ]:  62.2 vs   7.0 | p=4.49e-10, q=1.21e-08 (***)
+    @Lsa_astro_star  vs H4_P_init [func10       ]:   2.2 vs   9.3 | p=0.0856, q=0.144 (ns)
+    @Lsa_astro_star  vs H4_P_init [top20_stratum]:   2.2 vs  18.6 | p=0.00188, q=0.00622 (**)
+    @Lsa_astro_star  vs H4_P_init [suf_aiin     ]:   4.4 vs  23.3 | p=0.00184, q=0.00622 (**)
+    @Lsa_astro_star  vs H4_P_fin  [qo           ]:   1.1 vs   2.3 | p=0.544, q=0.638 (ns)
+    @Lsa_astro_star  vs H4_P_fin  [ok           ]:  17.8 vs   9.3 | p=0.3, q=0.395 (ns)
+    @Lsa_astro_star  vs H4_P_fin  [ot           ]:  22.2 vs   9.3 | p=0.0918, q=0.146 (ns)
+    @Lsa_astro_star  vs H4_P_fin  [all_o        ]:  62.2 vs  27.9 | p=0.000363, q=0.00194 (**)
+    @Lsa_astro_star  vs H4_P_fin  [func10       ]:   2.2 vs   2.3 | p=1, q=1 (ns)
+    @Lsa_astro_star  vs H4_P_fin  [top20_stratum]:   2.2 vs  18.6 | p=0.00188, q=0.00622 (**)
+    @Lsa_astro_star  vs H4_P_fin  [len_MWU      ]:   6.1 vs   4.8 | p=0.00022, q=0.0017 (**)
+    L0_diag_H4       vs H4_P_init [qo           ]:   0.4 vs   7.0 | p=0.0118, q=0.0255 (*)
+    L0_diag_H4       vs H4_P_init [ok           ]:  11.7 vs   4.7 | p=0.279, q=0.38 (ns)
+    L0_diag_H4       vs H4_P_init [ot           ]:  13.8 vs   2.3 | p=0.0386, q=0.0745 (ns)
+    L0_diag_H4       vs H4_P_init [all_o        ]:  51.2 vs   7.0 | p=9.67e-09, q=1.74e-07 (***)
+    L0_diag_H4       vs H4_P_init [func10       ]:   1.2 vs   9.3 | p=0.0116, q=0.0255 (*)
+    L0_diag_H4       vs H4_P_init [top20_stratum]:   4.2 vs  18.6 | p=0.00205, q=0.00622 (**)
+    L0_diag_H4       vs H4_P_init [suf_aiin     ]:   2.9 vs  23.3 | p=2.12e-05, q=0.000229 (***)
+    L0_diag_H4       vs H4_P_init [suf_dy       ]:  20.8 vs   4.7 | p=0.00951, q=0.0223 (*)
+    L0_diag_H4       vs H4_P_fin  [qo           ]:   0.4 vs   2.3 | p=0.281, q=0.38 (ns)
+    L0_diag_H4       vs H4_P_fin  [ok           ]:  11.7 vs   9.3 | p=0.798, q=0.844 (ns)
+    L0_diag_H4       vs H4_P_fin  [ot           ]:  13.8 vs   9.3 | p=0.623, q=0.686 (ns)
+    L0_diag_H4       vs H4_P_fin  [all_o        ]:  51.2 vs  27.9 | p=0.0049, q=0.0126 (*)
+    L0_diag_H4       vs H4_P_fin  [func10       ]:   1.2 vs   2.3 | p=0.485, q=0.588 (ns)
+    L0_diag_H4       vs H4_P_fin  [top20_stratum]:   4.2 vs  18.6 | p=0.00205, q=0.00622 (**)
+    L0_diag_H4       vs H4_P_fin  [len_MWU      ]:   5.6 vs   4.8 | p=0.018, q=0.0374 (*)
+
+[A.2] CLEAN LABELS (1,034 tok) vs P1 PARAGRAPH-OPENING (pos 0) & BODY POSITIONS (Corpus-Wide & Within-Strata)
+  Group              |   Tok   Len | p/f/t/k  p/f- |   qo-   ok-   ot-  allO |   -dy   F10 | WordJSD Pref2JSD
+  ----------------------------------------------------------------------------------------------------------
+  Clean_Labels_ALL   |  1034  5.81 |    2.0%  0.2% |  1.0% 17.9% 19.3% 58.6% | 16.3%  1.0% |  0.0000   0.0000
+  P1_first (pos 0)   |   707  6.77 |   85.0% 51.3% |  3.5%  0.7%  0.7%  3.0% | 17.7%  0.7% |  0.9806   0.7347
+  P1_line1_rest      |  5525  5.70 |    7.0%  2.5% | 17.8%  4.7%  6.9% 23.9% | 23.0%  7.5% |  0.7609   0.2543
+  P2+_init           |  3289  5.65 |    8.7%  1.4% | 14.8%  3.7%  2.7% 15.4% | 13.3%  8.2% |  0.8488   0.3509
+  P2+_int            | 19092  5.19 |    4.7%  0.3% | 17.1%  7.5%  6.0% 21.8% | 19.5% 13.0% |  0.7381   0.2723
+  P2+_fin            |  3280  5.22 |    4.4%  0.3% |  9.1%  6.5%  5.9% 24.0% | 16.1%  7.0% |  0.7644   0.2313
+
+[A.3] BEHAVIOR OF LABEL-VOCABULARY WORDS INSIDE P_body vs TF-MATCHED NON-LABEL WORDS & C8-H OOF
+  Label types in P_body: 356 / 821 (43.4%), accounting for 9,282 / 31,893 body tokens (29.1%).
+  Cohort inside P_body               |    Tok | P1_pos0 | LineInit |  LineInt |  LineFin
+  --------------------------------------------------------------------------------------
+  Label-Vocab Words (Real P_body)    |   9282 |   0.18% |    8.02% |   79.56% |   12.42%
+  TF-Matched Non-Label (200x mean)   |   8257 |   0.77% |   10.09% |   81.62% |    8.29%
+  Label-Vocab Words in C8-H OOF (5x) |   9160 |   0.15% |    8.51% |   77.03% |   14.46%
+  Top-8 Preceding tokens before Label-Vocab words in P_body: <BOS>(744), daiin(195), chol(127), aiin(104), ol(100), qokaiin(97), chedy(87), ar(85)
+  Top-8 Following tokens after  Label-Vocab words in P_body: <EOS>(1153), daiin(169), chedy(132), aiin(116), shedy(112), chol(112), ol(105), chey(100)
+
+  Top-12 MOST LABEL-ENRICHED Words (TF>=10, BH-FDR):
+    otaly          | Lbl=  8 (0.77%) vs Body=   9 (0.03%) | log2OR=+4.79 | q=4.04e-06
+    okary          | Lbl=  6 (0.58%) vs Body=   7 (0.02%) | log2OR=+4.74 | q=0.000208
+    ary            | Lbl=  5 (0.48%) vs Body=  10 (0.03%) | log2OR=+4.01 | q=0.0054
+    okaldy         | Lbl=  3 (0.29%) vs Body=  10 (0.03%) | log2OR=+3.36 | q=0.135
+    okaly          | Lbl=  5 (0.48%) vs Body=  16 (0.05%) | log2OR=+3.36 | q=0.0125
+    sh             | Lbl=  2 (0.19%) vs Body=   8 (0.03%) | log2OR=+3.18 | q=0.527
+    otody          | Lbl=  3 (0.29%) vs Body=  12 (0.04%) | log2OR=+3.11 | q=0.189
+    otchdy         | Lbl=  6 (0.58%) vs Body=  23 (0.07%) | log2OR=+3.09 | q=0.0102
+    okchdy         | Lbl=  4 (0.39%) vs Body=  16 (0.05%) | log2OR=+3.07 | q=0.0692
+    odal           | Lbl=  2 (0.19%) vs Body=   9 (0.03%) | log2OR=+3.02 | q=0.613
+    ykeody         | Lbl=  2 (0.19%) vs Body=  10 (0.03%) | log2OR=+2.88 | q=0.628
+    okeody         | Lbl=  5 (0.48%) vs Body=  25 (0.08%) | log2OR=+2.73 | q=0.0548
+  Top-12 MOST LABEL-AVOIDED (BODY-EXCLUSIVE) Words (TF>=10, BH-FDR):
+    chedy          | Lbl=  0 (0.00%) vs Body= 432 (1.35%) | log2OR=-4.81 | q=0.000238
+    ol             | Lbl=  0 (0.00%) vs Body= 355 (1.11%) | log2OR=-4.53 | q=0.0019
+    qokeedy        | Lbl=  0 (0.00%) vs Body= 302 (0.95%) | log2OR=-4.30 | q=0.00915
+    qokeey         | Lbl=  0 (0.00%) vs Body= 296 (0.93%) | log2OR=-4.27 | q=0.00915
+    chey           | Lbl=  0 (0.00%) vs Body= 282 (0.88%) | log2OR=-4.20 | q=0.00991
+    qokain         | Lbl=  0 (0.00%) vs Body= 277 (0.87%) | log2OR=-4.17 | q=0.0113
+    aiin           | Lbl=  0 (0.00%) vs Body= 277 (0.87%) | log2OR=-4.17 | q=0.0113
+    qokedy         | Lbl=  0 (0.00%) vs Body= 268 (0.84%) | log2OR=-4.12 | q=0.0113
+    qokaiin        | Lbl=  0 (0.00%) vs Body= 260 (0.82%) | log2OR=-4.08 | q=0.0137
+    daiin          | Lbl=  1 (0.10%) vs Body= 752 (2.36%) | log2OR=-4.03 | q=5.38e-07
+    shey           | Lbl=  0 (0.00%) vs Body= 230 (0.72%) | log2OR=-3.90 | q=0.0261
+    dain           | Lbl=  0 (0.00%) vs Body= 190 (0.60%) | log2OR=-3.63 | q=0.108
+
+[A.4] OUT-OF-SAMPLE BALANCED CLASSIFIER (Char 1-3 grams: Labels vs Same-Stratum P2+ Init/Fin Body)
+  Evaluated under BOTH 5-Fold Stratified Token CV AND 5-Fold Type-Disjoint GroupKFold (unseen words!)
+  Stratum                                    | N_lbl / N_body | TokenCV BalAcc / AUC | TypeDisjoint BalAcc / AUC
+  ------------------------------------------------------------------------------------------------------------
+  H=1, I=P (@Lf+@Lc vs P2+ Init/Fin)         |   233 / 359    |  74.1% / 0.7882      |  71.7% / 0.7889
+  H=2, I=B (@Ln+@Lt vs P2+ Init/Fin)         |   115 / 1272   |  76.7% / 0.8623      |  76.6% / 0.8668
+  H=4 Diagrams (Clean Lbl vs H4 P_body Init/Fin) |   658 / 86     |  70.6% / 0.7878      |  70.8% / 0.7831
+  POOLED (H=1 P + H=2 B + H=4 Diag)          |  1006 / 1717   |  80.0% / 0.8792      |  79.4% / 0.8757
+  POOLED (Full Rescued Lenient Sensitivity)  |  1032 / 1701   |  80.7% / 0.8841      |  78.8% / 0.8729
+
+====================================================================================================
+PART 2 — TEST B: SAME-FOLIO REFERENTIAL LINK TEST (STRATIFIED 10,000-PERM vs C8-H OOF & POWER CURVE)
+====================================================================================================
+
+[B.1] PRIMARY SAME-FOLIO EXACT-MATCH TEST (10,000 Stratified Permutations)
+
+  === Representation: Raw (Canonical) ===
+  Stratum                    | Fol  Typ | TokHit Obs / Null (Z, p)   | TypHit Obs / Null (Z, p)   | IDF Obs / Null (Z, p)   
+  ----------------------------------------------------------------------------------------------------------------------------
+  B1_Pharma_Pbody            |  15  230 |  6.01% /  5.57% (+0.39, 0.4217) |  5.65% /  5.38% (+0.26, 0.4809) | 0.055 / 0.045 (+0.78, 0.2129)
+  B1_Pharma_QuireLocked      |  15  230 |  6.01% /  5.85% (+0.13, 0.5185) |  5.65% /  5.59% (+0.05, 0.5618) | 0.037 / 0.036 (+0.13, 0.4469)
+  B1a_Pharma_Lf              |  15  195 |  7.07% /  6.55% (+0.39, 0.4217) |  6.67% /  6.35% (+0.26, 0.4809) | 0.065 / 0.053 (+0.78, 0.2129)
+  B1b_Pharma_Lc              |  12   35 |  0.00% /  0.00% (+0.00, 1.0000) |  0.00% /  0.00% (+0.00, 1.0000) | 0.000 / 0.000 (+0.00, 1.0000)
+  B2_Balneo_Pbody            |  11  114 | 20.00% / 17.70% (+1.12, 0.1816) | 20.18% / 17.69% (+1.23, 0.1531) | 0.114 / 0.093 (+0.90, 0.1859)
+  B2a_Balneo_Ln              |   8   62 | 19.05% / 17.09% (+0.64, 0.3676) | 19.35% / 17.16% (+0.74, 0.3432) | 0.111 / 0.095 (+0.54, 0.3194)
+  B2b_Balneo_Lt              |  10   52 | 21.15% / 16.94% (+1.45, 0.1317) | 21.15% / 16.94% (+1.45, 0.1317) | 0.120 / 0.080 (+1.39, 0.0947)
+  B3_Zodiac_Cc               |  12  318 |  7.93% /  6.03% (+1.58, 0.0783) |  6.92% /  5.57% (+1.26, 0.1332) | 0.071 / 0.057 (+1.00, 0.1614)
+  B3_Zodiac_QuireLocked      |  12  318 |  7.93% /  6.82% (+1.20, 0.1494) |  6.92% /  6.33% (+0.65, 0.3178) | 0.036 / 0.032 (+0.40, 0.3212)
+  B4_Astro_Pbody             |   3  109 |  1.77% /  0.88% (+1.23, 0.3319) |  1.83% /  0.91% (+1.23, 0.3319) | 0.013 / 0.006 (+1.23, 0.3319)
+  B4_Astro_AllProse          |   5  139 |  5.59% /  4.63% (+0.44, 0.3898) |  4.32% /  3.90% (+0.26, 0.5144) | 0.040 / 0.032 (+0.57, 0.3432)
+  B5_Cosmo_Pbody             |   2   37 |  0.00% /  2.64% (-1.00, 1.0000) |  0.00% /  2.71% (-1.00, 1.0000) | 0.000 / 0.011 (-1.00, 1.0000)
+  B5_Cosmo_AllProse          |   3   44 | 11.11% / 11.12% (-0.00, 0.6677) |  9.09% /  9.10% (-0.00, 0.6677) | 0.013 / 0.019 (-0.57, 0.8339)
+  COMBINED_PBODY             |  31  490 |  7.82% /  7.09% (+0.96, 0.2046) |  7.76% /  7.06% (+0.95, 0.2103) | 0.055 / 0.045 (+1.23, 0.1113)
+  COMBINED_PBODY_QLOCK       |  29  453 |  8.46% /  7.60% (+1.08, 0.1744) |  8.39% /  7.52% (+1.14, 0.1626) | 0.051 / 0.043 (+0.92, 0.1830)
+  COMBINED_ALL_PROSE         |  46  845 |  8.80% /  7.51% (+1.77, 0.0466) |  8.05% /  7.07% (+1.52, 0.0732) | 0.064 / 0.053 (+1.54, 0.0644)
+  COMBINED_ALL_PROSE_QLOCK   |  45  810 |  8.57% /  7.68% (+1.31, 0.1100) |  7.90% /  7.30% (+0.98, 0.1914) | 0.047 / 0.042 (+0.93, 0.1782)
+  BH-FDR across 5 independent strata (IDF_Score): B1_Pharma_Pbody: p=0.2129 -> q=0.3548, B2_Balneo_Pbody: p=0.1859 -> q=0.3548, B3_Zodiac_Cc: p=0.1614 -> q=0.3548, B4_Astro_AllProse: p=0.3432 -> q=0.4290, B5_Cosmo_AllProse: p=0.8339 -> q=0.8339
+
+  === Representation: Tier1A (Canonical) ===
+  Stratum                    | Fol  Typ | TokHit Obs / Null (Z, p)   | TypHit Obs / Null (Z, p)   | IDF Obs / Null (Z, p)   
+  ----------------------------------------------------------------------------------------------------------------------------
+  B1_Pharma_Pbody            |  15  230 |  6.44% /  5.94% (+0.41, 0.4105) |  6.09% /  5.76% (+0.29, 0.4664) | 0.056 / 0.048 (+0.68, 0.2442)
+  B1_Pharma_QuireLocked      |  15  230 |  6.44% /  6.26% (+0.15, 0.5185) |  6.09% /  6.00% (+0.07, 0.5552) | 0.040 / 0.039 (+0.17, 0.4383)
+  B1a_Pharma_Lf              |  15  195 |  7.58% /  6.85% (+0.52, 0.3684) |  7.18% /  6.65% (+0.40, 0.4219) | 0.067 / 0.055 (+0.80, 0.2108)
+  B1b_Pharma_Lc              |  12   35 |  0.00% /  0.96% (-0.71, 1.0000) |  0.00% /  0.96% (-0.71, 1.0000) | 0.000 / 0.009 (-0.71, 1.0000)
+  B2_Balneo_Pbody            |  11  114 | 20.87% / 18.72% (+1.07, 0.2049) | 21.05% / 18.73% (+1.18, 0.1713) | 0.106 / 0.088 (+0.80, 0.2124)
+  B2a_Balneo_Ln              |   8   62 | 19.05% / 18.09% (+0.30, 0.4843) | 19.35% / 18.18% (+0.38, 0.4637) | 0.105 / 0.091 (+0.45, 0.3465)
+  B2b_Balneo_Lt              |  10   52 | 23.08% / 18.46% (+1.73, 0.0915) | 23.08% / 18.46% (+1.73, 0.0915) | 0.108 / 0.070 (+1.30, 0.1150)
+  B3_Zodiac_Cc               |  12  317 |  8.23% /  6.21% (+1.67, 0.0655) |  6.94% /  5.59% (+1.26, 0.1332) | 0.071 / 0.057 (+1.00, 0.1614)
+  B3_Zodiac_QuireLocked      |  12  317 |  8.23% /  7.01% (+1.30, 0.1272) |  6.94% /  6.35% (+0.65, 0.3178) | 0.036 / 0.032 (+0.40, 0.3212)
+  B4_Astro_Pbody             |   3  109 |  1.77% /  1.47% (+0.45, 0.4981) |  1.83% /  1.53% (+0.45, 0.4981) | 0.013 / 0.011 (+0.45, 0.4981)
+  B4_Astro_AllProse          |   5  139 |  5.59% /  4.91% (+0.33, 0.4063) |  4.32% /  4.18% (+0.09, 0.5777) | 0.040 / 0.035 (+0.36, 0.4056)
+  B5_Cosmo_Pbody             |   2   37 |  0.00% /  3.96% (-1.00, 1.0000) |  0.00% /  4.07% (-1.00, 1.0000) | 0.000 / 0.017 (-1.00, 1.0000)
+  B5_Cosmo_AllProse          |   3   44 | 13.33% / 12.60% (+0.21, 0.6677) | 11.36% / 10.62% (+0.21, 0.6677) | 0.020 / 0.024 (-0.30, 0.6677)
+  COMBINED_PBODY             |  31  490 |  8.22% /  7.73% (+0.60, 0.3184) |  8.16% /  7.71% (+0.57, 0.3289) | 0.054 / 0.047 (+0.91, 0.1796)
+  COMBINED_PBODY_QLOCK       |  29  453 |  8.89% /  8.20% (+0.86, 0.2363) |  8.83% /  8.13% (+0.90, 0.2275) | 0.050 / 0.044 (+0.74, 0.2293)
+  COMBINED_ALL_PROSE         |  46  844 |  9.26% /  7.94% (+1.79, 0.0424) |  8.41% /  7.45% (+1.47, 0.0832) | 0.064 / 0.053 (+1.41, 0.0839)
+  COMBINED_ALL_PROSE_QLOCK   |  45  809 |  8.94% /  8.06% (+1.29, 0.1163) |  8.16% /  7.62% (+0.88, 0.2192) | 0.047 / 0.042 (+0.81, 0.2064)
+  BH-FDR across 5 independent strata (IDF_Score): B1_Pharma_Pbody: p=0.2442 -> q=0.4070, B2_Balneo_Pbody: p=0.2124 -> q=0.4070, B3_Zodiac_Cc: p=0.1614 -> q=0.4070, B4_Astro_AllProse: p=0.4056 -> q=0.5069, B5_Cosmo_AllProse: p=0.6677 -> q=0.6677
+
+  === Representation: Tier1B (Canonical) ===
+  Stratum                    | Fol  Typ | TokHit Obs / Null (Z, p)   | TypHit Obs / Null (Z, p)   | IDF Obs / Null (Z, p)   
+  ----------------------------------------------------------------------------------------------------------------------------
+  B1_Pharma_Pbody            |  15  230 |  6.87% /  6.14% (+0.60, 0.3435) |  6.52% /  5.93% (+0.52, 0.3765) | 0.062 / 0.048 (+1.07, 0.1469)
+  B1_Pharma_QuireLocked      |  15  230 |  6.87% /  6.47% (+0.34, 0.4448) |  6.52% /  6.17% (+0.32, 0.4601) | 0.046 / 0.039 (+0.71, 0.2445)
+  B1a_Pharma_Lf              |  15  195 |  8.08% /  7.09% (+0.71, 0.3049) |  7.69% /  6.85% (+0.64, 0.3325) | 0.073 / 0.055 (+1.20, 0.1221)
+  B1b_Pharma_Lc              |  12   35 |  0.00% /  0.96% (-0.71, 1.0000) |  0.00% /  0.96% (-0.71, 1.0000) | 0.000 / 0.009 (-0.71, 1.0000)
+  B2_Balneo_Pbody            |  11  113 | 22.61% / 20.23% (+1.22, 0.1636) | 22.12% / 19.54% (+1.34, 0.1320) | 0.098 / 0.082 (+0.74, 0.2282)
+  B2a_Balneo_Ln              |   8   62 | 22.22% / 19.67% (+0.89, 0.2759) | 22.58% / 19.78% (+1.01, 0.2428) | 0.105 / 0.087 (+0.63, 0.2720)
+  B2b_Balneo_Lt              |  10   52 | 23.08% / 20.38% (+1.17, 0.2096) | 23.08% / 20.38% (+1.17, 0.2096) | 0.085 / 0.061 (+0.91, 0.1905)
+  B3_Zodiac_Cc               |  12  311 |  9.45% /  7.63% (+1.34, 0.1106) |  8.04% /  6.91% (+1.05, 0.1801) | 0.075 / 0.062 (+0.94, 0.1713)
+  B3_Zodiac_QuireLocked      |  12  311 |  9.45% /  8.06% (+1.38, 0.1093) |  8.04% /  7.43% (+0.67, 0.3078) | 0.038 / 0.035 (+0.42, 0.3182)
+  B4_Astro_Pbody             |   3  109 |  2.65% /  2.36% (+0.45, 0.4981) |  2.75% /  2.44% (+0.45, 0.4981) | 0.015 / 0.014 (+0.23, 0.4981)
+  B4_Astro_AllProse          |   5  139 |  6.29% /  5.62% (+0.32, 0.4228) |  5.04% /  4.91% (+0.08, 0.5809) | 0.045 / 0.041 (+0.27, 0.4505)
+  B5_Cosmo_Pbody             |   2   36 |  0.00% /  5.29% (-1.00, 1.0000) |  0.00% /  4.18% (-1.00, 1.0000) | 0.000 / 0.017 (-1.00, 1.0000)
+  B5_Cosmo_AllProse          |   3   43 | 13.33% / 13.34% (-0.00, 0.6677) | 11.63% / 10.86% (+0.21, 0.6677) | 0.020 / 0.024 (-0.30, 0.6677)
+  COMBINED_PBODY             |  31  488 |  9.02% /  8.47% (+0.65, 0.3019) |  8.81% /  8.18% (+0.81, 0.2492) | 0.055 / 0.046 (+1.13, 0.1286)
+  COMBINED_PBODY_QLOCK       |  29  452 |  9.76% /  8.90% (+1.09, 0.1719) |  9.51% /  8.62% (+1.17, 0.1518) | 0.052 / 0.044 (+1.03, 0.1565)
+  COMBINED_ALL_PROSE         |  46  836 | 10.19% /  8.88% (+1.66, 0.0593) |  9.21% /  8.22% (+1.49, 0.0810) | 0.067 / 0.055 (+1.51, 0.0680)
+  COMBINED_ALL_PROSE_QLOCK   |  45  802 |  9.90% /  8.87% (+1.49, 0.0815) |  8.98% /  8.33% (+1.05, 0.1704) | 0.050 / 0.043 (+1.02, 0.1523)
+  BH-FDR across 5 independent strata (IDF_Score): B1_Pharma_Pbody: p=0.1469 -> q=0.3803, B2_Balneo_Pbody: p=0.2282 -> q=0.3803, B3_Zodiac_Cc: p=0.1713 -> q=0.3803, B4_Astro_AllProse: p=0.4505 -> q=0.5631, B5_Cosmo_AllProse: p=0.6677 -> q=0.6677
+
+  === Lenient Recovery Sensitivity Check (Raw & Tier1B on Core Strata) ===
+  Stratum                  | Mode & Rep             | Fol  Typ | TypHit Obs / Null (Z, p)   | IDF Obs / Null (Z, p)
+  --------------------------------------------------------------------------------------------------------------
+  B1_Pharma_Pbody          | ParserLenient Raw      |  15  230 |  5.65% /  5.38% (+0.26, 0.4809) | 0.055 / 0.045 (+0.78, 0.2129)
+  B1_Pharma_Pbody          | ParserLenient Tier1B   |  15  230 |  6.52% /  5.93% (+0.52, 0.3765) | 0.062 / 0.048 (+1.07, 0.1469)
+  B1_Pharma_Pbody          | FullRescuedLen Raw     |  15  239 |  5.44% /  5.18% (+0.26, 0.4809) | 0.053 / 0.044 (+0.78, 0.2129)
+  B1_Pharma_Pbody          | FullRescuedLen Tier1B  |  15  239 |  6.28% /  5.71% (+0.52, 0.3765) | 0.059 / 0.046 (+1.07, 0.1469)
+  B2_Balneo_Pbody          | ParserLenient Raw      |  11  115 | 20.00% / 17.54% (+1.23, 0.1531) | 0.113 / 0.092 (+0.90, 0.1859)
+  B2_Balneo_Pbody          | ParserLenient Tier1B   |  11  114 | 21.93% / 19.37% (+1.34, 0.1320) | 0.097 / 0.081 (+0.74, 0.2282)
+  B2_Balneo_Pbody          | FullRescuedLen Raw     |  11  116 | 19.83% / 17.39% (+1.23, 0.1531) | 0.112 / 0.092 (+0.90, 0.1859)
+  B2_Balneo_Pbody          | FullRescuedLen Tier1B  |  11  115 | 21.74% / 19.20% (+1.34, 0.1320) | 0.096 / 0.080 (+0.74, 0.2282)
+  B3_Zodiac_Cc             | ParserLenient Raw      |  12  318 |  6.92% /  5.67% (+1.14, 0.1590) | 0.070 / 0.058 (+0.79, 0.2110)
+  B3_Zodiac_Cc             | ParserLenient Tier1B   |  12  311 |  8.04% /  7.04% (+0.92, 0.2135) | 0.074 / 0.063 (+0.77, 0.2121)
+  B3_Zodiac_Cc             | FullRescuedLen Raw     |  12  324 |  6.79% /  5.57% (+1.14, 0.1590) | 0.068 / 0.057 (+0.79, 0.2110)
+  B3_Zodiac_Cc             | FullRescuedLen Tier1B  |  12  317 |  7.89% /  6.90% (+0.92, 0.2135) | 0.073 / 0.062 (+0.77, 0.2121)
+  COMBINED_PBODY           | ParserLenient Raw      |  31  492 |  7.72% /  7.03% (+0.95, 0.2103) | 0.055 / 0.045 (+1.23, 0.1113)
+  COMBINED_PBODY           | ParserLenient Tier1B   |  31  490 |  8.78% /  8.14% (+0.81, 0.2492) | 0.055 / 0.046 (+1.13, 0.1286)
+  COMBINED_PBODY           | FullRescuedLen Raw     |  31  502 |  7.57% /  6.89% (+0.95, 0.2103) | 0.054 / 0.044 (+1.23, 0.1113)
+  COMBINED_PBODY           | FullRescuedLen Tier1B  |  31  500 |  8.60% /  7.98% (+0.81, 0.2492) | 0.054 / 0.045 (+1.13, 0.1286)
+  COMBINED_ALL_PROSE       | ParserLenient Raw      |  46  847 |  8.03% /  7.10% (+1.45, 0.0855) | 0.064 / 0.053 (+1.40, 0.0868)
+  COMBINED_ALL_PROSE       | ParserLenient Tier1B   |  46  838 |  9.19% /  8.25% (+1.41, 0.0947) | 0.066 / 0.056 (+1.39, 0.0862)
+  COMBINED_ALL_PROSE       | FullRescuedLen Raw     |  46  864 |  7.87% /  6.99% (+1.38, 0.0974) | 0.062 / 0.052 (+1.36, 0.0930)
+  COMBINED_ALL_PROSE       | FullRescuedLen Tier1B  |  46  855 |  9.01% /  8.13% (+1.35, 0.1056) | 0.065 / 0.055 (+1.35, 0.0925)
+
+  Note on I=H H=1 L=A folios with clean labels (2 folios): f2r(ytoail in_body=False), f11v(dd in_body=False)
+
+[B.2] SECONDARY MORPHOLOGICAL SAME-FOLIO LINK CHECK (Core, Non-Exact Lev==1, o- <-> qo- | 10,000 Perm)
+  Stratum                | MatchMode (Rep)          | Obs / Null (Excess)      |      Z        p
+  ----------------------------------------------------------------------------------------------
+  B1_Pharma_Pbody        | core (Raw)               |  0.082 /  0.075 (+0.008IDF) |  +0.41   0.3245
+  B1_Pharma_Pbody        | core (Tier1B)            |  0.103 /  0.077 (+0.026IDF) |  +1.24   0.1177
+  B1_Pharma_Pbody        | lev1_nonexact (Raw)      | 19.545 / 16.405 (+3.140%) |  +1.43   0.0922
+  B1_Pharma_Pbody        | lev1_nonexact (Tier1B)   | 20.909 / 18.041 (+2.868%) |  +1.29   0.1194
+  B1_Pharma_Pbody        | prefix_swap_oqo (Raw)    |  4.348 /  3.602 (+0.746%) |  +0.69   0.3737
+  B2_Balneo_Pbody        | core (Raw)               |  0.136 /  0.102 (+0.034IDF) |  +0.84   0.1922
+  B2_Balneo_Pbody        | core (Tier1B)            |  0.119 /  0.093 (+0.026IDF) |  +0.61   0.2328
+  B2_Balneo_Pbody        | lev1_nonexact (Raw)      | 33.645 / 33.052 (+0.593%) |  +0.21   0.4724
+  B2_Balneo_Pbody        | lev1_nonexact (Tier1B)   | 33.019 / 32.076 (+0.943%) |  +0.34   0.4223
+  B2_Balneo_Pbody        | prefix_swap_oqo (Raw)    | 29.167 / 24.814 (+4.353%) |  +1.51   0.1002
+  B3_Zodiac_Cc           | core (Raw)               |  0.078 /  0.092 (-0.015IDF) |  -0.88   0.8055
+  B3_Zodiac_Cc           | core (Tier1B)            |  0.073 /  0.092 (-0.018IDF) |  -1.08   0.8596
+  B3_Zodiac_Cc           | lev1_nonexact (Raw)      | 19.529 / 21.745 (-2.216%) |  -0.95   0.8480
+  B3_Zodiac_Cc           | lev1_nonexact (Tier1B)   | 19.649 / 22.812 (-3.163%) |  -1.35   0.9223
+  B3_Zodiac_Cc           | prefix_swap_oqo (Raw)    |  0.930 /  0.430 (+0.501%) |  +1.30   0.2384
+  COMBINED_PBODY         | core (Raw)               |  0.078 /  0.067 (+0.011IDF) |  +0.90   0.1833
+  COMBINED_PBODY         | core (Tier1B)            |  0.085 /  0.067 (+0.018IDF) |  +1.32   0.1017
+  COMBINED_PBODY         | lev1_nonexact (Raw)      | 21.053 / 19.186 (+1.867%) |  +1.42   0.0897
+  COMBINED_PBODY         | lev1_nonexact (Tier1B)   | 22.247 / 20.309 (+1.938%) |  +1.48   0.0828
+  COMBINED_PBODY         | prefix_swap_oqo (Raw)    | 10.317 /  8.900 (+1.418%) |  +1.46   0.1018
+  COMBINED_ALL_PROSE     | core (Raw)               |  0.082 /  0.079 (+0.003IDF) |  +0.30   0.3751
+  COMBINED_ALL_PROSE     | core (Tier1B)            |  0.085 /  0.079 (+0.006IDF) |  +0.60   0.2672
+  COMBINED_ALL_PROSE     | lev1_nonexact (Raw)      | 21.911 / 20.789 (+1.122%) |  +0.87   0.2081
+  COMBINED_ALL_PROSE     | lev1_nonexact (Tier1B)   | 22.568 / 21.915 (+0.653%) |  +0.46   0.3417
+  COMBINED_ALL_PROSE     | prefix_swap_oqo (Raw)    |  5.809 /  4.945 (+0.864%) |  +1.57   0.0842
+
+[B.3] C8-H OOF NEGATIVE CONTROL (5 Independent Seeds Replacing Real P_body)
+  Stratum            | Mode (Rep)         | Real Obs / Null (Z)      | C8-H 5x Obs / Null (Excess, mean Z)
+  ------------------------------------------------------------------------------------------------------------
+  B1_Pharma_Pbody    | exact (Raw)        | 0.055 / 0.045 (+0.78)   | 0.044±0.009 / 0.041 (exc=+0.0028, Z=+0.22)
+  B1_Pharma_Pbody    | exact (Tier1A)     | 0.056 / 0.048 (+0.68)   | 0.047±0.009 / 0.043 (exc=+0.0044, Z=+0.34)
+  B1_Pharma_Pbody    | exact (Tier1B)     | 0.062 / 0.048 (+1.07)   | 0.048±0.011 / 0.044 (exc=+0.0042, Z=+0.33)
+  B1_Pharma_Pbody    | core (Raw)         | 0.082 / 0.075 (+0.41)   | 0.079±0.006 / 0.076 (exc=+0.0027, Z=+0.16)
+  B1_Pharma_Pbody    | lev1_nonexact (Raw) | 19.545 / 16.405 (+1.43)   | 15.909±1.325 / 16.496 (exc=-0.5869, Z=-0.29)
+  B2_Balneo_Pbody    | exact (Raw)        | 0.114 / 0.093 (+0.90)   | 0.111±0.040 / 0.093 (exc=+0.0186, Z=+0.69)
+  B2_Balneo_Pbody    | exact (Tier1A)     | 0.106 / 0.088 (+0.80)   | 0.108±0.043 / 0.089 (exc=+0.0188, Z=+0.68)
+  B2_Balneo_Pbody    | exact (Tier1B)     | 0.098 / 0.082 (+0.74)   | 0.102±0.048 / 0.084 (exc=+0.0182, Z=+0.64)
+  B2_Balneo_Pbody    | core (Raw)         | 0.136 / 0.102 (+0.84)   | 0.128±0.016 / 0.121 (exc=+0.0079, Z=+0.24)
+  B2_Balneo_Pbody    | lev1_nonexact (Raw) | 33.645 / 33.052 (+0.21)   | 34.393±2.676 / 35.088 (exc=-0.6958, Z=-0.21)
+  COMBINED_PBODY     | exact (Raw)        | 0.055 / 0.045 (+1.23)   | 0.049±0.009 / 0.044 (exc=+0.0056, Z=+0.65)
+  COMBINED_PBODY     | exact (Tier1A)     | 0.054 / 0.047 (+0.91)   | 0.049±0.009 / 0.043 (exc=+0.0059, Z=+0.68)
+  COMBINED_PBODY     | exact (Tier1B)     | 0.055 / 0.046 (+1.13)   | 0.049±0.011 / 0.043 (exc=+0.0052, Z=+0.59)
+  COMBINED_PBODY     | core (Raw)         | 0.078 / 0.067 (+0.90)   | 0.074±0.006 / 0.072 (exc=+0.0023, Z=+0.19)
+  COMBINED_PBODY     | lev1_nonexact (Raw) | 21.053 / 19.186 (+1.42)   | 18.114±0.333 / 19.038 (exc=-0.9243, Z=-0.69)
+  Folio-size correlation Pearson r(|U_L(f)|, |U_B(f)|): B1_Pharma_Pbody=+0.436, B2_Balneo_Pbody=+0.125, B3_Zodiac_Cc=+0.593
+
+[B.4] PHYSICAL FOLIO DISTANCE CHECK (d=0 Same Folio vs d=1 Adjacent/Facing vs d>=2 Distant, Raw & Tier1B)
+  B1_Pharma_Pbody  [Raw   ]: d=0: Tok=6.01%, Typ=5.65%, IDF=0.055 | d=1: Tok=6.79%, Typ=6.64%, IDF=0.050 | d>=2: Tok=5.35%, Typ=5.17%, IDF=0.044
+  B1_Pharma_Pbody  [Tier1B]: d=0: Tok=6.87%, Typ=6.52%, IDF=0.062 | d=1: Tok=7.47%, Typ=7.32%, IDF=0.055 | d>=2: Tok=5.89%, Typ=5.68%, IDF=0.046
+  B2_Balneo_Pbody  [Raw   ]: d=0: Tok=20.00%, Typ=20.18%, IDF=0.114 | d=1: Tok=15.51%, Typ=15.59%, IDF=0.084 | d>=2: Tok=17.86%, Typ=17.82%, IDF=0.093
+  B2_Balneo_Pbody  [Tier1B]: d=0: Tok=22.61%, Typ=22.12%, IDF=0.098 | d=1: Tok=17.65%, Typ=16.85%, IDF=0.070 | d>=2: Tok=20.46%, Typ=19.77%, IDF=0.082
+  B3_Zodiac_Cc     [Raw   ]: d=0: Tok=7.93%, Typ=6.92%, IDF=0.071 | d=1: Tok=5.05%, Typ=4.85%, IDF=0.046 | d>=2: Tok=6.04%, Typ=5.58%, IDF=0.057
+  B3_Zodiac_Cc     [Tier1B]: d=0: Tok=9.45%, Typ=8.04%, IDF=0.075 | d=1: Tok=6.23%, Typ=5.84%, IDF=0.046 | d>=2: Tok=7.73%, Typ=7.00%, IDF=0.064
+
+[B.5] STATISTICAL POWER CURVE (Planted Same-Folio Signal Rate rho in {2%, 5%, 10%, 15%, 20%}, 200 Trials x 1,000 Perms)
+  B1_Pharma_Pbody      [Raw   ] | MDLR80(Typ/IDF)= <=5%/<=2%  | r= 2%: Typ80=  51% IDF(a=.05/.01)=  97%/  81% | r= 5%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=10%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=15%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=20%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100%
+  B1_Pharma_Pbody      [Tier1B] | MDLR80(Typ/IDF)= <=5%/<=2%  | r= 2%: Typ80=  64% IDF(a=.05/.01)=  98%/  87% | r= 5%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=10%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=15%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=20%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100%
+  B2_Balneo_Pbody      [Raw   ] | MDLR80(Typ/IDF)= <=5%/<=5%  | r= 2%: Typ80=  74% IDF(a=.05/.01)=  76%/  23% | r= 5%: Typ80= 100% IDF(a=.05/.01)= 100%/  94% | r=10%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=15%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=20%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100%
+  B2_Balneo_Pbody      [Tier1B] | MDLR80(Typ/IDF)= <=2%/<=5%  | r= 2%: Typ80=  82% IDF(a=.05/.01)=  76%/  22% | r= 5%: Typ80= 100% IDF(a=.05/.01)= 100%/  93% | r=10%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=15%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=20%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100%
+  B3_Zodiac_Cc         [Raw   ] | MDLR80(Typ/IDF)= <=2%/<=2%  | r= 2%: Typ80=  98% IDF(a=.05/.01)=  98%/  82% | r= 5%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=10%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=15%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=20%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100%
+  B3_Zodiac_Cc         [Tier1B] | MDLR80(Typ/IDF)= <=2%/<=2%  | r= 2%: Typ80=  94% IDF(a=.05/.01)=  96%/  68% | r= 5%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=10%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=15%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=20%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100%
+  COMBINED_ALL_PROSE   [Raw   ] | MDLR80(Typ/IDF)= <=2%/<=2%  | r= 2%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r= 5%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=10%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=15%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=20%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100%
+  COMBINED_ALL_PROSE   [Tier1B] | MDLR80(Typ/IDF)= <=2%/<=2%  | r= 2%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r= 5%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=10%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=15%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100% | r=20%: Typ80= 100% IDF(a=.05/.01)= 100%/ 100%
+
+[B.6] SPOTLIGHT OF TOP HIGH-IDF SAME-FOLIO LABEL <-> PROSE MATCHES (Raw Exact Match)
+  -- B1_Pharma_Pbody (Top 8 by Stratum IDF) --
+    f89r2  [Lf_pharma_plant ] word=opcheor      | lbl=1 prose=1 strDF=1/15 globBodyDF=  1 IDF=2.08 | <f89r2.22,@P0> kolches sheol qokeoefy sheey opcheor opcheol shody sholdy qokal
+    f99r   [Lf_pharma_plant ] word=okeoly       | lbl=1 prose=1 strDF=1/15 globBodyDF=  3 IDF=2.08 | <f99r.18,+P0> qokeor chol ykol cheey chody ckhol daiin okeoly daiin
+    f99v   [Lf_pharma_plant ] word=doldam       | lbl=1 prose=1 strDF=1/15 globBodyDF=  1 IDF=2.08 | <f99v.34,+P0> yoiinol ol olaiin qockhey qokol olshy qokeeor or aiin
+    f102v1 [Lf_pharma_plant ] word=okeody       | lbl=2 prose=1 strDF=5/15 globBodyDF= 23 IDF=0.98 | <f102v1.21,+P0> qoeeody ychey okeody deody okody cheodaiin cheody ram
+    f89r2  [Lf_pharma_plant ] word=dy           | lbl=1 prose=1 strDF=6/15 globBodyDF= 95 IDF=0.83 | <f89r2.26,+P0> scheor sy sorcheey dol cheor cheey keey qokeey daiin
+    f99r   [Lf_pharma_plant ] word=okor         | lbl=1 prose=1 strDF=6/15 globBodyDF= 23 IDF=0.83 | <f99r.51,+P0> yshaiin ykhey octhey dydaiin okor okeey shctysh
+    f89r2  [Lf_pharma_plant ] word=cheody       | lbl=1 prose=1 strDF=7/15 globBodyDF= 48 IDF=0.69 | <f89r2.8,+P0> tol daiin daiin daiinody qokeey cheoldy qody cheor sain
+    f102v2 [Lf_pharma_plant ] word=cheor        | lbl=1 prose=3 strDF=8/15 globBodyDF= 50 IDF=0.58 | <f102v2.32,+P0> dar cheor shoar okeol shoy s ar oky cheeor
+  -- B2_Balneo_Pbody (Top 8 by Stratum IDF) --
+    f82v   [Lt_balneo_tube  ] word=olkol        | lbl=1 prose=1 strDF=1/11 globBodyDF=  1 IDF=1.79 | <f82v.37,+P0> sol chey r alchey chol olkol chckhy dalchckhy olkain
+    f80r   [Ln_balneo_nymph ] word=olky         | lbl=1 prose=2 strDF=2/11 globBodyDF= 13 IDF=1.39 | <f80r.26,+P0> lchol dar shecthy otedy qol olcheedy opcheeky qotchy qokaiin
+    f80r   [Ln_balneo_nymph ] word=okaly        | lbl=1 prose=1 strDF=2/11 globBodyDF= 13 IDF=1.39 | <f80r.31,+P0> qokal checthy sol chey okalol okaly qokeedy oly
+    f83v   [Ln_balneo_nymph ] word=okchdy       | lbl=1 prose=1 strDF=2/11 globBodyDF= 15 IDF=1.39 | <f83v.11,@P0> pchedar shedal qokar shedal okchdy qokedy okail shedy qoky
+    f75v   [Lt_balneo_tube  ] word=lol          | lbl=1 prose=1 strDF=4/11 globBodyDF= 22 IDF=0.88 | <f75v.60,@P1> kolkedy qokedy qoky lpchdy qotchdy lol
+    f75v   [Lt_balneo_tube  ] word=olol         | lbl=1 prose=1 strDF=4/11 globBodyDF= 11 IDF=0.88 | <f75v.40,+P0> dlshedy qokain dal qol qol ol sheedy cheey dol
+    f82v   [Lt_balneo_tube  ] word=oteedy       | lbl=1 prose=1 strDF=4/11 globBodyDF= 37 IDF=0.88 | <f82v.9,+P0> solshedy lchedy dolshedy qokal sheckhy shey teeol oteedy qokedy
+    f84r   [Ln_balneo_nymph ] word=or           | lbl=1 prose=3 strDF=5/11 globBodyDF=107 IDF=0.69 | <f84r.14,+P0> tol orsheey chckhdy schckhy dal yshedy otedy qol or
+  -- B3_Zodiac_Cc (Top 8 by Stratum IDF) --
+    f70v2  [Lz_zodiac       ] word=arar         | lbl=1 prose=1 strDF=1/12 globBodyDF=  6 IDF=1.87 | <f70v2.21,@Cc> daiiamdy otar am aral otairchedaiin oteey dair shchey daiin
+    f70v2  [Lz_zodiac       ] word=ody          | lbl=1 prose=1 strDF=1/12 globBodyDF= 25 IDF=1.87 | <f70v2.1,@Cc> okcheo dar otey ykeey tchy otsheo oteotey shey shecth
+    f71r   [Lz_zodiac       ] word=oteeol       | lbl=1 prose=1 strDF=1/12 globBodyDF=  5 IDF=1.87 | <f71r.18,@Cc> oteeol otalchs char cheky chotshy okeeody oteey okeol
+    f70v2  [Lz_zodiac       ] word=am           | lbl=1 prose=1 strDF=2/12 globBodyDF= 31 IDF=1.47 | <f70v2.21,@Cc> daiiamdy otar am aral otairchedaiin oteey dair shchey daiin
+    f70v2  [Lz_zodiac       ] word=otal         | lbl=1 prose=1 strDF=2/12 globBodyDF= 58 IDF=1.47 | <f70v2.32,@Cc> otal daly oteoal dalaildy otaiin ar oteey shal o
+    f72r2  [Lz_zodiac       ] word=okal         | lbl=2 prose=1 strDF=2/12 globBodyDF= 69 IDF=1.47 | <f72r2.22,@Cc> oteey tey teodal chokaly ol cheol ol aiin oteodaiin
+    f72r2  [Lz_zodiac       ] word=okaly        | lbl=2 prose=1 strDF=2/12 globBodyDF= 13 IDF=1.47 | <f72r2.22,@Cc> oteey tey teodal chokaly ol cheol ol aiin oteodaiin
+    f72v3  [Lz_zodiac       ] word=okeeol       | lbl=1 prose=1 strDF=2/12 globBodyDF= 11 IDF=1.47 | <f72v3.20,@Cc> ototeey r chlyiintee or oteey oteeody cheokey okeoekol oteor
+  -- B4_Astro_AllProse (Top 8 by Stratum IDF) --
+    f67r2  [L0_diagram_or_margin] word=air          | lbl=1 prose=2 strDF=1/5 globBodyDF= 25 IDF=1.10 | <f67r2.32,@Pb> dosar odas air alaiin
+    f67r2  [L0_diagram_or_margin] word=am           | lbl=1 prose=2 strDF=1/5 globBodyDF= 31 IDF=1.10 | <f67r2.21,+Pb> sain am ar
+    f67r2  [L0_diagram_or_margin] word=ofar         | lbl=1 prose=1 strDF=1/5 globBodyDF=  3 IDF=1.10 | <f67r2.24,+Pb> sodar ofar ar
+    f68r1  [Lsa_astro_star  ] word=otor         | lbl=1 prose=1 strDF=1/5 globBodyDF= 28 IDF=1.10 | <f68r1.1,@P0> shokchy chteey choteey cphol cheor opcheeol otor choctheeey okchoal
+    f67r2  [L0_diagram_or_margin] word=s            | lbl=3 prose=1 strDF=2/5 globBodyDF=101 IDF=0.69 | <f67r2.13,@Pb> opodchol s ain aldy
+    f67r2  [Lsa_astro_star  ] word=daiin        | lbl=1 prose=3 strDF=3/5 globBodyDF=187 IDF=0.41 | <f67r2.18,+Pb> qopchy daiin dal
+
+====================================================================================================
+PART 3 — TEST C: CROSS-SECTION REFERENTIAL LINK (@Lf/@Lc <-> HERBAL $I=H & STAR-RECIPES $I=S)
+====================================================================================================
+
+[C.1] LABEL-SUBTYPE x TARGET-SECTION VOCABULARY HIT MATRIX (Raw TypeHit% & Real - C8-H OOF Gap)
+
+  === Raw TypeHit% (Real / Real-C8H_OOF) ===
+  Subtype (Typ)      | I=P[H1,A]     | I=H[H1,A]     | I=H[B]        | I=B[H2,B]     | I=S[L=A]      | I=S[L=B]      | I=Z[Cc]      
+  ------------------------------------------------------------------------------------------------------------------------------------
+  @Lf_pharma (186)   | 21.0% (+1.9)  | 28.5% (+0.3)  | 29.0% (+5.3)  | 21.0% (-4.5)  | 16.7% (+7.5)  | 33.9% (+1.6)  | 14.5% ( n/a) 
+  @Lc_jar (35)       |  0.0% (-2.3)  |  2.9% (-1.7)  |  5.7% (-1.1)  |  8.6% (+1.7)  |  5.7% (+2.9)  |  2.9% (-6.3)  |  0.0% ( n/a) 
+  @Lz_zodiac (273)   | 20.1% (+3.8)  | 27.1% (+0.6)  | 27.5% (+4.0)  | 20.1% (-4.3)  | 16.1% (+3.7)  | 35.9% (+1.1)  | 22.0% ( n/a) 
+  @Ln_nymph (60)     | 25.0% (-3.0)  | 40.0% (-0.7)  | 48.3% (-2.0)  | 55.0% (+0.3)  | 23.3% (+0.3)  | 61.7% (+6.7)  | 15.0% ( n/a) 
+  @Lt_tube (50)      | 16.0% (-2.0)  | 24.0% (-3.6)  | 42.0% (+1.6)  | 44.0% (-2.0)  | 20.0% (-4.8)  | 42.0% (-3.2)  | 18.0% ( n/a) 
+  @Lsa_star (89)     | 20.2% (-2.9)  | 36.0% (+0.2)  | 27.0% (+4.7)  | 19.1% (-6.5)  | 19.1% (+11.5) | 36.0% (+4.3)  | 11.2% ( n/a) 
+  L0_diag_all (236)  | 16.9% (-0.1)  | 28.0% (+1.4)  | 30.9% (+6.4)  | 25.0% (-1.2)  | 12.7% (+2.1)  | 33.5% (+0.4)  | 15.7% ( n/a) 
+
+  === Tier1B TypeHit% (Real / Real-C8H_OOF) ===
+  Subtype (Typ)      | I=P[H1,A]     | I=H[H1,A]     | I=H[B]        | I=B[H2,B]     | I=S[L=A]      | I=S[L=B]      | I=Z[Cc]      
+  ------------------------------------------------------------------------------------------------------------------------------------
+  @Lf_pharma (185)   | 21.6% (+2.1)  | 29.2% (-0.2)  | 29.2% (+5.3)  | 21.6% (-4.6)  | 17.3% (+7.5)  | 35.7% (+2.2)  | 16.2% ( n/a) 
+  @Lc_jar (35)       |  5.7% (+2.9)  |  2.9% (-2.9)  |  5.7% (-1.1)  |  8.6% (+1.7)  |  5.7% (+2.9)  |  2.9% (-6.9)  |  2.9% ( n/a) 
+  @Lz_zodiac (260)   | 20.0% (+3.2)  | 26.2% (-0.8)  | 28.5% (+4.0)  | 21.2% (-4.7)  | 17.3% (+4.5)  | 38.1% (+1.5)  | 22.7% ( n/a) 
+  @Ln_nymph (60)     | 30.0% (+1.0)  | 45.0% (+1.0)  | 53.3% (+1.3)  | 56.7% (-0.3)  | 25.0% (+1.3)  | 63.3% (+7.7)  | 18.3% ( n/a) 
+  @Lt_tube (48)      | 20.8% (+1.7)  | 22.9% (-4.6)  | 41.7% (+3.3)  | 41.7% (-2.9)  | 20.8% (-2.9)  | 39.6% (-4.2)  | 25.0% ( n/a) 
+  @Lsa_star (89)     | 23.6% (-2.0)  | 39.3% (+1.1)  | 30.3% (+5.2)  | 21.3% (-6.7)  | 21.3% (+12.1) | 38.2% (+3.6)  | 14.6% ( n/a) 
+  L0_diag_all (233)  | 18.5% (+0.2)  | 29.6% (+1.5)  | 32.6% (+6.4)  | 26.6% (-1.7)  | 14.6% (+3.2)  | 33.0% (-2.1)  | 17.2% ( n/a) 
+
+[C.2] PHARMA @Lf & @Lc -> HERBAL ($I=H) LINK & SLOT SPECIFICITY TESTS
+
+  === @Lf (Pharma Plant/Root Labels) -> Herbal (186 can types / 190 res-len types) ===
+
+  -- Target Slot: H_H1_LA_Vocab (Target types Raw=2661) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 28.49% ( 53)  | 43.90±2.94% (1.000) | 33.71±2.70% (0.978) | 28.17±1.89% (+0.32pp)
+    Tier1A         | 29.03% ( 54)  | 45.03±2.94% (1.000) | 34.93±2.77% (0.983) | 29.35±2.03% (-0.32pp)
+    Tier1B         | 29.19% ( 54)  | 48.00±2.92% (1.000) | 38.20±2.79% (1.000) | 29.41±2.04% (-0.22pp)
+    ResLen Raw     | 28.42% ( 54)  | (lenient check)    | (lenient check)    | 27.89% (+0.53pp)
+    ResLen Tier1B  | 29.10% ( 55)  | (lenient check)    | (lenient check)    | 29.10% (+0.00pp)
+    Core(len>=2)   | 43.31% ( 55)  | --                 | --                 | 45.20% (-1.89pp)
+
+  -- Target Slot: H_ALL_Vocab (Target types Raw=3617) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 35.48% ( 66)  | 50.40±2.82% (1.000) | 41.10±2.75% (0.984) | 34.19±1.35% (+1.29pp)
+    Tier1A         | 36.02% ( 67)  | 51.16±2.83% (1.000) | 42.26±2.77% (0.992) | 35.05±1.49% (+0.97pp)
+    Tier1B         | 36.22% ( 67)  | 53.95±2.85% (1.000) | 45.07±2.77% (0.999) | 34.81±1.30% (+1.41pp)
+    ResLen Raw     | 35.26% ( 67)  | (lenient check)    | (lenient check)    | 33.79% (+1.47pp)
+    ResLen Tier1B  | 35.98% ( 68)  | (lenient check)    | (lenient check)    | 34.39% (+1.59pp)
+    Core(len>=2)   | 45.67% ( 58)  | --                 | --                 | 48.82% (-3.15pp)
+
+  -- Target Slot: H_H1_DF<=2 (Target types Raw=2264) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 12.90% ( 24)  | 19.83±2.67% (0.998) | 20.19±2.40% (0.998) | 10.65±0.80% (+2.26pp)
+    Tier1A         | 13.98% ( 26)  | 22.40±2.73% (0.999) | 21.64±2.51% (0.998) | 12.04±1.18% (+1.94pp)
+    Tier1B         | 15.14% ( 28)  | 27.98±2.79% (1.000) | 25.79±2.63% (1.000) | 13.73±1.73% (+1.41pp)
+    ResLen Raw     | 13.16% ( 25)  | (lenient check)    | (lenient check)    | 10.74% (+2.42pp)
+    ResLen Tier1B  | 15.34% ( 29)  | (lenient check)    | (lenient check)    | 13.76% (+1.59pp)
+    Core(len>=2)   | 43.31% ( 55)  | --                 | --                 | 44.25% (-0.94pp)
+
+  -- Target Slot: H_ALL_DF<=2 (Target types Raw=3038) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 14.52% ( 27)  | 19.51±2.52% (0.981) | 21.46±2.50% (0.999) | 12.80±1.03% (+1.72pp)
+    Tier1A         | 15.59% ( 29)  | 22.04±2.60% (0.997) | 22.96±2.56% (1.000) | 14.09±1.23% (+1.51pp)
+    Tier1B         | 17.30% ( 32)  | 28.29±2.80% (1.000) | 27.67±2.70% (1.000) | 15.78±1.45% (+1.51pp)
+    ResLen Raw     | 14.74% ( 28)  | (lenient check)    | (lenient check)    | 12.84% (+1.89pp)
+    ResLen Tier1B  | 17.46% ( 33)  | (lenient check)    | (lenient check)    | 15.77% (+1.69pp)
+    Core(len>=2)   | 45.67% ( 58)  | --                 | --                 | 48.03% (-2.36pp)
+
+  -- Target Slot: H_ALL_DF==1 (Target types Raw=2603) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  6.45% ( 12)  | 13.01±2.11% (1.000) | 14.94±2.21% (1.000) |  8.28±1.89% (-1.83pp)
+    Tier1A         |  6.99% ( 13)  | 14.96±2.22% (1.000) | 16.51±2.31% (1.000) |  9.25±1.99% (-2.26pp)
+    Tier1B         |  7.57% ( 14)  | 19.58±2.38% (1.000) | 20.24±2.44% (1.000) | 10.49±2.37% (-2.92pp)
+    ResLen Raw     |  6.32% ( 12)  | (lenient check)    | (lenient check)    |  8.32% (-2.00pp)
+    ResLen Tier1B  |  7.41% ( 14)  | (lenient check)    | (lenient check)    | 10.48% (-3.07pp)
+    Core(len>=2)   | 44.09% ( 56)  | --                 | --                 | 47.24% (-3.15pp)
+
+  -- Target Slot: H_ALL_P1_pos0 (Target types Raw=217) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  0.00% (  0)  |  1.90±0.88% (1.000) |  1.73±0.83% (1.000) |  0.00±0.00% (+0.00pp)
+    Tier1A         |  0.00% (  0)  |  2.00±0.91% (1.000) |  1.83±0.86% (1.000) |  0.00±0.00% (+0.00pp)
+    Tier1B         |  0.00% (  0)  |  2.42±0.98% (1.000) |  2.23±0.95% (1.000) |  0.00±0.00% (+0.00pp)
+    ResLen Raw     |  0.00% (  0)  | (lenient check)    | (lenient check)    |  0.00% (+0.00pp)
+    ResLen Tier1B  |  0.00% (  0)  | (lenient check)    | (lenient check)    |  0.00% (+0.00pp)
+    Core(len>=2)   | 11.02% ( 14)  | --                 | --                 |  9.92% (+1.10pp)
+
+  -- Target Slot: H_H1_P1_pos0 (Target types Raw=156) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  0.00% (  0)  |  1.81±0.86% (1.000) |  1.64±0.81% (1.000) |  0.00±0.00% (+0.00pp)
+    Tier1A         |  0.00% (  0)  |  1.91±0.88% (1.000) |  1.74±0.83% (1.000) |  0.00±0.00% (+0.00pp)
+    Tier1B         |  0.00% (  0)  |  2.33±0.96% (1.000) |  2.14±0.92% (1.000) |  0.00±0.00% (+0.00pp)
+    ResLen Raw     |  0.00% (  0)  | (lenient check)    | (lenient check)    |  0.00% (+0.00pp)
+    ResLen Tier1B  |  0.00% (  0)  | (lenient check)    | (lenient check)    |  0.00% (+0.00pp)
+    Core(len>=2)   |  8.66% ( 11)  | --                 | --                 |  8.35% (+0.31pp)
+
+  === @Lc (Pharma Jar Labels) -> Herbal (35 can types / 40 res-len types) ===
+
+  -- Target Slot: H_H1_LA_Vocab (Target types Raw=2661) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  2.86% (  1)  | 29.61±7.21% (1.000) | 21.15±6.55% (1.000) |  4.57±1.56% (-1.71pp)
+    Tier1A         |  2.86% (  1)  | 30.72±7.28% (1.000) | 22.31±6.68% (1.000) |  4.57±1.56% (-1.71pp)
+    Tier1B         |  2.86% (  1)  | 34.81±7.20% (1.000) | 26.66±7.02% (1.000) |  5.71±2.86% (-2.86pp)
+    ResLen Raw     |  5.00% (  2)  | (lenient check)    | (lenient check)    |  6.50% (-1.50pp)
+    ResLen Tier1B  |  5.00% (  2)  | (lenient check)    | (lenient check)    |  7.50% (-2.50pp)
+    Core(len>=2)   | 24.24% (  8)  | --                 | --                 | 23.03% (+1.21pp)
+
+  -- Target Slot: H_ALL_Vocab (Target types Raw=3617) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  5.71% (  2)  | 35.47±7.34% (1.000) | 27.36±6.97% (1.000) |  8.00±1.28% (-2.29pp)
+    Tier1A         |  5.71% (  2)  | 36.45±7.47% (1.000) | 28.57±7.08% (1.000) |  8.00±1.28% (-2.29pp)
+    Tier1B         |  5.71% (  2)  | 40.85±7.40% (1.000) | 33.07±7.36% (1.000) |  9.14±2.39% (-3.43pp)
+    ResLen Raw     |  7.50% (  3)  | (lenient check)    | (lenient check)    |  9.50% (-2.00pp)
+    ResLen Tier1B  |  7.50% (  3)  | (lenient check)    | (lenient check)    | 10.50% (-3.00pp)
+    Core(len>=2)   | 27.27% (  9)  | --                 | --                 | 28.48% (-1.21pp)
+
+  -- Target Slot: H_H1_DF<=2 (Target types Raw=2264) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  0.00% (  0)  | 17.49±6.05% (1.000) | 15.19±5.81% (1.000) |  2.29±1.28% (-2.29pp)
+    Tier1A         |  2.86% (  1)  | 20.02±6.42% (0.999) | 16.66±6.02% (1.000) |  2.86±2.02% (+0.00pp)
+    Tier1B         |  2.86% (  1)  | 25.02±6.70% (1.000) | 21.22±6.60% (1.000) |  4.00±2.56% (-1.14pp)
+    ResLen Raw     |  0.00% (  0)  | (lenient check)    | (lenient check)    |  3.00% (-3.00pp)
+    ResLen Tier1B  |  2.50% (  1)  | (lenient check)    | (lenient check)    |  4.50% (-2.00pp)
+    Core(len>=2)   | 24.24% (  8)  | --                 | --                 | 23.03% (+1.21pp)
+
+  -- Target Slot: H_ALL_DF<=2 (Target types Raw=3038) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  2.86% (  1)  | 19.20±6.17% (1.000) | 18.51±6.19% (0.999) |  5.14±1.28% (-2.29pp)
+    Tier1A         |  5.71% (  2)  | 21.75±6.60% (0.997) | 20.11±6.37% (0.998) |  6.29±2.39% (-0.57pp)
+    Tier1B         |  5.71% (  2)  | 27.33±7.17% (1.000) | 24.98±6.95% (1.000) |  7.43±2.56% (-1.71pp)
+    ResLen Raw     |  2.50% (  1)  | (lenient check)    | (lenient check)    |  5.50% (-3.00pp)
+    ResLen Tier1B  |  5.00% (  2)  | (lenient check)    | (lenient check)    |  7.50% (-2.50pp)
+    Core(len>=2)   | 27.27% (  9)  | --                 | --                 | 28.48% (-1.21pp)
+
+  [C.2b] CONTROL C2 (Internal Herbal Slot Preference among @Lf Words That Hit Herbal H=1)
+    @Lf hits in H=1 Herbal (N=53 types):
+      DF_H1<=2 rate :  45.3% vs Len-Matched Herbal Words  74.8± 5.8% (p=1.0000)
+      P1_pos0  rate :   0.0% vs Len-Matched   4.8% (p=1.0000) | TF-Matched   6.4% (p=1.0000)
+
+  [C.2c] @Lf SAME-PHARMA-FOLIO CO-CONCENTRATION ON HERBAL H=1 FOLIOS (10,000 Label-Assignment Permutations)
+    Same-Pharma-Folio @Lf distinct-word pairs co-hitting same Herbal H=1 folio (all hits): 44.85% (74/165) vs Shuffled 38.93±4.11% (p=0.0776)
+    Same-Pharma-Folio @Lf distinct-word pairs co-hitting same Herbal H=1 folio (DF_H1<=10): 7.69% (4/52) vs Shuffled 8.94±3.66% (p=0.5426)
+
+[C.3] PHARMA @Lf & @Lc -> STAR-RECIPES ($I=S, 292 STAR PARAGRAPHS) LINK & RECIPE-SLOT TEST
+
+  === @Lf (Pharma Plant/Root Labels) -> Star-Recipes (186 can types / 190 res-len types) ===
+
+  -- Target Slot: S_ALL_Vocab (Target types Raw=3586) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 38.17% ( 71)  | 43.21±2.88% (0.971) | 32.97±2.65% (0.025) | 32.58±0.82% (+5.59pp)
+    Tier1A         | 39.25% ( 73)  | 43.92±2.93% (0.956) | 33.87±2.66% (0.028) | 33.33±0.93% (+5.91pp)
+    Tier1B         | 39.46% ( 73)  | 46.93±2.93% (0.996) | 37.20±2.71% (0.216) | 33.84±1.36% (+5.62pp)
+    ResLen Raw     | 37.37% ( 71)  | (lenient check)    | (lenient check)    | 32.00% (+5.37pp)
+    ResLen Tier1B  | 38.62% ( 73)  | (lenient check)    | (lenient check)    | 33.23% (+5.40pp)
+    Core(len>=2)   | 48.03% ( 61)  | --                 | --                 | 46.77% (+1.26pp)
+
+  -- Target Slot: S_LA_Vocab(2f) (Target types Raw=466) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 16.67% ( 31)  | 16.28±2.37% (0.486) |  9.09±1.76% (0.001) |  9.14±1.26% (+7.53pp)
+    Tier1A         | 17.20% ( 32)  | 16.94±2.36% (0.499) |  9.21±1.75% (0.001) |  9.57±1.59% (+7.63pp)
+    Tier1B         | 17.30% ( 32)  | 18.96±2.41% (0.763) | 10.66±1.82% (0.002) |  9.84±1.50% (+7.46pp)
+    ResLen Raw     | 16.32% ( 31)  | (lenient check)    | (lenient check)    |  8.95% (+7.37pp)
+    ResLen Tier1B  | 16.93% ( 32)  | (lenient check)    | (lenient check)    |  9.63% (+7.30pp)
+    Core(len>=2)   | 23.62% ( 30)  | --                 | --                 | 21.42% (+2.20pp)
+
+  -- Target Slot: S_LB_Vocab(23f) (Target types Raw=3337) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 33.87% ( 63)  | 40.50±2.91% (0.992) | 30.15±2.57% (0.089) | 32.26±1.01% (+1.61pp)
+    Tier1A         | 34.95% ( 65)  | 41.30±2.96% (0.988) | 31.16±2.59% (0.081) | 33.01±1.24% (+1.94pp)
+    Tier1B         | 35.68% ( 66)  | 44.74±2.96% (0.999) | 34.70±2.67% (0.385) | 33.51±1.58% (+2.16pp)
+    ResLen Raw     | 33.16% ( 63)  | (lenient check)    | (lenient check)    | 31.68% (+1.47pp)
+    ResLen Tier1B  | 34.92% ( 66)  | (lenient check)    | (lenient check)    | 32.91% (+2.01pp)
+    Core(len>=2)   | 46.46% ( 59)  | --                 | --                 | 46.77% (-0.31pp)
+
+  -- Target Slot: S_Open_pos0 (Target types Raw=252) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  0.00% (  0)  |  1.92±0.93% (1.000) |  1.74±0.86% (1.000) |  0.00±0.00% (+0.00pp)
+    Tier1A         |  0.00% (  0)  |  2.22±0.97% (1.000) |  1.79±0.87% (1.000) |  0.00±0.00% (+0.00pp)
+    Tier1B         |  0.00% (  0)  |  3.00±1.14% (1.000) |  2.19±0.94% (1.000) |  0.00±0.00% (+0.00pp)
+    ResLen Raw     |  0.00% (  0)  | (lenient check)    | (lenient check)    |  0.00% (+0.00pp)
+    ResLen Tier1B  |  0.00% (  0)  | (lenient check)    | (lenient check)    |  0.00% (+0.00pp)
+    Core(len>=2)   | 10.24% ( 13)  | --                 | --                 |  6.93% (+3.31pp)
+
+  -- Target Slot: S_Open_pos0..2 (Target types Raw=662) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  8.06% ( 15)  | 14.02±2.22% (1.000) |  8.14±1.66% (0.586) |  8.92±1.92% (-0.86pp)
+    Tier1A         |  8.06% ( 15)  | 14.92±2.24% (1.000) |  8.96±1.73% (0.743) |  9.46±1.55% (-1.40pp)
+    Tier1B         |  9.19% ( 17)  | 17.54±2.32% (1.000) | 10.75±1.85% (0.816) |  9.95±1.86% (-0.76pp)
+    ResLen Raw     |  7.89% ( 15)  | (lenient check)    | (lenient check)    |  8.74% (-0.84pp)
+    ResLen Tier1B  |  8.99% ( 17)  | (lenient check)    | (lenient check)    |  9.74% (-0.74pp)
+    Core(len>=2)   | 21.26% ( 27)  | --                 | --                 | 24.88% (-3.62pp)
+
+  -- Target Slot: S_FirstLine (Target types Raw=1592) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 23.12% ( 43)  | 24.55±2.69% (0.744) | 15.94±2.16% (0.002) | 20.75±1.18% (+2.37pp)
+    Tier1A         | 23.66% ( 44)  | 25.58±2.72% (0.789) | 16.79±2.19% (0.002) | 21.08±1.03% (+2.58pp)
+    Tier1B         | 24.32% ( 45)  | 28.39±2.78% (0.931) | 19.11±2.32% (0.012) | 21.84±1.12% (+2.49pp)
+    ResLen Raw     | 22.63% ( 43)  | (lenient check)    | (lenient check)    | 20.42% (+2.21pp)
+    ResLen Tier1B  | 23.81% ( 45)  | (lenient check)    | (lenient check)    | 21.48% (+2.33pp)
+    Core(len>=2)   | 35.43% ( 45)  | --                 | --                 | 35.75% (-0.31pp)
+
+  -- Target Slot: S_Interior_3+ (Target types Raw=3193) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 38.17% ( 71)  | 42.07±2.84% (0.939) | 31.51±2.59% (0.006) | 31.61±0.96% (+6.56pp)
+    Tier1A         | 39.25% ( 73)  | 42.79±2.88% (0.899) | 32.41±2.61% (0.006) | 32.47±0.90% (+6.77pp)
+    Tier1B         | 39.46% ( 73)  | 45.93±2.90% (0.993) | 36.00±2.66% (0.100) | 32.97±1.38% (+6.49pp)
+    ResLen Raw     | 37.37% ( 71)  | (lenient check)    | (lenient check)    | 31.05% (+6.32pp)
+    ResLen Tier1B  | 38.62% ( 73)  | (lenient check)    | (lenient check)    | 32.38% (+6.24pp)
+    Core(len>=2)   | 45.67% ( 58)  | --                 | --                 | 45.35% (+0.31pp)
+
+  -- Target Slot: S_Rare_DF<=3 (Target types Raw=3199) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            | 22.04% ( 41)  | 23.48±2.63% (0.737) | 23.00±2.53% (0.693) | 17.53±0.82% (+4.52pp)
+    Tier1A         | 24.19% ( 45)  | 26.03±2.75% (0.777) | 24.66±2.60% (0.626) | 19.14±0.98% (+5.05pp)
+    Tier1B         | 25.95% ( 48)  | 33.28±2.84% (0.998) | 29.84±2.69% (0.927) | 21.51±1.77% (+4.43pp)
+    ResLen Raw     | 21.58% ( 41)  | (lenient check)    | (lenient check)    | 17.26% (+4.32pp)
+    ResLen Tier1B  | 25.40% ( 48)  | (lenient check)    | (lenient check)    | 21.16% (+4.23pp)
+    Core(len>=2)   | 48.03% ( 61)  | --                 | --                 | 46.46% (+1.57pp)
+
+  === @Lc (Pharma Jar Labels) -> Star-Recipes (35 can types / 40 res-len types) ===
+
+  -- Target Slot: S_ALL_Vocab (Target types Raw=3586) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  5.71% (  2)  | 29.77±7.02% (0.999) | 21.15±6.43% (0.995) |  9.14±2.39% (-3.43pp)
+    Tier1A         |  5.71% (  2)  | 30.69±7.09% (0.999) | 22.26±6.59% (0.998) |  9.71±2.56% (-4.00pp)
+    Tier1B         |  5.71% (  2)  | 35.08±7.40% (1.000) | 26.86±7.17% (0.999) |  9.71±2.56% (-4.00pp)
+    ResLen Raw     |  5.00% (  2)  | (lenient check)    | (lenient check)    |  8.50% (-3.50pp)
+    ResLen Tier1B  |  5.00% (  2)  | (lenient check)    | (lenient check)    |  9.00% (-4.00pp)
+    Core(len>=2)   | 18.18% (  6)  | --                 | --                 | 24.24% (-6.06pp)
+
+  -- Target Slot: S_LA_Vocab(2f) (Target types Raw=466) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  5.71% (  2)  |  8.27±4.46% (0.818) |  4.64±3.37% (0.491) |  2.86±0.00% (+2.86pp)
+    Tier1A         |  5.71% (  2)  |  8.64±4.51% (0.845) |  4.64±3.37% (0.491) |  2.86±0.00% (+2.86pp)
+    Tier1B         |  5.71% (  2)  | 11.34±5.18% (0.924) |  6.12±3.85% (0.634) |  2.86±0.00% (+2.86pp)
+    ResLen Raw     |  5.00% (  2)  | (lenient check)    | (lenient check)    |  2.50% (+2.50pp)
+    ResLen Tier1B  |  5.00% (  2)  | (lenient check)    | (lenient check)    |  2.50% (+2.50pp)
+    Core(len>=2)   |  9.09% (  3)  | --                 | --                 |  9.70% (-0.61pp)
+
+  -- Target Slot: S_LB_Vocab(23f) (Target types Raw=3337) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  2.86% (  1)  | 28.16±6.84% (1.000) | 19.55±6.20% (1.000) |  9.14±2.39% (-6.29pp)
+    Tier1A         |  2.86% (  1)  | 29.24±6.96% (1.000) | 20.88±6.44% (1.000) |  9.71±2.56% (-6.86pp)
+    Tier1B         |  2.86% (  1)  | 33.99±7.36% (1.000) | 25.63±7.06% (1.000) |  9.71±2.56% (-6.86pp)
+    ResLen Raw     |  2.50% (  1)  | (lenient check)    | (lenient check)    |  8.50% (-6.00pp)
+    ResLen Tier1B  |  2.50% (  1)  | (lenient check)    | (lenient check)    |  9.00% (-6.50pp)
+    Core(len>=2)   | 15.15% (  5)  | --                 | --                 | 24.24% (-9.09pp)
+
+  -- Target Slot: S_Open_pos0 (Target types Raw=252) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  0.00% (  0)  |  2.04±2.33% (1.000) |  2.10±2.38% (1.000) |  0.00±0.00% (+0.00pp)
+    Tier1A         |  0.00% (  0)  |  2.38±2.52% (1.000) |  2.10±2.38% (1.000) |  0.00±0.00% (+0.00pp)
+    Tier1B         |  0.00% (  0)  |  2.91±2.77% (1.000) |  2.52±2.63% (1.000) |  0.00±0.00% (+0.00pp)
+    ResLen Raw     |  0.00% (  0)  | (lenient check)    | (lenient check)    |  0.00% (+0.00pp)
+    ResLen Tier1B  |  0.00% (  0)  | (lenient check)    | (lenient check)    |  0.00% (+0.00pp)
+    Core(len>=2)   |  0.00% (  0)  | --                 | --                 |  0.00% (+0.00pp)
+
+  -- Target Slot: S_Open_pos0..2 (Target types Raw=662) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  2.86% (  1)  |  9.01±4.64% (0.982) |  6.24±3.86% (0.895) |  2.86±0.00% (+0.00pp)
+    Tier1A         |  2.86% (  1)  | 10.05±4.93% (0.985) |  6.81±4.02% (0.918) |  2.86±0.00% (+0.00pp)
+    Tier1B         |  2.86% (  1)  | 12.72±5.42% (0.994) |  8.53±4.51% (0.958) |  2.86±0.00% (+0.00pp)
+    ResLen Raw     |  2.50% (  1)  | (lenient check)    | (lenient check)    |  2.50% (+0.00pp)
+    ResLen Tier1B  |  2.50% (  1)  | (lenient check)    | (lenient check)    |  2.50% (+0.00pp)
+    Core(len>=2)   |  6.06% (  2)  | --                 | --                 | 12.73% (-6.67pp)
+
+  -- Target Slot: S_FirstLine (Target types Raw=1592) --
+    Rep            | Real% (hits)   | C1a LenCtrl (p)    | C1b Len+TF (p)     | C3 C8-H 5x (Gap)
+    --------------------------------------------------------------------------------------
+    Raw            |  2.86% (  1)  | 15.02±5.74% (0.998) |  9.75±4.61% (0.980) |  5.14±1.28% (-2.29pp)
+    Tier1A         |  2.86% (  1)  | 16.19±5.91% (0.998) | 10.67±4.87% (0.985) |  5.14±1.28% (-2.29pp)
+    Tier1B         |  2.86% (  1)  | 19.45±6.26% (0.999) | 13.29±5.35% (0.998) |  5.14±1.28% (-2.29pp)
+    ResLen Raw     |  2.50% (  1)  | (lenient check)    | (lenient check)    |  4.50% (-2.00pp)
+    ResLen Tier1B  |  2.50% (  1)  | (lenient check)    | (lenient check)    |  4.50% (-2.00pp)
+    Core(len>=2)   | 15.15% (  5)  | --                 | --                 | 17.58% (-2.42pp)
+
+  [C.3b] CONTROL C2 (Internal Recipe Opening Slot pos 0..2 Preference among @Lf Words Hitting $I=S)
+    @Lf hits in $I=S (N=71 types):
+      pos 0..2 rate:  21.1% vs TF-Matched Recipe Words  29.1± 4.9% (p=0.9678)
+      pos 0    rate:   0.0% vs TF-Matched Recipe Words   6.2± 2.9% (p=1.0000)
+
+[C.4] REVERSE CHECK: HERBAL P1 FIRST WORDS -> @Lf PHARMA LABELS (vs Length-Matched Herbal Interior Words)
+  All Herbal ($I=H, 128f)   [Raw   ]: P1_pos0(217)->0 ( 0.00%) vs Len-Matched Interior  2.20±0.97% (p=1.0000)
+  All Herbal ($I=H, 128f)   [Tier1B]: P1_pos0(214)->0 ( 0.00%) vs Len-Matched Interior  2.75±1.06% (p=1.0000)
+  Herbal H=1 L=A (95f)      [Raw   ]: P1_pos0(156)->0 ( 0.00%) vs Len-Matched Interior  2.48±1.21% (p=1.0000)
+  Herbal H=1 L=A (95f)      [Tier1B]: P1_pos0(156)->0 ( 0.00%) vs Len-Matched Interior  3.05±1.33% (p=1.0000)
+
+[C.5] SPOTLIGHT OF TOP CROSS-SECTION MATCHES (@Lf & @Lc <-> HERBAL DF<=2 / P1 & STAR-RECIPES)
+  -- @Lf words hitting Herbal Page-Rare (DF_H <= 2) --
+    arody          | Pharma@Lf=f88v           -> Herbal=f40v           | H_P1_pos0=False
+    arol           | Pharma@Lf=f99v           -> Herbal=f40v           | H_P1_pos0=False
+    ary            | Pharma@Lf=f99v           -> Herbal=f31v,f48v      | H_P1_pos0=False
+    cheocthy       | Pharma@Lf=f88v           -> Herbal=f57r,f8r       | H_P1_pos0=False
+    chokam         | Pharma@Lf=f89v2          -> Herbal=f52r           | H_P1_pos0=False
+    chols          | Pharma@Lf=f100v          -> Herbal=f49v,f5v       | H_P1_pos0=False
+    chtchy         | Pharma@Lf=f89v2          -> Herbal=f42v,f47r      | H_P1_pos0=False
+    cpheor         | Pharma@Lf=f88v           -> Herbal=f17v,f96r      | H_P1_pos0=False
+    daiindy        | Pharma@Lf=f100r          -> Herbal=f49v           | H_P1_pos0=False
+    darar          | Pharma@Lf=f99r           -> Herbal=f33v           | H_P1_pos0=False
+    doly           | Pharma@Lf=f89r2          -> Herbal=f43v,f44v      | H_P1_pos0=False
+    okcheor        | Pharma@Lf=f100v          -> Herbal=f93r           | H_P1_pos0=False
+    okeeos         | Pharma@Lf=f100r          -> Herbal=f26v,f31v      | H_P1_pos0=False
+    okeos          | Pharma@Lf=f102v2         -> Herbal=f31v,f40v      | H_P1_pos0=False
+    okody          | Pharma@Lf=f102v2         -> Herbal=f39v,f6v       | H_P1_pos0=False
+    okos           | Pharma@Lf=f99r           -> Herbal=f13v           | H_P1_pos0=False
+    olkor          | Pharma@Lf=f101v          -> Herbal=f33r,f95r1     | H_P1_pos0=False
+    opchor         | Pharma@Lf=f100v          -> Herbal=f13r,f49r      | H_P1_pos0=False
+  -- @Lf words hitting Star-Recipes Opening (pos 0..2) --
+    arol           | Pharma@Lf=f99v           -> Recipe DF= 3 (f103v,f106r,f113v) | pos0=False
+    orar           | Pharma@Lf=f101v          -> Recipe DF= 4 (f104v,f106r,f115r,f58r) | pos0=False
+    choky          | Pharma@Lf=f99r           -> Recipe DF= 5 (f106r,f114v,f115v,f58r) | pos0=False
+    opchy          | Pharma@Lf=f102v2         -> Recipe DF= 5 (f103r,f106r,f106v,f111v) | pos0=False
+    arody          | Pharma@Lf=f88v           -> Recipe DF= 6 (f105r,f107v,f112r,f113r) | pos0=False
+    oteol          | Pharma@Lf=f100r          -> Recipe DF= 7 (f103r,f105r,f106v,f111r) | pos0=False
+    chor           | Pharma@Lf=f99v,f102v2    -> Recipe DF=11 (f104v,f105v,f106v,f107v) | pos0=False
+    ain            | Pharma@Lf=f99r           -> Recipe DF=15 (f103r,f104r,f104v,f105r) | pos0=False
+    shol           | Pharma@Lf=f89r2          -> Recipe DF=15 (f103r,f103v,f104v,f105r) | pos0=False
+    sheol          | Pharma@Lf=f89v2          -> Recipe DF=16 (f103r,f103v,f104v,f106r) | pos0=False
+    cheody         | Pharma@Lf=f89r2          -> Recipe DF=18 (f103v,f104r,f104v,f105r) | pos0=False
+    dar            | Pharma@Lf=f99r,f99v      -> Recipe DF=19 (f103r,f103v,f104r,f104v) | pos0=False
+    otal           | Pharma@Lf=f99v           -> Recipe DF=21 (f103r,f103v,f104r,f105v) | pos0=False
+    otar           | Pharma@Lf=f88v           -> Recipe DF=21 (f103r,f103v,f104r,f104v) | pos0=False
+    okaiin         | Pharma@Lf=f88v           -> Recipe DF=23 (f103r,f103v,f104r,f104v) | pos0=False
+
+====================================================================================================
+PART 4 — PRE-REGISTERED PHASE v6.2 DECISION GATE SUMMARY
+====================================================================================================
+  [Test A: PoS & Morph Differentiation] POOLED Type-Disjoint GroupKFold: BalAcc=79.4%, AUC=0.8757
+  [Test B: Same-Folio Referential Link]
+    COMBINED_ALL_PROSE (46f) Raw    : TypHit=8.05% vs 7.07% (Z=+1.52, p=0.0732) | IDF=0.064 vs 0.053 (Z=+1.54, p=0.0644)
+    COMBINED_ALL_PROSE (46f) Tier1B : TypHit=9.21% vs 8.22% (Z=+1.49, p=0.0810) | IDF=0.067 vs 0.055 (Z=+1.51, p=0.0680)
+    COMBINED_ALL_QLOCK (45f) Raw    : TypHit=7.90% vs 7.30% (Z=+0.98, p=0.1914) | IDF=0.047 vs 0.042 (Z=+0.93, p=0.1782)
+    COMBINED_ALL_QLOCK (45f) Tier1B : TypHit=8.98% vs 8.33% (Z=+1.05, p=0.1704) | IDF=0.050 vs 0.043 (Z=+1.02, p=0.1523)
+    COMBINED_PBODY     (31f) Raw    : TypHit=7.76% vs 7.06% (Z=+0.95, p=0.2103)
+    Individual Raw IDF p-values     : B1_Pharma=0.2129, B2_Balneo=0.1859, B3_Zodiac=0.1614
+    Power Check (COMBINED_ALL Raw)  : MDLR@80% Typ=<=2%, IDF=<=2%
+
+====================================================================================================
+DONE: Phase v6.2 completed cleanly in 241.3s (SEED=42).
+====================================================================================================

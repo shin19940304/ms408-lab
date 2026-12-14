@@ -1,0 +1,198 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v4.7 PEER-REVIEW AUDIT & MECHANISM VERIFICATION LOG
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1
+Parameters  : SEED=42 | SHUFFLES=1000 | SEEDS_PER_FOLD=10 (x2 folds)
+========================================================================================
+Loaded ZL3b-n.txt: 3996 lines, 31893 tokens
+Loaded Dante 1st-pass (deduped): 14233 verse lines, 97199 tokens
+
+========================================================================================
+PART I: VERTICAL SC-vs-DC INTERACTION & COLUMN GRADIENT AUDIT (C-1, C-2)
+========================================================================================
+
+[1.1] Adjacent-Line Vertical SC vs DC Interaction (P2+ Interior, 1000 Line-Order Shuffles)
+  Corpus                   | Mode       |         SC_E (Z) |         DC_E (Z) |      Int(SC-DC) E (Z, p) |      Eq_Int E (Z, p)
+  ----------------------------------------------------------------------------------------------------------------------------
+  Real Voynich (ALL)       | left       | +0.00375 (+3.27) | +0.00332 (+6.38) | +0.00043 (+0.36, p=0.362) | +0.153% (+1.73, p=0.05)
+  Real Voynich (ALL)       | right      | +0.00384 (+3.33) | +0.00331 (+6.31) | +0.00053 (+0.44, p=0.329) | -0.025% (-0.28, p=0.60)
+  Real Voynich (ALL)       | left_eqlen | +0.00702 (+2.42) | +0.00513 (+2.75) | +0.00189 (+0.69, p=0.237) | +0.144% (+0.72, p=0.23)
+    -> Line-length autocorr: mean |L_i - L_(i+1)| = 1.555 vs shuf 2.050 (Z=-22.67)
+  Real Voynich (Lang A)    | left       | +0.00179 (+0.95) | +0.00354 (+3.78) | -0.00175 (-0.88, p=0.800) | -0.049% (-0.33, p=0.61)
+  Real Voynich (Lang A)    | right      | +0.00254 (+1.29) | +0.00341 (+3.67) | -0.00087 (-0.42, p=0.639) | +0.036% (+0.24, p=0.39)
+  Real Voynich (Lang A)    | left_eqlen | +0.00541 (+1.33) | +0.00415 (+1.53) | +0.00126 (+0.31, p=0.374) | +0.280% (+0.91, p=0.18)
+    -> Line-length autocorr: mean |L_i - L_(i+1)| = 1.427 vs shuf 1.947 (Z=-16.31)
+  Real Voynich (Lang B)    | left       | +0.00507 (+3.36) | +0.00339 (+5.65) | +0.00168 (+1.08, p=0.141) | +0.255% (+2.43, p=0.01)
+  Real Voynich (Lang B)    | right      | +0.00476 (+3.15) | +0.00343 (+5.68) | +0.00133 (+0.84, p=0.201) | -0.069% (-0.60, p=0.71)
+  Real Voynich (Lang B)    | left_eqlen | +0.00877 (+2.35) | +0.00594 (+2.50) | +0.00283 (+0.78, p=0.216) | +0.065% (+0.25, p=0.39)
+    -> Line-length autocorr: mean |L_i - L_(i+1)| = 1.660 vs shuf 2.133 (Z=-15.81)
+  Dante Wrap (IT)          | left       | -0.00072 (-1.31) | +0.00071 (+3.13) | -0.00143 (-2.42, p=0.993) | -0.112% (-1.48, p=0.93)
+  Dante Wrap (IT)          | right      | -0.00001 (-0.02) | +0.00060 (+2.64) | -0.00061 (-1.04, p=0.856) | -0.034% (-0.44, p=0.67)
+  Dante Wrap (IT)          | left_eqlen | -0.00081 (-0.73) | +0.00079 (+1.44) | -0.00160 (-1.35, p=0.908) | -0.218% (-1.39, p=0.91)
+    -> Line-length autocorr: mean |L_i - L_(i+1)| = 1.555 vs shuf 2.050 (Z=-22.67)
+  Naibbe Official          | left       | -0.00002 (-0.02) | -0.00011 (-0.28) | +0.00009 (+0.09, p=0.457) | -0.052% (-1.00, p=0.84)
+  Naibbe Official          | right      | -0.00212 (-2.19) | +0.00020 (+0.52) | -0.00233 (-2.29, p=0.988) | -0.050% (-1.00, p=0.85)
+  Naibbe Official          | left_eqlen | -0.00056 (-0.27) | +0.00103 (+1.04) | -0.00159 (-0.76, p=0.766) | -0.026% (-0.24, p=0.58)
+    -> Line-length autocorr: mean |L_i - L_(i+1)| = 1.555 vs shuf 2.050 (Z=-22.67)
+  Timm-Schinner Official   | left       | +0.00339 (+1.63) | +0.00283 (+2.65) | +0.00056 (+0.26, p=0.404) | +0.196% (+1.08, p=0.14)
+  Timm-Schinner Official   | right      | +0.00268 (+1.32) | +0.00295 (+2.78) | -0.00027 (-0.13, p=0.538) | +0.010% (+0.06, p=0.47)
+  Timm-Schinner Official   | left_eqlen | -0.00146 (-0.32) | +0.00176 (+0.57) | -0.00322 (-0.73, p=0.769) | +0.422% (+1.12, p=0.13)
+    -> Line-length autocorr: mean |L_i - L_(i+1)| = 1.458 vs shuf 2.014 (Z=-16.52)
+
+[1.2] Horizontal Column Gradient (lag>=3 SC-DC, P2+ Interior, 500 Within-Line Permutations)
+  Corpus                   |       Full Interior SC-DC (Null, Z, p) |  Skip Col0 (Excl. 2nd Word) (Null, Z, p)
+  -------------------------------------------------------------------------------------------------------------
+  Real Voynich (ALL)       | +0.00439 (null +0.00098, Z=+3.72, p=0.0020) | +0.00300 (null +0.00132, Z=+1.60, p=0.0579)
+  Real Voynich (Lang A)    | +0.00791 (null +0.00334, Z=+2.60, p=0.0080) | +0.00429 (null +0.00271, Z=+0.69, p=0.2635)
+  Real Voynich (Lang B)    | +0.00571 (null +0.00262, Z=+2.88, p=0.0080) | +0.00473 (null +0.00298, Z=+1.47, p=0.0659)
+  Dante Wrap (IT)          | +0.00054 (null +0.00017, Z=+0.84, p=0.2236) | +0.00032 (null +0.00006, Z=+0.53, p=0.3054)
+  Naibbe Official          | -0.00072 (null +0.00024, Z=-1.30, p=0.9122) | -0.00103 (null +0.00031, Z=-1.64, p=0.9381)
+  Timm-Schinner Official   | -0.00470 (null -0.00299, Z=-0.91, p=0.8283) | -0.00344 (null -0.00328, Z=-0.06, p=0.5150)
+
+========================================================================================
+PART II: DISTANCE-MATCHED PARAGRAPH COHESION & FOLIO-LEVEL WILCOXON (M-2)
+========================================================================================
+
+[2.1] ALL line pairs (multi-paragraph folios)
+  Dist k  | SAME AllEq% | CROSS AllEq% |  SAME Rare (rate) |  CROSS Rare (rate) | SAME BG | CROSS BG |   Fisher(All, Rare)
+  -----------------------------------------------------------------------------------------------------------------------
+  k=1-1   |      0.778% |       0.386% |  26/8068  (0.322%) |   0/1387  (0.000%) |  0.1133 |   0.1076 | 2.93e-15, 0.025
+  k=2-3   |      0.761% |       0.564% |  24/9701  (0.247%) |  14/8340  (0.168%) |  0.1119 |   0.1073 | 2.20e-15, 0.259
+  k=4-6   |      0.816% |       0.581% |  10/5855  (0.171%) |  34/17877 (0.190%) |  0.1131 |   0.1063 | 7.53e-23, 0.862
+  k=7-12  |      0.796% |       0.574% |   6/4279  (0.140%) |  57/31889 (0.179%) |  0.1149 |   0.1063 | 1.98e-20, 0.698
+  -> Folio-level Paired Wilcoxon (unit = folio, eliminating token-pair pseudo-replication):
+     k=1-1  (n=154 folios): AllEq diff=+0.304% (Same>Cross 79.2%, Wil p=2.57e-10) | NonId_BG diff=+0.00300 (Same>Cross 61.0%, Wil p=1.42e-02)
+     k=2-3  (n=154 folios): AllEq diff=+0.056% (Same>Cross 57.1%, Wil p=1.16e-01) | NonId_BG diff=+0.00178 (Same>Cross 53.2%, Wil p=1.21e-01)
+     k=4-6  (n=140 folios): AllEq diff=-0.091% (Same>Cross 39.3%, Wil p=6.97e-02) | NonId_BG diff=-0.00110 (Same>Cross 49.3%, Wil p=6.67e-01)
+
+[2.1] P2+-ONLY line pairs (excluding paragraph-first line P1)
+  Dist k  | SAME AllEq% | CROSS AllEq% |  SAME Rare (rate) |  CROSS Rare (rate) | SAME BG | CROSS BG |   Fisher(All, Rare)
+  -----------------------------------------------------------------------------------------------------------------------
+  k=2-3   |      0.898% |       0.701% |  13/6065  (0.214%) |   9/3599  (0.250%) |  0.1151 |   0.1098 | 5.63e-08, 0.826
+  k=4-6   |      0.932% |       0.721% |   5/4108  (0.122%) |  21/8874  (0.237%) |  0.1159 |   0.1092 | 1.46e-11, 0.209
+  k=7-12  |      0.832% |       0.717% |   6/3425  (0.175%) |  29/16710 (0.174%) |  0.1156 |   0.1095 | 6.88e-05, 1.000
+  -> Folio-level Paired Wilcoxon (unit = folio, eliminating token-pair pseudo-replication):
+     k=2-3  (n=152 folios): AllEq diff=+0.044% (Same>Cross 53.9%, Wil p=1.85e-01) | NonId_BG diff=+0.00231 (Same>Cross 59.9%, Wil p=5.08e-02)
+     k=4-6  (n=114 folios): AllEq diff=+0.013% (Same>Cross 43.0%, Wil p=5.38e-01) | NonId_BG diff=+0.00241 (Same>Cross 53.5%, Wil p=3.88e-01)
+
+[2.1] Pairs involving a P1 line (P1 vs P2+ / CrossPara)
+  Dist k  | SAME AllEq% | CROSS AllEq% |  SAME Rare (rate) |  CROSS Rare (rate) | SAME BG | CROSS BG |   Fisher(All, Rare)
+  -----------------------------------------------------------------------------------------------------------------------
+  k=1-1   |      0.499% |       0.386% |   6/2685  (0.223%) |   0/1387  (0.000%) |  0.1059 |   0.1076 | 2.13e-02, 0.102
+  k=2-3   |      0.430% |       0.427% |  11/3636  (0.303%) |   5/4741  (0.105%) |  0.1042 |   0.1047 | 9.40e-01, 0.046
+  k=4-6   |      0.426% |       0.390% |   5/1747  (0.286%) |  13/9003  (0.144%) |  0.1038 |   0.1025 | 3.22e-01, 0.196
+  k=7-12  |      0.591% |       0.360% |   0/854   (0.000%) |  28/15179 (0.184%) |  0.1107 |   0.1015 | 1.22e-06, 0.401
+
+========================================================================================
+PART III: ADJACENT GRAMMAR vs LOCAL DRIFT & TIMM-SCHINNER COMPARISON (M-1, M-6)
+========================================================================================
+
+[3.1] Real Voynich (ALL): Standard Word Shuffle vs 2-Word Block Shuffle (100 shuffles)
+    d |  Obs_BG |   WordShuf Exc (Z) |   Block2Shuf Exc (Z) | Lev1%(Obs) | Lev1_Lift
+  ----------------------------------------------------------------------------------
+    1 |  0.1146 |  +0.0089 (+15.53) |   +0.0049 ( +9.85) |      3.02% |      1.34
+    2 |  0.1164 |  +0.0107 (+14.73) |   +0.0108 (+15.83) |      2.78% |      1.23
+    3 |  0.1137 |  +0.0079 (+10.59) |   +0.0082 (+13.03) |      2.72% |      1.20
+    5 |  0.1118 |  +0.0061 ( +8.48) |   +0.0062 ( +8.46) |      2.76% |      1.21
+   10 |  0.1130 |  +0.0071 ( +9.14) |   +0.0070 ( +9.31) |      2.67% |      1.18
+   20 |  0.1102 |  +0.0041 ( +4.40) |   +0.0043 ( +5.71) |      2.56% |      1.13
+
+[3.2] Lev==1 Nearest-Predecessor Location Profile (within last 50 tokens in same folio)
+  Corpus                   |  N_tok | SameLine | PrevLine |  Lag 2-3 |   Lag 4+ |  Any<=50 |    None
+  ------------------------------------------------------------------------------------------------
+  Real Voynich (ALL)       |  31893 |    9.63% |   14.04% |   13.77% |    8.01% |   45.45% |  54.55%
+  Real Voynich (Lang A)    |  10445 |    8.31% |   11.92% |   11.24% |    8.29% |   39.76% |  60.24%
+  Real Voynich (Lang B)    |  21055 |   10.33% |   15.20% |   15.15% |    7.98% |   48.67% |  51.33%
+  Dante Wrap (IT)          |  31893 |    7.58% |   12.60% |   10.79% |    4.79% |   35.75% |  64.25%
+  Timm-Schinner Official   |  10831 |   11.97% |   17.79% |   16.06% |    9.37% |   55.19% |  44.81%
+
+[3.3] Direct Decay Profile Comparison: Real Voynich vs Timm-Schinner Official (100 shuffles)
+    d | Real WF_Exc | Real Lev1L | Timm WF_Exc | Timm Lev1L
+  ----------------------------------------------------------
+    1 |     +0.0089 |       1.34 |     +0.0155 |       1.24
+    2 |     +0.0107 |       1.23 |     +0.0013 |       0.99
+    3 |     +0.0079 |       1.20 |     +0.0016 |       1.02
+    5 |     +0.0061 |       1.21 |     +0.0058 |       1.08
+   10 |     +0.0071 |       1.18 |     +0.0103 |       1.25
+   20 |     +0.0041 |       1.13 |     +0.0033 |       1.01
+   50 |     +0.0012 |       1.12 |     +0.0003 |       1.02
+
+========================================================================================
+PART IV: 6-LEAF BLOCK 2-FOLD CV BENCHMARK & TRAIN-ONLY TUNING (M-3, M-4, M-5)
+========================================================================================
+  Block Split (6 contiguous leaves/block, zero r/v leak):
+    Fold 0: 106 folios, 16048 tokens | Fold 1: 98 folios, 15845 tokens
+  Symmetric evaluation: n_shuf=60 for BOTH Real TEST and every model | 10 seeds/fold x 2 folds = 20 runs
+Total ambiguity retries: 0
+
+  [Fold0->Fold1] TRAIN-only OOV=0.3502
+    Selected B1 (val=1.318): {'innov_scale': 0.55, 'p_topic_reuse': 0.03, 'fol_boost': 1.6, 'para_boost': 1.2, 'p_mut': 0.0}
+    Selected B2 (val=1.472): {'innov_scale': 0.55, 'p_topic_reuse': 0.03, 'fol_boost': 1.6, 'para_boost': 1.2, 'p_mut': 0.06}
+
+  [Fold1->Fold0] TRAIN-only OOV=0.4191
+    Selected B1 (val=1.169): {'innov_scale': 0.55, 'p_topic_reuse': 0.03, 'fol_boost': 1.3, 'para_boost': 1.2, 'p_mut': 0.0}
+    Selected B2 (val=1.029): {'innov_scale': 0.55, 'p_topic_reuse': 0.03, 'fol_boost': 1.3, 'para_boost': 1.2, 'p_mut': 0.14}
+
+[4.1] 2-FOLD BLOCK-CV METRICS (Mean across both held-out folds; 20 runs/model)
+  Model                                    | Types |    h2 | Heaps |  L_TVD |  TF2_Z |   WrapMI |   WF_d1 |   WF_d3 |  WF_d10 | Lev1L
+  -----------------------------------------------------------------------------------------------------------------------------------
+  0. Real Voynich (2-Fold Mean)            |  4764 | 2.119 | 0.763 | 0.3828 |  +6.29 | -0.00180 | +0.0088 | +0.0078 | +0.0073 |  1.33
+  1a. Dante Italian (Wrap)                 |  4133 | 3.086 | 0.735 | 0.0416 |  +8.26 | +0.07516 | -0.0002 | +0.0002 | +0.0002 |  0.61
+  1b. Dante Italian (Native Verse)         |  4113 | 3.086 | 0.737 | 0.1770 | +10.24 | -0.00175 | -0.0004 | +0.0001 | +0.0001 |  0.61
+  2a. Word-1to1 Codebook (Dante Wrap)      |  4128 | 2.022 | 0.737 | 0.0298 |  +8.30 | +0.04316 | -0.0005 | +0.0006 | +0.0003 |  0.90
+  2b. Morph-Preserv Codebook (Dante)       |  4054 | 2.393 | 0.734 | 0.0313 |  +8.13 | +0.07154 | -0.0013 | +0.0000 | -0.0002 |  0.74
+  2c. Verse-1to1 Codebook (Dante Verse)    |  4131 | 2.023 | 0.735 | 0.1090 |  +9.60 | +0.00274 | +0.0000 | +0.0004 | +0.0001 |  0.87
+  3. Line-Reset Markov (Base)              |  3411 | 2.121 | 0.624 | 0.3783 |  +0.35 | +0.00110 | +0.0234 | +0.0026 | +0.0000 |  2.01
+  4. Pos+Topic Reset Markov (B1, tuned)    |  4593 | 2.232 | 0.690 | 0.3610 |  +7.91 | -0.00156 | +0.0155 | +0.0008 | -0.0002 |  1.79
+  5. B1 + Local Variant Drift (B2, tuned)  |  4698 | 2.237 | 0.695 | 0.3574 |  +8.85 | -0.00077 | +0.0169 | +0.0020 | +0.0010 |  1.93
+  6. Naibbe v2 Official (Dante)            |  3871 | 2.108 | 0.691 | 0.0328 |  +0.72 | +0.01183 | -0.0012 | -0.0002 | -0.0001 |  0.84
+  7. Timm-Schinner Official (JAR)          |  3019 | 2.055 | 0.795 | 0.0290 | +55.22 | -0.00345 | +0.0210 | +0.0057 | +0.0136 |  1.30
+    (Real Fold0 vs Fold1 |diff|)           |    67 | 0.029 | 0.041 | 0.0282 |   7.16 |  0.01318 |  0.0027 |  0.0007 |  0.0004 |  0.02
+
+[4.2] WITHIN-LINE & WRAP VOYNICH-SCRIPT RULES (2-Fold Block-CV)
+  Model                                    | y->qo_lOR | Wrap_y2qo | CoreMI_E | ch/sh_R
+  -------------------------------------------------------------------------------------
+  0. Real Voynich (2-Fold Mean)            |    +1.507 |    +0.140 | +0.03143 |   0.666
+  1a. Dante Italian (Wrap)                 |       N/A |       N/A | +0.11061 |     N/A
+  1b. Dante Italian (Native Verse)         |       N/A |       N/A | +0.14822 |     N/A
+  2a. Word-1to1 Codebook (Dante Wrap)      |    +0.039 |    +0.003 | +0.04052 |   0.962
+  2b. Morph-Preserv Codebook (Dante)       |    +0.002 |    -0.026 | +0.06665 |   1.010
+  2c. Verse-1to1 Codebook (Dante Verse)    |    +0.006 |    +0.021 | +0.05830 |   0.991
+  3. Line-Reset Markov (Base)              |    +1.395 |    -0.010 | +0.05772 |   0.685
+  4. Pos+Topic Reset Markov (B1, tuned)    |    +0.904 |    -0.056 | +0.02795 |   0.770
+  5. B1 + Local Variant Drift (B2, tuned)  |    +0.843 |    +0.018 | +0.02185 |   0.830
+  6. Naibbe v2 Official (Dante)            |    -0.050 |    -0.006 | +0.00939 |   1.018
+  7. Timm-Schinner Official (JAR)          |    +0.013 |    -0.154 | +0.00973 |   1.005
+
+[4.3] COMPOSITE DISTANCE ROBUSTNESS CHECK (UNIV 7 metrics: h2_char, heaps_beta, line_init_tvd, tf2_folio_z, wrap_core_mi_exc, nonid_wf_d3_exc, nonid_wf_d10_exc)
+  Real Fold0<->Fold1 Natural Floor: D_SD=0.446 | D_MAD=2.266 | D_NoTimm=0.995
+  Model                                    |    D_SD (±95%CI) |   D_MAD (±95%CI) |   D_NoTimm | MeanRank
+  ------------------------------------------------------------------------------------------------------
+  1a. Dante Italian (Wrap)                 |  2.323 ± 0.083   | 12.706 ± 0.720   |      8.087 |     6.14
+  1b. Dante Italian (Native Verse)         |  2.029 ± 0.058   | 12.106 ± 0.489   |      8.181 |     5.14
+  2a. Word-1to1 Codebook (Dante Wrap)      |  1.960 ± 0.132   | 11.984 ± 0.810   |      7.939 |     5.14
+  2b. Morph-Preserv Codebook (Dante)       |  2.193 ± 0.134   | 13.196 ± 0.795   |      8.522 |     7.14
+  2c. Verse-1to1 Codebook (Dante Verse)    |  1.838 ± 0.092   | 11.876 ± 0.740   |      8.057 |     5.14
+  3. Line-Reset Markov (Base)              |  1.746 ± 0.108   | 11.629 ± 0.495   |      7.996 |     5.00
+  4. Pos+Topic Reset Markov (B1, tuned)    |  1.749 ± 0.099   | 12.209 ± 0.659   |      8.372 |     4.86
+  5. B1 + Local Variant Drift (B2, tuned)  |  1.472 ± 0.149   | 10.253 ± 0.873   |      7.015 |     4.14
+  6. Naibbe v2 Official (Dante)            |  2.099 ± 0.095   | 12.468 ± 0.453   |      8.397 |     7.14
+  7. Timm-Schinner Official (JAR)          |  1.670 ± 0.057   | 16.485 ± 0.783   |      8.439 |     5.14
+
+[4.4] COMPOSITE DISTANCE ROBUSTNESS CHECK (VOY 11 metrics: UNIV + y->qo, CoreMI, ch/sh, Wrap_y2qo)
+  Real Fold0<->Fold1 Natural Floor: D_SD=1.107 | D_MAD=2.506 | D_NoTimm=2.326
+  Model                                    |    D_SD (±95%CI) |   D_MAD (±95%CI) |   D_NoTimm | MeanRank
+  ------------------------------------------------------------------------------------------------------
+  2a. Word-1to1 Codebook (Dante Wrap)      |  2.152 ± 0.105   |  9.564 ± 0.327   |      6.154 |     4.00
+  2b. Morph-Preserv Codebook (Dante)       |  2.631 ± 0.173   | 10.518 ± 0.424   |      6.891 |     6.18
+  2c. Verse-1to1 Codebook (Dante Verse)    |  2.156 ± 0.178   |  9.513 ± 0.328   |      6.304 |     4.45
+  3. Line-Reset Markov (Base)              |  1.824 ± 0.285   |  6.982 ± 0.398   |      6.256 |     3.73
+  4. Pos+Topic Reset Markov (B1, tuned)    |  1.868 ± 0.215   |  7.544 ± 0.420   |      6.493 |     3.73
+  5. B1 + Local Variant Drift (B2, tuned)  |  1.614 ± 0.181   |  6.691 ± 0.374   |      5.429 |     3.27
+  6. Naibbe v2 Official (Dante)            |  2.288 ± 0.202   |  9.946 ± 0.276   |      6.519 |     5.82
+  7. Timm-Schinner Official (JAR)          |  3.040 ± 0.561   | 14.024 ± 0.382   |      8.371 |     4.82
+
+========================================================================================
+Total Elapsed: 497.9s
+========================================================================================

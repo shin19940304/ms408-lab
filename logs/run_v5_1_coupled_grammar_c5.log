@@ -1,0 +1,138 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v5.1 COUPLED SLOT-GRAMMAR (C5) & ADVERSARIAL AUDIT LOG
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1
+Parameters  : SEED=42 | SEEDS_PER_FOLD=6 (x2 folds, symmetric n_shuf=60)
+========================================================================================
+Loaded ZL3b-n.txt: 3996 lines, 31893 tokens
+
+========================================================================================
+PART I: SLOT-RECOMBINATION SPILLOVER CONTROL (FOLIO-WHOLE vs PARA vs W=15, CARBON ISSUE 4)
+========================================================================================
+    d |  Real WF_Exc (L1L) |  FolioWhole (null) |        Para Recomb |       Win15 Recomb | Net(Win15-Fol) %
+  ---------------------------------------------------------------------------------------------------------
+    1 | +0.0090 (1.34x)   | +0.0001 (1.00x)   | +0.0032 (1.07x)   | +0.0047 (1.10x)   |            50.9%
+    2 | +0.0107 (1.23x)   | +0.0003 (1.02x)   | +0.0030 (1.07x)   | +0.0047 (1.09x)   |            41.6%
+    3 | +0.0079 (1.20x)   | +0.0001 (1.02x)   | +0.0027 (1.04x)   | +0.0047 (1.09x)   |            58.2%
+    5 | +0.0061 (1.22x)   | -0.0001 (1.00x)   | +0.0029 (1.03x)   | +0.0046 (1.13x)   |            77.4%
+   10 | +0.0070 (1.18x)   | +0.0000 (0.98x)   | +0.0029 (1.07x)   | +0.0040 (1.07x)   |            56.2%
+   20 | +0.0042 (1.13x)   | -0.0006 (0.96x)   | +0.0024 (1.04x)   | +0.0032 (1.10x)   |            91.8%
+
+========================================================================================
+PART II: 6-LEAF BLOCK 2-FOLD CV — C5 vs C4 vs C3b vs BASELINES (FAIR CROSS-FOLD FLOOR)
+========================================================================================
+Total ambiguity retries: 0
+
+  [Fold0->Fold1] C5 fresh TRAIN-only validation selection (baselines use v4.9/v5.0 TRAIN-selected HPs):
+    C5  (A,   val=0.785): {'slot_drift_alpha': 1.1, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.03, 'core_mix': 0.6, 'p_new_core': 0.1}
+    C5  (B,   val=1.365): {'slot_drift_alpha': 0.7, 'fol_slot_alpha': 1.4, 'decay': 0.94, 'p_lex_reuse': 0.03, 'core_mix': 0.9, 'p_new_core': 0.1}
+
+  [Fold1->Fold0] C5 fresh TRAIN-only validation selection (baselines use v4.9/v5.0 TRAIN-selected HPs):
+    C5  (A,   val=1.354): {'slot_drift_alpha': 0.7, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.03, 'core_mix': 0.9, 'p_new_core': 0.1}
+    C5  (B,   val=1.057): {'slot_drift_alpha': 1.1, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.05, 'core_mix': 0.6, 'p_new_core': 0.18}
+
+[2.1] 2-FOLD BLOCK-CV METRICS (ALL, 12 runs/model, symmetric n_shuf=60)
+  Model                                  | Types |    h2 | Heaps |  L_TVD |  TF2_Z |   WrapMI |   WF_d1 |   WF_d3 |  WF_d10 | Lev1L |  y->qo |  CoreMI | ch/sh
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0. Real Voynich (2-Fold Mean)          |  4764 | 2.119 | 0.763 | 0.3828 |  +6.29 | -0.00180 | +0.0088 | +0.0078 | +0.0073 |  1.33 | +1.507 | +0.0314 | 0.666
+  2c. Verse-1to1 Codebook (Dante)        |  4139 | 2.024 | 0.737 | 0.1078 |  +8.92 | +0.00476 | +0.0002 | +0.0000 | -0.0001 |  0.92 | +0.031 | +0.0570 | 0.975
+  3. Line-Reset Markov (Base)            |  3420 | 2.123 | 0.621 | 0.3807 |  +0.06 | -0.00159 | +0.0231 | +0.0027 | +0.0000 |  2.00 | +1.391 | +0.0574 | 0.683
+  5. B2 Word-Markov+Drift (tuned)        |  4695 | 2.236 | 0.697 | 0.3572 |  +9.51 | -0.00361 | +0.0165 | +0.0019 | +0.0010 |  1.90 | +0.845 | +0.0219 | 0.823
+  6. Naibbe v2 Official (Dante)          |  3864 | 2.108 | 0.690 | 0.0333 |  +1.02 | +0.01158 | -0.0010 | +0.0001 | +0.0001 |  0.85 | -0.049 | +0.0087 | 1.008
+  7. Timm-Schinner Official (JAR)        |  3019 | 2.055 | 0.795 | 0.0290 | +55.03 | -0.00350 | +0.0210 | +0.0058 | +0.0136 |  1.30 | +0.013 | +0.0097 | 1.004
+  11. C3b Pooled OpenVocab (tuned)       |  5009 | 2.159 | 0.731 | 0.4174 | +10.90 | +0.00083 | +0.0115 | +0.0060 | +0.0047 |  1.40 | +1.349 | +0.0295 | 0.852
+  12. C4 Lang-A/B OpenVocab (tuned)      |  5354 | 2.179 | 0.751 | 0.4108 | +10.16 | +0.00168 | +0.0109 | +0.0068 | +0.0049 |  1.34 | +1.435 | +0.0153 | 0.900
+  13. C5 Coupled + 1-Char + Pend (tuned) |  3583 | 2.023 | 0.697 | 0.4089 | +17.74 | -0.00411 | +0.0102 | +0.0058 | +0.0038 |  1.33 | +1.438 | +0.0273 | 0.769
+
+[2.2] COMPOSITE DISTANCES — UNIV (7 metrics) (Includes FAIR Symmetric Cross-Fold Distance!)
+  Real Fold0<->Fold1 Cross-Fold Floor: D_SD=1.008 | D_MAD=1.238 | D_NoTimm=1.092
+  Model                                  |    SameTpl D_SD |   CrossFld D_SD |   SameTpl D_MAD | D_NoTimm | MeanRk
+  ----------------------------------------------------------------------------------------------------------------
+  2c. Verse-1to1 Codebook (Dante)        | 1.672 ± 0.150  | 1.793 ± 0.315  | 2.275 ± 0.160  |    1.992 |   5.43
+  3. Line-Reset Markov (Base)            | 1.669 ± 0.167  | 1.626 ± 0.284  | 2.158 ± 0.176  |    2.117 |   4.14
+  5. B2 Word-Markov+Drift (tuned)        | 1.604 ± 0.262  | 1.459 ± 0.133  | 1.803 ± 0.306  |    1.880 |   4.43
+  6. Naibbe v2 Official (Dante)          | 1.948 ± 0.358  | 2.070 ± 0.247  | 2.862 ± 0.336  |    2.278 |   6.00
+  7. Timm-Schinner Official (JAR)        | 1.529 ± 0.062  | 1.631 ± 0.067  | 3.555 ± 0.227  |    3.375 |   5.00
+  11. C3b Pooled OpenVocab (tuned)       | 0.725 ± 0.161  | 1.061 ± 0.211  | 0.876 ± 0.133  |    0.882 |   3.43
+  12. C4 Lang-A/B OpenVocab (tuned)      | 1.007 ± 0.323  | 1.241 ± 0.356  | 1.160 ± 0.351  |    1.106 |   2.86
+  13. C5 Coupled + 1-Char + Pend (tuned) | 1.061 ± 0.169  | 1.264 ± 0.227  | 1.390 ± 0.218  |    1.393 |   4.71
+
+[2.2] COMPOSITE DISTANCES — VOY (11 metrics) (Includes FAIR Symmetric Cross-Fold Distance!)
+  Real Fold0<->Fold1 Cross-Fold Floor: D_SD=1.173 | D_MAD=2.327 | D_NoTimm=1.813
+  Model                                  |    SameTpl D_SD |   CrossFld D_SD |   SameTpl D_MAD | D_NoTimm | MeanRk
+  ----------------------------------------------------------------------------------------------------------------
+  2c. Verse-1to1 Codebook (Dante)        | 1.901 ± 0.119  | 1.917 ± 0.216  | 2.811 ± 0.266  |    2.396 |   5.27
+  3. Line-Reset Markov (Base)            | 1.729 ± 0.199  | 1.631 ± 0.265  | 2.991 ± 0.618  |    2.532 |   4.36
+  5. B2 Word-Markov+Drift (tuned)        | 1.652 ± 0.246  | 1.613 ± 0.231  | 2.503 ± 0.738  |    2.222 |   4.36
+  6. Naibbe v2 Official (Dante)          | 2.110 ± 0.232  | 2.225 ± 0.152  | 3.188 ± 0.424  |    2.600 |   6.27
+  7. Timm-Schinner Official (JAR)        | 2.640 ± 0.569  | 2.325 ± 0.296  | 6.000 ± 1.588  |    4.933 |   5.64
+  11. C3b Pooled OpenVocab (tuned)       | 1.156 ± 0.182  | 1.180 ± 0.214  | 2.106 ± 0.632  |    1.745 |   3.27
+  12. C4 Lang-A/B OpenVocab (tuned)      | 1.236 ± 0.254  | 1.549 ± 0.247  | 1.679 ± 0.649  |    1.530 |   3.00
+  13. C5 Coupled + 1-Char + Pend (tuned) | 1.241 ± 0.209  | 1.594 ± 0.276  | 2.213 ± 0.594  |    1.877 |   3.82
+
+[2.3] CURRIER LANGUAGE A vs LANGUAGE B OUT-OF-SAMPLE CHECK (STITCHED 2-FOLD C5)
+  [Lang A Real] Types=3550 h2=2.159 Heaps=0.764 L_TVD=0.271 TF2_Z=+5.60 WF_d1=+0.0114 WF_d3=+0.0084 WF_d10=+0.0031 L1L=1.47 y->qo=+0.792 CoreMI=+0.0303 ch/sh=0.730
+  [Lang A C5  ] Types=2619 h2=2.118 Heaps=0.698 L_TVD=0.275 TF2_Z=+8.73 WF_d1=+0.0062 WF_d3=+0.0029 WF_d10=+0.0058 L1L=1.29 y->qo=+0.781 CoreMI=+0.0214 ch/sh=0.953
+  [Lang B Real] Types=5333 h2=2.009 Heaps=0.736 L_TVD=0.470 TF2_Z=+5.72 WF_d1=+0.0074 WF_d3=+0.0078 WF_d10=+0.0089 L1L=1.25 y->qo=+1.672 CoreMI=+0.0407 ch/sh=0.615
+  [Lang B C5  ] Types=4118 h2=1.864 Heaps=0.710 L_TVD=0.497 TF2_Z=+26.87 WF_d1=+0.0104 WF_d3=+0.0058 WF_d10=+0.0043 L1L=1.36 y->qo=+1.556 CoreMI=+0.0271 ch/sh=0.698
+
+========================================================================================
+PART III: ADVERSARIAL FALSIFICATION RE-MATCH — REAL vs C4 vs C5 (CARBON ISSUE 2)
+========================================================================================
+
+[3.1] 12 Never-Tuned Structural Diagnostics (Real vs C4 vs C5)
+  Metric                              |      Real |        C4 |        C5 |   C5-Real
+  -----------------------------------------------------------------------------------
+  Word Length Mean (chars)            |     5.365 |     5.738 |     5.465 |    +0.099
+  Word Length SD (chars)              |     1.845 |     1.914 |     1.743 |    -0.102
+  Word Length Histogram TVD (1..15)   |    0.0000 |    0.0700 |    0.0447 |   +0.0447
+  Top-10 Word Coverage (%)            |     11.47 |      9.99 |     15.70 |     +4.23
+  Top-50 Word Coverage (%)            |     30.43 |     27.52 |     38.11 |     +7.67
+  Hapax Legomena (% of Types)         |     71.49 |     70.95 |     59.50 |    -12.00
+  Zipf Slope (ranks 5..500)           |    -0.961 |    -0.964 |    -1.057 |    -0.097
+  Exact Consecutive Repeat d=1 (%)    |     0.900 |     0.893 |     1.660 |    +0.760
+  Exact Skip-1 Repeat d=2 (%)         |     1.016 |     0.790 |     1.464 |    +0.448
+  P1_Start p/f-Initial (%)            |     51.34 |     51.20 |     51.63 |     +0.28
+  Regular Line-End -m (%)             |     16.69 |     13.29 |     14.84 |     -1.85
+  Paragraph-Final Pend_Last -m (%)    |      9.05 |     12.16 |      9.05 |     +0.00
+
+[3.2] Held-Out 2-Fold Folio-Level Discriminator Re-Match (Real vs C4  -->  Real vs C5)
+
+  --- Target: C4 (uncoupled, no 1-char) ---
+  Feature=word        | 2-Fold Acc= 91.7% | ROC-AUC=0.9901
+    More REAL-like: s(+4.13), r(+3.54), l(+2.46), o(+2.35), y(+2.10), dal(+1.85)
+    More SYN-like : qochedy(-4.55), qoshedy(-4.06), oshedy(-4.04), ochedy(-3.82), ool(-3.81), ochdy(-3.16)
+  Feature=word_bigram | 2-Fold Acc= 82.6% | ROC-AUC=0.9524
+    More REAL-like: or aiin(+1.42), s aiin(+1.42), chedy qokeey(+1.39), chol daiin(+0.92), shedy qokedy(+0.59), chol chol(+0.52)
+    More SYN-like : ochedy ochedy(-1.39), chol chol(+0.52), shedy qokedy(+0.59), chol daiin(+0.92), chedy qokeey(+1.39), or aiin(+1.42)
+  Feature=char3       | 2-Fold Acc= 99.5% | ROC-AUC=0.9999
+    More REAL-like: ^s$(+4.19), ^r$(+3.61), ^l$(+2.52), ^o$(+2.42), ^y$(+2.16), lom(+1.36)
+    More SYN-like : ^dt(-3.69), qos(-3.61), ^oo(-3.50), qoq(-3.32), ^dk(-3.31), dtc(-3.27)
+
+  --- Target: C5 (coupled + 1-char + pend) ---
+  Feature=word        | 2-Fold Acc= 18.4% | ROC-AUC=0.1025
+    More REAL-like: cheeky(+1.45), chckhey(+1.34), cheo(+1.16), chl(+1.07), am(+1.04), sheody(+1.00)
+    More SYN-like : oky(-1.16), okedy(-1.09), dchy(-0.98), dchol(-0.95), okoiin(-0.95), okaiin(-0.88)
+  Feature=word_bigram | 2-Fold Acc= 65.9% | ROC-AUC=0.7442
+    More REAL-like: s aiin(+1.42), chol daiin(+0.88), or aiin(+0.87), chedy qokeey(+0.84), shedy qokedy(+0.39), shedy qokaiin(+0.23)
+    More SYN-like : daiin daiin(-1.71), qokaiin okaiin(-1.39), qokedy qokaiin(-1.01), okedy qokedy(-1.00), okaiin okaiin(-0.94), chedy qokedy(-0.93)
+  Feature=char3       | 2-Fold Acc= 61.5% | ROC-AUC=0.6532
+    More REAL-like: ^ld(+1.25), hl$(+1.23), chl(+1.20), chp(+1.17), hcp(+1.12), hef(+0.97)
+    More SYN-like : red(-1.52), kii(-1.51), led(-1.48), oki(-1.43), sed(-1.33), oed(-1.28)
+
+[3.3] Visual Side-by-Side Sample (First 5 Lines of Held-Out Folio f75r — Lang B)
+  REAL L1: kchedykary okeey qokar shykchedy qotar shedy
+  C5   L1: chchey cheal ar chedy kchedy okeesdy
+  REAL L2: dain shey ly ssheol qolchhdy chedykar chekeedy ror
+  C5   L2: okaiin otain okedy chedy okeeseey chey qokol lchedy
+  REAL L3: qokain chal orchey qey kain sheeky ltain olkar or
+  C5   L3: okeear tshedy lshekain chol kan cheol olshey otey qotam
+  REAL L4: dackhy lkamo ykeey lshey kal dy shey ok shey qokeedy
+  C5   L4: ycheeckhy okol cheykeedy techedy otedy otody qokarshey qoteey qotedy otal
+  REAL L5: sheykar chey ckhey r ain ol olsheedy qokeey qoky
+  C5   L5: ycheody qotaiin otal oteey otal shcthy otedy cheey qokeey
+
+========================================================================================
+Total Elapsed: 373.4s
+========================================================================================
