@@ -1,0 +1,68 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v5.6 FULL-JUNCTION C8 & LEAK-FREE AUDIT LOG (part=audit)
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Parameters  : SEED=42 | SEEDS_PER_FOLD=6 (x2 folds, symmetric n_shuf=60)
+========================================================================================
+Loaded ZL3b-n.txt: 3996 lines, 31893 tokens
+Total ambiguity retries: 0
+
+========================================================================================
+PART I: 6-LEAF BLOCK 2-FOLD CV — C8 vs C7 vs C6 vs C5 vs C4 vs C3b vs BASELINES
+========================================================================================
+
+  [Fold0->Fold1] C8 2-seed TRAIN-only selected HPs:
+    C8 (A): {'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.5, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.2, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+    C8 (B): {'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.85, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.3, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+
+  [Fold1->Fold0] C8 2-seed TRAIN-only selected HPs:
+    C8 (A): {'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.85, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.22, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+    C8 (B): {'slot_drift_alpha': 1.0, 'fol_slot_alpha': 0.85, 'decay': 0.94, 'p_lex_reuse': 0.015, 'core_mix': 0.85, 'p_new_core': 0.22, 'temp': 0.92, 'rep_brake': 0.55, 'bigram_mix': 1.0}
+
+========================================================================================
+PART III: STRICTLY LEAK-FREE, LINE-AWARE DISCRIMINATOR DECOMPOSITION (CARBON ISSUES 1 & 2)
+========================================================================================
+
+[3.1] PURE CROSS-FOLD SECTION SHIFT CONTROLS (Real_Fold0 vs Real_Fold1)
+  Split Protocol               |     word Acc/AUC |   bigram Acc/AUC |    char3 Acc/AUC |   combined Acc/AUC
+  ------------------------------------------------------------------------------------------------------
+  Random 5-Fold Folio CV       |  56.4% / 0.5987 |  48.5% / 0.4385 |  55.4% / 0.6175 |   53.9% / 0.6008
+  6-Leaf Block GroupKFold(5)   |  45.6% / 0.4049 |  40.7% / 0.3560 |  47.1% / 0.4255 |   46.1% / 0.4090
+
+[3.2] OUT-OF-BLOCK CROSS-FOLD SEPARABILITY (Generator fit on opposite 6-leaf fold; line-aware)
+  Model      |     word Acc/AUC |   bigram Acc/AUC |    char3 Acc/AUC |   combined Acc/AUC
+  --------------------------------------------------------------------------------------
+  C4         |  99.5% / 0.9994 |  82.2% / 0.8949 |  99.7% / 1.0000 |   99.7% / 1.0000
+  C5         |  93.3% / 0.9843 |  76.0% / 0.8543 |  92.6% / 0.9756 |   95.0% / 0.9889
+  C6         |  96.8% / 0.9964 |  76.8% / 0.8450 |  92.4% / 0.9752 |   96.0% / 0.9929
+  C7         |  93.5% / 0.9851 |  74.4% / 0.8200 |  92.6% / 0.9655 |   95.0% / 0.9830
+  C8         |  93.5% / 0.9839 |  69.8% / 0.7873 |  95.1% / 0.9849 |   97.0% / 0.9925
+
+[3.3] STRICTLY LEAK-FREE WITHIN-FOLD 5-FOLD CV (Generator refit ONLY on 4/5 tr_fols per split!)
+      (Replaces leaked v5.5 [2] where generator had seen te_fols; ZERO te_fols contact!)
+  Model      |     word Acc/AUC |   bigram Acc/AUC |    char3 Acc/AUC |   combined Acc/AUC
+  --------------------------------------------------------------------------------------
+  C4         |  99.5% / 0.9999 |  82.3% / 0.8982 |  99.8% / 1.0000 |   99.8% / 1.0000
+  C5         |  84.4% / 0.9531 |  75.6% / 0.8092 |  88.0% / 0.9530 |   88.8% / 0.9682
+  C6         |  92.9% / 0.9889 |  74.4% / 0.8236 |  89.2% / 0.9690 |   93.7% / 0.9906
+  C7         |  83.0% / 0.9606 |  72.0% / 0.7925 |  87.4% / 0.9520 |   86.9% / 0.9714
+  C8         |  83.1% / 0.9615 |  70.4% / 0.7622 |  90.9% / 0.9755 |   93.1% / 0.9866
+
+[3.4] TOP RESIDUAL FEATURES FOR C8 (Leak-Free Within-Fold 5-Fold CV, Fold0)
+  Mode=word        (Leak-Free Mean AUC=0.9615)
+    More REAL: or(+0.63), dy(+0.58), ol(+0.28), chor(+0.25), cheor(+0.23)
+    More SYN : dchy(-0.61), okeey(-0.32), qokeedy(-0.30), qokain(-0.25), okol(-0.22)
+  Mode=word_bigram (Leak-Free Mean AUC=0.7622)
+    More REAL: bi:chol_daiin(+0.30), bi:shey_qokey(+0.25), bi:s_aiin(+0.24), bi:or_aiin(+0.18), bi:dar_qoty(+0.18)
+    More SYN : bi:daiin_daiin(-0.28), bi:daiin_s(-0.12), bi:qokeedy_qokeedy(-0.12), bi:qokedy_shedy(-0.11), bi:cthy_daiin(-0.11)
+  Mode=char3       (Leak-Free Mean AUC=0.9755)
+    More REAL: c3:^sh(+0.36), c3:hoc(+0.32), c3:thy(+0.31), c3:^ch(+0.31), c3:hek(+0.22)
+    More SYN : c3:ch$(-0.57), c3:hai(-0.51), c3:^dc(-0.42), c3:oke(-0.34), c3:dch(-0.27)
+  Mode=combined    (Leak-Free Mean AUC=0.9866)
+    More REAL: dy(+0.36), or(+0.34), ol(+0.19), c3:hoc(+0.16), c3:^sh(+0.16)
+    More SYN : c3:oke(-0.39), c3:hai(-0.31), c3:^dc(-0.31), dchy(-0.29), c3:ch$(-0.29)
+
+========================================================================================
+Total Elapsed: 448.5s
+========================================================================================

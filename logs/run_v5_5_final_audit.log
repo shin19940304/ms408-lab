@@ -1,0 +1,24 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v5.5 DISCRIMINATOR DECOMPOSITION AUDIT
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Parameters  : SEED=42 (read-only on ZL3b-n.txt)
+========================================================================================
+
+[1] PURE CROSS-FOLD SECTION SHIFT CONTROL (Real_Fold0 vs Real_Fold1, 5-fold CV)
+    (Irreducible floor even for an ORACLE generator trained on the opposite 6-leaf fold)
+  Real_F0 vs Real_F1 | word:  56.4%/0.5987 | bi:  47.5%/0.4270 | c3:  55.4%/0.6175 | comb:  53.4%/0.6080
+
+[2] PURE GENERATOR STRUCTURAL ERROR (ZERO SECTION SHIFT: Same-Fold Fit, Diagnostic Only)
+  Model      |     word Acc/AUC |   bigram Acc/AUC |    char3 Acc/AUC |   combined Acc/AUC
+  --------------------------------------------------------------------------------------
+  C4         |  98.8% / 0.9998 |  82.4% / 0.9039 | 100.0% / 1.0000 |   99.8% / 1.0000
+  C5         |  75.0% / 0.8338 |  73.1% / 0.8007 |  82.1% / 0.8958 |   82.2% / 0.9149
+  C6         |  84.1% / 0.9192 |  75.1% / 0.8124 |  82.6% / 0.9039 |   88.2% / 0.9513
+  C7_noBi    |  77.0% / 0.8416 |  72.3% / 0.7749 |  80.1% / 0.8825 |   83.5% / 0.9077
+  C7         |  70.1% / 0.7936 |  58.4% / 0.5883 |  81.3% / 0.8923 |   82.5% / 0.8943
+
+========================================================================================
+Total Elapsed: 89.7s
+========================================================================================

@@ -1,0 +1,94 @@
+================================================================================================
+CARBON INDEPENDENT PEER REVIEW & ADVERSARIAL VERIFICATION: PHASE v6.3 (ROUTE B v2)
+================================================================================================
+Environment: Python 3.12.16 (Linux x86_64)
+Libraries  : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+SEED = 42 | ZL3b-n.txt strictly read-only
+
+[AUDIT 0] PROVENANCE & PARSER INTEGRITY
+  ZL3b-n.txt SHA-256 : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc
+  P_body exact check : 3996 lines, 31893 tokens, 7886 types
+  Full-MS non-key    : 5275 lines, 35830 tokens
+
+================================================================================================
+[AUDIT 1] LEXICON MEMORIZATION BUDGET CURVE ON C9b-HL (5-Fold Leak-Free CV)
+  Question: Does C9b-HL require memorizing ~6,600 training words, or does a compact
+            medieval table (50-300 frequent words + char3/PCS grammar) suffice?
+================================================================================================
+  Top-K / Stratum  | MeanUnionLex |    word Acc/AUC |      bi Acc/AUC |      c3 Acc/AUC |    comb Acc/AUC | OOF Types |   Hpx%
+  --------------------------------------------------------------------------------------------------------------------
+  Top-0            |          0.0 |  93.4% / 0.9798 |  76.7% / 0.8520 |  78.9% / 0.8948 |  94.4% / 0.9902 |      8814 | 75.10%
+  Top-50           |        210.4 |  85.5% / 0.9459 |  67.2% / 0.7281 |  78.9% / 0.8605 |  89.7% / 0.9578 |      8455 | 74.56%
+  Top-150          |        582.6 |  78.9% / 0.8928 |  64.5% / 0.6663 |  72.5% / 0.8329 |  80.9% / 0.9122 |      8067 | 74.12%
+  Top-300          |       1202.0 |  78.7% / 0.8800 |  65.0% / 0.6946 |  76.5% / 0.8440 |  84.1% / 0.9135 |      7833 | 72.64%
+  Top-600          |       2067.8 |  74.5% / 0.8290 |  61.5% / 0.6461 |  75.2% / 0.8469 |  79.7% / 0.8802 |      7756 | 72.68%
+  Full (~All)      |       6659.4 |  69.6% / 0.7939 |  60.5% / 0.6449 |  71.3% / 0.7968 |  74.0% / 0.8305 |      7964 | 66.22%
+
+================================================================================================
+[AUDIT 2] DISCRIMINATOR SYMMETRY (NESTED CROSS-FIT), PHYSICAL BLOCK-CV & HOMOGENEOUS H1-HERBAL
+================================================================================================
+  [2.1] FULL-MANUSCRIPT NESTED CROSS-FITTED OOF `Syn_tr` vs IN-SAMPLE `Syn_tr`
+  Domain     | Protocol         |    word Acc/AUC |      c3 Acc/AUC |    comb Acc/AUC
+  ------------------------------------------------------------------------------
+  All_MS     | v6.3 InSample    |  59.5% / 0.7189 |  62.4% / 0.7199 |  67.5% / 0.7667
+  All_MS     | 5x3 CrossFit     |  59.5% / 0.7444 |  63.5% / 0.7020 |  66.8% / 0.7564
+  P_body     | v6.3 InSample    |  63.2% / 0.7442 |  66.7% / 0.7508 |  70.8% / 0.8039
+  P_body     | 5x3 CrossFit     |  62.5% / 0.7676 |  65.2% / 0.7421 |  67.6% / 0.7991
+  Cc_R       | v6.3 InSample    |  50.0% / 0.5660 |  48.3% / 0.6338 |  43.1% / 0.6147
+  Cc_R       | 5x3 CrossFit     |  51.7% / 0.5684 |  58.6% / 0.6659 |  51.7% / 0.6397
+  Labels     | v6.3 InSample    |  57.5% / 0.5481 |  50.0% / 0.5792 |  50.0% / 0.5835
+  Labels     | 5x3 CrossFit     |  50.0% / 0.5085 |  46.2% / 0.4511 |  46.2% / 0.4696
+
+  [2.2] PHYSICAL BLOCK-CV STRESS-TEST (Quire-Disjoint GroupKFold & 6-Leaf Block GroupKFold)
+  Quire-Disjoint GKF(5)  | C8-HL    | word= 85.0%/0.9456 | bi= 70.1%/0.7641 | c3= 90.9%/0.9727 | comb= 93.9%/0.9848
+  Quire-Disjoint GKF(5)  | C9b-HL   | word= 60.0%/0.7257 | bi= 60.5%/0.6488 | c3= 67.6%/0.7991 | comb= 71.1%/0.8226
+  Quire-Disjoint GKF(5)  | C9c-HLI  | word= 59.3%/0.7025 | bi= 55.4%/0.5897 | c3= 69.6%/0.7645 | comb= 66.2%/0.7911
+  6-Leaf Block GKF(5)    | C9b-HL   | word= 62.7%/0.7502 | bi= 65.9%/0.7045 | c3= 69.1%/0.7808 | comb= 69.9%/0.8085
+  6-Leaf Block GKF(5)    | C9c-HLI  | word= 62.3%/0.7742 | bi= 60.8%/0.6671 | c3= 65.0%/0.7400 | comb= 72.1%/0.8099
+
+  [2.3] HOMOGENEOUS SINGLE-STRATUM TEST (`H=1, I=H, L=A`, 95 Folios; Zero $H/$I/$L Variance)
+  H1-Herbal-A (95f) | C8-HL    | word= 73.2%/0.9216 | bi= 58.9%/0.6224 | c3= 84.7%/0.9639 | comb= 84.2%/0.9745 | Types=2594, Hpx=64.07%
+  H1-Herbal-A (95f) | C9b-HL   | word= 56.8%/0.6387 | bi= 52.6%/0.5068 | c3= 65.3%/0.7660 | comb= 66.3%/0.7606 | Types=2779, Hpx=69.23%
+
+================================================================================================
+[AUDIT 3] CANONICAL v5.6 2-FOLD 6-LEAF BLOCK-CV EMPIRICAL FLOOR CHECK (Fold0 <-> Fold1)
+================================================================================================
+  Metric           |  Real F0 |  Real F1 |  |F0-F1| | C8-HL Cross | C9b-HL Cross
+  ------------------------------------------------------------------------------
+  n_types          | 4550.000 | 4997.000 |  447.000 |    4659.000 |     4720.500
+  hapax_pct        |   71.912 |   72.363 |    0.451 |      65.336 |       66.485
+  heaps_beta       |    0.743 |    0.780 |    0.037 |       0.735 |        0.733
+  tf2_folio_z      |    5.331 |    7.749 |    2.418 |       5.577 |        6.372
+  core_mi_int_exc  |    0.036 |    0.031 |    0.005 |       0.034 |        0.036
+  y_to_qo_logOR    |    1.486 |    1.524 |    0.038 |       1.542 |        1.551
+  chsh_ratio       |    0.645 |    0.666 |    0.022 |       0.772 |        0.715
+  d1_rep_pct       |    0.924 |    0.878 |    0.045 |       0.914 |        0.636
+  mean_len         |    5.346 |    5.383 |    0.037 |       5.633 |        5.513
+
+================================================================================================
+[AUDIT 4] v6.2r CARBON-COMPLIANT GATE REPLAY ON REAL vs C9-Unified (Curveball + Test C)
+================================================================================================
+  REAL Manuscript    | Curveball (45f Q-Locked): Obs= 7.90% vs Null= 7.63% (Z=+0.44, p=0.3656)
+                     | Test C Exact     : @Lf->Herb_P1=0.00% | @Lf->Rec_pos0=0.00% | @Lf->Rec_pos1=6.45%
+                     | Test C NarrowStem: @Lf->Herb_P1=4.47% | @Lf->Rec_pos0=7.82% | @Lf->Rec_pos1=9.50%
+  C9-Unified (OOF)   | Curveball (45f Q-Locked): Obs= 8.20% vs Null= 7.83% (Z=+0.58, p=0.3117)
+                     | Test C Exact     : @Lf->Herb_P1=0.00% | @Lf->Rec_pos0=1.21% | @Lf->Rec_pos1=6.06%
+                     | Test C NarrowStem: @Lf->Herb_P1=3.14% | @Lf->Rec_pos0=5.03% | @Lf->Rec_pos1=8.18%
+
+================================================================================================
+[AUDIT 5] WITHIN-FOLIO CAUSAL DRAWING-BOUNDARY TEST (`before-<->` vs `mid-line` vs `after-<->`)
+  Tests whether physical proximity to an inline drawing edge alters word shape on the
+  EXACT SAME FOLIOS (excluding j==0 line-initial and j==L-1 line-final confounds)!
+================================================================================================
+  Same-Folio Interior (no <->)   | N= 6170 | qo-=16.24% | all_o-=19.43% | ok/ot-=10.58% | -y=43.16% | -d= 1.25% | len=5.17
+  Same-Folio before-<-> (j<L-1)  | N=  636 | qo-=11.64% | all_o-=15.88% | ok/ot-= 8.18% | -y=46.07% | -d= 6.29% | len=4.64
+  Same-Folio Line-Final (j=L-1)  | N= 1404 | qo-= 8.33% | all_o-=21.51% | ok/ot-=10.40% | -y=39.53% | -d= 3.28% | len=5.15
+  Same-Folio after-<->  (j>0)    | N=  622 | qo-= 3.38% | all_o-=24.44% | ok/ot-=16.24% | -y=36.66% | -d= 2.09% | len=5.00
+  Exact Within-Folio Hypergeometric Perm (103 folios, 5000 perms):
+    after-<-> qo- drop  : -12.86pp (Z = -6.48, p = 0.000200) -> CAUSAL DRAWING-RESTART EFFECT!
+    after-<-> all_o- up : +5.00pp (Z = +3.73, p = 0.000400) -> CAUSAL DRAWING-RESTART EFFECT!
+    before-<-> vs line-end check: -y rises (43.16% -> 46.07%, matching line-final shortening len 5.17 -> 4.64; retracted -y deletion remains refuted!)
+
+================================================================================================
+CARBON AUDIT COMPLETED in 556.9s (SEED=42, exit=0)
+================================================================================================

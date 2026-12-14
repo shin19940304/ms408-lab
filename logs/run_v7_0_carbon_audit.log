@@ -1,0 +1,134 @@
+======================================================================================================
+CARBON INDEPENDENT PEER REVIEW & ADVERSARIAL VERIFICATION: PHASE v7.0
+======================================================================================================
+Environment: Python 3.12.16 (Linux x86_64)
+Libraries  : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+SEED = 42 | ZL3b-n.txt strictly read-only
+
+[AUDIT 0] PROVENANCE & 1-TO-1 NUMERICAL PARITY VERIFICATION
+  ZL3b-n.txt SHA-256 : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED)
+  P_body exact check : 3996 lines, 31893 tokens, 7886 types
+  1-to-1 Parity Check: ALL 9 headline anchors verified identical across log, .md, and Issue 13 HTML
+
+======================================================================================================
+[AUDIT 3] TESTING v7.0's MORPHOLOGICAL RESIDUAL CLAIM: C9c-HLI vs C10b-HLI vs C10c-HLI
+  Fix 1: Partition-Normalized Coreless/Short-Word Mass Lock (`y, s, ol, sho, dal` protected)
+  Fix 2: Coda-Safe Attested `char4 >= 3` Variant & Novel Guard (`iny$, ny$, ^oc` eliminated)
+======================================================================================================
+  [5x2 Cross-Fit]  C9c-HLI (v6.3 Base)         ( 43.5s) | word= 60.8%/0.7120 | bi= 49.3%/0.5106 | c3= 66.7%/0.7476 | comb= 68.4%/0.7659
+  [5x2 Cross-Fit]  C10c-HLI (MassLock+SafeC4)  ( 53.4s) | word= 53.4%/0.6588 | bi= 52.7%/0.5056 | c3= 65.7%/0.7359 | comb= 63.7%/0.7356
+  [Quire-Disjoint] C10c-HLI (MassLock+SafeC4)  ( 47.7s) | word= 50.7%/0.5283 | bi= 47.5%/0.4861 | c3= 62.3%/0.7144 | comb= 58.1%/0.6639
+  [Homog H1-95f]   C10c-HL (MassLock+SafeC4)           | word= 50.0%/0.6094 | bi= 44.7%/0.3884 | c3= 65.8%/0.7820 | comb= 61.6%/0.7397
+
+  [3.2] FULL-MANUSCRIPT C10c-UNIFIED (35,830 TOKENS, SYMMETRIC CROSS-FIT):
+    All_MS (35,830 tok)   | word= 55.3%/0.6863 | bi= 56.2%/0.5667 | c3= 64.8%/0.7152 | comb= 63.9%/0.7254
+    P_body (31,893 tok)   | word= 58.1%/0.7111 | bi= 56.4%/0.5582 | c3= 64.2%/0.7407 | comb= 66.7%/0.7602
+    Cc_R (2,375 tok)      | word= 48.3%/0.5161 | bi= 58.6%/0.4197 | c3= 53.4%/0.5957 | comb= 55.2%/0.5279
+    Labels (1,034 tok)    | word= 45.3%/0.3763 | bi=  n/a (1-word) | c3= 48.1%/0.5048 | comb= 48.1%/0.4909
+
+  [3.3] 10-FAMILY SEPARABILITY & STRUCTURAL PROFILE: C9c-HLI vs C10c-HLI
+    Feature Family                      |   C9c-HLI Acc/AUC |  C10c-HLI Acc/AUC |  Delta Acc |  Delta AUC
+    --------------------------------------------------------------------------------------------------
+    Slot Morphology `(pref,suf)` Only   |  68.1% / 0.7704 |  68.9% / 0.7708 |      +0.7% |    +0.0004
+    Core Sequence (`core` 1g+2g) Only   |  63.2% / 0.7105 |  59.1% / 0.6845 |      -4.2% |    -0.0260
+    Top-100 Frequent Words Only         |  60.0% / 0.6465 |  57.6% / 0.6234 |      -2.5% |    -0.0231
+    Medium Words (`Rank 101..1000`)     |  55.9% / 0.5827 |  49.8% / 0.5481 |      -6.1% |    -0.0346
+    Rare Tail Words (`Rank > 1000`)     |  51.0% / 0.5307 |  48.0% / 0.4877 |      -2.9% |    -0.0430
+    Within-Line Word Bigrams (`bi`)     |  49.3% / 0.5106 |  52.7% / 0.5056 |      +3.4% |    -0.0050
+    Character 3-grams (`char3`)         |  66.7% / 0.7476 |  65.7% / 0.7359 |      -1.0% |    -0.0117
+    Character 4-grams (`char4`)         |  64.7% / 0.7593 |  60.3% / 0.6833 |      -4.4% |    -0.0761
+    All Surface Words (`word`)          |  60.8% / 0.7120 |  53.4% / 0.6588 |      -7.4% |    -0.0532
+    Combined (`word + bi + char3`)      |  68.4% / 0.7659 |  63.7% / 0.7356 |      -4.7% |    -0.0303
+    C10c Residual `combined` -> +REAL: w:dor(+0.15), bi:s_aiin(+0.14), w:or(+0.13), w:daiin(+0.13), w:dair(+0.08) | -C10c: c3:hea(-0.34), c3:eol(-0.34), c3:heo(-0.31), c3:eor(-0.30), c3:tho(-0.20)
+    C10c Residual `char3` -> +REAL: c3:^oi(+0.18), c3:^al(+0.17), c3:he$(+0.17), c3:^r$(+0.16), c3:phy(+0.11) | -C10c: c3:hea(-0.46), c3:eol(-0.42), c3:heo(-0.40), c3:eor(-0.38), c3:om$(-0.28)
+    C10c Residual `word` -> +REAL: w:daiin(+0.37), w:dor(+0.25), w:or(+0.22), w:s(+0.19), w:dair(+0.14) | -C10c: w:qokain(-0.66), w:cthol(-0.19), w:qokeedy(-0.17), w:opalkechckhy(-0.13), w:dain(-0.11)
+
+  [3.4] OOF STRUCTURAL METRICS CHECK ON C10c-HLI:
+    REAL (P_body)               | Types= 7886 | Hpx=71.49% | Heaps=0.747 | TF2_Z= +4.54 | WFd3=+0.0082 | WFd10=+0.0071 | CoreMI=+0.0324 | ch/sh=0.684 | Len=5.365 | Lev1T=38.54% | Lev1_50=45.45%
+    C9c-HLI (v6.3 Base)         | Types= 8276 | Hpx=65.79% | Heaps=0.724 | TF2_Z=+18.23 | WFd3=+0.0010 | WFd10=+0.0003 | CoreMI=+0.0318 | ch/sh=0.776 | Len=5.540 | Lev1T=35.58% | Lev1_50=40.86%
+    C10c-HLI (MassLock+SafeC4)  | Types= 7956 | Hpx=63.65% | Heaps=0.738 | TF2_Z=+19.07 | WFd3=+0.0025 | WFd10=+0.0024 | CoreMI=+0.0223 | ch/sh=0.805 | Len=5.535 | Lev1T=34.21% | Lev1_50=40.38%
+
+======================================================================================================
+[AUDIT 1] ADVERSARIAL STRESS-TESTS ON OUT-OF-QUIRE TOPICAL CO-OCCURRENCE GATE
+======================================================================================================
+  [1A] INFLECTION-TOLERANT ASCII vs EVA-GLYPH DISTINCT CORES & NARROW STEMS (`149` draws)
+    Corpus                           | Stem Mode                |   Lock-1 Stratum Z (p) |     Lock-2 Quire Z (p) |     Lock-3 Folio Z (p)
+    ----------------------------------------------------------------------------------------------------------------------------------
+    REAL Voynich (ALL P_body)        | strictly_distinct_cores  |  +1.92 (p=0.0200,1.06x) |  +1.92 (p=0.0533,1.06x) |  +0.98 (p=0.1733,1.03x)
+      -> REAL `strictly_distinct_cores` Top Train Pairs (Fold0): [('sheo', 'shod', 1.9, 7), ('kcho', 'ko', 1.81, 7), ('cheod', 'shod', 1.99, 5), ('chokch', 'shok', 1.98, 5)]
+    REAL Voynich (ALL P_body)        | eva_glyph_distinct_cores |  +0.66 (p=0.2400,1.02x) |  +0.54 (p=0.3067,1.02x) |  +0.71 (p=0.2400,1.02x)
+      -> REAL `eva_glyph_distinct_cores` Top Train Pairs (Fold0): [('chee', 'keeo', 1.91, 5), ('cheo', 'cthod', 2.05, 4), ('olk', 'shk', 1.83, 5), ('chokch', 'tchotch', 1.97, 4)]
+    REAL Voynich (ALL P_body)        | strictly_distinct_stems  |  +2.63 (p=0.0067,1.06x) |  +3.46 (p=0.0067,1.07x) |  +2.31 (p=0.0067,1.04x)
+    C10c-HLI (Quire-OOF)             | eva_glyph_distinct_cores |  +0.64 (p=0.2933,1.03x) |  +0.69 (p=0.2600,1.03x) |  +1.98 (p=0.0400,1.07x)
+    Dante 1-to-1 Word Cipher(Ctrl+)  | strictly_distinct_stems  |  +5.25 (p=0.0067,1.14x) |  +4.61 (p=0.0067,1.13x) |  +2.80 (p=0.0133,1.06x)
+    Dante Inflected Morph. (Ctrl+)   | strictly_distinct_cores  |  +3.94 (p=0.0067,1.12x) |  +4.00 (p=0.0067,1.12x) |  +1.99 (p=0.0267,1.06x)
+    Dante Inflected Morph. (Ctrl+)   | eva_glyph_distinct_cores |  +3.92 (p=0.0067,1.13x) |  +3.95 (p=0.0067,1.13x) |  +1.96 (p=0.0333,1.06x)
+    Dante Inflected Morph. (Ctrl+)   | strictly_distinct_stems  |  +5.49 (p=0.0067,1.18x) |  +4.64 (p=0.0067,1.16x) |  +2.33 (p=0.0200,1.07x)
+    Pliny+Naibbe v2 Homoph. (Ctrl+)  | eva_glyph_distinct_cores |  +0.81 (p=0.2333,1.03x) |  +0.99 (p=0.1400,1.03x) |  +0.49 (p=0.3267,1.01x)
+
+  [1B] `Top-M` PAIR-SELECTION THRESHOLD SWEEP ON REAL VOYNICH (`149` draws)
+    Mode=distinct_root_words      | Top-50   | Stratum Z=+0.43 (p=0.3333) | Quire Z=+0.16 (p=0.4667) | Folio Z=+1.21 (p=0.1067)
+    Mode=distinct_root_words      | Top-250  | Stratum Z=-0.05 (p=0.5267) | Quire Z=+0.05 (p=0.4333) | Folio Z=+1.26 (p=0.1267)
+    Mode=distinct_root_words      | Top-500  | Stratum Z=+0.90 (p=0.1867) | Quire Z=+1.03 (p=0.1867) | Folio Z=+1.97 (p=0.0267)
+    Mode=distinct_root_words      | Top-1000 | Stratum Z=+2.65 (p=0.0133) | Quire Z=+3.14 (p=0.0067) | Folio Z=+2.02 (p=0.0267)
+    Mode=eva_glyph_distinct_cores | Top-50   | Stratum Z=+1.26 (p=0.1000) | Quire Z=+0.68 (p=0.2400) | Folio Z=+1.34 (p=0.1000)
+    Mode=eva_glyph_distinct_cores | Top-250  | Stratum Z=+0.23 (p=0.4533) | Quire Z=-0.05 (p=0.5200) | Folio Z=+0.09 (p=0.4733)
+    Mode=eva_glyph_distinct_cores | Top-500  | Stratum Z=+1.85 (p=0.0400) | Quire Z=+1.69 (p=0.0333) | Folio Z=+1.60 (p=0.0600)
+    Mode=eva_glyph_distinct_cores | Top-1000 | Stratum Z=+1.33 (p=0.0933) | Quire Z=+1.59 (p=0.0733) | Folio Z=+0.87 (p=0.1733)
+
+  [1C] QUIRE-20 `$I=S` STARRED RECIPES (23 Folios, 273 `<%>` Recipe Paragraphs) BIFOLIO-DISJOINT GKF(5)
+       Holds out entire physical parchment bifolio sheets (`$B`) inside Quire 20 (`$Q=T`, Lang B, Scribe 3):
+    REAL Quire-20 Starred Recipes  | distinct_root_words      | Across-Page Z= +0.46 (p=0.3350,1.02x) | Within-Page Folio-Lock Z= +1.45 (p=0.1050,1.08x)
+    REAL Quire-20 Starred Recipes  | eva_glyph_distinct_cores | Across-Page Z= +1.13 (p=0.1500,1.08x) | Within-Page Folio-Lock Z= +0.98 (p=0.2050,1.06x)
+    C10c Quire-20 Starred Recipes  | distinct_root_words      | Across-Page Z= +1.32 (p=0.1050,1.07x) | Within-Page Folio-Lock Z= +0.64 (p=0.3000,1.03x)
+    Dante 1-to-1 Quire-20 (Ctrl+)  | distinct_root_words      | Across-Page Z= +2.78 (p=0.0050,1.20x) | Within-Page Folio-Lock Z= +2.56 (p=0.0100,1.14x)
+    Dante Morph. Quire-20 (Ctrl+)  | eva_glyph_distinct_cores | Across-Page Z= +2.99 (p=0.0050,1.22x) | Within-Page Folio-Lock Z= +2.27 (p=0.0100,1.15x)
+
+  [1D] STRATUM-SPECIFIC ZIPF-SKEWED MANY-TOPIC POWER RECALIBRATION (Separate Lang-A/B Vocabularies)
+    --- 24 Total Stratum-Specific Zipf Topics (12 Lang-A + 12 Lang-B, 10 words/pack, 3 trials) ---
+      alpha= 0.0% | Lock-1 Z= -0.93 (  0%/  0%) | Lock-2 Z= -0.81 (  0%/  0%) | Lock-3 Z= -0.91 (  0%/  0%)
+      alpha= 5.0% | Lock-1 Z= +1.16 ( 33%/ 33%) | Lock-2 Z= +1.11 ( 33%/ 33%) | Lock-3 Z= +0.97 ( 33%/ 33%)
+      alpha= 8.0% | Lock-1 Z=+14.29 (100%/100%) | Lock-2 Z=+13.28 (100%/100%) | Lock-3 Z=+10.00 (100%/100%)
+      alpha=12.0% | Lock-1 Z=+38.86 (100%/100%) | Lock-2 Z=+33.75 (100%/100%) | Lock-3 Z=+28.42 (100%/100%)
+    --- 40 Total Stratum-Specific Zipf Topics (20 Lang-A + 20 Lang-B, 10 words/pack, 3 trials) ---
+      alpha= 5.0% | Lock-1 Z= +0.47 ( 33%/  0%) | Lock-2 Z= +0.38 (  0%/  0%) | Lock-3 Z= -0.24 (  0%/  0%)
+      alpha= 8.0% | Lock-1 Z=+11.50 (100%/100%) | Lock-2 Z=+12.23 (100%/100%) | Lock-3 Z= +8.96 (100%/100%)
+      alpha=12.0% | Lock-1 Z=+35.27 (100%/100%) | Lock-2 Z=+35.39 (100%/100%) | Lock-3 Z=+23.97 (100%/100%)
+
+======================================================================================================
+[AUDIT 2] CURVEBALL MCMC AUTOCORRELATION & DEEP-THINNING AUDIT (`12/1` vs `60/5` = 805 Sweeps, 149 draws)
+======================================================================================================
+  distinct_root_words      | Fast (burn=12, thin=1)   | stratum | Obs= 854.0 vs Null= 834.7 (SD=20.34) | rho1=+0.485 | ESS= 51.7/149 | Z=+0.95 (p=0.1867)
+  distinct_root_words      | Fast (burn=12, thin=1)   | quire   | Obs= 853.0 vs Null= 839.1 (SD=22.04) | rho1=+0.423 | ESS= 60.4/149 | Z=+0.63 (p=0.2933)
+  distinct_root_words      | Fast (burn=12, thin=1)   | folio   | Obs= 831.0 vs Null= 799.1 (SD=18.64) | rho1=+0.452 | ESS= 56.3/149 | Z=+1.71 (p=0.0733)
+  distinct_root_words      | Deep (burn=60, thin=5)   | stratum | Obs= 854.0 vs Null= 844.0 (SD=23.19) | rho1=+0.069 | ESS=129.8/149 | Z=+0.43 (p=0.3467)
+  distinct_root_words      | Deep (burn=60, thin=5)   | quire   | Obs= 853.0 vs Null= 839.8 (SD=22.33) | rho1=-0.075 | ESS=173.3/149 | Z=+0.59 (p=0.2200)
+  distinct_root_words      | Deep (burn=60, thin=5)   | folio   | Obs= 831.0 vs Null= 797.9 (SD=16.64) | rho1=+0.202 | ESS= 98.8/149 | Z=+1.99 (p=0.0267)
+  eva_glyph_distinct_cores | Fast (burn=12, thin=1)   | stratum | Obs= 759.0 vs Null= 743.9 (SD=22.96) | rho1=+0.551 | ESS= 43.2/149 | Z=+0.66 (p=0.2400)
+  eva_glyph_distinct_cores | Fast (burn=12, thin=1)   | quire   | Obs= 757.0 vs Null= 745.4 (SD=21.43) | rho1=+0.501 | ESS= 49.5/149 | Z=+0.54 (p=0.3067)
+  eva_glyph_distinct_cores | Fast (burn=12, thin=1)   | folio   | Obs= 673.0 vs Null= 660.2 (SD=17.95) | rho1=+0.478 | ESS= 52.6/149 | Z=+0.71 (p=0.2400)
+  eva_glyph_distinct_cores | Deep (burn=60, thin=5)   | stratum | Obs= 759.0 vs Null= 745.6 (SD=21.87) | rho1=+0.129 | ESS=114.9/149 | Z=+0.61 (p=0.2867)
+  eva_glyph_distinct_cores | Deep (burn=60, thin=5)   | quire   | Obs= 757.0 vs Null= 744.9 (SD=24.11) | rho1=+0.121 | ESS=116.8/149 | Z=+0.50 (p=0.2867)
+  eva_glyph_distinct_cores | Deep (burn=60, thin=5)   | folio   | Obs= 673.0 vs Null= 658.9 (SD=18.19) | rho1=-0.100 | ESS=182.2/149 | Z=+0.78 (p=0.2400)
+
+======================================================================================================
+[AUDIT 4] DECONFOUNDING `<%>` BOUNDARY RESET (Full-Width `L>=7`, Drawing-Free `no <->`) & WITHIN-PARA DECAY
+======================================================================================================
+  [4.1] STRICT FULL-WIDTH (`L >= 7`) & DRAWING-FREE (`no <->`) `<%>` BOUNDARY PAIRED WILCOXON:
+    REAL P_body (Clean L>=7, no <->)   | k=1 | Fols= 54 | SAME_BG vs CROSS_BG: 0.1210 vs 0.1144 (+0.0066, 72.2%, p=0.0083) | Lev1%: 3.26% vs 2.00% (p=0.0000)
+    REAL P_body (Clean L>=7, no <->)   | k=2 | Fols= 82 | SAME_BG vs CROSS_BG: 0.1181 vs 0.1142 (+0.0040, 54.9%, p=0.1778) | Lev1%: 2.93% vs 2.38% (p=0.0014)
+    REAL P_body (Clean L>=7, no <->)   | k=3 | Fols= 77 | SAME_BG vs CROSS_BG: 0.1201 vs 0.1135 (+0.0066, 61.0%, p=0.0613) | Lev1%: 3.00% vs 2.63% (p=0.0974)
+    C10c-HLI OOF (Clean L>=7, no <->)  | k=1 | Fols= 54 | SAME_BG vs CROSS_BG: 0.1109 vs 0.1080 (+0.0029, 61.1%, p=0.0713) | Lev1%: 2.44% vs 2.21% (p=0.0623)
+    C10c-HLI OOF (Clean L>=7, no <->)  | k=2 | Fols= 82 | SAME_BG vs CROSS_BG: 0.1071 vs 0.1057 (+0.0015, 47.6%, p=0.8370) | Lev1%: 2.23% vs 2.32% (p=0.6765)
+    C10c-HLI OOF (Clean L>=7, no <->)  | k=3 | Fols= 77 | SAME_BG vs CROSS_BG: 0.1097 vs 0.1065 (+0.0032, 59.7%, p=0.1103) | Lev1%: 2.40% vs 2.05% (p=0.0316)
+
+  [4.2] PURE WITHIN-PARAGRAPH LINE-LAG DECAY (Strictly Inside Long Paragraphs `>= 6` Lines, N=251 paras):
+    Within-Para Lag k=1 (pairs= 76691) | REAL: NonId_BG=0.1243, Lev1%=3.64% | C10c: NonId_BG=0.1098, Lev1%=2.58%
+    Within-Para Lag k=2 (pairs= 65850) | REAL: NonId_BG=0.1221, Lev1%=3.39% | C10c: NonId_BG=0.1080, Lev1%=2.39%
+    Within-Para Lag k=3 (pairs= 55475) | REAL: NonId_BG=0.1210, Lev1%=3.28% | C10c: NonId_BG=0.1084, Lev1%=2.35%
+    Within-Para Lag k=4 (pairs= 45225) | REAL: NonId_BG=0.1197, Lev1%=3.17% | C10c: NonId_BG=0.1091, Lev1%=2.43%
+    Within-Para Lag k=5 (pairs= 35207) | REAL: NonId_BG=0.1186, Lev1%=3.26% | C10c: NonId_BG=0.1086, Lev1%=2.34%
+
+======================================================================================================
+CARBON AUDIT COMPLETE in 524.0s (SEED=42, ZL3b-n.txt SHA-256 unchanged, exit=0)
+======================================================================================================

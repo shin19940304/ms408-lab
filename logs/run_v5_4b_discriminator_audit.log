@@ -1,0 +1,35 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v5.4b SIGN-FLIP-FREE DISCRIMINATOR AUDIT
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Protocol    : 5-fold folio-grouped CV strictly WITHIN each held-out 6-leaf block fold
+              (eliminates cross-fold (Fold0-Fold1) sign-flip artifact; SEED=42)
+========================================================================================
+
+[SUMMARY TABLE] Mean Within-Fold 5-Fold CV L2-LogReg (Avg of Fold0 & Fold1, Polarity-Consistent)
+  Model      |     word Acc/AUC |   bigram Acc/AUC |    char3 Acc/AUC |   combined Acc/AUC
+  --------------------------------------------------------------------------------------
+  C4         |  99.7% / 0.9992 |  81.7% / 0.8809 |  99.7% / 1.0000 |   99.7% / 1.0000
+  C5         |  93.3% / 0.9843 |  78.5% / 0.8590 |  92.6% / 0.9756 |   95.5% / 0.9930
+  C6         |  96.8% / 0.9964 |  75.2% / 0.8370 |  92.4% / 0.9752 |   97.3% / 0.9951
+  C7_noBi    |  95.8% / 0.9919 |  74.3% / 0.8270 |  90.8% / 0.9673 |   96.5% / 0.9891
+  C7         |  93.5% / 0.9851 |  72.7% / 0.8118 |  92.6% / 0.9655 |   96.2% / 0.9887
+
+[TOP RESIDUAL FEATURES FOR C7 (Fold0 Within-Fold CV)]
+  Mode=word        (Mean AUC=0.9851)
+    More REAL: or(+1.00), chor(+0.92), shey(+0.76), dy(+0.57), cheor(+0.25)
+    More SYN : dchy(-0.71), oty(-0.69), qoky(-0.68), dchor(-0.42), oky(-0.30)
+  Mode=word_bigram (Mean AUC=0.8118)
+    More REAL: chol chol(+0.40), chor chol(+0.31), s or(+0.29), shol shol(+0.28), s cheor(+0.28)
+    More SYN : daiin daiin(-0.95), daiin chy(-0.63), daiin ckhy(-0.40), daiin cthy(-0.37), qotchy qokchy(-0.24)
+  Mode=char3       (Mean AUC=0.9655)
+    More REAL: hek(+0.69), om (+0.41), ody(+0.33), sor(+0.31),  sh(+0.20)
+    More SYN : kal(-0.81), ly (-0.70), oka(-0.60), hai(-0.53), aly(-0.42)
+  Mode=combined    (Mean AUC=0.9887)
+    More REAL: or(+0.72), chor(+0.65), shey(+0.54), c3:hek(+0.53), dy(+0.40)
+    More SYN : c3:kal(-0.62), c3:oka(-0.46), c3:hai(-0.31), dchor(-0.31), c3:ly (-0.25)
+
+========================================================================================
+Total Elapsed: 87.4s
+========================================================================================

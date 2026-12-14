@@ -1,0 +1,160 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v5.3 FINAL RESIDUALS EMPIRICAL DIAGNOSIS
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1
+Parameters  : SEED=42 (read-only on ZL3b-n.txt)
+========================================================================================
+Loaded ZL3b-n.txt: 3996 lines, 31893 tokens
+
+========================================================================================
+PART I: HAPAX LEGOMENA ANATOMY (REAL VOYNICH vs C5 vs C6)
+========================================================================================
+  [Real Voynich] Types=7886 | Hapax=5638 (71.49% types, 17.68% tokens)
+    Mean Len: Hapax=7.187 | TF>=2 types=5.757 | TF>=2 tokens=4.974
+    Slots all in TF>=2 (p,c,s)   : 2201 / 5638 (39.0%)
+    (p,c) pair & s in TF>=2      : 1518 / 5638 (26.9%)
+    Novel core (c not in TF>=2)  : 3437 / 5638 (61.0%)
+    Contains unseen char3        : 1955 / 5638 (34.7%)
+    Lev<=1 to TF>=2 (same folio) : 1035 / 5638 (18.4%)
+    Lev<=1 to TF>=2 (any corpus) : 3362 / 5638 (59.6%)
+
+  [C5 Stitched] Types=6342 | Hapax=3850 (60.71% types, 12.07% tokens)
+    Mean Len: Hapax=7.344 | TF>=2 types=6.220 | TF>=2 tokens=5.273
+    Slots all in TF>=2 (p,c,s)   : 1720 / 3850 (44.7%)
+    (p,c) pair & s in TF>=2      : 1235 / 3850 (32.1%)
+    Novel core (c not in TF>=2)  : 2130 / 3850 (55.3%)
+    Contains unseen char3        : 1281 / 3850 (33.3%)
+    Lev<=1 to TF>=2 (same folio) :  515 / 3850 (13.4%)
+    Lev<=1 to TF>=2 (any corpus) : 2023 / 3850 (52.5%)
+
+  [C6 Stitched] Types=8382 | Hapax=5026 (59.96% types, 15.76% tokens)
+    Mean Len: Hapax=7.463 | TF>=2 types=6.402 | TF>=2 tokens=5.519
+    Slots all in TF>=2 (p,c,s)   : 2346 / 5026 (46.7%)
+    (p,c) pair & s in TF>=2      : 1737 / 5026 (34.6%)
+    Novel core (c not in TF>=2)  : 2680 / 5026 (53.3%)
+    Contains unseen char3        : 1475 / 5026 (29.3%)
+    Lev<=1 to TF>=2 (same folio) :  617 / 5026 (12.3%)
+    Lev<=1 to TF>=2 (any corpus) : 2637 / 5026 (52.5%)
+
+  [1.2] Out-of-Fold char3 Novelty (TEST tokens containing char3 never seen in TRAIN):
+    Real Voynich  :  357/15845 tokens (2.25%) |  349/4731 types (7.38%)
+    C5 Stitched   :  340/15845 tokens (2.15%) |  321/3668 types (8.75%)
+    C6 Stitched   :  510/15845 tokens (3.22%) |  483/4732 types (10.21%)
+
+========================================================================================
+PART II: WORD BIGRAM COLLOCATION & SPACE-SPLIT ANATOMY (REAL VOYNICH)
+========================================================================================
+  Total within-line bigrams: 27897 | Unique bigrams: 24430
+
+  [2.1] Top 20 Most Frequent Within-Line Word Bigrams (Real Voynich):
+    Bigram                 | Count | LangA | LangB |    PMI | ExpIndep
+    ------------------------------------------------------------------
+    chol daiin             |    27 |    27 |     0 |  +2.03 |     6.62
+    or aiin                |    26 |     8 |    18 |  +3.79 |     1.88
+    s aiin                 |    25 |    11 |    14 |  +4.24 |     1.32
+    chol chol              |    23 |    23 |     0 |  +3.02 |     2.83
+    chedy qokeey           |    19 |     0 |    19 |  +2.44 |     3.51
+    shedy qokedy           |    18 |     0 |    18 |  +2.75 |     2.68
+    qokeedy qokeedy        |    18 |     0 |    18 |  +2.85 |     2.50
+    shedy qokaiin          |    16 |     0 |    16 |  +2.62 |     2.60
+    ol chedy               |    16 |     0 |    16 |  +1.93 |     4.21
+    chedy qokain           |    16 |     0 |    16 |  +2.29 |     3.28
+    ol shedy               |    16 |     0 |    16 |  +2.17 |     3.54
+    qokedy qokeedy         |    15 |     0 |    15 |  +2.76 |     2.22
+    qokedy qokedy          |    15 |     0 |    15 |  +2.93 |     1.97
+    chedy qokedy           |    14 |     0 |    14 |  +2.14 |     3.18
+    shey qokain            |    14 |     0 |    14 |  +3.00 |     1.75
+    qol chedy              |    14 |     0 |    14 |  +3.44 |     1.29
+    shedy qokeedy          |    13 |     0 |    13 |  +2.11 |     3.01
+    qokain chedy           |    13 |     0 |    13 |  +1.99 |     3.28
+    qokeedy qokedy         |    12 |     0 |    12 |  +2.43 |     2.22
+    daiin chey             |    12 |     2 |    10 |  +1.04 |     5.82
+
+  [2.2] Top 20 Highest-PMI Word Bigrams (Count >= 10):
+    Bigram                 | Count | LangA | LangB |    PMI | ExpIndep
+    ------------------------------------------------------------------
+    s aiin                 |    25 |    11 |    14 |  +4.24 |     1.32
+    or aiin                |    26 |     8 |    18 |  +3.79 |     1.88
+    ar al                  |    10 |     1 |     8 |  +3.56 |     0.85
+    qol chedy              |    14 |     0 |    14 |  +3.44 |     1.29
+    chol chol              |    23 |    23 |     0 |  +3.02 |     2.83
+    shey qokain            |    14 |     0 |    14 |  +3.00 |     1.75
+    qokedy qokedy          |    15 |     0 |    15 |  +2.93 |     1.97
+    qokeedy qokeedy        |    18 |     0 |    18 |  +2.85 |     2.50
+    qokar shedy            |    10 |     0 |    10 |  +2.79 |     1.45
+    qokedy qokeedy         |    15 |     0 |    15 |  +2.76 |     2.22
+    qokal shedy            |    12 |     0 |    12 |  +2.76 |     1.78
+    shedy qokedy           |    18 |     0 |    18 |  +2.75 |     2.68
+    shedy qokaiin          |    16 |     0 |    16 |  +2.62 |     2.60
+    ar aiin                |    10 |     0 |    10 |  +2.54 |     1.72
+    chedy qokar            |    10 |     0 |    10 |  +2.54 |     1.72
+    chedy qokeey           |    19 |     0 |    19 |  +2.44 |     3.51
+    qokeedy qokedy         |    12 |     0 |    12 |  +2.43 |     2.22
+    daiin cthy             |    11 |    11 |     0 |  +2.43 |     2.04
+    qokeey qokeey          |    12 |     0 |    12 |  +2.32 |     2.40
+    chedy qokain           |    16 |     0 |    16 |  +2.29 |     3.28
+
+  [2.3] Space-Split Diagnostic: 'X aiin' vs 'Xaiin' (and 'X ar'/'X al'/'X ol'):
+    Prefix X |  X aiin |   Xaiin |  Split% |  A(X aiin/Xaiin) |  B(X aiin/Xaiin)
+    --------------------------------------------------------------------------
+    s        |      25 |     141 |   15.1% |            11/42 |            14/99
+    or       |      26 |      54 |   32.5% |             8/10 |            18/44
+    r        |       9 |      60 |   13.0% |              2/5 |             7/55
+    l        |       0 |      10 |    0.0% |              0/0 |             0/10
+    d        |       1 |     752 |    0.1% |            1/467 |            0/277
+    o        |       3 |      28 |    9.7% |             1/15 |             1/12
+    y        |       0 |       5 |    0.0% |              0/2 |              0/3
+    ol       |       5 |      47 |    9.6% |             1/10 |             4/37
+    ar       |      10 |      16 |   38.5% |              0/0 |            10/16
+    al       |       0 |       3 |    0.0% |              0/1 |              0/2
+    qok      |       0 |     260 |    0.0% |             0/22 |            0/238
+    ok       |       0 |     203 |    0.0% |             0/33 |            0/168
+    ot       |       0 |     134 |    0.0% |             0/28 |            0/105
+    ch       |       0 |      42 |    0.0% |             0/32 |             0/10
+    sh       |       0 |      19 |    0.0% |             0/14 |              0/5
+
+  [2.4] Bigram Concentration: exact-repeat=251 (0.90%), count>=3 covers 10.7% tokens (624 types), count>=5 covers 6.0% tokens (223 types)
+
+  [2.5] Out-of-Fold Bigram Generalization (TRAIN -> TEST):
+    TRAIN Top-20  bigrams cover  254/27897 (0.91%) of TEST bigrams
+    TRAIN Top-50  bigrams cover  463/27897 (1.66%) of TEST bigrams
+    TRAIN Top-100 bigrams cover  693/27897 (2.48%) of TEST bigrams
+    TRAIN Top-250 bigrams cover 1199/27897 (4.30%) of TEST bigrams
+    TRAIN Top-500 bigrams cover 1523/27897 (5.46%) of TEST bigrams
+
+========================================================================================
+PART III: TF2_Z & FOLIO-CLUSTERING ANATOMY (REAL vs C5 vs C6 vs C6-NoFolBoost)
+========================================================================================
+  [Real Voynich] Folio-Clustering by Word Frequency Band:
+    TF=2      (n= 810 types): mean_TF= 2.00 | mean_folios= 1.97 | 1-folio-only=  2.6% | tok/fol=1.03
+    TF=3..5   (n= 730 types): mean_TF= 3.68 | mean_folios= 3.54 | 1-folio-only=  0.0% | tok/fol=1.05
+    TF=6..20  (n= 478 types): mean_TF=10.21 | mean_folios= 9.09 | 1-folio-only=  0.0% | tok/fol=1.12
+    TF>=21    (n= 230 types): mean_TF=74.21 | mean_folios=38.58 | 1-folio-only=  0.0% | tok/fol=1.68
+
+  [C5 Stitched] Folio-Clustering by Word Frequency Band:
+    TF=2      (n=1001 types): mean_TF= 2.00 | mean_folios= 1.88 | 1-folio-only= 12.3% | tok/fol=1.12
+    TF=3..5   (n= 840 types): mean_TF= 3.62 | mean_folios= 3.34 | 1-folio-only=  2.5% | tok/fol=1.15
+    TF=6..20  (n= 458 types): mean_TF=10.03 | mean_folios= 8.95 | 1-folio-only=  0.0% | tok/fol=1.14
+    TF>=21    (n= 193 types): mean_TF=95.38 | mean_folios=44.32 | 1-folio-only=  0.0% | tok/fol=1.74
+
+  [C6 Stitched] Folio-Clustering by Word Frequency Band:
+    TF=2      (n=1260 types): mean_TF= 2.00 | mean_folios= 1.92 | 1-folio-only=  7.6% | tok/fol=1.08
+    TF=3..5   (n=1265 types): mean_TF= 3.66 | mean_folios= 3.46 | 1-folio-only=  0.9% | tok/fol=1.09
+    TF=6..20  (n= 626 types): mean_TF= 9.88 | mean_folios= 8.91 | 1-folio-only=  0.0% | tok/fol=1.12
+    TF>=21    (n= 205 types): mean_TF=66.00 | mean_folios=38.18 | 1-folio-only=  0.0% | tok/fol=1.50
+
+  [C6 (fol_slot_alpha=0)] Folio-Clustering by Word Frequency Band:
+    TF=2      (n=1276 types): mean_TF= 2.00 | mean_folios= 1.92 | 1-folio-only=  7.8% | tok/fol=1.08
+    TF=3..5   (n=1303 types): mean_TF= 3.65 | mean_folios= 3.43 | 1-folio-only=  0.8% | tok/fol=1.09
+    TF=6..20  (n= 635 types): mean_TF= 9.86 | mean_folios= 8.87 | 1-folio-only=  0.0% | tok/fol=1.12
+    TF>=21    (n= 197 types): mean_TF=67.62 | mean_folios=39.56 | 1-folio-only=  0.0% | tok/fol=1.48
+
+  [3.2] Direct Metric Check (Real vs C6 vs C6-NoFolBoost, n_shuf=60):
+    Real Voynich          : Types=7886 | TF2_Z= +5.19 | WF_d1=+0.0088 | WF_d3=+0.0080 | WF_d10=+0.0070 | Heaps=0.747
+    C6 Stitched           : Types=8382 | TF2_Z=+21.66 | WF_d1=+0.0115 | WF_d3=+0.0061 | WF_d10=+0.0045 | Heaps=0.748
+    C6 (fol_slot_alpha=0) : Types=8415 | TF2_Z=+24.78 | WF_d1=+0.0110 | WF_d3=+0.0054 | WF_d10=+0.0027 | Heaps=0.750
+
+========================================================================================
+Total Elapsed: 48.0s
+========================================================================================

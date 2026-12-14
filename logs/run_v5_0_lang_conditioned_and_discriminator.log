@@ -1,0 +1,84 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v5.0 LANG-CONDITIONED MODEL (C4) & DISCRIMINATOR LOG
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1
+Parameters  : SEED=42 | SEEDS_PER_FOLD=8 (x2 folds, symmetric n_shuf=60)
+========================================================================================
+Loaded ZL3b-n.txt: 3996 lines, 31893 tokens
+
+========================================================================================
+PART I: CURRIER-CONDITIONED C4 vs POOLED C3b ON 6-LEAF BLOCK 2-FOLD CV
+========================================================================================
+
+  [Fold0->Fold1] TRAIN-only validation selection:
+    C3b (ALL, val=1.142): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 1.5, 'decay': 0.94, 'p_lex_reuse': 0.03, 'core_mix': 0.7, 'p_new_core': 0.18}
+    C4  (A,   val=1.045): {'slot_drift_alpha': 0.5, 'fol_slot_alpha': 0.8, 'decay': 0.9, 'p_lex_reuse': 0.03, 'core_mix': 0.5, 'p_new_core': 0.18}
+    C4  (B,   val=1.067): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.03, 'core_mix': 0.5, 'p_new_core': 0.18}
+
+  [Fold1->Fold0] TRAIN-only validation selection:
+    C3b (ALL, val=0.915): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.06, 'core_mix': 0.7, 'p_new_core': 0.06}
+    C4  (A,   val=1.127): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 1.5, 'decay': 0.94, 'p_lex_reuse': 0.06, 'core_mix': 0.3, 'p_new_core': 0.12}
+    C4  (B,   val=0.813): {'slot_drift_alpha': 1.3, 'fol_slot_alpha': 0.8, 'decay': 0.9, 'p_lex_reuse': 0.03, 'core_mix': 0.5, 'p_new_core': 0.18}
+
+[1.1] 2-FOLD BLOCK-CV METRICS (ALL, 16 runs/model, symmetric n_shuf=60)
+  Model                                | Types |    h2 | Heaps |  L_TVD |  TF2_Z |   WrapMI |   WF_d1 |   WF_d3 |  WF_d10 | Lev1L |  y->qo |  CoreMI | ch/sh
+  ----------------------------------------------------------------------------------------------------------------------------------------------------------
+  0. Real Voynich (2-Fold Mean)        |  4764 | 2.119 | 0.763 | 0.3828 |  +6.29 | -0.00180 | +0.0088 | +0.0078 | +0.0073 |  1.33 | +1.507 | +0.0314 | 0.666
+  11. C3b Pooled OpenVocab (tuned)     |  5003 | 2.159 | 0.732 | 0.4194 | +10.71 | -0.00212 | +0.0116 | +0.0061 | +0.0044 |  1.41 | +1.357 | +0.0307 | 0.845
+  12. C4 Lang-A/B Conditioned (tuned)  |  5361 | 2.179 | 0.753 | 0.4080 |  +9.90 | +0.00005 | +0.0107 | +0.0070 | +0.0046 |  1.35 | +1.431 | +0.0150 | 0.907
+
+[1.2] CURRIER LANGUAGE A vs LANGUAGE B OUT-OF-SAMPLE CHECK (STITCHED 2-FOLD)
+  [Lang A Real] Types=3550 h2=2.159 Heaps=0.764 L_TVD=0.271 TF2_Z=+5.60 WF_d1=+0.0114 WF_d3=+0.0084 WF_d10=+0.0031 L1L=1.47 y->qo=+0.792 CoreMI=+0.0303 ch/sh=0.730
+  [Lang A C3b ] Types=3785 h2=2.162 Heaps=0.781 L_TVD=0.396 TF2_Z=+7.06 WF_d1=+0.0090 WF_d3=+0.0049 WF_d10=+0.0037 L1L=1.37 y->qo=+1.307 CoreMI=+0.0312 ch/sh=0.800
+  [Lang A C4  ] Types=3924 h2=2.289 Heaps=0.769 L_TVD=0.275 TF2_Z=+7.21 WF_d1=+0.0116 WF_d3=+0.0035 WF_d10=+0.0024 L1L=1.35 y->qo=+0.804 CoreMI=+0.0095 ch/sh=1.040
+  [Lang B Real] Types=5333 h2=2.009 Heaps=0.736 L_TVD=0.470 TF2_Z=+5.72 WF_d1=+0.0074 WF_d3=+0.0078 WF_d10=+0.0089 L1L=1.25 y->qo=+1.672 CoreMI=+0.0407 ch/sh=0.615
+  [Lang B C3b ] Types=6345 h2=2.159 Heaps=0.766 L_TVD=0.426 TF2_Z=+19.69 WF_d1=+0.0126 WF_d3=+0.0054 WF_d10=+0.0064 L1L=1.47 y->qo=+1.345 CoreMI=+0.0227 ch/sh=0.973
+  [Lang B C4  ] Types=6121 h2=1.997 Heaps=0.770 L_TVD=0.528 TF2_Z=+15.35 WF_d1=+0.0114 WF_d3=+0.0095 WF_d10=+0.0060 L1L=1.39 y->qo=+1.475 CoreMI=+0.0168 ch/sh=0.814
+
+========================================================================================
+PART II: ADVERSARIAL FALSIFICATION — NEVER-TUNED TESTS TRYING TO BREAK C4
+========================================================================================
+
+[2.1] Never-Tuned Structural Diagnostics (Real Full vs Stitched Out-of-Sample C4)
+  Metric                              |      Real |        C4 |      Diff
+  ------------------------------------------------------------------------
+  Word Length Mean (chars)            |     5.365 |     5.738 |    +0.373
+  Word Length SD (chars)              |     1.845 |     1.914 |    +0.069
+  Word Length Histogram TVD (1..15)   |    0.0000 |    0.0700 |   +0.0700
+  Top-10 Word Coverage (%)            |     11.47 |      9.99 |     -1.48
+  Top-50 Word Coverage (%)            |     30.43 |     27.52 |     -2.91
+  Hapax Legomena (% of Types)         |     71.49 |     70.95 |     -0.54
+  Zipf Slope (ranks 5..500)           |    -0.961 |    -0.964 |    -0.004
+  Exact Consecutive Repeat d=1 (%)    |     0.900 |     0.893 |    -0.007
+  Exact Skip-1 Repeat d=2 (%)         |     1.016 |     0.790 |    -0.226
+  P1_Start p/f-Initial (%)            |     51.34 |     51.20 |     -0.14
+  Regular Line-End -m (%)             |     16.69 |     13.29 |     -3.41
+  Paragraph-Final Pend_Last -m (%)    |      9.05 |     12.16 |     +3.11
+
+[2.2] Held-Out 2-Fold Folio-Level Real-vs-C4 Discriminator (Multinomial Naive Bayes)
+  Feature=word        | 2-Fold Acc= 91.7% | ROC-AUC=0.9901
+    More REAL-like: s(+4.13), r(+3.54), l(+2.46), o(+2.35), y(+2.10), dal(+1.85)
+    More C4-like  : qochedy(-4.55), qoshedy(-4.06), oshedy(-4.04), ochedy(-3.82), ool(-3.81), ochdy(-3.16)
+  Feature=word_bigram | 2-Fold Acc= 82.6% | ROC-AUC=0.9524
+    More REAL-like: s aiin(+1.42), or aiin(+1.42), chedy qokeey(+1.39), chol daiin(+0.92), shedy qokedy(+0.59), chol chol(+0.52)
+    More C4-like  : ochedy ochedy(-1.39), chol chol(+0.52), shedy qokedy(+0.59), chol daiin(+0.92), chedy qokeey(+1.39), s aiin(+1.42)
+  Feature=char3       | 2-Fold Acc= 99.5% | ROC-AUC=0.9999
+    More REAL-like: ^s$(+4.19), ^r$(+3.61), ^l$(+2.52), ^o$(+2.42), ^y$(+2.16), lom(+1.36)
+    More C4-like  : ^dt(-3.69), qos(-3.61), ^oo(-3.50), qoq(-3.32), ^dk(-3.31), dtc(-3.27)
+
+[2.3] Visual Side-by-Side Sample (First 5 Lines of Held-Out Folio f75r — Lang B)
+  REAL L1: kchedykary okeey qokar shykchedy qotar shedy
+  C4   L1: orain kaiin otaiin okaiin ochedy osholkal
+  REAL L2: dain shey ly ssheol qolchhdy chedykar chekeedy ror
+  C4   L2: qoteesy otedy ochealaim okaiin okochgaiin keey ocheal oteedy
+  REAL L3: qokain chal orchey qey kain sheeky ltain olkar or
+  C4   L3: qokeedy okolkain ochedy otaiin okedy skain okeey okalol kaiin
+  REAL L4: dackhy lkamo ykeey lshey kal dy shey ok shey qokeedy
+  C4   L4: dain ty ochedy qokedy qool ochedy qotaiin qorkeey qotchodyeey qokchecfedy
+  REAL L5: sheykar chey ckhey r ain ol olsheedy qokeey qoky
+  C4   L5: dchedytchddy qochedy qokeal tchodyeol lkedy otedy qochedy kedy okey
+
+========================================================================================
+Total Elapsed: 368.9s
+========================================================================================

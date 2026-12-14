@@ -1,0 +1,222 @@
+============================================================================================
+Voynich Manuscript Phase v7.3: Codicological Production Order & Drawing-First Forensics
+Python: 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39) | numpy=2.5.5 | scipy=1.18.1 | sklearn=1.9.1
+Deterministic SEED = 42
+============================================================================================
+[INTEGRITY] SHA-256(ZL3b-n.txt) BEFORE = bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc
+[PARSER] Verified 227 folios, 5349 non-empty loci, canonical P_body = 3,996 lines / 31,893 tokens / 7,886 types.
+
+============================================================================================
+[PART 1] DRAWING-FIRST VS TEXT-FIRST PHYSICAL COLLISION & CONTOUR FORENSICS
+============================================================================================
+P_body folios with mid-line drawing splits (`<->`): 111 / 204 folios
+
+--- [1.1] 5-Zone Horizontal Boundary Mechanics Around Mid-Line Drawings (`<->`) ---
+
+  Stratum: ALL_GAP_FOLIOS (111 folios)
+  Zone             |     N | MeanLen | <=3ch% |  -m%  | 1st_tkpf% | qo+tkpf% | o+tkpf% | all_o-% | all_qo-%
+  0_Line_Init      |  1550 |   5.690 | 11.68% | 0.58% |    20.13% |   12.06% |   7.16% |  14.97% |   14.52%
+  1_Normal_Mid     |  6598 |   5.155 | 14.52% | 1.33% |     6.12% |   12.93% |  11.29% |  18.90% |   15.84%
+  2_Before_Gap     |   730 |   4.560 | 33.01% | 2.33% |     6.16% |    7.81% |   9.18% |  16.16% |   10.41%
+  3_After_Gap      |   539 |   5.152 | 14.47% | 0.56% |     0.19% |    3.90% |  19.11% |  25.60% |    3.90%
+  4_True_Line_End  |  1436 |   5.108 | 23.05% | 11.63% |     5.78% |    6.96% |  10.65% |  20.75% |    8.50%
+  [Within-Folio 5,000-Perm Tests on ALL_GAP_FOLIOS]:
+    Before-<-> short-word squeeze (<=3ch 33.01% vs null 19.22%): Z=+10.22, p=0.000200
+    After-<-> 1st-char gallows avoidance (0.19% vs null 6.13%): Z=-6.02, p=0.000200
+    After-<-> cushioned o+gallows boost  (19.11% vs null 11.93%): Z=+5.54, p=0.000200
+    True-Line-End vs Before-<-> `-m` coda (11.63% vs 2.33%): Z=+12.35, p=0.000200
+
+  Stratum: SCRIBE1_HERBAL_A (72 folios)
+  Zone             |     N | MeanLen | <=3ch% |  -m%  | 1st_tkpf% | qo+tkpf% | o+tkpf% | all_o-% | all_qo-%
+  0_Line_Init      |   920 |   5.686 | 10.98% | 0.76% |    18.91% |   11.52% |   9.89% |  19.13% |   13.15%
+  1_Normal_Mid     |  3061 |   4.987 | 15.55% | 1.96% |     7.55% |    7.19% |   9.11% |  13.62% |    9.51%
+  2_Before_Gap     |   485 |   4.573 | 32.16% | 2.27% |     7.01% |    6.60% |   9.90% |  14.43% |    8.25%
+  3_After_Gap      |   323 |   4.892 | 18.58% | 0.62% |     0.00% |    1.24% |  15.48% |  21.05% |    1.24%
+  4_True_Line_End  |   819 |   5.073 | 21.37% | 9.04% |     6.84% |    4.76% |   8.79% |  15.14% |    5.74%
+
+  Stratum: CURRIER_B_GAP (27 folios)
+  Zone             |     N | MeanLen | <=3ch% |  -m%  | 1st_tkpf% | qo+tkpf% | o+tkpf% | all_o-% | all_qo-%
+  0_Line_Init      |   504 |   5.681 | 13.49% | 0.00% |    21.23% |   14.68% |   3.17% |   8.33% |   18.06%
+  1_Normal_Mid     |  2788 |   5.272 | 14.53% | 0.50% |     5.24% |   19.51% |  13.88% |  24.35% |   22.35%
+  2_Before_Gap     |   211 |   4.493 | 36.02% | 2.37% |     5.21% |    9.48% |   7.11% |  20.38% |   14.69%
+  3_After_Gap      |   190 |   5.553 |  7.89% | 0.53% |     0.53% |    8.42% |  24.74% |  32.11% |    8.42%
+  4_True_Line_End  |   498 |   4.928 | 27.31% | 14.06% |     5.22% |   10.24% |  13.65% |  30.12% |   12.85%
+
+  Total right-of-drawing restart words across entire MS (incl. 1-word right segments): N=741
+  1st-char tall gallows (`t/k/p/f`) immediately right of `<->`: 2 / 741 (0.27%) -> [('f28v', '7', 'tco', 1), ('f40r', '8', 'kcheo', 6)]
+
+--- [1.1b] Vertical Headroom Complement: Double-Loop Gallows (`p/f`) on Top Lines vs Interior Lines ---
+  Para/Page-Top lines (open whitespace above): p/f=4.20% (1524/36312 chars) | t/k=7.86% | pf/(pf+tk)=34.8%
+  Interior lines (prior text ink above)      : p/f=0.26% (355/134805 chars) | t/k=9.64% | pf/(pf+tk)=2.7% (16.2x drop)
+
+--- [1.2] 2D Drawing-Silhouette Contour Tracking Across Consecutive Split Lines ---
+  Consecutive split-line pairs (`row k` -> `row k+1`): N=469
+  Left-of-drawing char width correlation  : r=+0.861 (p=1.5114e-139)
+  Right-of-drawing char width correlation : r=+0.824 (p=2.8166e-117)
+  Within-folio contour smoothness (>=3 split lines): Obs step=2.401 chars vs Row-Shuffle=4.380 chars (p=0.0005)
+
+  Herbal Vertical Foliage Narrowing Profile (`I=H`, Lines 1..12):
+    Line  1 (N=128 pages): mean chars= 43.5 | `<->` split rate= 32.0%
+    Line  2 (N=128 pages): mean chars= 41.4 | `<->` split rate= 37.5%
+    Line  3 (N=128 pages): mean chars= 39.0 | `<->` split rate= 39.1%
+    Line  4 (N=128 pages): mean chars= 36.5 | `<->` split rate= 39.8%
+    Line  5 (N=128 pages): mean chars= 34.7 | `<->` split rate= 37.5%
+    Line  7 (N=123 pages): mean chars= 34.0 | `<->` split rate= 39.0%
+    Line  9 (N=109 pages): mean chars= 32.3 | `<->` split rate= 34.9%
+    Line 11 (N= 88 pages): mean chars= 29.5 | `<->` split rate= 23.9%
+
+  Verbatim 2D Silhouette Wrapping Examples (`ZL3b-n.txt`):
+    f2r line 1: [Left 24ch] kydainy ypchol daiin otchal  <--PLANT-->  [Right 15ch] ypchaiin ckholsy
+    f2r line 2: [Left  8ch] dorchory  <--PLANT-->  [Right  6ch] chkar s
+    f2r line 3: [Left  7ch] qotaiin  <--PLANT-->  [Right  6ch] cthey y
+    f2r line 5: [Left  9ch] otochor al  <--PLANT-->  [Right  8ch] shodaiin
+    f38r line 1: [Left 12ch] tolor chockhy  <--PLANT-->  [Right 21ch] oky choiin okshol oly oky
+    f38r line 2: [Left 12ch] okshey chodys  <--PLANT-->  [Right 23ch] ytoiin otaiin otaiin cthar
+    f38r line 3: [Left 11ch] qokor okaiin  <--PLANT-->  [Right 21ch] otaiin qokchol chokokor
+    f38r line 4: [Left 14ch] ychok chey chckh  <--PLANT-->  [Right 21ch] chy chko r odaiin daiin sy
+
+--- [1.3] Standalone Object-Label Production Pass vs Same-Page Body Prose ---
+  Scribe1_PharmaA (N=13 dual-register folios):
+    qo-     : Body= 14.1% vs Label=  0.0% | same-page r=+0.000
+    o-      : Body= 20.7% vs Label= 52.4% | same-page r=+0.310
+    -in     : Body= 14.5% vs Label=  8.4% | same-page r=+0.382
+    pure -y : Body= 23.9% vs Label= 27.3% | same-page r=+0.155
+    -dy     : Body= 10.1% vs Label= 14.5% | same-page r=+0.548
+  Scribe2_BalneoB (N=8 dual-register folios):
+    qo-     : Body= 29.3% vs Label=  1.3% | same-page r=+0.038
+    o-      : Body= 17.3% vs Label= 66.6% | same-page r=-0.102
+    -in     : Body= 15.6% vs Label=  3.2% | same-page r=-0.235
+    pure -y : Body= 23.7% vs Label= 25.6% | same-page r=+0.222
+    -dy     : Body= 31.9% vs Label= 23.5% | same-page r=+0.048
+
+============================================================================================
+[PART 2] UNFOLDED BIFOLIO-SHEET PRODUCTION VS BOUND READING-ORDER PROOF
+============================================================================================
+
+--- [2.1] Complete Physical Bifolio Purity Census Across All 18 Extant Quires ---
+  Total physical bifolia (`$Q, $B`): 52
+  Currier-Language Pure Bifolia (`A` vs `B` never mixed on same sheet): 52 / 52 (100.0%)
+  Scribe-Hand Pure Bifolia (`$H` identical across entire sheet)       : 50 / 52 (96.2%)
+     Diagram/Foldout Exception Q=H B=1: [('f57r', '5', 'B', 'H'), ('f57v', '1', None, 'C'), ('f66r', '5', 'B', 'T'), ('f66v', '5', 'B', 'H')]
+     Diagram/Foldout Exception Q=N B=1: [('f85r1', '2', 'B', 'T'), ('f85r2', '2', 'B', 'C'), ('fRos', '4', 'B', 'C'), ('f86v4', '2', 'B', 'C'), ('f86v6', '2', 'B', 'T'), ('f86v5', '2', 'B', 'T'), ('f86v3', '2', 'B', 'C')]
+
+  Mixed-Scribe Herbal Quires Resolved 100% by Unfolded Bifolio Sheets:
+    Quire D recto reading order: f25r(B1:H1A) -> f26r(B2:H2B) -> f27r(B3:H1A) -> f28r(B4:H1A) -> f29r(B4:H1A) -> f30r(B3:H1A) -> f31r(B2:H2B) -> f32r(B1:H1A)
+    Quire E recto reading order: f33r(B1:H2B) -> f34r(B2:H2B) -> f35r(B3:H1A) -> f36r(B4:H1A) -> f37r(B4:H1A) -> f38r(B3:H1A) -> f39r(B2:H2B) -> f40r(B1:H2B)
+    Quire F recto reading order: f41r(B1:H5B) -> f42r(B2:H1A) -> f43r(B3:H2B) -> f44r(B4:H1A) -> f45r(B4:H1A) -> f46r(B3:H2B) -> f47r(B2:H1A) -> f48r(B1:H5B)
+    Quire G recto reading order: f49r(B1:H1A) -> f50r(B2:H2B) -> f51r(B3:H1A) -> f52r(B4:H1A) -> f53r(B4:H1A) -> f54r(B3:H1A) -> f55r(B2:H2B) -> f56r(B1:H1A)
+    Quire Q recto reading order: f93r(B1:H1A) -> f94r(B2:H3B) -> f96r(B1:H1A)
+
+--- [2.2] Strict Within-Quire & Within-Scribe Conjoint Bifolio Wave Test (10,000 Permutations) ---
+  (Strictly EXCLUDES center-fold bifolia `|pos_i - pos_j| == 1` where reading order & same sheet coincide!)
+  All_SingleScribe_Leaves | SameSheet_NonCenter=1.811 (n=27) | CenterFold=1.848 (n=10) | ReadingAdj_DiffSheet=2.448 (n=47) | OtherSameQuire=2.506 (n=153) | Perm Z=-4.06, p=0.0001
+  Scribe1_HerbalA         | SameSheet_NonCenter=2.543 (n=15) | CenterFold=2.240 (n= 6) | ReadingAdj_DiffSheet=3.291 (n=24) | OtherSameQuire=3.355 (n= 74) | Perm Z=-2.56, p=0.0051
+  Currier_A               | SameSheet_NonCenter=2.358 (n=17) | CenterFold=2.248 (n= 8) | ReadingAdj_DiffSheet=3.143 (n=28) | OtherSameQuire=3.246 (n= 78) | Perm Z=-3.07, p=0.0012
+  Currier_B               | SameSheet_NonCenter=1.941 (n=10) | CenterFold=2.202 (n= 2) | ReadingAdj_DiffSheet=2.717 (n=18) | OtherSameQuire=2.757 (n= 76) | Perm Z=-3.14, p=0.0007
+  Scribe2_BalneoB         | SameSheet_NonCenter=2.065 (n= 6) | CenterFold=2.278 (n= 1) | ReadingAdj_DiffSheet=2.824 (n=10) | OtherSameQuire=2.914 (n= 34) | Perm Z=-2.30, p=0.0123
+  Scribe3_StarsB          | SameSheet_NonCenter=3.055 (n= 5) | CenterFold=3.588 (n= 1) | ReadingAdj_DiffSheet=3.793 (n=10) | OtherSameQuire=3.512 (n= 50) | Perm Z=-1.53, p=0.0650
+
+--- [2.2b] Individual Frame Mean-Absolute-Difference (MAD%) Highlights Within Same Quire ---
+  Scribe1_HerbalA  | -ol/-or/-al/-ar | SameSheet MAD= 5.16% (n=15) vs ReadingAdj_DiffSheet=10.40% (n=24) vs Other= 9.17% | Z=-2.52, p=0.0052
+  Currier_A        | -ol/-or/-al/-ar | SameSheet MAD= 4.86% (n=17) vs ReadingAdj_DiffSheet= 9.20% (n=28) vs Other= 8.61% | Z=-2.66, p=0.0036
+  Currier_A        | -aiin/-in       | SameSheet MAD= 4.06% (n=17) vs ReadingAdj_DiffSheet= 6.50% (n=28) vs Other= 7.16% | Z=-2.52, p=0.0044
+  Scribe2_BalneoB  | o- prefix       | SameSheet MAD= 4.82% (n= 6) vs ReadingAdj_DiffSheet= 9.37% (n=10) vs Other=10.41% | Z=-1.91, p=0.0294
+  Currier_B        | pure -y         | SameSheet MAD= 3.15% (n=13) vs ReadingAdj_DiffSheet= 5.85% (n=20) vs Other= 7.35% | Z=-2.59, p=0.0064
+  Scribe3_StarsB   | pure -y         | SameSheet MAD= 1.88% (n= 5) vs ReadingAdj_DiffSheet= 5.85% (n=10) vs Other= 8.62% | Z=-3.04, p=0.0004
+
+--- [2.3] 4-Page Unfolded Sheet Choreography & Verbatim Conjoint Sheet Examples ---
+  Complete 4-page non-center single-scribe bifolia analyzed: N=29
+    Same-Leaf Front/Back (`Ar<->Av`, `Zr<->Zv`) : mean 6-frame Z-dist = 2.081
+    Same Flat-Sheet Outer Face (`Ar<->Zv`)      : mean 6-frame Z-dist = 2.125
+    Same Flat-Sheet Inner Face (`Av<->Zr`)      : mean 6-frame Z-dist = 2.182
+    Diagonal Across Fold & Flip (`Ar<->Zr`...)  : mean 6-frame Z-dist = 2.150
+
+  Verbatim Conjoint Bifolio Sheet Pairs (Distant in Reading Order, Written on Same Unfolded Sheet):
+    Quire T (20) B=1 [26 pages apart!]   (pure -y        ): f103r=37.0%, f103v=36.3%, f116r=31.8%
+    Quire T (20) B=2 [22 pages apart!]   (pure -y        ): f104r=14.7%, f104v=21.3%, f115r=16.9%, f115v=18.0%
+    Quire T (20) B=3 [18 pages apart!]   (pure -y        ): f105r=21.1%, f105v=11.0%, f114r=10.9%, f114v=15.9%
+    Quire M (13) B=3 [10 pages apart!]   (o- prefix      ): f77r= 6.0%, f77v= 9.5%, f82r= 8.0%, f82v=16.9%
+    Quire M (13) B=4 [ 6 pages apart!]   (o- prefix      ): f78r=22.8%, f78v=33.2%, f81r=37.1%, f81v=23.7%
+    Quire A ( 1) B=2 [10 pages apart!]   (-ol/-or/-al/-ar): f2r=26.1%, f2v=31.5%, f7r=14.3%, f7v=20.6%
+    Quire C ( 3) B=1 [14 pages apart!]   (-aiin/-in      ): f17r= 5.4%, f17v=12.3%, f24r= 7.5%, f24v= 8.5%
+
+============================================================================================
+[PART 3] COMPLETE 18-QUIRE WORKSHOP ATLAS & SCRIBE-1 CHRONOLOGICAL TRAJECTORY
+============================================================================================
+
+--- [3.1] Complete 18-Extant-Quire (`Q=A..T`) Workshop Production Census (35,830 Voynich Tokens) ---
+  (Note: Historical Quires 16 (`P`, f91-f92) and 18 (`R`, f97-f98) are lost from the extant codex.)
+  Quire | Span          | Fol | Bifs | Hands   | Lang | Illus   | P_body | Cc_R  | Labels | Pb_blk | Total
+  Q=A   | f1r  ..f8v    |  16 |   4  | 1       | A    | H,T     |   1419 |     0 |      1 |      0 |  1420
+  Q=B   | f9r  ..f16v   |  14 |   4  | 1       | A    | H       |    954 |     0 |      1 |      0 |   955
+  Q=C   | f17r ..f24v   |  16 |   4  | 1       | A    | H       |   1353 |     0 |      0 |      0 |  1353
+  Q=D   | f25r ..f32v   |  16 |   4  | 1,2     | A,B  | H       |   1181 |     0 |      0 |      0 |  1181
+  Q=E   | f33r ..f40v   |  16 |   4  | 1,2     | A,B  | H       |   1443 |     0 |      0 |      0 |  1443
+  Q=F   | f41r ..f48v   |  16 |   4  | 1,2,5   | A,B  | H       |   1610 |     0 |      1 |      0 |  1611
+  Q=G   | f49r ..f56v   |  16 |   4  | 1,2     | A,B  | H       |   1411 |     0 |      0 |      0 |  1411
+  Q=H   | f57r ..f66v   |   8 |   2  | 1,3,5   | A,B  | C,H,S,T |   1186 |    79 |     25 |      0 |  1290
+  Q=I   | f67r1..f68v1  |  10 |   1  | 4       | -    | A,C     |    223 |   556 |    152 |    135 |  1066
+  Q=J   | f69r ..f70v1  |   6 |   1  | 4       | -    | C,Z     |    128 |   562 |     94 |      0 |   784
+  Q=K   | f71r ..f72v1  |   8 |   1  | 4       | -    | Z       |      0 |   582 |    211 |      0 |   793
+  Q=L   | f73r ..f73v   |   2 |   1  | 4       | -    | Z       |      0 |   115 |     59 |      0 |   174
+  Q=M   | f75r ..f84v   |  20 |   5  | 2       | B    | B,T     |   6268 |     0 |    115 |     54 |  6437
+  Q=N   | f85r1..f86v3  |   7 |   1  | 2,4     | B    | C,T     |   1235 |   481 |    142 |    339 |  2197
+  Q=O   | f87r ..f90v1  |  12 |   2  | 1       | A    | H,P     |   1280 |     0 |     85 |      0 |  1365
+  Q=Q   | f93r ..f96v   |  10 |   2  | 1,3     | A,B  | H       |    867 |     0 |      0 |      0 |   867
+  Q=S   | f99r ..f102v1 |  10 |   2  | 1       | A    | P       |   1300 |     0 |    148 |      0 |  1448
+  Q=T   | f103r..f116v  |  24 |   6  | 3,@     | B    | S,T     |  10035 |     0 |      0 |      0 | 10035
+
+--- [3.2] Scribe 1 (`H=1, L=A`) Longitudinal Habit Progression Across 10 Quires ---
+  Q=A  (Stage1_SoloHerbal , tok=1419): MeanLen=5.049 | qo-= 5.99% | o-=13.11% | -dy= 5.50% | -y=24.81% | -in=16.77% | -ol/-or=31.08%
+  Q=B  (Stage1_SoloHerbal , tok= 954): MeanLen=4.977 | qo-= 9.12% | o-=15.93% | -dy= 7.86% | -y=33.02% | -in=18.87% | -ol/-or=27.57%
+  Q=C  (Stage1_SoloHerbal , tok=1353): MeanLen=4.919 | qo-=10.64% | o-=21.43% | -dy= 4.88% | -y=24.76% | -in=15.15% | -ol/-or=36.51%
+  Q=D  (Stage2_MixedHerbal, tok= 818): MeanLen=5.072 | qo-= 9.17% | o-= 9.78% | -dy= 5.38% | -y=29.34% | -in=19.19% | -ol/-or=26.16%
+  Q=E  (Stage2_MixedHerbal, tok= 545): MeanLen=5.116 | qo-=10.64% | o-=13.03% | -dy= 4.77% | -y=23.30% | -in=30.83% | -ol/-or=25.14%
+  Q=F  (Stage2_MixedHerbal, tok= 709): MeanLen=4.968 | qo-= 7.05% | o-=15.51% | -dy= 4.80% | -y=31.73% | -in=14.95% | -ol/-or=30.75%
+  Q=G  (Stage2_MixedHerbal, tok=1013): MeanLen=5.287 | qo-=11.15% | o-=14.12% | -dy= 8.19% | -y=24.58% | -in=13.92% | -ol/-or=32.38%
+  Q=O  (Stage3_PharmaSmall, tok=1280): MeanLen=5.377 | qo-=13.52% | o-=15.78% | -dy=10.31% | -y=22.03% | -in=15.00% | -ol/-or=32.58%
+  Q=Q  (Stage3_PharmaSmall, tok= 367): MeanLen=5.411 | qo-= 7.63% | o-=17.98% | -dy=11.17% | -y=17.44% | -in= 8.17% | -ol/-or=38.42%
+  Q=S  (Stage3_PharmaSmall, tok=1300): MeanLen=5.327 | qo-=12.38% | o-=26.08% | -dy= 8.15% | -y=26.77% | -in=12.92% | -ol/-or=39.46%
+  Scribe-1 Quire Sequence vs Mean Word Length : Spearman rho=+0.770 (p=0.0092)
+  Scribe-1 Quire Sequence vs `qo-` Rate       : Spearman rho=+0.515 (p=0.1276)
+  Scribe-1 Quire Sequence vs `-dy` Rate       : Spearman rho=+0.539 (p=0.1076)
+
+--- [3.3] Inter-Quire Vocabulary Jaccard Nearest-Neighbor Workshop Clusters (All 18 Quires) ---
+  Q=A  (types= 767) -> 1st Nearest: Q=E  (Jaccard=0.167) | 2nd Nearest: Q=G  (Jaccard=0.166)
+  Q=B  (types= 508) -> 1st Nearest: Q=C  (Jaccard=0.181) | 2nd Nearest: Q=G  (Jaccard=0.151)
+  Q=C  (types= 700) -> 1st Nearest: Q=B  (Jaccard=0.181) | 2nd Nearest: Q=D  (Jaccard=0.172)
+  Q=D  (types= 654) -> 1st Nearest: Q=C  (Jaccard=0.172) | 2nd Nearest: Q=E  (Jaccard=0.164)
+  Q=E  (types= 726) -> 1st Nearest: Q=F  (Jaccard=0.181) | 2nd Nearest: Q=A  (Jaccard=0.167)
+  Q=F  (types= 874) -> 1st Nearest: Q=E  (Jaccard=0.181) | 2nd Nearest: Q=G  (Jaccard=0.171)
+  Q=G  (types= 794) -> 1st Nearest: Q=F  (Jaccard=0.171) | 2nd Nearest: Q=E  (Jaccard=0.167)
+  Q=H  (types= 815) -> 1st Nearest: Q=F  (Jaccard=0.146) | 2nd Nearest: Q=E  (Jaccard=0.141)
+  Q=I  (types= 735) -> 1st Nearest: Q=J  (Jaccard=0.134) | 2nd Nearest: Q=S  (Jaccard=0.123)
+  Q=J  (types= 519) -> 1st Nearest: Q=I  (Jaccard=0.134) | 2nd Nearest: Q=K  (Jaccard=0.132)
+  Q=K  (types= 576) -> 1st Nearest: Q=J  (Jaccard=0.132) | 2nd Nearest: Q=I  (Jaccard=0.097)
+  Q=L  (types= 153) -> 1st Nearest: Q=J  (Jaccard=0.070) | 2nd Nearest: Q=K  (Jaccard=0.064)
+  Q=M  (types=1734) -> 1st Nearest: Q=T  (Jaccard=0.159) | 2nd Nearest: Q=N  (Jaccard=0.136)
+  Q=N  (types=1095) -> 1st Nearest: Q=F  (Jaccard=0.153) | 2nd Nearest: Q=E  (Jaccard=0.150)
+  Q=O  (types= 795) -> 1st Nearest: Q=S  (Jaccard=0.153) | 2nd Nearest: Q=G  (Jaccard=0.151)
+  Q=Q  (types= 570) -> 1st Nearest: Q=G  (Jaccard=0.154) | 2nd Nearest: Q=E  (Jaccard=0.151)
+  Q=S  (types= 784) -> 1st Nearest: Q=O  (Jaccard=0.153) | 2nd Nearest: Q=Q  (Jaccard=0.133)
+  Q=T  (types=3337) -> 1st Nearest: Q=M  (Jaccard=0.159) | 2nd Nearest: Q=N  (Jaccard=0.122)
+
+============================================================================================
+[PART 4] GENERATIVE VALIDATION: READING-ORDER `C11b-Wave` VS SHEET-ORDER `C11c-Bifolio`
+============================================================================================
+  REAL MS 408 Physical Benchmarks (`204` P_body Folios):
+    After-`<->` 1st-char tall gallows (`t/k/p/f`): 2/744 (0.27%)
+    NonCenter Same-Bifolio Dist=1.811 vs ReadingAdj_DiffSheet=2.448 vs Other=2.506 (WithinQuire Z=-4.06, p=0.0001)
+
+  Model: C11b-Wave (Reading-Order, v7.2)
+    Quire-Disjoint GKF(5) (`204f`, `2N=408`): word=52.9%/0.5236 | bi=48.3%/0.4640 | c3=52.9%/0.6147 | (p,s)=60.3%/0.6763 | comb=53.2%/0.5814 (Binom p=0.2158)
+    OOF Types=6805 | After-`<->` 1st-tkpf=9/744 (1.21%) | Bifolio SameSheet=2.482 vs ReadingAdj=2.296 vs Other=2.276 (WithinQuire Z=+0.33, p=0.6214)
+
+  Model: C11c-Bifolio (Sheet-Order+GallowsBuf)
+    Quire-Disjoint GKF(5) (`204f`, `2N=408`): word=52.2%/0.5444 | bi=48.3%/0.4751 | c3=55.6%/0.6346 | (p,s)=57.4%/0.6262 | comb=54.9%/0.6078 (Binom p=0.0534)
+    OOF Types=6836 | After-`<->` 1st-tkpf=0/744 (0.00%) | Bifolio SameSheet=1.503 vs ReadingAdj=2.169 vs Other=2.230 (WithinQuire Z=-4.83, p=0.0001)
+
+============================================================================================
+[INTEGRITY] SHA-256(ZL3b-n.txt) AFTER  = bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc
+DONE in 140.3s (SEED=42, exit=0)
+============================================================================================

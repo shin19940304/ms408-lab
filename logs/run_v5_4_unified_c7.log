@@ -1,0 +1,201 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v5.4 UNIFIED COUPLED GRAMMAR + SPARSE BIGRAM (C7) LOG
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Parameters  : SEED=42 | SEEDS_PER_FOLD=6 (x2 folds, symmetric n_shuf=60)
+========================================================================================
+Loaded ZL3b-n.txt: 3996 lines, 31893 tokens
+Total ambiguity retries: 0
+
+========================================================================================
+PART I: 6-LEAF BLOCK 2-FOLD CV — C7 vs C6 vs C5 vs C4 vs C3b vs BASELINES (FAIR FLOOR)
+========================================================================================
+
+  [Fold0->Fold1] C7 fresh TRAIN-only validation selection:
+    C7 (A, val=0.925): {'slot_drift_alpha': 0.8, 'fol_slot_alpha': 0.5, 'decay': 0.94, 'core_mix': 0.85, 'p_new_core': 0.12, 'temp': 0.95, 'rep_brake': 0.7, 'bigram_mix': 1.0}
+    C7 (B, val=1.613): {'slot_drift_alpha': 0.8, 'fol_slot_alpha': 0.5, 'decay': 0.94, 'core_mix': 0.85, 'p_new_core': 0.14, 'temp': 0.9, 'rep_brake': 0.7, 'bigram_mix': 1.0}
+
+  [Fold1->Fold0] C7 fresh TRAIN-only validation selection:
+    C7 (A, val=1.310): {'slot_drift_alpha': 1.2, 'fol_slot_alpha': 0.5, 'decay': 0.94, 'core_mix': 0.85, 'p_new_core': 0.18, 'temp': 0.95, 'rep_brake': 0.7, 'bigram_mix': 1.0}
+    C7 (B, val=1.134): {'slot_drift_alpha': 1.2, 'fol_slot_alpha': 0.5, 'decay': 0.94, 'core_mix': 0.85, 'p_new_core': 0.24, 'temp': 0.95, 'rep_brake': 0.7, 'bigram_mix': 1.0}
+
+[1.1] 2-FOLD BLOCK-CV METRICS (ALL, 12 runs/model, symmetric n_shuf=60)
+  Model                                  | Types |    h2 | Heaps |  L_TVD |  TF2_Z |   WrapMI |   WF_d1 |   WF_d3 |  WF_d10 | Lev1L |  y->qo |  CoreMI | ch/sh
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------
+  0. Real Voynich (2-Fold Mean)          |  4764 | 2.119 | 0.763 | 0.3828 |  +6.29 | -0.00180 | +0.0088 | +0.0078 | +0.0073 |  1.33 | +1.507 | +0.0314 | 0.666
+  2c. Verse-1to1 Codebook (Dante)        |  4139 | 2.024 | 0.737 | 0.1078 |  +8.92 | +0.00476 | +0.0002 | +0.0000 | -0.0001 |  0.92 | +0.031 | +0.0570 | 0.975
+  3. Line-Reset Markov (Base)            |  3420 | 2.123 | 0.621 | 0.3807 |  +0.06 | -0.00159 | +0.0231 | +0.0027 | +0.0000 |  2.00 | +1.391 | +0.0574 | 0.683
+  5. B2 Word-Markov+Drift (tuned)        |  4695 | 2.236 | 0.697 | 0.3572 |  +9.51 | -0.00361 | +0.0165 | +0.0019 | +0.0010 |  1.90 | +0.845 | +0.0219 | 0.823
+  6. Naibbe v2 Official (Dante)          |  3864 | 2.108 | 0.690 | 0.0333 |  +1.02 | +0.01158 | -0.0010 | +0.0001 | +0.0001 |  0.85 | -0.049 | +0.0087 | 1.008
+  7. Timm-Schinner Official (JAR)        |  3019 | 2.055 | 0.795 | 0.0290 | +55.03 | -0.00350 | +0.0210 | +0.0058 | +0.0136 |  1.30 | +0.013 | +0.0097 | 1.004
+  11. C3b Pooled OpenVocab (tuned)       |  5009 | 2.159 | 0.731 | 0.4174 | +10.90 | +0.00083 | +0.0115 | +0.0060 | +0.0047 |  1.40 | +1.349 | +0.0295 | 0.852
+  12. C4 Lang-A/B OpenVocab (tuned)      |  5354 | 2.179 | 0.751 | 0.4108 | +10.16 | +0.00168 | +0.0109 | +0.0068 | +0.0049 |  1.34 | +1.435 | +0.0153 | 0.900
+  13. C5 Coupled + 1-Char + Pend (tuned) |  3583 | 2.023 | 0.697 | 0.4089 | +17.74 | -0.00411 | +0.0102 | +0.0058 | +0.0038 |  1.33 | +1.438 | +0.0273 | 0.769
+  14. C6 Tempered C5 + RepBrake (tuned)  |  4768 | 2.186 | 0.726 | 0.3989 | +16.10 | -0.00289 | +0.0123 | +0.0063 | +0.0039 |  1.53 | +1.423 | +0.0257 | 0.707
+  15. C7 Clean-Hapax + SparseBi (tuned)  |  4073 | 2.084 | 0.718 | 0.4021 |  +2.58 | +0.00338 | +0.0122 | +0.0054 | +0.0030 |  1.55 | +1.538 | +0.0397 | 0.671
+
+[1.2] COMPOSITE DISTANCES — UNIV (7 metrics)
+  Real Fold0<->Fold1 Cross-Fold Floor: D_SD=1.190 | D_MAD=1.497 | D_NoTimm=1.277
+  Model                                  |   SameTpl D_SD |  CrossFld D_SD |  SameTpl D_MAD | D_NoTimm | MeanRk
+  ----------------------------------------------------------------------------------------------------------------
+  2c. Verse-1to1 Codebook (Dante)        | 1.899 ± 0.274  | 2.043 ± 0.576  | 3.599 ± 0.298  |    2.147 |   6.86
+  3. Line-Reset Markov (Base)            | 1.948 ± 0.300  | 1.897 ± 0.503  | 2.319 ± 0.394  |    2.293 |   5.14
+  5. B2 Word-Markov+Drift (tuned)        | 1.850 ± 0.469  | 1.676 ± 0.236  | 2.324 ± 0.626  |    2.055 |   6.00
+  6. Naibbe v2 Official (Dante)          | 2.234 ± 0.647  | 2.384 ± 0.442  | 4.418 ± 0.588  |    2.509 |   7.57
+  7. Timm-Schinner Official (JAR)        | 1.816 ± 0.115  | 1.936 ± 0.124  | 4.070 ± 0.156  |    3.639 |   6.29
+  11. C3b Pooled OpenVocab (tuned)       | 0.845 ± 0.285  | 1.245 ± 0.381  | 1.070 ± 0.250  |    0.978 |   4.29
+  12. C4 Lang-A/B OpenVocab (tuned)      | 1.176 ± 0.576  | 1.460 ± 0.630  | 1.500 ± 0.675  |    1.259 |   3.57
+  13. C5 Coupled + 1-Char + Pend (tuned) | 1.246 ± 0.298  | 1.486 ± 0.406  | 1.441 ± 0.414  |    1.543 |   6.29
+  14. C6 Tempered C5 + RepBrake (tuned)  | 1.299 ± 0.477  | 1.184 ± 0.466  | 1.579 ± 0.614  |    1.528 |   4.14
+  15. C7 Clean-Hapax + SparseBi (tuned)  | 1.219 ± 0.540  | 1.186 ± 0.493  | 1.510 ± 0.681  |    1.397 |   4.86
+
+[1.2] COMPOSITE DISTANCES — VOY (11 metrics)
+  Real Fold0<->Fold1 Cross-Fold Floor: D_SD=1.293 | D_MAD=1.911 | D_NoTimm=1.671
+  Model                                  |   SameTpl D_SD |  CrossFld D_SD |  SameTpl D_MAD | D_NoTimm | MeanRk
+  ----------------------------------------------------------------------------------------------------------------
+  2c. Verse-1to1 Codebook (Dante)        | 2.048 ± 0.187  | 2.085 ± 0.387  | 4.127 ± 0.171  |    2.397 |   6.73
+  3. Line-Reset Markov (Base)            | 1.943 ± 0.313  | 1.847 ± 0.429  | 2.587 ± 0.614  |    2.458 |   5.64
+  5. B2 Word-Markov+Drift (tuned)        | 1.823 ± 0.390  | 1.757 ± 0.349  | 2.689 ± 0.625  |    2.189 |   6.09
+  6. Naibbe v2 Official (Dante)          | 2.294 ± 0.418  | 2.430 ± 0.249  | 4.707 ± 0.381  |    2.655 |   8.00
+  7. Timm-Schinner Official (JAR)        | 2.811 ± 0.854  | 2.497 ± 0.452  | 5.686 ± 1.219  |    4.604 |   7.18
+  11. C3b Pooled OpenVocab (tuned)       | 1.206 ± 0.262  | 1.280 ± 0.348  | 1.703 ± 0.595  |    1.581 |   4.27
+  12. C4 Lang-A/B OpenVocab (tuned)      | 1.321 ± 0.432  | 1.674 ± 0.430  | 1.618 ± 0.729  |    1.521 |   3.91
+  13. C5 Coupled + 1-Char + Pend (tuned) | 1.355 ± 0.315  | 1.733 ± 0.427  | 1.832 ± 0.552  |    1.790 |   5.27
+  14. C6 Tempered C5 + RepBrake (tuned)  | 1.524 ± 0.470  | 1.376 ± 0.468  | 2.120 ± 0.738  |    1.998 |   4.00
+  15. C7 Clean-Hapax + SparseBi (tuned)  | 1.346 ± 0.433  | 1.202 ± 0.346  | 1.922 ± 0.732  |    1.729 |   3.91
+
+[1.3] CURRIER LANGUAGE A vs LANGUAGE B OUT-OF-SAMPLE CHECK (STITCHED 2-FOLD C7)
+  [Lang A Real] Types=3550 h2=2.159 Heaps=0.764 L_TVD=0.271 TF2_Z= +5.02 WF_d1=+0.0117 WF_d3=+0.0078 WF_d10=+0.0041 L1L=1.50 y->qo=+0.792 CoreMI=+0.0291 ch/sh=0.738
+  [Lang A C7  ] Types=2913 h2=2.169 Heaps=0.715 L_TVD=0.293 TF2_Z= +3.32 WF_d1=+0.0086 WF_d3=+0.0038 WF_d10=+0.0030 L1L=1.32 y->qo=+0.685 CoreMI=+0.0375 ch/sh=0.843
+  [Lang B Real] Types=5333 h2=2.009 Heaps=0.736 L_TVD=0.470 TF2_Z= +5.95 WF_d1=+0.0077 WF_d3=+0.0080 WF_d10=+0.0086 L1L=1.25 y->qo=+1.672 CoreMI=+0.0411 ch/sh=0.614
+  [Lang B C7  ] Types=4716 h2=1.936 Heaps=0.704 L_TVD=0.501 TF2_Z= +1.54 WF_d1=+0.0127 WF_d3=+0.0042 WF_d10=+0.0009 L1L=1.54 y->qo=+1.686 CoreMI=+0.0348 ch/sh=0.531
+
+========================================================================================
+PART II: ADVERSARIAL FALSIFICATION — NEVER-TUNED DIAGNOSTICS, DISCRIMINATORS & ABLATION
+========================================================================================
+
+[2.1] 12 Never-Tuned Structural Diagnostics (Real vs C5 vs C6 vs C7_noBi vs C7)
+  Metric                              |     Real |       C5 |       C6 |  C7_noBi |       C7 |  C7-Real
+  --------------------------------------------------------------------------------------------------
+  Word Length Mean (chars)            |    5.365 |    5.465 |    5.831 |    5.580 |    5.572 |   +0.206
+  Word Length SD (chars)              |    1.845 |    1.743 |    1.887 |    1.782 |    1.771 |   -0.074
+  Word Length Histogram TVD (1..15)   |   0.0000 |   0.0447 |   0.1051 |   0.0533 |   0.0525 |  +0.0525
+  Top-10 Word Coverage (%)            |    11.47 |    15.70 |    10.23 |    13.17 |    14.28 |    +2.81
+  Top-50 Word Coverage (%)            |    30.43 |    38.11 |    25.47 |    31.88 |    33.65 |    +3.21
+  Hapax Legomena (% of Types)         |    71.49 |    59.50 |    59.35 |    59.84 |    59.28 |   -12.22
+  Zipf Slope (ranks 5..500)           |   -0.961 |   -1.057 |   -0.887 |   -0.966 |   -0.991 |   -0.031
+  Exact Consecutive Repeat d=1 (%)    |    0.900 |    1.660 |    0.391 |    0.860 |    0.706 |   -0.194
+  Exact Skip-1 Repeat d=2 (%)         |    1.016 |    1.464 |    0.644 |    0.862 |    1.046 |   +0.029
+  P1_Start p/f-Initial (%)            |    51.34 |    51.63 |    52.05 |    52.90 |    51.06 |    -0.28
+  Regular Line-End -m (%)             |    16.69 |    14.84 |    15.51 |    15.35 |    15.45 |    -1.25
+  Paragraph-Final Pend_Last -m (%)    |     9.05 |     9.05 |     7.78 |     6.22 |     6.93 |    -2.12
+
+[2.2a] Held-Out 2-Fold Folio-Level NAIVE BAYES Discriminator (Apples-to-Apples vs v5.0-v5.2)
+
+  --- Target: C6 (v5.2 baseline) ---
+  Feature=word        | 2-Fold Acc= 33.1% | ROC-AUC=0.0727 | |AUC-0.5|=0.4273
+    More REAL-like: sheol(+1.54), sheckhy(+1.50), cthey(+1.47), chos(+1.46), shey(+1.37), chear(+1.37)
+    More SYN-like : okees(-1.25), otaly(-1.11), dchy(-1.08), octhy(-1.07), okeeo(-1.07), oain(-0.93)
+  Feature=word_bigram | 2-Fold Acc= 60.5% | ROC-AUC=0.7865 | |AUC-0.5|=0.2865
+    More REAL-like: s aiin(+1.42), or aiin(+1.42), chedy qokeey(+1.39), chol daiin(+0.92), chedy qokedy(+0.16), qokeedy qokedy(+0.06)
+    More SYN-like : qokedy qokedy(-0.05), qokedy qokeedy(+0.00), qokeedy qokedy(+0.06), chedy qokedy(+0.16), chol daiin(+0.92), chedy qokeey(+1.39)
+  Feature=char3       | 2-Fold Acc= 66.2% | ROC-AUC=0.7211 | |AUC-0.5|=0.2211
+    More REAL-like: ^ar(+0.96), hcp(+0.95), ^ai(+0.92), ^ct(+0.85), ^sh(+0.83), ^sy(+0.82)
+    More SYN-like : led(-3.01), oam(-1.81), kii(-1.69), ore(-1.55), ire(-1.54), ree(-1.49)
+
+  --- Target: C7_noBi (clean-hapax only) ---
+  Feature=word        | 2-Fold Acc= 18.9% | ROC-AUC=0.0546 | |AUC-0.5|=0.4454
+    More REAL-like: cheeky(+1.45), sheor(+1.22), am(+1.20), cheal(+1.14), rain(+1.10), ches(+1.08)
+    More SYN-like : oky(-1.01), okam(-0.95), qokaly(-0.88), okedy(-0.86), okoiin(-0.84), qokeeor(-0.80)
+  Feature=word_bigram | 2-Fold Acc= 63.7% | ROC-AUC=0.7082 | |AUC-0.5|=0.2082
+    More REAL-like: s aiin(+1.42), or aiin(+1.42), chedy qokeey(+0.69), chol chol(+0.42), chol daiin(+0.37), shedy qokedy(+0.21)
+    More SYN-like : qokedy qokaiin(-1.04), daiin daiin(-0.82), qokeedy qokedy(-0.54), qokedy qokeedy(-0.21), qokedy qokedy(-0.14), qokeedy qokeedy(-0.10)
+  Feature=char3       | 2-Fold Acc= 61.5% | ROC-AUC=0.6278 | |AUC-0.5|=0.1278
+    More REAL-like: ^am(+1.26), hop(+1.23), ^yp(+1.03), ^sy(+0.91), lom(+0.86), thd(+0.85)
+    More SYN-like : led(-3.02), ded(-1.72), ine(-1.56), red(-1.36), iy$(-1.33), sed(-1.28)
+
+  --- Target: C7 (clean-hapax + sparseBi) ---
+  Feature=word        | 2-Fold Acc= 17.9% | ROC-AUC=0.0514 | |AUC-0.5|=0.4486
+    More REAL-like: ain(+1.28), lor(+1.16), sheor(+1.14), sheody(+1.13), ches(+1.08), sheckhy(+1.08)
+    More SYN-like : dchy(-1.15), oky(-0.99), otaly(-0.95), okedy(-0.91), ochedy(-0.80), oldar(-0.77)
+  Feature=word_bigram | 2-Fold Acc= 36.0% | ROC-AUC=0.3332 | |AUC-0.5|=0.1668
+    More REAL-like: or aiin(+0.84), chol chol(+0.77), chol daiin(+0.31), s aiin(+0.17), qokedy qokedy(+0.00), shedy qokedy(-0.03)
+    More SYN-like : qokedy qokain(-1.32), qokeedy qokedy(-1.29), qokedy qokaiin(-1.04), qokain okain(-1.01), qokedy qokeedy(-0.93), qokeedy qokeey(-0.85)
+  Feature=char3       | 2-Fold Acc= 57.1% | ROC-AUC=0.5985 | |AUC-0.5|=0.0985
+    More REAL-like: chp(+1.04), shk(+0.96), hek(+0.92), pho(+0.90), hke(+0.89), ety(+0.89)
+    More SYN-like : red(-2.85), ded(-1.54), oki(-1.39), kii(-1.36), hii(-1.36), tl$(-1.36)
+
+[2.2b] Held-Out 2-Fold Folio-Level L2 TF-IDF LOGISTIC REGRESSION Discriminator (Polarity-Free)
+
+  --- Target: C5 (v5.1) ---
+  Mode=word        | 2-Fold Acc= 45.3% | ROC-AUC=0.4136
+    Top REAL coefs: or(+0.57), shey(+0.38), dy(+0.37), chor(+0.33), ol(+0.31)
+    Top SYN  coefs: oky(-0.89), okol(-0.55), okaiin(-0.45), okchy(-0.45), okain(-0.40)
+  Mode=word_bigram | 2-Fold Acc= 72.8% | ROC-AUC=0.7856
+    Top REAL coefs: s aiin(+0.71), or aiin(+0.56), chol daiin(+0.53), chor chol(+0.25), otol chol(+0.24)
+    Top SYN  coefs: daiin daiin(-1.09), okaiin okaiin(-0.32), dchy daiin(-0.28), okaiin daiin(-0.27), qokeey qokeey(-0.26)
+  Mode=char3       | 2-Fold Acc= 55.1% | ROC-AUC=0.5839
+    Top REAL coefs: chk(+0.56), hek(+0.38), fch(+0.35),  or(+0.31), chc(+0.30)
+    Top SYN  coefs: oka(-0.75), oke(-0.57), ly (-0.45), kal(-0.42),  ok(-0.40)
+  Mode=combined    | 2-Fold Acc= 52.7% | ROC-AUC=0.5372
+    Top REAL coefs: c3:chk(+0.44), or(+0.40), c3:hek(+0.29), c3:fch(+0.28), shey(+0.27)
+    Top SYN  coefs: c3:oke(-0.45), c3:ly (-0.35), okol(-0.35), c3:oka(-0.33), c3:kal(-0.33)
+
+  --- Target: C6 (v5.2) ---
+  Mode=word        | 2-Fold Acc= 53.4% | ROC-AUC=0.5393
+    Top REAL coefs: chol(+0.89), chor(+0.64), or(+0.51), shey(+0.48), shol(+0.48)
+    Top SYN  coefs: qokain(-0.32), daiiin(-0.29), oky(-0.28), dchor(-0.28), dchy(-0.27)
+  Mode=word_bigram | 2-Fold Acc= 71.3% | ROC-AUC=0.7996
+    Top REAL coefs: chol daiin(+0.77), s aiin(+0.73), or aiin(+0.61), chol chol(+0.43), chor chol(+0.28)
+    Top SYN  coefs: qokain daiin(-0.29), oky dary(-0.26), qokal okal(-0.25), daiity okcholksh(-0.25), otchy ety(-0.25)
+  Mode=char3       | 2-Fold Acc= 60.0% | ROC-AUC=0.6539
+    Top REAL coefs:  sh(+0.74),  ch(+0.70),  ct(+0.70), yke(+0.36),  ar(+0.36)
+    Top SYN  coefs: ly (-0.45), aly(-0.39), oke(-0.38), lal(-0.36), ola(-0.35)
+  Mode=combined    | 2-Fold Acc= 57.4% | ROC-AUC=0.6343
+    Top REAL coefs: chor(+0.42), or(+0.35), shey(+0.34), shol(+0.32), chol(+0.32)
+    Top SYN  coefs: c3:ly (-0.34), c3:aly(-0.30), c3:oke(-0.30), c3:lal(-0.27), c3:ola(-0.27)
+
+  --- Target: C7_noBi ---
+  Mode=word        | 2-Fold Acc= 44.4% | ROC-AUC=0.3619
+    Top REAL coefs: ol(+0.64), or(+0.50), chor(+0.43), shol(+0.43), dar(+0.40)
+    Top SYN  coefs: oky(-0.66), okain(-0.45), oty(-0.40), dchor(-0.38), okal(-0.35)
+  Mode=word_bigram | 2-Fold Acc= 71.1% | ROC-AUC=0.7715
+    Top REAL coefs: s aiin(+0.71), or aiin(+0.63), chol daiin(+0.32), chor chol(+0.27), s or(+0.27)
+    Top SYN  coefs: daiin daiin(-0.54), daiin dol(-0.32), daiin okaiin(-0.28), or daiin(-0.26), chy chol(-0.24)
+  Mode=char3       | 2-Fold Acc= 53.9% | ROC-AUC=0.5694
+    Top REAL coefs:  sh(+0.61),  ai(+0.33), hek(+0.32), chc(+0.31),  ch(+0.30)
+    Top SYN  coefs: oka(-0.46), oke(-0.43), kal(-0.43), oy (-0.38),  dc(-0.37)
+  Mode=combined    | 2-Fold Acc= 52.0% | ROC-AUC=0.4969
+    Top REAL coefs: or(+0.35), chor(+0.29), shol(+0.29), dar(+0.28), cheor(+0.28)
+    Top SYN  coefs: oky(-0.48), c3:oka(-0.35), c3:oke(-0.34), c3:kal(-0.33), okain(-0.31)
+
+  --- Target: C7 (v5.4) ---
+  Mode=word        | 2-Fold Acc= 37.0% | ROC-AUC=0.3242
+    Top REAL coefs: dy(+0.83), or(+0.58), chor(+0.53), shey(+0.44), cheor(+0.35)
+    Top SYN  coefs: oky(-0.69), dchy(-0.41), oty(-0.40), qoky(-0.39), dchor(-0.37)
+  Mode=word_bigram | 2-Fold Acc= 45.8% | ROC-AUC=0.4225
+    Top REAL coefs: chol chol(+0.58), chol daiin(+0.48), chor chol(+0.26), ar air(+0.24), s or(+0.23)
+    Top SYN  coefs: daiin daiin(-0.53), daiin chy(-0.37), daiin ckhy(-0.33), daiin cthy(-0.30), qotchy qokchy(-0.29)
+  Mode=char3       | 2-Fold Acc= 51.5% | ROC-AUC=0.5271
+    Top REAL coefs: hek(+0.40), hct(+0.32), chk(+0.32), ody(+0.30), om (+0.29)
+    Top SYN  coefs: kal(-0.47), oke(-0.43), oka(-0.43), oy (-0.41), ly (-0.41)
+  Mode=combined    | 2-Fold Acc= 43.6% | ROC-AUC=0.4209
+    Top REAL coefs: dy(+0.55), or(+0.41), chor(+0.36), c3:hek(+0.31), shey(+0.31)
+    Top SYN  coefs: c3:kal(-0.36), c3:oke(-0.34), c3:oy (-0.33), c3:oka(-0.32), c3:ly (-0.31)
+
+[2.3] Visual Side-by-Side Sample (First 5 Lines of Held-Out Folio f75r — Lang B)
+  REAL L1: kchedykary okeey qokar shykchedy qotar shedy
+  C7   L1: keol qokol shkar pcholkal kedy qokally
+  REAL L2: dain shey ly ssheol qolchhdy chedykar chekeedy ror
+  C7   L2: daiin chedy oeeeody kaiin chedy qoteedy qoteoar otar
+  REAL L3: qokain chal orchey qey kain sheeky ltain olkar or
+  C7   L3: dar shedy qoky qokal chedy qotaiin chal aitedy olshedy
+  REAL L4: dackhy lkamo ykeey lshey kal dy shey ok shey qokeedy
+  C7   L4: okchedy kar okeyraiin okedy okedy qokesheaiin tody lkaiin kedy otar
+  REAL L5: sheykar chey ckhey r ain ol olsheedy qokeey qoky
+  C7   L5: qokar chedy kedy oraiin cheoly qoesedy qokedy qokaiin kan
+
+========================================================================================
+Total Elapsed: 520.2s
+========================================================================================

@@ -1,0 +1,108 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v4.9 OPEN-VOCAB SMOOTHED SLOT-DRIFT VERIFICATION LOG
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1
+Parameters  : SEED=42 | SEEDS_PER_FOLD=6 (x2 folds, symmetric n_shuf=60)
+========================================================================================
+Loaded ZL3b-n.txt: 3996 lines, 31893 tokens
+Total ambiguity retries: 0
+
+========================================================================================
+PART I: 6-LEAF BLOCK 2-FOLD CV ABLATION (C1 -> C2 -> C3a -> C3b vs ALL BASELINES)
+========================================================================================
+
+  [Fold0->Fold1] TRAIN-only validation selection:
+    B2  (val=1.472): {'innov_scale': 0.55, 'p_topic_reuse': 0.03, 'fol_boost': 1.6, 'para_boost': 1.2, 'p_mut': 0.06}
+    C1  (val=1.280): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 1.5, 'decay': 0.94, 'p_lex_reuse': 0.0}
+    C2  (val=1.820): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 1.5, 'decay': 0.94, 'p_lex_reuse': 0.03}
+    C3a (val=0.977): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 1.5, 'decay': 0.94, 'p_lex_reuse': 0.03, 'core_mix': 0.7, 'p_new_core': 0.0}
+    C3b (val=1.142): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 1.5, 'decay': 0.94, 'p_lex_reuse': 0.03, 'core_mix': 0.7, 'p_new_core': 0.18}
+
+  [Fold1->Fold0] TRAIN-only validation selection:
+    B2  (val=1.029): {'innov_scale': 0.55, 'p_topic_reuse': 0.03, 'fol_boost': 1.3, 'para_boost': 1.2, 'p_mut': 0.14}
+    C1  (val=0.881): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.0}
+    C2  (val=0.964): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.06}
+    C3a (val=0.861): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.06, 'core_mix': 0.7, 'p_new_core': 0.0}
+    C3b (val=0.915): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.06, 'core_mix': 0.7, 'p_new_core': 0.06}
+
+[1.1] 2-FOLD BLOCK-CV METRICS (12 runs/model, symmetric n_shuf=60)
+  Model                                  | Types |    h2 | Heaps |  L_TVD |  TF2_Z |   WrapMI |   WF_d1 |   WF_d3 |  WF_d10 | Lev1L
+  ---------------------------------------------------------------------------------------------------------------------------------
+  0. Real Voynich (2-Fold Mean)          |  4764 | 2.119 | 0.763 | 0.3828 |  +6.29 | -0.00180 | +0.0088 | +0.0078 | +0.0073 |  1.33
+  2c. Verse-1to1 Codebook (Dante)        |  4139 | 2.024 | 0.737 | 0.1078 |  +8.92 | +0.00476 | +0.0002 | +0.0000 | -0.0001 |  0.92
+  3. Line-Reset Markov (Base)            |  3420 | 2.123 | 0.621 | 0.3807 |  +0.06 | -0.00159 | +0.0231 | +0.0027 | +0.0000 |  2.00
+  5. B2 Word-Markov+Drift (tuned)        |  4695 | 2.236 | 0.697 | 0.3572 |  +9.51 | -0.00361 | +0.0165 | +0.0019 | +0.0010 |  1.90
+  6. Naibbe v2 Official (Dante)          |  3864 | 2.108 | 0.690 | 0.0333 |  +1.02 | +0.01158 | -0.0010 | +0.0001 | +0.0001 |  0.85
+  7. Timm-Schinner Official (JAR)        |  3019 | 2.055 | 0.795 | 0.0290 | +55.03 | -0.00350 | +0.0210 | +0.0058 | +0.0136 |  1.30
+  8. C1 Pure Slot-Drift (tuned)          |  3664 | 2.023 | 0.665 | 0.4636 |  +1.42 | -0.00221 | +0.0144 | +0.0068 | +0.0044 |  1.45
+  9. C2 Slot-Drift+FolioPool (tuned)     |  3734 | 2.038 | 0.667 | 0.4504 |  +7.17 | +0.00288 | +0.0129 | +0.0065 | +0.0046 |  1.39
+  10. C3a Smoothed Core-Mix (tuned)      |  3866 | 2.050 | 0.677 | 0.4467 |  +6.60 | +0.00008 | +0.0130 | +0.0067 | +0.0045 |  1.43
+  11. C3b C3a + OpenVocab Core (tuned)   |  5009 | 2.159 | 0.731 | 0.4174 | +10.90 | +0.00083 | +0.0115 | +0.0060 | +0.0047 |  1.40
+
+[1.2] WITHIN-LINE & WRAP VOYNICH-SCRIPT RULES
+  Model                                  | y->qo_lOR | Wrap_y2qo | CoreMI_E | ch/sh_R
+  -----------------------------------------------------------------------------------
+  0. Real Voynich (2-Fold Mean)          |    +1.507 |    +0.140 | +0.03143 |   0.666
+  2c. Verse-1to1 Codebook (Dante)        |    +0.031 |    +0.091 | +0.05700 |   0.975
+  3. Line-Reset Markov (Base)            |    +1.391 |    -0.013 | +0.05738 |   0.683
+  5. B2 Word-Markov+Drift (tuned)        |    +0.845 |    -0.004 | +0.02194 |   0.823
+  6. Naibbe v2 Official (Dante)          |    -0.049 |    +0.006 | +0.00874 |   1.008
+  7. Timm-Schinner Official (JAR)        |    +0.013 |    -0.154 | +0.00975 |   1.004
+  8. C1 Pure Slot-Drift (tuned)          |    +1.411 |    +0.053 | +0.07279 |   0.681
+  9. C2 Slot-Drift+FolioPool (tuned)     |    +1.348 |    -0.004 | +0.06456 |   0.722
+  10. C3a Smoothed Core-Mix (tuned)      |    +1.339 |    -0.042 | +0.04055 |   0.809
+  11. C3b C3a + OpenVocab Core (tuned)   |    +1.349 |    +0.025 | +0.02950 |   0.852
+
+[1.3] COMPOSITE DISTANCES — UNIV (7 metrics)
+  Real Fold0<->Fold1 Natural Floor: D_SD=1.098 | D_MAD=1.397 | D_NoTimm=1.288
+  Model                                  |    D_SD (±95%CI) |   D_MAD (±95%CI) |   D_NoTimm | MeanRank
+  ----------------------------------------------------------------------------------------------------
+  2c. Verse-1to1 Codebook (Dante)        |  1.708 ± 0.174   |  2.662 ± 0.170   |      2.025 |     6.29
+  3. Line-Reset Markov (Base)            |  1.733 ± 0.192   |  2.407 ± 0.195   |      2.313 |     4.86
+  5. B2 Word-Markov+Drift (tuned)        |  1.682 ± 0.294   |  2.395 ± 0.338   |      1.991 |     5.00
+  6. Naibbe v2 Official (Dante)          |  2.005 ± 0.411   |  3.001 ± 0.410   |      2.387 |     6.57
+  7. Timm-Schinner Official (JAR)        |  1.560 ± 0.064   |  3.732 ± 0.306   |      4.578 |     5.57
+  8. C1 Pure Slot-Drift (tuned)          |  1.388 ± 0.205   |  1.878 ± 0.212   |      1.690 |     5.00
+  9. C2 Slot-Drift+FolioPool (tuned)     |  1.305 ± 0.284   |  1.734 ± 0.299   |      1.529 |     4.57
+  10. C3a Smoothed Core-Mix (tuned)      |  1.321 ± 0.314   |  1.711 ± 0.344   |      1.523 |     3.71
+  11. C3b C3a + OpenVocab Core (tuned)   |  0.762 ± 0.177   |  1.126 ± 0.219   |      0.975 |     3.43
+
+[1.3] COMPOSITE DISTANCES — VOY (11 metrics)
+  Real Fold0<->Fold1 Natural Floor: D_SD=1.250 | D_MAD=1.794 | D_NoTimm=1.767
+  Model                                  |    D_SD (±95%CI) |   D_MAD (±95%CI) |   D_NoTimm | MeanRank
+  ----------------------------------------------------------------------------------------------------
+  2c. Verse-1to1 Codebook (Dante)        |  1.890 ± 0.125   |  4.870 ± 0.097   |      2.322 |     5.91
+  3. Line-Reset Markov (Base)            |  1.775 ± 0.226   |  2.567 ± 0.353   |      2.518 |     4.73
+  5. B2 Word-Markov+Drift (tuned)        |  1.710 ± 0.267   |  3.064 ± 0.313   |      2.199 |     4.91
+  6. Naibbe v2 Official (Dante)          |  2.122 ± 0.268   |  5.212 ± 0.202   |      2.582 |     6.64
+  7. Timm-Schinner Official (JAR)        |  2.706 ± 0.619   |  6.372 ± 0.556   |      5.340 |     6.18
+  8. C1 Pure Slot-Drift (tuned)          |  1.412 ± 0.155   |  1.908 ± 0.221   |      1.810 |     4.36
+  9. C2 Slot-Drift+FolioPool (tuned)     |  1.373 ± 0.206   |  1.914 ± 0.254   |      1.778 |     4.82
+  10. C3a Smoothed Core-Mix (tuned)      |  1.527 ± 0.380   |  2.164 ± 0.601   |      2.050 |     4.09
+  11. C3b C3a + OpenVocab Core (tuned)   |  1.177 ± 0.190   |  1.742 ± 0.300   |      1.656 |     3.36
+
+========================================================================================
+PART II: FULL DISTANCE-DECAY CURVE (d=1, 2, 3, 5, 10, 20, 50) — REAL vs C3b vs B2 vs TIMM
+========================================================================================
+    d |   Real WF (L1L) |    C3b WF (L1L) |     B2 WF (L1L) |   Timm WF (L1L)
+  --------------------------------------------------------------------------
+    1 | +0.0102 (1.34x) | +0.0092 (1.40x) | +0.0177 (2.02x) | +0.0214 (1.31x)
+    2 | +0.0109 (1.17x) | +0.0089 (1.24x) | +0.0066 (1.30x) | +0.0057 (1.06x)
+    3 | +0.0083 (1.20x) | +0.0038 (1.13x) | +0.0016 (1.17x) | +0.0059 (1.11x)
+    5 | +0.0063 (1.18x) | +0.0038 (1.28x) | +0.0001 (1.01x) | +0.0097 (1.16x)
+   10 | +0.0074 (1.22x) | +0.0046 (1.19x) | +0.0009 (1.12x) | +0.0140 (1.33x)
+   20 | +0.0048 (1.14x) | +0.0009 (1.03x) | -0.0009 (0.88x) | +0.0062 (1.11x)
+   50 | +0.0021 (1.11x) | -0.0022 (0.86x) | +0.0018 (1.19x) | +0.0029 (1.10x)
+
+========================================================================================
+PART III: CURRIER LANGUAGE A vs LANGUAGE B OUT-OF-SAMPLE CHECK (STITCHED 2-FOLD C3b)
+========================================================================================
+  [Lang A] Real: Types=3550 h2=2.159 Heaps=0.764 L_TVD=0.271 TF2_Z=+5.60 WF_d3=+0.0084 WF_d10=+0.0031 L1L=1.47 y->qo=+0.792 CoreMI=+0.0303 ch/sh=0.730
+  [Lang A] C3b : Types=3785 h2=2.162 Heaps=0.781 L_TVD=0.396 TF2_Z=+7.06 WF_d3=+0.0049 WF_d10=+0.0037 L1L=1.37 y->qo=+1.307 CoreMI=+0.0312 ch/sh=0.800
+  [Lang B] Real: Types=5333 h2=2.009 Heaps=0.736 L_TVD=0.470 TF2_Z=+5.72 WF_d3=+0.0078 WF_d10=+0.0089 L1L=1.25 y->qo=+1.672 CoreMI=+0.0407 ch/sh=0.615
+  [Lang B] C3b : Types=6345 h2=2.159 Heaps=0.766 L_TVD=0.426 TF2_Z=+19.69 WF_d3=+0.0054 WF_d10=+0.0064 L1L=1.47 y->qo=+1.345 CoreMI=+0.0227 ch/sh=0.973
+
+========================================================================================
+Total Elapsed: 539.3s
+========================================================================================

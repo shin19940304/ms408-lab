@@ -1,0 +1,101 @@
+========================================================================================
+VOYNICH MANUSCRIPT (ZL3b-n.txt) v4.8 SLOT-DRIFT & k=1 PARAGRAPH WALL VERIFICATION LOG
+========================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1
+Parameters  : SEED=42 | SHUFFLES=100 | SEEDS_PER_FOLD=8 (x2 folds)
+========================================================================================
+Loaded ZL3b-n.txt: 3996 lines, 31893 tokens
+
+========================================================================================
+PART I: ANATOMY OF THE k=1 PARAGRAPH WALL (P1-MATCHED & INTERIOR CONTROLS)
+========================================================================================
+
+[1.1] Folio-Level Paired Wilcoxon Decomposition of k=1 Adjacent-Line Paragraph Wall
+  1. Uncontrolled (All SamePara vs CrossPara)    | n=154f | AllEq: 0.810% vs 0.505% (diff=+0.304%, S>C 79.2%, Wil p=2.57e-10) | BG: +0.00300 (S>C 61.0%, p=1.42e-02) | Rare: 26/8068 vs 0/1387 (p=0.025)
+  2. P1-Matched (L1->L2 vs CrossPara End->L1)    | n=154f | AllEq: 0.519% vs 0.505% (diff=+0.013%, S>C 44.2%, Wil p=1.07e-02) | BG: -0.00176 (S>C 49.4%, p=6.37e-01) | Rare: 6/2685 vs 0/1387 (p=0.102)
+  3. P1-Matched + Interior Only (words[1:-1])    | n=143f | AllEq: 0.746% vs 0.908% (diff=-0.163%, S>C 42.7%, Wil p=2.43e-03) | BG: +0.00401 (S>C 55.9%, p=1.24e-01) | Rare: 5/1468 vs 0/606 (p=0.330)
+  4. P1-Matched + No Short Stubs (len>=4)        | n=123f | AllEq: 0.531% vs 0.475% (diff=+0.055%, S>C 48.8%, Wil p=1.64e-02) | BG: -0.00250 (S>C 48.0%, p=3.27e-01) | Rare: 6/2474 vs 0/1281 (p=0.101)
+  5. P1-Matched + Interior + No Stubs (len>=4)   | n=123f | AllEq: 0.736% vs 0.896% (diff=-0.161%, S>C 45.5%, Wil p=6.93e-03) | BG: +0.00659 (S>C 57.7%, p=4.37e-02) | Rare: 5/1425 vs 0/592 (p=0.330)
+  6. L2+->Next vs CrossPara (Interior, len>=4)   | n=123f | AllEq: 1.088% vs 0.896% (diff=+0.192%, S>C 71.5%, Wil p=4.08e-08) | BG: +0.01325 (S>C 71.5%, p=2.73e-05) | Rare: 11/2447 vs 0/592 (p=0.137)
+
+========================================================================================
+PART II: MODEL-FREE SLOT-RECOMBINATION DIAGNOSTIC (HOW MUCH DOES LOCAL SLOT DRIFT EXPLAIN?)
+========================================================================================
+
+[2.1] Within-Folio Non-Identical BG Excess (WF_Exc) & Lev==1 Lift: Real vs Independent Slot Recombination
+    d |   Real WF_Exc (L1L) |     Para SlotRecomb |    Win25 SlotRecomb |    Win15 SlotRecomb | Win15 % of Real
+  ------------------------------------------------------------------------------------------------------------
+    1 | +0.0089 (1.34x)    | +0.0031 (1.07x)    | +0.0047 (1.07x)    | +0.0047 (1.10x)    |           52.8%
+    2 | +0.0107 (1.23x)    | +0.0030 (1.07x)    | +0.0047 (1.12x)    | +0.0047 (1.08x)    |           43.6%
+    3 | +0.0079 (1.20x)    | +0.0028 (1.04x)    | +0.0044 (1.06x)    | +0.0048 (1.10x)    |           60.3%
+    5 | +0.0061 (1.21x)    | +0.0029 (1.03x)    | +0.0039 (1.12x)    | +0.0047 (1.13x)    |           77.9%
+   10 | +0.0071 (1.18x)    | +0.0029 (1.06x)    | +0.0038 (1.09x)    | +0.0041 (1.09x)    |           57.4%
+   20 | +0.0041 (1.13x)    | +0.0024 (1.03x)    | +0.0029 (1.04x)    | +0.0033 (1.10x)    |           79.5%
+
+========================================================================================
+PART III: COMPOSITIONAL SLOT-DRIFT MODELS (C1, C2) ON 6-LEAF BLOCK 2-FOLD CV
+========================================================================================
+Total ambiguity retries: 0
+
+  [Fold0->Fold1] TRAIN-only validation selection:
+    B2 (val=1.472): {'innov_scale': 0.55, 'p_topic_reuse': 0.03, 'fol_boost': 1.6, 'para_boost': 1.2, 'p_mut': 0.06}
+    C1 (val=1.280): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 1.5, 'decay': 0.94, 'p_lex_reuse': 0.0}
+    C2 (val=1.820): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 1.5, 'decay': 0.94, 'p_lex_reuse': 0.03}
+
+  [Fold1->Fold0] TRAIN-only validation selection:
+    B2 (val=1.029): {'innov_scale': 0.55, 'p_topic_reuse': 0.03, 'fol_boost': 1.3, 'para_boost': 1.2, 'p_mut': 0.14}
+    C1 (val=0.881): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.0}
+    C2 (val=0.964): {'slot_drift_alpha': 0.9, 'fol_slot_alpha': 0.8, 'decay': 0.94, 'p_lex_reuse': 0.06}
+
+[3.1] 2-FOLD BLOCK-CV METRICS (16 runs/model, symmetric n_shuf=60)
+  Model                                  | Types |    h2 | Heaps |  L_TVD |  TF2_Z |   WrapMI |   WF_d1 |   WF_d3 |  WF_d10 | Lev1L
+  ---------------------------------------------------------------------------------------------------------------------------------
+  0. Real Voynich (2-Fold Mean)          |  4764 | 2.119 | 0.763 | 0.3828 |  +6.29 | -0.00180 | +0.0088 | +0.0078 | +0.0073 |  1.33
+  2c. Verse-1to1 Codebook (Dante)        |  4141 | 2.023 | 0.736 | 0.1102 |  +9.69 | +0.00390 | +0.0000 | +0.0001 | +0.0001 |  0.90
+  3. Line-Reset Markov (Base)            |  3416 | 2.122 | 0.624 | 0.3785 |  +0.32 | +0.00067 | +0.0232 | +0.0028 | +0.0000 |  2.02
+  5. B2 Word-Markov+Drift (tuned)        |  4698 | 2.236 | 0.696 | 0.3570 |  +9.20 | -0.00211 | +0.0167 | +0.0020 | +0.0010 |  1.91
+  6. Naibbe v2 Official (Dante)          |  3864 | 2.108 | 0.691 | 0.0333 |  +0.81 | +0.01373 | -0.0012 | -0.0001 | -0.0000 |  0.84
+  7. Timm-Schinner Official (JAR)        |  3019 | 2.055 | 0.795 | 0.0290 | +54.93 | -0.00351 | +0.0210 | +0.0058 | +0.0136 |  1.30
+  8. C1 Pure Slot-Grammar+Drift (tuned)  |  3672 | 2.023 | 0.667 | 0.4623 |  +1.22 | +0.00035 | +0.0143 | +0.0070 | +0.0047 |  1.44
+  9. C2 Slot-Drift + FolioPool (tuned)   |  3711 | 2.035 | 0.668 | 0.4485 |  +7.47 | +0.00014 | +0.0132 | +0.0065 | +0.0045 |  1.39
+
+[3.2] WITHIN-LINE & WRAP VOYNICH-SCRIPT RULES
+  Model                                  | y->qo_lOR | Wrap_y2qo | CoreMI_E | ch/sh_R
+  -----------------------------------------------------------------------------------
+  0. Real Voynich (2-Fold Mean)          |    +1.507 |    +0.140 | +0.03143 |   0.666
+  2c. Verse-1to1 Codebook (Dante)        |    +0.016 |    +0.047 | +0.05790 |   0.987
+  3. Line-Reset Markov (Base)            |    +1.393 |    -0.009 | +0.05785 |   0.685
+  5. B2 Word-Markov+Drift (tuned)        |    +0.844 |    +0.003 | +0.02185 |   0.820
+  6. Naibbe v2 Official (Dante)          |    -0.053 |    +0.023 | +0.00934 |   1.011
+  7. Timm-Schinner Official (JAR)        |    +0.013 |    -0.154 | +0.00973 |   1.005
+  8. C1 Pure Slot-Grammar+Drift (tuned)  |    +1.410 |    +0.038 | +0.07109 |   0.679
+  9. C2 Slot-Drift + FolioPool (tuned)   |    +1.351 |    -0.016 | +0.06529 |   0.726
+
+[3.3] COMPOSITE DISTANCES — UNIV (7 metrics)
+  Real Fold0<->Fold1 Natural Floor: D_SD=0.942 | D_MAD=1.482 | D_NoTimm=1.156
+  Model                                  |    D_SD (±95%CI) |   D_MAD (±95%CI) |   D_NoTimm | MeanRank
+  ----------------------------------------------------------------------------------------------------
+  2c. Verse-1to1 Codebook (Dante)        |  1.539 ± 0.109   |  2.449 ± 0.202   |      1.935 |     4.57
+  3. Line-Reset Markov (Base)            |  1.575 ± 0.235   |  2.741 ± 0.350   |      2.262 |     4.29
+  5. B2 Word-Markov+Drift (tuned)        |  1.494 ± 0.193   |  2.492 ± 0.280   |      1.868 |     3.29
+  6. Naibbe v2 Official (Dante)          |  1.962 ± 0.344   |  3.060 ± 0.531   |      2.404 |     5.43
+  7. Timm-Schinner Official (JAR)        |  1.404 ± 0.040   |  2.793 ± 0.106   |      4.379 |     4.00
+  8. C1 Pure Slot-Grammar+Drift (tuned)  |  1.206 ± 0.131   |  1.962 ± 0.201   |      1.565 |     3.57
+  9. C2 Slot-Drift + FolioPool (tuned)   |  1.125 ± 0.172   |  1.835 ± 0.268   |      1.415 |     2.86
+
+[3.3] COMPOSITE DISTANCES — VOY (11 metrics)
+  Real Fold0<->Fold1 Natural Floor: D_SD=1.165 | D_MAD=2.309 | D_NoTimm=2.487
+  Model                                  |    D_SD (±95%CI) |   D_MAD (±95%CI) |   D_NoTimm | MeanRank
+  ----------------------------------------------------------------------------------------------------
+  2c. Verse-1to1 Codebook (Dante)        |  1.822 ± 0.168   |  2.931 ± 0.455   |      2.948 |     4.36
+  3. Line-Reset Markov (Base)            |  1.632 ± 0.210   |  3.097 ± 0.449   |      3.058 |     3.91
+  5. B2 Word-Markov+Drift (tuned)        |  1.545 ± 0.193   |  2.739 ± 0.471   |      2.581 |     3.27
+  6. Naibbe v2 Official (Dante)          |  2.052 ± 0.219   |  3.183 ± 0.399   |      3.000 |     5.27
+  7. Timm-Schinner Official (JAR)        |  2.603 ± 0.539   |  5.310 ± 1.350   |      6.798 |     4.45
+  8. C1 Pure Slot-Grammar+Drift (tuned)  |  1.273 ± 0.115   |  2.252 ± 0.289   |      2.155 |     3.27
+  9. C2 Slot-Drift + FolioPool (tuned)   |  1.268 ± 0.131   |  2.327 ± 0.272   |      2.307 |     3.45
+
+========================================================================================
+Total Elapsed: 502.2s
+========================================================================================

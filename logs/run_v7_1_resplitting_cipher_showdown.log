@@ -1,0 +1,130 @@
+==========================================================================================================
+VOYNICH MANUSCRIPT PHASE v7.1: DIRECT SHOWDOWN AGAINST WORD-RESPLITTING HOMOPHONIC CIPHERS
+==========================================================================================================
+Environment : Python 3.12.16 (Linux x86_64)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Random Seed : SEED = 42 | Corpus ZL3b-n.txt strictly read-only
+
+[PART 0] CORPUS PROVENANCE & CIPHER BENCHMARK SUITE
+  ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc
+  REAL P_body              : 3996 lines, 31893 tokens, 7886 types (204 folios)
+  REAL Currier B Subset    : 81 folios, 21055 tokens (Naibbe target dialect)
+  REAL Clean Object Labels : 923 lines, 1034 tokens
+  Inline `<->` Folios      : 111 folios
+  Held-Out Ref Latin Slice : 15,632 chars, 193 distinct len5..7 words (df>=2)
+  Generated Quire-Disjoint Cross-Fitted C10c-HLI (ALL 204f & Lang-B 81f) in 48.5s
+
+==========================================================================================================
+[PART 1] SHOWDOWN 1: OFFICIAL `naibbe_tables.csv` REVERSE-DECRYPTION & UNAMBIGUOUS SPLITABILITY AUDIT
+==========================================================================================================
+  [1.1] TOKEN & TYPE PARSEABILITY UNDER OFFICIAL NAIBBE SUBSTITUTION TABLES
+  Corpus                      | Tokens | Types |  SingleValid(Tok/Typ) | 2TokMerge% | ForbidColl% |   StrictOOV(Tok/Typ)
+  --------------------------------------------------------------------------------------------------------------------
+  Naibbe-v2 Pliny (0% drop)   |  31893 |  5692 | 100.00% / 100.00%   |      0.00% |       0.00% |   0.00% /   0.00%
+  Naibbe-v2 Pliny (3% drop)   |  31893 |  6554 |  97.12% /  86.04%   |      2.88% |       0.00% |   0.00% /   0.00%
+  Naibbe-Pub Pliny (Greshko)  |  31893 |  5399 |  99.30% /  99.04%   |      0.00% |       0.70% |   0.00% /   0.00%
+  REAL Voynich (ALL P_body)   |  31893 |  7886 |  74.45% /  33.83%   |     16.46% |       2.01% |   7.08% /  19.19%
+  REAL Voynich (Currier B)    |  21055 |  5333 |  77.33% /  38.35%   |     15.50% |       1.55% |   5.62% /  15.60%
+  REAL Voynich (Labels 1034)  |   1034 |   821 |  47.68% /  38.98%   |     35.01% |       2.42% |  14.89% /  18.15%
+  C10c-HLI (Zero-Meaning)     |  31893 |  6879 |  71.55% /  33.30%   |     19.21% |       2.03% |   7.21% /  16.72%
+
+  [1.2] DECODED CHARACTER-STREAM LATIN PHONOTACTICS & REAL-WORD HIT TEST (vs Held-Out Pliny Ref)
+  Decoded Stream Source       |  Chars |     P(u|q) [n_q] |  KL_1g |  KL_2g | CondKL |    LatW5/1k (Shuf, Lift)
+  ------------------------------------------------------------------------------------------------------------
+  Authentic Latin (Pliny 70%) |  45000 | 100.00% [ 730] |  0.002 |  0.029 |  0.027 |  28.69 ( 0.13, 222.59x)
+  Naibbe-v2 Pliny (0% drop)   |  48758 | 100.00% [ 784] |  0.002 |  0.025 |  0.023 |  29.76 ( 0.15, 201.53x)
+  Naibbe-v2 Pliny (3% drop)   |  50414 |  99.38% [ 813] |  0.001 |  0.025 |  0.024 |  29.32 ( 0.12, 250.51x)
+  Naibbe-Pub Pliny (Greshko)  |  48332 | 100.00% [ 776] |  0.002 |  0.026 |  0.024 |  29.13 ( 0.13, 223.49x)
+  REAL Voynich (ALL P_body)   |  55198 |   4.62% [ 520] |  0.053 |  0.870 |  0.817 |   0.25 ( 0.13,  1.97x)
+  REAL Voynich (Currier B)    |  35582 |   6.92% [ 260] |  0.058 |  0.841 |  0.783 |   0.34 ( 0.11,  3.16x)
+  C10c-HLI (Zero-Meaning)     |  58384 |   6.26% [ 639] |  0.065 |  0.884 |  0.819 |   0.09 ( 0.12,  0.74x)
+
+  [1.3] VERBATIM LINE-1 REVERSE-DECRYPTION TRACE (First 10 Tokens):
+    Naibbe-Pub Pliny  : `shedy qolkdair deor qokchey ols ol chaiin sheol` -> `ipomiferaearbor`
+    REAL f1r.1 (LangA): `fachys ykal ar ataiin shol shory cthres y` -> `[?]ine[?]sab[?]oioaimi`
+    REAL f75r.1(LangB): `kchedykary okeey qokar shykchedy qotar shedy` -> `npvtsmhnemi`
+    C10c-HLI (ZeroMn) : `kshor kchodan olcheol ol qokey ykary dydydy chypchy` -> `soixtsaaavit[?]etttartmo`
+    Top Strict-OOV Voynich Words (impossible even as 2-token merge): [('s', 174), ('r', 67), ('o', 40), ('l', 39), ('aiiin', 33), ('d', 17), ('chkaiin', 17)]
+
+==========================================================================================================
+[PART 2] SHOWDOWN 2: THE HOMOPHONY vs TOPIC-HIDING SCISSORS (`H = 1, 2, 3, 6` CARD-TABLE LADDER)
+  Tests why resplitting ciphers need 6 shuffled card tables: fewer tables leak recurring topic pairs
+  and starve vocabulary diversity (`Types`), while 6 tables erase topics at the cost of local echo.
+==========================================================================================================
+  Corpus / Table Count           | Types | Hapax% | Heaps |  Word Lock-2 Quire Z (p) |  Word Lock-3 Folio Z (p) |   Subword Lock-3 Z (p)
+  ----------------------------------------------------------------------------------------------------------------------------------
+  Pliny Resplit H=1 (1 Table)    |  1138 | 60.98% | 0.487 |  -2.84 (p=1.0000)       |  -1.24 (p=0.8533)       |  -1.33 (p=0.9000)
+  Pliny Resplit H=2 (2 Tables)   |  2093 | 50.41% | 0.479 |  -1.02 (p=0.8400)       |  -0.96 (p=0.8533)       |  +1.04 (p=0.1533)
+  Pliny Resplit H=3 (3 Tables)   |  3100 | 44.81% | 0.490 |  +0.44 (p=0.3333)       |  +0.10 (p=0.4733)       |  +0.56 (p=0.2600)
+  Pliny Resplit H=6 (Naibbe-v2)  |  6554 | 50.60% | 0.652 |  +0.69 (p=0.2333)       |  +0.58 (p=0.3000)       |  +1.59 (p=0.0933)
+  Dante Resplit H=6 (Naibbe-v2)  |  6156 | 45.09% | 0.634 |  +2.30 (p=0.0333)       |  +1.86 (p=0.0333)       |  +1.08 (p=0.1333)
+  Dante 1-to-1 Cipher (H=1 Word) |  6632 | 63.18% | 0.730 |  +5.55 (p=0.0067)       |  +3.19 (p=0.0067)       |  +0.93 (p=0.1867)
+  C10c-HLI (Zero-Meaning OOF)    |  6879 | 61.58% | 0.687 |  +1.88 (p=0.0467)       |  +1.29 (p=0.1267)       |  +1.62 (p=0.0867)
+  REAL Voynich (ALL P_body)      |  7886 | 71.49% | 0.747 |  +0.46 (p=0.3133)       |  +1.72 (p=0.0267)       |  +2.63 (p=0.0067)
+
+==========================================================================================================
+[PART 3] SHOWDOWN 3: SHORT-RANGE (`1-2` LINE) `Lev == 1` VARIANT ECHO vs STICKY-DECK TRADEOFF
+  Tests whether holding the same card table across consecutive chunks (`p_stay = 0.00..0.94`,
+  resetting at `<%>`) can reproduce Voynich's 1-character variant echo without collapsing `Types`.
+==========================================================================================================
+  Model / Cipher Variant       | Types | Hapax% |    k=1 SAME vs CROSS BG (Wilc p) | k=1 SAME_Lev1% |   WF_d3 | Lev1T% | Lev1_50%
+  ------------------------------------------------------------------------------------------------------------------------------
+  REAL Voynich (P_body)        |  7886 | 71.49% | 0.1186 vs 0.1099 (p=0.0010)   |  3.29% (2.46%) | +0.0080 | 38.54% |   45.45%
+  C10c-HLI (Zero-Meaning OOF)  |  6879 | 61.58% | 0.1001 vs 0.0994 (p=0.4579)   |  2.05% (2.06%) | +0.0022 | 34.82% |   36.46%
+  Naibbe-Pub Pliny (Official)  |  5399 | 41.84% | 0.0828 vs 0.0808 (p=0.3342)   |  1.47% (1.14%) | -0.0013 | 46.43% |   35.67%
+  Naibbe-v2 Std (p_stay=0.00)  |  6554 | 50.60% | 0.0817 vs 0.0828 (p=0.6115)   |  1.29% (1.38%) | -0.0003 | 40.02% |   32.01%
+  Naibbe-Sticky (p_stay=0.65)  |  5343 | 54.69% | 0.0806 vs 0.0784 (p=0.1859)   |  1.21% (1.11%) | +0.0016 | 36.35% |   32.79%
+  Naibbe-Sticky (p_stay=0.85)  |  4249 | 55.38% | 0.0808 vs 0.0763 (p=0.0419)   |  1.27% (0.92%) | +0.0070 | 36.36% |   31.45%
+  Naibbe-Sticky (p_stay=0.94)  |  3540 | 52.91% | 0.0847 vs 0.0748 (p=0.0000)   |  1.48% (0.66%) | +0.0102 | 35.54% |   30.63%
+  Naibbe-Ultimate (Lay+St0.85) |  4393 | 55.29% | 0.0843 vs 0.0787 (p=0.0006)   |  1.36% (1.03%) | +0.0050 | 36.31% |   31.69%
+
+  [3.2] STUB-FREE (`L >= 7`) & DRAWING-FREE (`no <->`) `<%>` BOUNDARY CHECK (`k = 1, 2, 3`):
+    REAL Voynich (P_body)        k=1: n=54f | BG 0.1210 vs 0.1144 (+0.0066, p=0.0083) | Lev1%  3.26% vs  2.00% (p=0.0000)
+    REAL Voynich (P_body)        k=2: n=82f | BG 0.1181 vs 0.1142 (+0.0040, p=0.1778) | Lev1%  2.93% vs  2.38% (p=0.0014)
+    REAL Voynich (P_body)        k=3: n=77f | BG 0.1201 vs 0.1135 (+0.0066, p=0.0613) | Lev1%  3.00% vs  2.63% (p=0.0974)
+    Naibbe-v2 Std (p_stay=0.00)  k=1: n=54f | BG 0.0824 vs 0.0793 (+0.0032, p=0.0635) | Lev1%  1.23% vs  1.27% (p=0.7338)
+    Naibbe-v2 Std (p_stay=0.00)  k=2: n=82f | BG 0.0824 vs 0.0817 (+0.0006, p=0.2824) | Lev1%  1.35% vs  1.00% (p=0.0016)
+    Naibbe-v2 Std (p_stay=0.00)  k=3: n=77f | BG 0.0809 vs 0.0810 (-0.0001, p=0.6790) | Lev1%  1.30% vs  1.27% (p=0.3610)
+    Naibbe-Ultimate (Lay+St0.85) k=1: n=54f | BG 0.0817 vs 0.0808 (+0.0009, p=0.3414) | Lev1%  1.20% vs  1.22% (p=0.3637)
+    Naibbe-Ultimate (Lay+St0.85) k=2: n=82f | BG 0.0793 vs 0.0776 (+0.0017, p=0.2702) | Lev1%  1.28% vs  1.29% (p=0.5126)
+    Naibbe-Ultimate (Lay+St0.85) k=3: n=77f | BG 0.0790 vs 0.0800 (-0.0010, p=0.3756) | Lev1%  1.21% vs  1.22% (p=0.6302)
+
+==========================================================================================================
+[PART 4] SHOWDOWN 4: PHYSICAL DRAWING-EDGE (`<->`) COUPLING & LEAK-FREE AI DETECTIVE SHOWDOWN
+==========================================================================================================
+  [4.1] PHYSICAL LAYOUT & DRAWING-BOUNDARY (`<->`) PROFILE (Exact Same 103 `<->` Folios + All `<%>` Starts)
+  Corpus / Model               | <%>Gal% | MidGal% | Int qo% -> Aft<-> qo% (  Delta) | Int o-% -> Aft<-> o-% | IntLen -> Bef<->Len
+  ------------------------------------------------------------------------------------------------------------------------------
+  REAL Voynich (P_body)        |  85.01% |   5.18% |  18.11% ->      3.10% (-15.01) |  18.65% ->     24.50% |   5.25 ->      4.60
+  C10c-HLI (Zero-Meaning OOF)  |  80.06% |   7.25% |  13.17% ->      2.42% (-10.74) |  20.98% ->     23.01% |   5.27 ->      5.30
+  Naibbe-Pub Pliny (Official)  |   6.51% |   7.83% |  18.08% ->     18.84% ( +0.76) |  24.95% ->     23.69% |   5.23 ->      5.22
+  Naibbe-v2 Pliny (Standard)   |   6.93% |   8.01% |  17.18% ->     19.11% ( +1.93) |  27.02% ->     25.17% |   5.44 ->      5.44
+  Naibbe-v2 Dante (Standard)   |   6.65% |   6.41% |  15.59% ->     15.61% ( +0.02) |  24.22% ->     22.21% |   5.38 ->      5.44
+  Naibbe-Sticky (p_stay=0.85)  |   8.63% |   7.43% |  15.85% ->     14.40% ( -1.45) |  28.04% ->     28.94% |   5.45 ->      5.42
+  Naibbe-Layout+ (Steel-Man)   |  54.17% |   7.62% |  17.63% ->      0.81% (-16.83) |  25.50% ->     80.89% |   5.42 ->      4.70
+  Naibbe-Ultimate (Lay+St0.85) |  55.02% |   7.24% |  16.42% ->      0.54% (-15.88) |  27.95% ->     81.83% |   5.49 ->      4.77
+
+  [4.2] LEAK-FREE QUIRE-DISJOINT `GKF(5)` AI DETECTIVE SHOWDOWN — ALL `204` `P_body` FOLIOS
+  Candidate vs REAL (204f)     |   word Acc / AUC | bigram Acc / AUC |  char3 Acc / AUC | (pref,suf) Acc/AUC | combined Acc / AUC
+  ----------------------------------------------------------------------------------------------------------------------------
+  Naibbe-Pub Pliny (Official)  |  95.1% / 0.9970 |  89.5% / 0.9654 |  99.5% / 1.0000 |   88.5% / 0.9604  |   98.5% / 1.0000
+  Naibbe-v2 Pliny (Standard)   |  95.1% / 0.9968 |  88.7% / 0.9723 |  99.0% / 1.0000 |   88.7% / 0.9616  |   98.3% / 1.0000
+  Naibbe-v2 Dante (Standard)   |  96.1% / 0.9988 |  88.5% / 0.9729 |  99.8% / 1.0000 |   89.5% / 0.9730  |   99.0% / 1.0000
+  Naibbe-Sticky (p_stay=0.85)  |  98.8% / 1.0000 |  99.0% / 0.9987 |  99.8% / 1.0000 |   93.1% / 0.9870  |   99.8% / 1.0000
+  Naibbe-Layout+ (Steel-Man)   |  95.1% / 0.9987 |  87.0% / 0.9618 |  99.3% / 1.0000 |   89.2% / 0.9624  |   98.5% / 1.0000
+  Naibbe-Ultimate (Lay+St0.85) |  98.3% / 1.0000 |  99.0% / 0.9997 |  99.8% / 1.0000 |   92.9% / 0.9905  |   99.8% / 1.0000
+  C10c-HLI (Zero-Meaning OOF)  |  53.7% / 0.5637 |  52.0% / 0.5225 |  62.5% / 0.7149 |   56.6% / 0.6171  |   59.6% / 0.6683
+
+  [4.3] DIALECT-CONTROLLED CHECK: CURRIER B ONLY (`$L=B`, `81` FOLIOS — NAIBBE'S TARGET DIALECT!)
+  Candidate vs REAL (LangB 81f) |   word Acc / AUC | bigram Acc / AUC |  char3 Acc / AUC | (pref,suf) Acc/AUC | combined Acc / AUC
+  -----------------------------------------------------------------------------------------------------------------------------
+  Naibbe-Pub Pliny (Official)   |  98.1% / 1.0000 |  91.4% / 0.9802 | 100.0% / 1.0000 |   84.0% / 0.9413  |  100.0% / 1.0000
+  Naibbe-v2 Pliny (Standard)    |  98.8% / 1.0000 |  92.6% / 0.9845 | 100.0% / 1.0000 |   87.0% / 0.9582  |  100.0% / 1.0000
+  Naibbe-v2 Dante (Standard)    |  99.4% / 1.0000 |  92.0% / 0.9756 | 100.0% / 1.0000 |   90.1% / 0.9832  |  100.0% / 1.0000
+  Naibbe-Layout+ (Steel-Man)    |  98.8% / 1.0000 |  92.0% / 0.9752 | 100.0% / 1.0000 |   83.3% / 0.9416  |  100.0% / 1.0000
+  Naibbe-Ultimate (Lay+St0.85)  | 100.0% / 1.0000 |  98.1% / 0.9989 | 100.0% / 1.0000 |   93.2% / 0.9901  |  100.0% / 1.0000
+  C10c-HLI (Zero-Meaning OOF)   |  51.2% / 0.4306 |  48.8% / 0.5062 |  53.1% / 0.5071 |   52.5% / 0.5940  |   50.0% / 0.4664
+
+==========================================================================================================
+PHASE v7.1 COMPLETED SUCCESSFULLY in 412.5s | ZL3b-n.txt SHA-256 VERIFIED UNCHANGED: bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc
+==========================================================================================================
