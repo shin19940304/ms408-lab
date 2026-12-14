@@ -1,0 +1,87 @@
+======================================================================================================================
+VOYNICH MANUSCRIPT PHASE v8.2: TRUE FREE-PARAMETER COMPRESSION FRONTIER & SCRIBE-1 (`Currier A`) RESIDUAL ANATOMY
+======================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | GKF(5) Seeds = [(1442, 5042, 520), (1942, 5242, 820), (2442, 5442, 520)] | 5x2 Seeds = [(942, 4042, 420), (1442, 4242, 420), (1942, 4442, 420)]
+
+======================================================================================================================
+[PART 0] INTEGRITY, ACTIVE POISON-CANARY ZERO-LEAKAGE, DETERMINISM & EXACT PARAMETER DECOMPOSITION
+======================================================================================================================
+  [0.1] ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+        Canonical P_body         : 3996 lines, 31893 tokens, 7886 types, 204 folios
+
+  [0.2] Exact Per-Block Free-Parameter Decomposition of `C12v3-Clean (K=200, B=75, T=80)`:
+        Scribe 2 (Currier B): TOTAL=11060 | suffix_S=4579 (41.4%) | core_M=3070 (27.8%) | inter_word=1351 (12.2%) | lex_bi=1222 (11.0%) | tmpl_T=781 (7.1%) | prefix_P=57
+        Scribe 1 (Currier A): TOTAL=13319 | suffix_S=5815 (43.7%) | core_M=3955 (29.7%) | inter_word=1457 (10.9%) | lex_bi=1139 (8.6%) | tmpl_T=894 (6.7%) | prefix_P=59
+
+  [0.3] Active Poison-Canary Zero-Leakage Proof (`te_fols[:6]`, 2,487 tokens overwritten with `zzzzz`):
+        C12v4-P1Bal (Full+2p)   : 2487/2487 tokens 100.000% bit-identical (ZERO leakage, valid_c3=0, char4=0)
+        C12v4-Compact-2k4       : 2487/2487 tokens 100.000% bit-identical (ZERO leakage, valid_c3=0, char4=0)
+        C12v4-AddLogLin-2k2     : 2487/2487 tokens 100.000% bit-identical (ZERO leakage, valid_c3=0, char4=0)
+  [0.4] PYTHONHASHSEED=1 vs 2 Determinism (`C12v4-Compact-2k4`): 3500330beb55c936 == 3500330beb55c936 (100% BIT-IDENTICAL)
+
+======================================================================================================================
+[PART 1 & PART 2] SCRIBE-1 (`Currier A`) RESIDUAL ANATOMY & SEED-0 `GKF(5)` COMPRESSION PARETO FRONTIER
+======================================================================================================================
+  [1.1] Empirical Paragraph Line-1 `p/f` Gallows Rate (Real `ZL3b-n.txt`):
+        Scribe 1 (Currier A): p1_j0= 44.5% (n=227) | p1_j>=1= 20.2% (n=1487) | p2+_j>=1= 1.3% (n=6794) [ratio=15.5x]
+        Scribe 2 (Currier B): p1_j0= 61.1% (n=149) | p1_j>=1= 22.9% (n=1153) | p2+_j>=1= 1.4% (n=7403) [ratio=16.1x]
+        Scribe 3 (Currier B): p1_j0= 60.4% (n=285) | p1_j>=1= 17.2% (n=2500) | p2+_j>=1= 1.1% (n=6504) [ratio=15.9x]
+
+  [2.1] Seed-0 `GKF(5)` Full Pareto Frontier (All 204f + Unpooled Scribe 1 & Scribe 2 + 4-Page Bifolio Z):
+        0. C11c-TrainRho (Full ~2k+char4)       | S2_P=18720 (S1_P=18720) | Typ=6811 Hpx=61.0% | w=53.9 bi=48.0 c3=54.7 ps=58.3 comb=56.9(0.599) | S1=65.2/59.4 S2=51.1/50.0 | BifZ=-2.03(p=0.0250)
+        1. C12v3-Clean (v8.1r Base)             | S2_P=11060 (S1_P=13319) | Typ=5916 Hpx=65.5% | w=52.5 bi=51.5 c3=61.5 ps=56.6 comb=59.1(0.659) | S1=67.0/59.8 S2=52.2/51.1 | BifZ=-3.16(p=0.0010)
+        2. C12v4-P1Bal (Full + bal p1_mid)      | S2_P=11062 (S1_P=13321) | Typ=5855 Hpx=65.0% | w=55.1 bi=52.7 c3=63.0 ps=58.6 comb=58.3(0.709) | S1=67.9/60.7 S2=52.2/50.0 | BifZ=-2.21(p=0.0165)
+        3. C12v4-Compact-4k5 (No Slot-S)        | S2_P= 4470 (S1_P= 5181) | Typ=5253 Hpx=65.4% | w=54.2 bi=54.4 c3=66.2 ps=64.2 comb=64.2(0.743) | S1=69.6/64.3 S2=52.2/51.1 | BifZ=-2.12(p=0.0185)
+        4. C12v4-Compact-2k4 (Factored <=2.5k)  | S2_P= 2667 (S1_P= 3048) | Typ=5169 Hpx=68.4% | w=66.7 bi=65.0 c3=73.3 ps=71.3 comb=73.8(0.877) | S1=73.2/67.4 S2=56.7/53.3 | BifZ=-2.41(p=0.0120)
+        5. C12v4-Ultra-1k8 (Ultra <2k)          | S2_P= 1905 (S1_P= 2132) | Typ=4813 Hpx=69.0% | w=79.2 bi=69.9 c3=82.4 ps=71.6 comb=82.6(0.959) | S1=77.2/78.1 S2=64.4/62.2 | BifZ=-1.84(p=0.0420)
+        6. C12v4-AddLogLin-2k2 (Softmax Ctrl)   | S2_P=  753 (S1_P=  660) | Typ=7866 Hpx=78.6% | w=71.6 bi=65.9 c3=94.1 ps=86.3 comb=90.4(0.988) | S1=96.9/95.1 S2=88.9/80.0 | BifZ=-3.84(p=0.0005)
+
+  [1.2] Scribe-1 (`Currier A`, 112f) Residual Feature Closure Audit (Seed 0 OOF):
+        Feature  |   REAL |   C11c |  C12v3 |  P1Bal | Cmp2k4
+        pch      |    146 |    156 |     85 |    109 |    113
+        ^pc      |     49 |     45 |     27 |     38 |     41
+        phy      |     27 |     22 |     13 |     23 |     30
+        qop      |     24 |     24 |     16 |     13 |      7
+        ry$      |     74 |     71 |     42 |     64 |     88
+        ory      |     49 |     46 |     26 |     43 |     54
+        ^lc      |      9 |      9 |     27 |     23 |     11
+        ^sc      |     41 |     47 |     74 |     51 |     55
+        ^oc      |     58 |     96 |     90 |     91 |    100
+        ho$      |    249 |    260 |    315 |    287 |    310
+        hos      |     75 |     94 |    111 |    100 |     91
+        hoy      |     26 |     22 |     41 |     44 |     18
+        eeo      |    197 |    226 |    185 |    187 |    196
+        iii      |     44 |     60 |     33 |     36 |     86
+
+  [1.3] Scribe-1 Section Breakdown (`Herbal-A 95f` vs `All Scribe-1 112f`) on `C11c`, `C12v3-Clean`, `C12v4-P1Bal`:
+        0. C11c-TrainRho (Full ~2k+char4)   : All S1 (112f) c3=65.2% comb=59.4% | Herbal-A only (95f) c3=58.4% comb=57.9% (AUC=0.670)
+        1. C12v3-Clean (v8.1r Base)         : All S1 (112f) c3=67.0% comb=59.8% | Herbal-A only (95f) c3=64.7% comb=57.9% (AUC=0.739)
+        2. C12v4-P1Bal (Full + bal p1_mid)  : All S1 (112f) c3=67.9% comb=60.7% | Herbal-A only (95f) c3=64.7% comb=55.3% (AUC=0.761)
+
+======================================================================================================================
+[PART 3] 3-SEED `GKF(5)` & WITHIN-QUIRE `5x2` CV + 3-SEED `BIFOLIO Z` + PHYSICAL FIDELITY AUDIT
+======================================================================================================================
+
+  [3.1] C12v4-Compact-4k5 (4,470p) (S2_P=4470):
+        Quire-Disjoint GKF(5) : word=53.8±0.3% | bi=52.5±1.6% | char3=67.4±1.0% | (p,s)=63.5±2.2% | comb=64.5±0.5% (AUC=0.739, p>.05:0/3) | BifZ=-2.06±1.10 (p<.05:2/3)
+        Unpooled 3-Seed GKF(5): Scribe 1 c3=68.0±2.3% comb=62.6±1.7% | Scribe 2 c3=54.8±2.3% comb=52.2±0.9%
+        Within-Quire 5x2 CV   : word=60.0±1.0% | bi=57.3±3.0% | char3=74.8±1.2% | (p,s)=70.3±2.6% | comb=70.9±1.2% (AUC=0.842, p>.05:0/3)
+
+  [3.1] C12v4-Compact-2k4 (2,667p) (S2_P=2667):
+        Quire-Disjoint GKF(5) : word=69.3±3.2% | bi=63.0±1.4% | char3=74.8±2.1% | (p,s)=70.8±2.2% | comb=75.9±1.5% (AUC=0.893, p>.05:0/3) | BifZ=-3.02±0.75 (p<.05:3/3)
+        Unpooled 3-Seed GKF(5): Scribe 1 c3=74.1±1.0% comb=71.1±2.7% | Scribe 2 c3=57.4±0.5% comb=52.6±1.0%
+
+  [3.2] Simultaneous Physical & Codicological Fidelity (Seed 0 OOF):
+        REAL Voynich (P_body 204f)  : Types=7886 Hpx=71.5% Heaps=0.747 | Lev1=3.29%(2.46%) | AftG=0.27%(oG=17.74%) Bef<=3=32.6% | BifZ=-4.61(p=0.0005)
+        C12v4-P1Bal (11,062p)       : Types=5855 Hpx=65.0% Heaps=0.781 | Lev1=2.79%(2.01%) | AftG=0.00%(oG=16.80%) Bef<=3=24.0% | BifZ=-2.21(p=0.0165)
+        C12v4-Compact-4k5 (4,470p)  : Types=5253 Hpx=65.4% Heaps=0.770 | Lev1=2.90%(2.92%) | AftG=0.00%(oG=18.28%) Bef<=3=28.0% | BifZ=-2.12(p=0.0185)
+        C12v4-Compact-2k4 (2,667p)  : Types=5169 Hpx=68.4% Heaps=0.844 | Lev1=3.53%(3.09%) | AftG=0.00%(oG=19.35%) Bef<=3=33.8% | BifZ=-2.41(p=0.0120)
+
+======================================================================================================================
+[PART 4] SYMMETRIC NATURAL-LANGUAGE CONTROL (`DANTE ITALIAN`, 204 FOLIOS, 31,893 TOKENS)
+======================================================================================================================
+  [4.1] Dante Italian vs `C12v4-Compact-2k4-IT` (S2_P=3118): word=96.6% | bi=96.6% | char3=92.4% | (p,s)=65.9% | comb=95.6% (AUC=0.999)
+
+[DONE] ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED) | Total Elapsed: 581.6s
