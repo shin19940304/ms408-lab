@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Issue #21 (Phase v8.2) zero-jargon broadsheet builder for build_newspaper_reports.py."""
+"""Issue #20 (Phase v8.2) zero-jargon broadsheet builder for build_newspaper_reports.py."""
 from typing import Callable, Dict
 
 
 def build_v8_2_edition(masthead: Callable, wrap_broadsheet: Callable, sidebar_photos: Callable) -> Dict[str, str]:
     header = masthead(
-        21,
+        20,
         "Phase v8.2｜相性ルールの真の圧縮限界 ＆ 書き手1（薬草A＋製薬A）残差の正体",
         "日曜1面トップ特報｜11,060個の相性表はどこまで削れるか？そして「書き手1だけ65%見破られる謎」を全2,000語丸暗記モデルと直接対決させたら…",
         "書き手2は<strong>2,667個（約1/4）</strong>でもコイン投げ（<strong>52.6%</strong>）＆見開きの波3戦全勝！<br class=\"hidden sm:inline\" />一方、書き手1の「65.2%の壁」は<strong>全2,000語丸暗記でも同じ65.2%</strong>——薬草Aと製薬Aの境目＆段落1行目の柱文字15.5倍集中が正体だった",
@@ -364,9 +364,9 @@ def build_v8_2_edition(masthead: Callable, wrap_broadsheet: Callable, sidebar_ph
 
     return {
         "id": "v8_2",
-        "prefix": "v82",
+        "prefix": "v82_",
         "filename": "voynich_news_v8_2.html",
-        "title": "ヴォイニッチ検証新聞 第21号（Phase v8.2）｜相性パラメータの真の圧縮限界＆書き手1残差の正体",
+        "title": "ヴォイニッチ検証新聞 第20号（Phase v8.2）｜相性パラメータの真の圧縮限界＆書き手1残差の正体",
         "body": body,
         "script": script,
     }

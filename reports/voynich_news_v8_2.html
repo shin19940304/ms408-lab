@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ヴォイニッチ検証新聞 第21号（Phase v8.2）｜相性パラメータの真の圧縮限界＆書き手1残差の正体</title>
+  <title>ヴォイニッチ検証新聞 第20号（Phase v8.2）｜相性パラメータの真の圧縮限界＆書き手1残差の正体</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .news-serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
@@ -17,7 +17,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
         <div class="flex flex-wrap items-center gap-2 font-bold">
           <span class="px-2 py-0.5 bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">MS 408 科学検証</span>
-          <span>第 21 号（Phase v8.2｜相性ルールの真の圧縮限界 ＆ 書き手1（薬草A＋製薬A）残差の正体）</span>
+          <span>第 20 号（Phase v8.2｜相性ルールの真の圧縮限界 ＆ 書き手1（薬草A＋製薬A）残差の正体）</span>
           <span>｜</span>
           <span>乱数種 SEED=42</span>
         </div>
@@ -318,14 +318,14 @@
   </div>
 
   <!-- LIGHTBOX MODAL -->
-  <div id="v82lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="v82CloseLightbox()">
+  <div id="v82_lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4" onclick="v82_CloseLightbox()">
     <div class="max-w-3xl w-full bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)]">
-        <div id="v82lightboxCap" class="text-xs sm:text-sm font-bold text-[var(--foreground)]"></div>
-        <button type="button" onclick="v82CloseLightbox()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">✕ とじる</button>
+        <div id="v82_lightboxCap" class="text-xs sm:text-sm font-bold text-[var(--foreground)]"></div>
+        <button type="button" onclick="v82_CloseLightbox()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">✕ とじる</button>
       </div>
       <div class="p-3 bg-black flex justify-center">
-        <img id="v82lightboxImg" src="" alt="拡大画像" class="max-h-[75vh] w-auto object-contain rounded" />
+        <img id="v82_lightboxImg" src="" alt="拡大画像" class="max-h-[75vh] w-auto object-contain rounded" />
       </div>
     </div>
   </div>
@@ -339,18 +339,18 @@
     document.querySelectorAll('img[data-img]').forEach((img) => { img.src = IMGS[img.dataset.img]; });
 
     function openLightbox(key, caption) {
-      document.getElementById('v82lightboxImg').src = IMGS[key];
-      document.getElementById('v82lightboxCap').textContent = caption;
-      const lb = document.getElementById('v82lightbox');
+      document.getElementById('v82_lightboxImg').src = IMGS[key];
+      document.getElementById('v82_lightboxCap').textContent = caption;
+      const lb = document.getElementById('v82_lightbox');
       lb.classList.remove('hidden');
       lb.classList.add('flex');
     }
-    function v82CloseLightbox() {
-      const lb = document.getElementById('v82lightbox');
+    function v82_CloseLightbox() {
+      const lb = document.getElementById('v82_lightbox');
       lb.classList.add('hidden');
       lb.classList.remove('flex');
     }
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') v82CloseLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') v82_CloseLightbox(); });
 
     (function () {
       const COMP_DATA = {
