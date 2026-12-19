@@ -1,0 +1,114 @@
+====================================================================================================================
+VOYNICH MANUSCRIPT PHASE v8.1: DIFFERENTIAL RESIDUAL ANATOMY & MINIMAL COMPOUND-TEMPLATE MODEL (`C12v2-Tmpl`)
+====================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Random Seed : SEED = 42 | 3-Seed GKF(5) Schedule = [(1442, 5042, 520), (1942, 5242, 820), (2442, 5442, 520)]
+
+====================================================================================================================
+[PART 0] CORPUS PROVENANCE, SHA-256 READ-ONLY CHECK & ACTIVE POISON-CANARY ZERO-LEAKAGE PROOF
+====================================================================================================================
+  [0.1] ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+        Canonical P_body         : 3996 lines, 31893 tokens, 7886 types across 204 folios
+  [0.2] Active Poison-Canary `C12v2-Tmpl(K=50,B=75,T=80)  `: 2487/2487 tokens 100.000% bit-identical (rho_s=0.535, rho_i=0.225, ZERO leakage)
+  [0.2] Active Poison-Canary `C12v2-Tmpl(K=200,B=75,T=80) `: 2487/2487 tokens 100.000% bit-identical (rho_s=0.535, rho_i=0.225, ZERO leakage)
+
+====================================================================================================================
+[PART 1] DIFFERENTIAL RESIDUAL ANATOMY (`C11c-TrainRho` vs `C12-Chain(K=200, B=65)`, SEED 0 OOF)
+====================================================================================================================
+  [1.1] Out-of-Quire Coverage of Multi-Atom Cores (`len(ms) >= 2`) by Top-T Compound Templates (TRAIN -> TEST):
+        Top- 20 compound templates : covers 35.89% of multi-atom core tokens (68.84% of ALL tokens with single-atom + templates)
+        Top- 40 compound templates : covers 45.33% of multi-atom core tokens (73.43% of ALL tokens with single-atom + templates)
+        Top- 80 compound templates : covers 54.16% of multi-atom core tokens (77.73% of ALL tokens with single-atom + templates)
+        Top-120 compound templates : covers 60.30% of multi-atom core tokens (80.71% of ALL tokens with single-atom + templates)
+        Global Top-15 compound cores: a-r(712), k-ch(613), t-ch(570), o-l(564), a-l(507), o-r(434), p-ch(360), l-k(310), ch-ckh(213), ai-r(189), l-ch(175), sh-o(144), k-e(140), ch-e-d(133), ch-o(128)
+
+  [1.2] Direct `C11c-TrainRho` vs `C12-Chain(K=200, B=65)` Differential Classifiers (Seed 0):
+        char3 Acc=71.8% (AUC=0.797) | word_bigram Acc=57.4% (AUC=0.593)
+        Top-10 UNDER-generated char3 in C12 (missing rare parts / compound stems):
+          cfh   coef=+0.925 | REAL=  64 | C11c=  95 | C12-Base=  13
+          eeb   coef=+0.623 | REAL=  15 | C11c=  19 | C12-Base=   2
+          eb$   coef=+0.616 | REAL=  14 | C11c=  18 | C12-Base=   2
+          ^cf   coef=+0.597 | REAL=  31 | C11c=  33 | C12-Base=   5
+          im$   coef=+0.566 | REAL=  46 | C11c=  44 | C12-Base=  17
+          oee   coef=+0.560 | REAL= 186 | C11c= 142 | C12-Base=  86
+          hhy   coef=+0.506 | REAL=  58 | C11c=  92 | C12-Base=  50
+          ir$   coef=+0.494 | REAL= 465 | C11c= 557 | C12-Base= 358
+          om$   coef=+0.433 | REAL= 155 | C11c= 160 | C12-Base= 144
+          ees   coef=+0.415 | REAL= 210 | C11c= 202 | C12-Base= 160
+        Top-10 OVER-generated char3 in C12 (boundary collisions / echo leaks / simple-word excess):
+          hoy   coef=-0.574 | REAL=  31 | C11c=  50 | C12-Base=  81
+          aai   coef=-0.479 | REAL=   0 | C11c=   0 | C12-Base=  18
+          ^dt   coef=-0.425 | REAL=   6 | C11c=   0 | C12-Base=  19
+          oy$   coef=-0.417 | REAL=  85 | C11c=  79 | C12-Base= 123
+          ^st   coef=-0.391 | REAL=   1 | C11c=   0 | C12-Base=  22
+          daa   coef=-0.385 | REAL=   2 | C11c=   0 | C12-Base=  13
+          oky   coef=-0.355 | REAL= 333 | C11c= 417 | C12-Base= 466
+          ^ky   coef=-0.349 | REAL=  17 | C11c=  10 | C12-Base=  19
+          ^lc   coef=-0.315 | REAL= 307 | C11c= 128 | C12-Base= 166
+          okc   coef=-0.313 | REAL= 523 | C11c= 545 | C12-Base= 602
+        Top-6 Differential word_bigrams (UNDER vs OVER in C12-Base):
+          UNDER bi:s_aiin              coef=+0.398 | REAL= 25 | C11c= 23 | C12-Base= 16
+          UNDER bi:chol_daiin          coef=+0.369 | REAL= 27 | C11c= 32 | C12-Base= 32
+          UNDER bi:shol_kaiin          coef=+0.348 | REAL=  2 | C11c=  0 | C12-Base=  0
+          UNDER bi:chol_shol           coef=+0.344 | REAL=  5 | C11c=  3 | C12-Base=  9
+          OVER  bi:daiin_daiin         coef=-0.344 | REAL= 11 | C11c=  7 | C12-Base= 23
+          OVER  bi:daiin_aiin          coef=-0.313 | REAL=  1 | C11c= 13 | C12-Base= 12
+
+====================================================================================================================
+[PART 2] STEPWISE ABLATION OF MINIMAL EXTENSIONS AT FIXED `K=200` (ZERO EXTRA MEMORIZED WORDS, SEED 0)
+====================================================================================================================
+  Ablation Stage                         |   Primitives | Types |  Hpx% |   word |     bi |  char3 |  (p,s) |   combined (AUC)
+  ------------------------------------------------------------------------------------------------------------------
+  0. Base: C12-Chain (K=200, B=65)       | 265 (200+65) |  6614 |  69.0 |  54.9% |  56.1% |  68.1% |  62.3% |  63.2% (0.769)
+  1. +M1: Rare Parts (B=75, +10p)        | 275 (200+75) |  6633 |  68.9 |  53.7% |  55.4% |  60.3% |  61.0% |  61.5% (0.701)
+  2. +M1+M2: +Core Templates (T=40)      |   315 (+40t) |  6100 |  67.4 |  53.2% |  58.6% |  62.7% |  61.0% |  59.8% (0.714)
+  3. +M1+M2+M3a: +Soft Bnd & Echo Guard  |   315 (+40t) |  5932 |  66.5 |  52.2% |  54.9% |  60.8% |  60.0% |  59.3% (0.703)
+  4. +M1+M2+M3a+M4: +Part Bigram (T=40)  |   315 (+40t) |  5820 |  65.7 |  54.4% |  51.0% |  63.7% |  58.8% |  58.1% (0.670)
+  5. +M1+M2(T=80)+M3a+M4 (C12v2-Tmpl)    |   355 (+80t) |  5711 |  64.8 |  53.4% |  50.5% |  59.8% |  52.9% |  58.3% (0.655)
+  NegCtrl: +M1+M2(T=40)+Hard valid_c3    |   315 (+40t) |  5445 |  63.4 |  55.1% |  57.4% |  64.7% |  62.7% |  61.8% (0.709)
+
+====================================================================================================================
+[PART 3] 3-SEED QUIRE-DISJOINT GKF(5) PARETO FRONTIER: `C11c` vs `C12-Chain` (v8.0) vs `C12v2-Tmpl` (v8.1)
+====================================================================================================================
+  Model                          |    Primitives | Types |  Hpx% |  word (±SD) |    bi (±SD) | char3 (±SD) | (p,s) (±SD) |  combined (±SD, AUC, p>.05)
+  ----------------------------------------------------------------------------------------------------------------------------------------------------
+  C11c-TrainRho (Full ~2k)       |        ~2000w |  6717 |  60.7 |  52.3±1.3% |  47.3±1.0% |  57.4±2.1% |  57.5±0.6% |  56.4± 1.4% (0.616, 1/3)
+  C12-Chain (K=200, B=65) [v8]   |  265 (200+65) |  6616 |  68.6 |  56.3±1.3% |  56.5±0.6% |  67.6±0.5% |  63.6±2.4% |  64.2± 1.6% (0.758, 0/3)
+  C12v2-Tmpl (K=50,B=75,T=80)    |  205 (50+155) |  5843 |  63.4 |  58.3±0.6% |  52.8±2.6% |  66.1±0.7% |  57.5±2.1% |  62.5± 1.7% (0.753, 0/3)
+  C12v2-Tmpl (K=200,B=75,T=80)   | 355 (200+155) |  5763 |  64.6 |  54.4±1.4% |  50.7±0.6% |  63.1±2.4% |  56.1±2.3% |  59.3± 1.6% (0.687, 0/3)
+
+====================================================================================================================
+[PART 4] SIMULTANEOUS STRUCTURAL & PHYSICAL FIDELITY AUDIT (SEED 0 OOF, STRICT 7-FRAME BIFOLIO)
+====================================================================================================================
+  Model                          | Types |  Hpx% | Heaps |  k=1 Lev1(Cr) | Aft 1stG | Aft o+G | Bef<=3 |      7-Frame Same/Adj/Oth (Z, p)
+  --------------------------------------------------------------------------------------------------------------------------------------
+  REAL Voynich (P_body 204f)     |  7886 |  71.5 | 0.747 | 3.29%(2.46%) |    0.27% |  17.74% |  32.6% | 1.876/2.606/2.603 (Z=-4.61, p=0.0005)
+  C11c-TrainRho (Full ~2k)       |  6811 |  61.0 | 0.679 | 2.08%(2.62%) |    0.00% |  17.74% |  25.4% | 2.267/2.436/2.381 (Z=-2.03, p=0.0250)
+  C12-Chain (K=200, B=65) [v8]   |  6614 |  69.0 | 0.714 | 2.95%(2.05%) |    0.00% |  19.22% |  27.5% | 2.153/2.513/2.409 (Z=-3.01, p=0.0020)
+  C12v2-Tmpl (K=50,B=75,T=80)    |  5825 |  63.6 | 0.688 | 2.73%(1.98%) |    0.13% |  20.03% |  29.2% | 2.147/2.432/2.346 (Z=-2.76, p=0.0020)
+  C12v2-Tmpl (K=200,B=75,T=80)   |  5711 |  64.8 | 0.674 | 2.89%(2.68%) |    0.00% |  15.86% |  26.6% | 2.415/2.550/2.399 (Z=-1.18, p=0.1204)
+
+  [4.2] Before/After Residual Closure Audit (`REAL` vs `C11c` vs `C12-Base` vs `C12v2-Tmpl(K=200,B=75,T=80)`):
+  Feature (Category)             |   REAL |   C11c | C12-Base | C12v2-Tmpl
+  ------------------------------------------------------------------------
+  cfh   [M1 rare part]           |     64 |     95 |       13 |         75
+  eeb   [M1 rare part]           |     15 |     19 |        2 |         13
+  im$   [M1 rare part]           |     46 |     44 |       17 |         54
+  iii   [M1 rare part]           |    170 |    168 |      117 |         86
+  ^op   [M2 compound stem]       |    296 |    302 |      210 |        221
+  oee   [M2 compound stem]       |    186 |    142 |       86 |        116
+  eeo   [M2 compound stem]       |    601 |    499 |      396 |        391
+  aai   [M3 boundary collision]  |      0 |      0 |       18 |          1
+  ^st   [M3 echo/junc leak]      |      1 |      0 |       22 |          1
+  ^dt   [M3 echo/junc leak]      |      6 |      0 |       19 |          4
+  hoy   [M3 suffix excess]       |     31 |     50 |       81 |         85
+  bi:s_aiin       [M4 under]     |     25 |     23 |       16 |         25
+  bi:daiin_cthy   [M4 under]     |     11 |     17 |        4 |         13
+  bi:ol_chedy     [M4 under]     |     16 |      8 |        4 |          6
+  bi:daiin_daiin  [M4 over]      |     11 |      7 |       23 |         12
+
+====================================================================================================================
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (100% READ-ONLY VERIFIED)
+Total Elapsed Time       : 537.8s
+====================================================================================================================
