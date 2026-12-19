@@ -1,0 +1,47 @@
+======================================================================================================================
+PHASE v8.3a: SYMMETRIC NATURAL-LANGUAGE CONTROLS ON `Clean C12v4r-Compact-4k5` (STEP 0 + BLOCK A)
+======================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | PYTHONHASHSEED = 42 | GKF(5) Seeds = [(1442, 5042, 520), (1942, 5242, 820), (2442, 5442, 520)] | workers = 2
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+Canonical P_body         : 3996 lines, 31893 tokens, 204 folios
+All-inclusive params     : Clean Compact-4k5 S2=4493 / S1=5204 | True2k3 S2=2186 / S1=2427
+NL corpora               : Dante 204f / 31893 tok (untiled) | Pliny 107f / 8994 tok (untiled)
+
+[time] generation of 13 jobs x 5 folds done at 258.7s
+[time] evaluation done at 315.1s
+
+======================================================================================================================
+[STEP 0] ANCHOR REPRODUCTION
+======================================================================================================================
+  [0.1] Voynich vs Clean Compact-4k5 seed 0: word=53.2% | bi=54.2% | char3=66.2% | comb=59.3% (AUC=0.739) | BifZ=-1.03 (p=0.1529)
+  [0.1] Voynich vs Clean Compact-4k5 seed 1: word=55.9% | bi=55.1% | char3=67.9% | comb=64.2% (AUC=0.734) | BifZ=-4.21 (p=0.0005)
+  [0.1] Voynich vs Clean Compact-4k5 seed 2: word=52.5% | bi=56.4% | char3=64.7% | comb=61.0% (AUC=0.711) | BifZ=-2.42 (p=0.0115)
+  [0.1] 3-seed: comb=61.5±2.0% (AUC=0.728) | char3=66.3±1.3% | BifZ=-2.55±1.30 (p<.05:2/3)
+  [0.1] v8.2r anchor (61.5±2.0%, BifZ -2.55±1.30) reproduced: YES
+  [0.2] A0 Dante vs True2k3 seed 0 : word=86.5% | bi=96.1% | char3=87.7% | comb=90.4% (AUC=0.983)
+  [0.2] A0 Pliny vs True2k3 seed 0 : word=87.9% | bi=73.4% | char3=93.0% | comb=92.5% (AUC=0.999)
+  [0.2] v8.2r anchor (90.4% / 92.5%) reproduced: YES
+
+======================================================================================================================
+[BLOCK A] DANTE / PLINY vs `Clean C12v4r-Compact-4k5` (Italian-native decomposition, 3 seeds)
+======================================================================================================================
+  [A1] Dante Italian seed 0: word=83.1% | bi=92.2% | char3=82.1% | comb=88.5% (AUC=0.964)
+  [A1] Dante Italian seed 1: word=84.6% | bi=91.4% | char3=81.1% | comb=90.0% (AUC=0.960)
+  [A1] Dante Italian seed 2: word=82.6% | bi=92.6% | char3=80.4% | comb=86.8% (AUC=0.937)
+  [A1] Dante Italian 3-seed: word=83.4% | bi=92.1% | char3=81.2±0.7% | comb=88.4±1.3% (min 86.8%, AUC=0.954) | Delta_NL = +26.9pp vs Voynich 61.5%
+  [A2] Pliny Latin   seed 0: word=89.7% | bi=60.7% | char3=86.9% | comb=88.3% (AUC=0.994)
+  [A2] Pliny Latin   seed 1: word=86.4% | bi=60.3% | char3=93.5% | comb=91.6% (AUC=0.999)
+  [A2] Pliny Latin   seed 2: word=92.1% | bi=60.3% | char3=87.4% | comb=89.3% (AUC=0.998)
+  [A2] Pliny Latin   3-seed: word=89.4% | bi=60.4% | char3=89.3±3.0% | comb=89.7±1.4% (min 88.3%, AUC=0.997) | Delta_NL = +28.2pp vs Voynich 61.5%
+
+  [A3] Sensitivity: Pliny with Latin-native decomposition (seed 0)
+  [A3] Pliny vs Compact-4k5 (Latin-native) : word=69.2% | bi=62.1% | char3=74.3% | comb=73.8% (AUC=0.977) | vs Italian-decomp seed 0 88.3% (-14.5pp)
+  [A3] Pliny vs True2k3     (Latin-native) : word=76.2% | bi=63.1% | char3=86.4% | comb=86.0% (AUC=0.998) | vs Italian-decomp seed 0 92.5% (-6.5pp)
+
+  [GATE] Pre-registered decision (3-seed mean comb, Italian-decomp primary):
+         Dante = 88.4±1.3% | Pliny = 89.7±1.4% | min = 88.4% -> VERDICT = GRAY
+         Decomposition-artifact flag (Pliny PASS under Italian but <90 under Latin-native): not raised
+
+[DONE] ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED) | Total Elapsed: 315.1s
