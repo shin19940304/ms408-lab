@@ -1,0 +1,90 @@
+======================================================================================================================
+INDEPENDENT THIRD-PARTY PEER REVIEW & ADVERSARIAL STRESS-TEST SUITE: PHASE v8.2 (`Carbon` Audit)
+======================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | GKF(5) Seeds = [(1442, 5042, 520), (1942, 5242, 820), (2442, 5442, 520)] | 5x2 Seeds = [(942, 4042, 420), (1442, 4242, 420), (1942, 4442, 420)]
+
+======================================================================================================================
+[AUDIT 1] CODE INTEGRITY, 1-TO-1 LOG/REPORT PARITY, POISON-CANARY PROOF & 4 CONCRETE CODE/ACCOUNTING DEFECTS
+======================================================================================================================
+  [1.1] ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+        Canonical P_body         : 3996 lines, 31893 tokens, 7886 types across 204 folios
+  [1.2] 1-to-1 Log <-> Markdown Parity : v8.2 14/14 headline anchors VERIFIED
+  [1.3] Active Poison-Canary `C12v4r-CleanP1 (Repaired)      `: 2487/2487 tokens 100.000% bit-identical (ZERO leakage)
+  [1.3] Active Poison-Canary `C12v4r-True2k3 (<=2.5k All-Incl)`: 2487/2487 tokens 100.000% bit-identical (ZERO leakage)
+  [1.3] Active Poison-Canary `SteelMan-AddLogLin-1WayMasked  `: 2487/2487 tokens 100.000% bit-identical (ZERO leakage)
+  [1.4] PYTHONHASHSEED=1 vs 2 Determinism (`C12v4r-True2k3`): f0af1a7d863d1e3d == f0af1a7d863d1e3d (100% IDENTICAL)
+
+  [1.5] Bug 1A Live Reproduction (`v8.1r C12v3-Clean` vs `v8.2 'C12v3-Clean'`):
+        `s_slot_cnt` moved outside non-template branch (`199 -> 209`, `+10` params): first token divergence at index 1618 (`sasal` vs `sasdy`)
+
+  [1.6] Bug 1C Exact All-Inclusive Parameter Audit (`Tabular` + `p_use_lex` + `wave_sigmas` + `rho_s/rho_i`):
+        v8.1r C12v3-Clean (K=200,T=80)                  | S2: tab=11050 -> ALL=11075 | S1: tab=13308 -> ALL=13333
+        v8.2 C12v4-Compact-4k5 (K=200,T=80)             | S2: tab= 4470 -> ALL= 4495 | S1: tab= 5181 -> ALL= 5206
+        v8.2 'Compact-2k4' (K=160,T=65 OVERRUN!)        | S2: tab= 2667 -> ALL= 2692 | S1: tab= 3048 -> ALL= 3073
+        v8.2 AddLogLin-Handicapped (max_iter=35)        | S2: tab=  753 -> ALL=  778 | S1: tab=  660 -> ALL=  685
+        v8.2r C12v4r-CleanP1 (Repaired K=200,T=80)      | S2: tab=11052 -> ALL=11077 | S1: tab=13310 -> ALL=13335
+        v8.2r C12v4r-True2k3 (Fixed K=200,T=80 <=2.5k!) | S2: tab= 2161 -> ALL= 2186 | S1: tab= 2402 -> ALL= 2427
+        v8.2r SteelMan-AddLogLin-Unmasked (K=200,T=80)  | S2: tab= 1595 -> ALL= 1620 | S1: tab= 1576 -> ALL= 1601
+        v8.2r SteelMan-AddLogLin-1WayMasked (+Mask DoF) | S2: tab= 2391 -> ALL= 2416 | S1: tab= 2532 -> ALL= 2557
+
+======================================================================================================================
+[AUDIT 2] CONFOUND-FREE STEEL-MAN `AddLogLin` SHOWDOWN: UNMASKED vs 1-WAY SUPPORT-MASKED (SEED 0 `GKF(5)`)
+======================================================================================================================
+  1. True v8.1r C12v3-Clean (11,075 all-incl)           | Typ=5867 Hpx=65.6% | w=52.2 bi=49.0 c3=62.0 ps=55.4 comb=57.1(0.649) | S1=65.2/60.7 S2=50.0/50.0 | BifZ=-3.12(p=0.0005)
+  2. Repaired C12v4r-CleanP1 (11,077 all-incl)          | Typ=5777 Hpx=65.1% | w=53.7 bi=52.7 c3=63.0 ps=56.6 comb=59.8(0.665) | S1=65.2/60.3 S2=53.3/50.0 | BifZ=-0.81(p=0.2149)
+  3. v8.2 C12v4-Compact-4k5 (4,495 all-incl)            | Typ=5253 Hpx=65.4% | w=54.2 bi=54.4 c3=66.2 ps=64.2 comb=64.2(0.743) | S1=69.6/64.3 S2=52.2/51.1 | BifZ=-2.12(p=0.0185)
+  4. Repaired C12v4r-True2k3 (Fixed K=200,T=80 <=2.5k)  | Typ=6223 Hpx=70.4% | w=65.9 bi=61.3 c3=77.0 ps=72.3 comb=75.0(0.851) | S1=71.4/73.7 S2=57.8/54.4 | BifZ=-2.37(p=0.0075)
+  5. SteelMan-AddLogLin-Unmasked (Converged + Full Aux) | Typ=7418 Hpx=76.1% | w=65.9 bi=61.5 c3=88.0 ps=71.3 comb=84.6(0.957) | S1=87.5/84.8 S2=72.2/60.0 | BifZ=-2.67(p=0.0030)
+  6. SteelMan-AddLogLin-1WayMasked (+Binary 1-Way Mask) | Typ=5829 Hpx=68.3% | w=64.5 bi=66.7 c3=81.6 ps=72.5 comb=79.9(0.881) | S1=83.9/81.2 S2=61.1/55.6 | BifZ=-3.10(p=0.0010)
+
+  [2.1] Exact Confound-Free Causal Effect of 1-Way Zero-Support Masking (`Unmasked` -> `1WayMasked`):
+        `char3`: 88.0% -> 81.6% (-6.4pp) | `combined`: 84.6% -> 79.9% (-4.7pp) | `Types`: 7418 (76.1% Hpx) -> 5829 (68.3% Hpx)
+
+======================================================================================================================
+[AUDIT 3] 3-SEED `C12v4r-True2k3` (`<=2,500` ALL-INCL) & DECONFOUNDING THE SCRIBE-2 `52.6%` ASYMMETRY CLAIM
+======================================================================================================================
+  [3.1] 3-Seed GKF(5) `Clean C12v4r-Compact-4k5 (fix_p1_bal=False, 4,493 all-incl)`:
+        ALL 204f: word=53.8±1.5% | bi=55.2±0.9% | char3=66.3±1.3% | (p,s)=61.8±1.5% | comb=61.5±2.0% (AUC=0.728) | BifZ=-2.55±1.30 (p<.05:2/3)
+        Unpooled: Scribe 1 c3=68.6±2.7% comb=61.2±3.3% | Scribe 2 c3=55.6±4.0% comb=51.5±1.4%
+  [3.1] 3-Seed GKF(5) `Repaired C12v4r-True2k3 (2,186 S2 / 2,427 S1 all-incl, K=200,T=80)`:
+        ALL 204f: word=68.2±1.7% | bi=62.1±1.2% | char3=75.5±1.9% | (p,s)=74.5±1.7% | comb=75.9±0.7% (AUC=0.853) | BifZ=-3.17±0.75 (p<.05:3/3)
+        Unpooled: Scribe 1 c3=72.5±0.9% comb=74.1±2.0% | Scribe 2 c3=59.3±1.0% comb=55.2±0.5%
+
+  [3.2] Deconfounding Scribe 2 (`Quire M` 20/45f Single-Quire Starvation + `n=45` vs `n=112` Sample Power, Seed 0):
+        C12v3-Clean (11.1k)      | GKF(5): S1(n=112)=65.2/60.7% -> S1(matched n=45)=64.6±4.6/59.5±6.3% vs S2(n=45)=50.0/50.0%
+                                 | 5x2 CV: ALL=65.2% | S1(n=112)=63.4/56.7% vs S2(n=45, Quire-M split!)=60.0/56.7%
+        C12v4-Compact-4k5 (4.5k) | GKF(5): S1(n=112)=69.6/64.3% -> S1(matched n=45)=64.0±3.4/62.9±5.2% vs S2(n=45)=52.2/51.1%
+                                 | 5x2 CV: ALL=70.1% | S1(n=112)=71.0/61.6% vs S2(n=45, Quire-M split!)=67.8/57.8%
+        C12v4r-True2k3 (<=2.5k)  | GKF(5): S1(n=112)=71.4/73.7% -> S1(matched n=45)=63.2±4.5/62.9±5.5% vs S2(n=45)=57.8/54.4%
+                                 | 5x2 CV: ALL=83.3% | S1(n=112)=77.7/75.4% vs S2(n=45, Quire-M split!)=71.1/68.9%
+
+======================================================================================================================
+[AUDIT 4] DEEP ANATOMY OF SCRIBE 1 (`Currier A`): `PHARMA-A` 2-QUIRE SPLIT & `C12v4r-CleanP1` FEATURE CLOSURE
+======================================================================================================================
+  [4.1] Real `Herbal-A` (95f, 7,425 tok) vs `Pharma-A` (16f, Quires O & S ONLY, 2,136 tok) `char3 JSD` = 0.09289
+        Pharma-A enriched (`keo/oke/eol/eeo`): keo=159/87 (5.99x), oke=249/144 (5.68x), eol=235/148 (5.22x), eeo=105/92 (3.76x)
+        Herbal-A enriched (`tch/otc/cha/hai`): tch=469/14 (9.1x), otc=280/6 (13x), cha=227/4 (16x), hai=145/1 (40x)
+
+  [4.2] Scribe-1 Feature Audit (`REAL` vs `v8.1r C12v3` vs `Repaired CleanP1` vs `Repaired True2k3`, Seed 0 OOF):
+        Feature  |   REAL |  v8.1r | CleanP1 | True2k3
+        pch      |    146 |     85 |      89 |      95
+        ^pc      |     49 |     26 |      25 |      34
+        phy      |     27 |     14 |      13 |      20
+        ry$      |     74 |     38 |      71 |      66
+        ory      |     49 |     24 |      48 |      47
+        ^lc      |      9 |     27 |      18 |      20
+        ^sc      |     41 |     74 |      71 |      48
+        ho$      |    249 |    317 |     324 |     277
+        hos      |     75 |    110 |     114 |     107
+        hoy      |     26 |     39 |      27 |      19
+        eeo      |    197 |    190 |     195 |     186
+
+======================================================================================================================
+[AUDIT 5] SYMMETRIC NATURAL-LANGUAGE CONTROLS (`DANTE ITALIAN` 204f & `PLINY LATIN` 204f TILED/MATCHED)
+======================================================================================================================
+  [5.1] Dante Italian (Divina Commedia, 31,893 tok)     (204f, 31893 tok) vs `C12v4r-True2k3`: word=86.5% | bi=96.1% | char3=87.7% | comb=90.4% (AUC=0.983)
+  [5.1] Pliny Latin (Naturalis Historia Bk16, matched)  (107f,  8994 tok) vs `C12v4r-True2k3`: word=87.9% | bi=73.4% | char3=93.0% | comb=92.5% (AUC=0.999)
+
+[DONE] ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED) | Total Elapsed: 578.2s
