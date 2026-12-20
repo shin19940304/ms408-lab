@@ -7,7 +7,7 @@ Pre-registered plan: `v8_3_experiment_plan.md` (Block B) + `peer_review_v8_3a_ca
     (`tabular + 9 p_use_lex + 14 wave_sigmas + 2 fold rhos`) enforced across EVERY active stratum (`pri`, `hl`, `l`,
     AND `Hand-4` `('all',)` fallback — closing `Bug 3A-5`).
   - Evaluates 3-seed Quire-Disjoint `GKF(5)` across the full single-family `Compact-lambda` budget grid:
-      * `B in {4493, 4000, 3500, 3000, 2500, 2186}` (all 3 seeds each = 18 full 204-folio runs)
+      * `B in {4493, 4000, 3500, 3000, 2186}` (all 3 seeds each = 15 full 204-folio runs)
       * Ceiling bit-identity check (`H2-identity`): `Compact-lambda @ <= 9,008` vs unpruned `Clean Compact-4k5` Seed 0
         (`31,893 / 31,893` OOF tokens identical; 3-seed `61.5 ± 2.0%` verified in `logs/run_v8_3a_nl_controls.log`)
       * Legacy `<= 2.5k` parity anchor (`H2-family`): `Repaired C12v4r-True2k3` Seed 0 (`75.0%` reproduced; 3-seed
@@ -368,7 +368,7 @@ def _worker_voynich_fold_all_budgets(task):
     """
     Fits unpruned stems + sorted LLR candidates ONCE for fold `sp_i`, and generates:
       - Unpruned `Clean Compact-4k5` (Seed 0) + Ceiling `<=9,008` outer-only identity check (Seed 0)
-      - ALL 6 `Compact-lambda` budgets `(4493, 4000, 3500, 3000, 2500, 2186)` across ALL 3 SEEDS!
+      - ALL 5 `Compact-lambda` budgets `(4493, 4000, 3500, 3000, 2186)` across ALL 3 SEEDS!
       - Legacy `C12v4r-True2k3` (Seed 0 parity check)
     """
     sp_i, tr_f, te_f, body_lines, folios = task
@@ -407,7 +407,7 @@ def _worker_voynich_fold_all_budgets(task):
     out_by_tag["unpruned_4k5_s0"] = [(tr_f, te_f, syn_u_tr, syn_u_te, rs_out, ri_out)]
     max_ai_by_tag["unpruned_4k5_s0"] = mai_u
 
-    # 2. All 6 Compact-lambda budgets across all 3 seeds
+    # 2. All 5 Compact-lambda budgets across all 3 seeds
     for bud in BUDGET_GRID:
         per_seed = []
         mai_b = 0
