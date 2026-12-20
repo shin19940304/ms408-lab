@@ -1,0 +1,198 @@
+======================================================================================================================
+PHASE v8.4 BLOCK A: SCRIBE-1 (LANG A) & `char3` RESIDUAL DISSECTION + H1/H2/H3 FALSIFICATION TESTS
+======================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | PYTHONHASHSEED = 42 | GKF(5) Seeds = [(1442, 5042, 520), (1942, 5242, 820), (2442, 5442, 520)] | workers = 2
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+Canonical P_body : 3996 lines, 31893 tokens, 204 folios
+Scribe counts    : S1=112 fols, S2=45 fols, S3=31 fols | Label folios=57
+
+======================================================================================================================
+[A.0] ACTIVE HELD-OUT POISON-CANARY ZERO-LEAKAGE CHECK (`Compact-lambda @ <= 4,493`, Fold 0)
+======================================================================================================================
+  Poison-Canary Result: 12550 / 12550 (100.000%) BIT-IDENTICAL -> ZERO LEAKAGE VERIFIED
+
+======================================================================================================================
+[A.1] ANCHOR REPRODUCTION: OVERALL & PER-SCRIBE ACCURACY (`Compact-lambda @ 4,493` & `@ 2,186`, GKF(5))
+======================================================================================================================
+  Compact-lambda @ <= 4493 (3-seed GKF(5)):
+    ALL (204f) : comb=61.1±2.8% (s0=58.3%) | char3=65.2±1.6% (s0=66.2%) | word=53.8% | bi=55.6% | AUC=0.726
+    Hand 1 (112f): comb=61.0±3.1% (s0=57.1%) | char3=68.5±2.8% (s0=65.6%) | word=51.8% | bi=48.1% | AUC=0.774
+    Hand 2 ( 45f): comb=51.5±1.4% (s0=50.0%) | char3=55.6±4.0% (s0=52.2%) | word=50.7% | bi=44.4% | AUC=0.511
+    Hand 3 ( 31f): comb=40.9±4.2% (s0=38.7%) | char3=48.9±4.2% (s0=45.2%) | word=37.1% | bi=52.2% | AUC=0.185
+  Compact-lambda @ <= 2186 (3-seed GKF(5)):
+    ALL (204f) : comb=62.7±1.9% (s0=60.0%) | char3=64.1±0.6% (s0=63.2%) | word=56.5% | bi=64.3% | AUC=0.738
+    Hand 1 (112f): comb=61.2±2.4% (s0=61.6%) | char3=65.8±1.9% (s0=63.8%) | word=53.9% | bi=59.1% | AUC=0.800
+    Hand 2 ( 45f): comb=51.1±1.6% (s0=50.0%) | char3=54.4±3.3% (s0=53.3%) | word=50.4% | bi=51.5% | AUC=0.525
+    Hand 3 ( 31f): comb=41.9±2.6% (s0=45.2%) | char3=46.2±4.2% (s0=50.0%) | word=32.8% | bi=44.6% | AUC=0.162
+
+======================================================================================================================
+[A.2a] TOP-30 DISCRIMINATIVE `char3` FEATURES — OVERALL 204 FOLIOS (`Compact-lambda @ <= 4,493`, Seed-0 GKF(5))
+======================================================================================================================
+  Overall char3: acc=66.2%, paired=80.9%, AUC=0.760 | Top-30 sign consistency >=4/5: 30/30 (100.0%) | REAL+=8, SYN+=22
+  Rk char3     Pos   Dir      Coef Cons Real/10k  Syn/10k  Ratio  Top Real Examples | Top Syn Examples
+   1 ^lk       init  SYN+   -0.642 5/5     129.8     57.4   2.26  lkaiin,lkeedy,lkeey | lkeol,lkaiin,lkedy
+   2 oke       mid   SYN+   -0.621 5/5     720.5    455.3   1.58  qokeedy,qokeey,qokedy | qokeey,okeedy,qokedy
+   3 oda       mid   SYN+   -0.589 5/5     208.8    274.4   0.76  odaiin,chodaiin,qodaiin | odaiin,qodaiin,todaiin
+   4 eol       mid   SYN+   -0.539 5/5     282.5    211.0   1.34  cheol,sheol,okeol | cheol,sheol,okeol
+   5 ikh       mid   REAL+  +0.524 5/5      10.0      1.9   5.31  shoikhy,aikhy,oikhy | aikheky,shoikhaiin,saikhdy
+   6 kai       mid   SYN+   -0.514 5/5     491.3    491.3   1.00  qokain,qokaiin,okaiin | qokaiin,okaiin,okain
+   7 ked       mid   SYN+   -0.488 5/5     201.9    181.2   1.11  qokedy,okedy,lkedy | qokedy,okedy,ykedy
+   8 edy       mid   SYN+   -0.487 5/5    1253.9    896.4   1.40  chedy,shedy,qokeedy | chedy,shedy,okeedy
+   9 qok       mid   SYN+   -0.481 5/5     960.1    771.6   1.24  qokeedy,qokeey,qokain | qokaiin,qokar,qokeey
+  10 kee       mid   SYN+   -0.479 5/5     629.9    365.6   1.72  qokeedy,qokeey,okeey | qokeey,okeedy,qokeedy
+  11 ypc       mid   REAL+  +0.448 5/5      19.8     16.9   1.17  ypchedy,ypchdy,ypchy | ypchy,ypchdy,ypchor
+  12 eeo       mid   SYN+   -0.437 5/5     188.4    106.3   1.77  qokeeody,qokeeo,cheeor | cheeor,sheeol,olkeeody
+  13 ram       mid   REAL+  +0.430 5/5      28.5     22.6   1.26  ram,daram,oram | daram,cholkaram,aram
+  14 ho$       final SYN+   -0.424 5/5      93.1    110.4   0.84  sho,cho,qotcho | sho,cho,ctho
+  15 ^oc       init  SYN+   -0.423 5/5      39.8     56.1   0.71  ockhy,octhy,ockhey | ockhy,octhy,ockhey
+  16 al$       final SYN+   -0.422 5/5     510.1    418.3   1.22  qokal,dal,al | okal,qokal,dal
+  17 eoc       mid   REAL+  +0.416 5/5      21.0     12.9   1.63  cheockhy,cheocthy,sheocthy | sheocthy,sheockhey,sheocthhy
+  18 ith       mid   REAL+  +0.412 5/5       6.9      1.3   5.46  aithy,oithy,qoaithy | qoaithy
+  19 ^ck       init  SYN+   -0.410 5/5      56.1     57.1   0.98  ckhy,ckhey,ckhol | ckhy,ckhey,ckheey
+  20 ode       mid   REAL+  +0.404 5/5      10.7      1.9   5.64  odeey,qodeedy,chodey | odeed,qodeeeg,qodeesy
+  21 ain       mid   SYN+   -0.401 5/5     507.3    485.4   1.05  qokain,dain,okain | dain,otain,okain
+  22 eor       mid   SYN+   -0.398 5/5     126.4    107.5   1.17  cheor,sheor,qokeor | cheor,sheor,okeor
+  23 ^sa       init  SYN+   -0.388 5/5     141.7    140.8   1.01  saiin,sain,sar | saiin,sair,sain
+  24 ^to       init  REAL+  +0.387 5/5      56.8     75.9   0.75  tol,tor,tody | todaiin,tor,tody
+  25 ^ky       init  SYN+   -0.384 5/5       5.3      6.6   0.81  ky,kydainy,kydain | ky,kydy,kyd
+  26 ^ys       init  SYN+   -0.380 5/5      32.3     35.4   0.91  yshey,yshedy,ysheey | yshedy,yshy,ysheedy
+  27 in$       final SYN+   -0.380 5/5    1700.7   1956.5   0.87  daiin,aiin,qokain | daiin,aiin,qokaiin
+  28 hed       mid   SYN+   -0.378 5/5     729.9    554.4   1.32  chedy,shedy,lchedy | chedy,shedy,chedaiin
+  29 ar$       final SYN+   -0.377 5/5     677.0    773.2   0.88  dar,ar,qokar | okar,dar,qokar
+  30 dl$       final REAL+  +0.374 5/5      12.5      3.1   3.99  dl,odl,arodl | dl,cheodl,qotodl
+
+======================================================================================================================
+[A.2b] TOP-30 DISCRIMINATIVE `char3` FEATURES — SCRIBE-1 ONLY (112 FOLIOS, `Compact-lambda @ <= 4,493`, Seed-0 GKF(5))
+======================================================================================================================
+  S1 char3: acc=65.6%, paired=85.7%, AUC=0.833 | Top-30 sign consistency >=4/5: 30/30 (100.0%) | REAL+=8, SYN+=22 | Overlap w/ All Top-30: 14/30
+  Rk char3     Pos   Dir      Coef Cons Real/10k  Syn/10k  Ratio  Top Real Examples | Top Syn Examples
+   1 oda       mid   SYN+   -0.522 5/5     324.9    347.4   0.94  chodaiin,odaiin,shodaiin | odaiin,chodaiin,shodaiin
+   2 heo       mid   SYN+   -0.463 5/5     622.1    672.3   0.93  cheol,cheor,sheol | cheol,cheor,sheol
+   3 oke       mid   SYN+   -0.429 5/5     403.8    364.8   1.11  okeol,qokeey,okeey | qokeol,qokeey,okeol
+   4 ^sa       init  SYN+   -0.423 5/5     120.9    142.4   0.85  saiin,sal,sar | saiin,sain,sar
+   5 eol       mid   SYN+   -0.390 5/5     393.5    397.6   0.99  cheol,okeol,sheol | cheol,sheol,qokeol
+   6 kee       mid   SYN+   -0.360 5/5     297.2    266.4   1.12  qokeey,okeey,ykeey | qokeey,keey,okeey
+   7 eeo       mid   SYN+   -0.359 5/5     201.9    193.7   1.04  cheeor,okeeol,okeeor | cheeor,qokeeol,sheeol
+   8 eor       mid   SYN+   -0.350 5/5     233.7    246.0   0.95  cheor,sheor,okeor | cheor,sheor,okeor
+   9 ech       mid   REAL+  +0.341 5/5      17.4     15.4   1.13  qokechy,kolkechy,oechockhy | qokechy,olkechtaiin,oechokshol
+  10 eod       mid   SYN+   -0.340 5/5     276.7    257.2   1.08  cheody,qokeody,sheody | cheody,qokeody,cheodaiin
+  11 eey       mid   SYN+   -0.339 5/5     397.6    401.7   0.99  qokeey,sheey,cheey | cheey,sheey,qokeey
+  12 ^yc       init  SYN+   -0.324 5/5     106.6    106.6   1.00  ychor,ychol,ychey | ychor,ycheey,ychody
+  13 chy       mid   SYN+   -0.319 5/5     573.9    629.2   0.91  chy,qotchy,qokchy | chy,qotchy,qokchy
+  14 oes       mid   SYN+   -0.317 5/5       1.0      2.0   0.50  oesearies | oes,qoesey
+  15 ^ck       init  SYN+   -0.310 5/5     150.6    146.5   1.03  ckhey,ckhy,ckhol | ckhey,ckheey,ckhy
+  16 ar$       final SYN+   -0.307 5/5     414.0    376.1   1.10  dar,char,ar | dar,char,chear
+  17 ey$       final SYN+   -0.305 5/5     920.3    892.6   1.03  chey,shey,cthey | chey,shey,cheey
+  18 che       mid   SYN+   -0.303 5/5     913.1    957.2   0.95  chey,cheol,cheor | chey,cheol,cheor
+  19 ^te       init  REAL+  +0.303 5/5      29.7     16.4   1.81  teol,tey,teey | teol,tey,teo
+  20 hok       mid   SYN+   -0.299 5/5     170.1    154.7   1.10  choky,chokchy,chokaiin | choky,chokchy,chokaiin
+  21 al$       final SYN+   -0.293 5/5     295.1    280.8   1.05  dal,okal,sal | dal,okal,otal
+  22 ^sc       init  SYN+   -0.293 5/5      42.0     74.8   0.56  schey,schol,schor | schey,schor,schol
+  23 ikh       mid   REAL+  +0.292 5/5      11.3      2.0   5.48  shoikhy,cheoikhy,okaiikhal | aikheky,daiikhody
+  24 ese       mid   REAL+  +0.291 5/5      11.3      4.1   2.75  deeeese,shesed,chokesey | qoesey,eseshain,ycheseeey
+  25 eoc       mid   REAL+  +0.287 5/5      24.6     21.5   1.14  cheockhy,sheockhey,cheocthy | sheockhey,cheocphy,ysheocpheol
+  26 eom       mid   REAL+  +0.279 5/5      20.5     19.5   1.05  cheom,okeom,qokeom | cheom,okeom,olcheom
+  27 dl$       final REAL+  +0.277 5/5       8.2      0.0 820.84  dl,odl,ydl | 
+  28 dal       mid   SYN+   -0.273 5/5     181.4    180.4   1.01  dal,daldy,qodal | dal,daldy,qodal
+  29 ^oc       init  SYN+   -0.273 5/5      59.4     87.1   0.68  ochor,ochy,ockhy | ockhy,ockhey,octhy
+  30 dg$       final REAL+  +0.268 5/5       9.2      3.1   2.99  ychopordg,dairodg,okokchodg | qodg,odg,toldg
+
+======================================================================================================================
+[A.2c] MOST DETECTABLE SCRIBE-1 FOLIOS (TOP 20 BY S1-`combined` OOF MARGIN) & QUIRE/SECTION SUMMARY
+======================================================================================================================
+  Rk Folio  Q  Sec Fold  Tok   cbMrg   c3Mrg   AllC3   TTR Burst   DF1 LblOv    JSD
+   1 f25r   D  H      2   46  +0.184  +0.226  +0.255  0.87  0.22  0.15  0.00  0.302
+   2 f9r    B  H      1   78  +0.135  +0.187  +0.216  0.92  0.14  0.26  0.00  0.237
+   3 f16r   B  H      1   73  +0.131  +0.159  +0.178  0.90  0.18  0.32  0.00  0.297
+   4 f36v   E  H      4   65  +0.130  +0.185  +0.274  0.83  0.25  0.22  0.00  0.302
+   5 f16v   B  H      1   70  +0.116  +0.149  +0.161  0.80  0.34  0.19  0.00  0.294
+   6 f17r   C  H      3   74  +0.108  +0.150  +0.195  0.96  0.08  0.28  0.00  0.281
+   7 f19v   C  H      3   73  +0.103  +0.177  +0.240  0.82  0.26  0.21  0.00  0.289
+   8 f20r   C  H      3   82  +0.103  +0.144  +0.122  0.91  0.15  0.18  0.00  0.213
+   9 f24v   C  H      3   82  +0.096  +0.091  +0.123  0.94  0.10  0.27  0.00  0.261
+  10 f90v2  O  H      0   63  +0.093  +0.138  +0.191  0.89  0.19  0.29  0.00  0.327
+  11 f6v    A  H      4  106  +0.092  +0.174  +0.206  0.80  0.32  0.22  0.00  0.264
+  12 f6r    A  H      4   83  +0.087  +0.127  +0.219  0.83  0.29  0.11  0.00  0.271
+  13 f90v1  O  H      0   89  +0.082  +0.134  +0.135  0.91  0.16  0.25  0.00  0.268
+  14 f37v   E  H      4   83  +0.081  +0.187  +0.187  0.76  0.34  0.24  0.00  0.275
+  15 f15v   B  H      1   66  +0.075  +0.143  +0.168  0.70  0.45  0.08  0.00  0.304
+  16 f23v   C  H      3   84  +0.074  +0.097  +0.102  0.86  0.24  0.26  0.00  0.282
+  17 f53r   G  H      2   56  +0.073  +0.115  +0.124  0.93  0.12  0.27  0.00  0.318
+  18 f14v   B  H      1   62  +0.072  +0.105  +0.140  0.89  0.16  0.29  0.00  0.373
+  19 f44r   F  H      3   68  +0.072  +0.128  +0.169  0.93  0.15  0.29  0.00  0.301
+  20 f19r   C  H      3   72  +0.069  +0.114  +0.173  0.65  0.53  0.15  0.00  0.326
+
+  Scribe-1 Quire-Level Breakdown (Binding Order):
+  Quire Sec    Fols   Tok MeanTok   cbMrg  cbPair%   c3Mrg  c3Pair%  MeanJSD
+  A     H/T      16  1419    88.7  +0.034    81.2%  +0.059    81.2%    0.247
+  B     H        14   954    68.1  +0.058    92.9%  +0.093   100.0%    0.288
+  C     H        16  1353    84.6  +0.050    93.8%  +0.072    93.8%    0.269
+  D     H        12   818    68.2  +0.031    75.0%  +0.061    83.3%    0.263
+  E     H         8   545    68.1  +0.039    87.5%  +0.082    87.5%    0.281
+  F     H         8   709    88.6  +0.030    87.5%  +0.051    75.0%    0.247
+  G     H        12  1013    84.4  +0.010    58.3%  +0.013    75.0%    0.237
+  O     H/P      12  1280   106.7  +0.032    91.7%  +0.066   100.0%    0.260
+  Q     H         4   367    91.8  +0.033    75.0%  +0.039    50.0%    0.246
+  S     P        10  1300   130.0  +0.034   100.0%  +0.031    80.0%    0.260
+
+======================================================================================================================
+[A.3] HYPOTHESIS H1 FALSIFICATION TESTS (LEXICAL BURST / LABEL OVERLAP / PAGE-SPECIFIC WORDS)
+======================================================================================================================
+  H1-a Same-folio label overlap rate     : rho(cbMrg)=-0.119 (p=0.2120) | rho(c3Mrg)=-0.099 (p=0.2967) | Top20=0.000 vs Bot20=0.000 (MW p=nan)
+  H1-a Folio-exclusive word rate (DF=1)  : rho(cbMrg)=+0.108 (p=0.2591) | rho(c3Mrg)=+0.148 (p=0.1183) | Top20=0.225 vs Bot20=0.214 (MW p=0.2036)
+  H1-a Within-folio repeat/burst rate    : rho(cbMrg)=-0.161 (p=0.0891) | rho(c3Mrg)=-0.114 (p=0.2324) | Top20=0.233 vs Bot20=0.270 (MW p=0.1333)
+  H1-a Type-Token Ratio (TTR)            : rho(cbMrg)=+0.158 (p=0.0965) | rho(c3Mrg)=+0.096 (p=0.3156) | Top20=0.855 vs Bot20=0.833 (MW p=0.1198)
+  H1-a Folio token length                : rho(cbMrg)=-0.091 (p=0.3376) | rho(c3Mrg)=-0.071 (p=0.4597) | Top20=73.750 vs Bot20=80.700 (MW p=0.1328)
+
+  H1-b Counterfactual Token-Masking Ablations (`Compact-lambda @ <= 4,493`, Seed-0 GKF(5)):
+    Mask same-folio label-shared words                 | ALL c3=65.0% (-1.2pp, red=+7.6%) cb=58.8% | S1 c3=65.6% cb=57.1% (+0.0pp, red=-0.0%)
+    Deduplicate within-folio repeats (keep 1st only)   | ALL c3=65.9% (-0.2pp, red=+1.5%) cb=62.0% | S1 c3=67.9% cb=59.4% (+2.2pp, red=-31.3%)
+    Remove corpus-rare words (DF <= 2)                 | ALL c3=84.8% (+18.6pp, red=-115.2%) cb=82.8% | S1 c3=87.5% cb=83.0% (+25.9pp, red=-362.5%)
+
+======================================================================================================================
+[A.4] HYPOTHESIS H2 FALSIFICATION TESTS (LOCAL SPELLING/MORPHOLOGY DEFICIT)
+======================================================================================================================
+  H2-a Top-30 S1 char3 occurrences by generator path:
+    REAL S1 ( 7057 hits): lex_200=42.4% | tmpl_80=19.6% | free_asm=38.1%
+    SYN  S1 ( 7084 hits): lex_200=45.0% | tmpl_80=20.1% | free_asm=34.9%
+    Position dist (Top-30 ALL): {'init': 7, 'mid': 18, 'final': 5} | (Top-30 S1): {'mid': 19, 'init': 6, 'final': 5}
+  H2-b Drop Top-30 char3 features from classifier:
+    ALL char3: 66.2% -> 61.3% (-4.9pp, AUC 0.760->0.737)
+    S1  char3: 65.6% -> 61.6% (-4.0pp, AUC 0.833->0.794)
+  H2-c Train-Only S1 Morphological Expansion (K=350, T=200, unpruned S1):
+    GKF(5): ALL c3=64.7% (-1.5pp) cb=58.8% | S1 c3=66.1% (+0.4pp) cb=56.2% (-0.9pp)
+
+======================================================================================================================
+[A.5] HYPOTHESIS H3 FALSIFICATION TESTS (INTER-QUIRE DRIFT: QUIRE-DISJOINT GKF(5) vs FOLIO-RANDOM KF(5))
+======================================================================================================================
+  Compact-lambda @ <= 4493 (Seed-0):
+    ALL  : GKF comb=58.3% c3=66.2% (AUC 0.735) -> KF comb=70.6% (+12.3pp) c3=73.5% (+7.4pp, AUC 0.826)
+    Hand 1: GKF comb=57.1% c3=65.6% (AUC 0.800) -> KF comb=62.1% (+4.9pp) c3=71.4% (+5.8pp, AUC 0.826)
+    Hand 2: GKF comb=50.0% c3=52.2% (AUC 0.445) -> KF comb=55.6% (+5.6pp) c3=61.1% (+8.9pp, AUC 0.700)
+    Hand 3: GKF comb=38.7% c3=45.2% (AUC 0.140) -> KF comb=61.3% (+22.6pp) c3=82.3% (+37.1pp, AUC 0.813)
+  Compact-lambda @ <= 2186 (Seed-0):
+    ALL  : GKF comb=60.0% c3=63.2% (AUC 0.739) -> KF comb=68.1% (+8.1pp) c3=71.1% (+7.8pp, AUC 0.817)
+    Hand 1: GKF comb=61.6% c3=63.8% (AUC 0.790) -> KF comb=62.9% (+1.3pp) c3=67.0% (+3.1pp, AUC 0.806)
+    Hand 2: GKF comb=50.0% c3=53.3% (AUC 0.446) -> KF comb=55.6% (+5.6pp) c3=60.0% (+6.7pp, AUC 0.722)
+    Hand 3: GKF comb=45.2% c3=50.0% (AUC 0.154) -> KF comb=61.3% (+16.1pp) c3=74.2% (+24.2pp, AUC 0.784)
+  KF(5) + S1 Morphological Expansion: ALL c3=69.1% | S1 c3=63.4% cb=56.7%
+
+  H3-b Train-to-Folio char3 JSD vs OOF Margin (112 S1 folios):
+    Spearman(JSD, S1 cb_margin) = +0.280 (p = 0.002765)
+    Spearman(JSD, S1 c3_margin) = +0.305 (p = 0.001073)
+    Early quires A-G (86f): mean cbMrg=+0.037, c3Mrg=+0.062, meanJSD=0.262
+    Late  quires O,Q,S (26f): mean cbMrg=+0.033, c3Mrg=+0.049, meanJSD=0.258 (MW p=0.5419)
+    Section H (95f) vs P (16f): H cbMrg=+0.038 vs P cbMrg=+0.026 (MW p=0.1751)
+    Inter-quire pairwise char3 JSD: Scribe 1 (10 quires) mean=0.1483±0.0554 | Scribe 2 (6 quires) mean=0.1613±0.0353
+
+======================================================================================================================
+[A.6] BLOCK A PRE-REGISTERED VERDICT SUMMARY
+======================================================================================================================
+  H1 (Lexical/Label/Burst) : max residual reduction c3=+7.6%, S1_cb=+0.0% (Gate: >=30%)
+  H2 (Local Morphology)    : Top-30 sign consistency ALL=30/30, S1=30/30 (Gate: >=24/30) | KF(5) residual survival c3=145.5%, S1_cb=168.8% (Gate: >=70%) | S1-Exp Delta_c3=+0.4pp
+  H3 (Inter-Quire Drift)   : GKF->KF drop ALL_c3=-7.4pp, S1_cb=-4.9pp (Gate: >=4.0pp / >=3.0pp) | JSD Spearman p(cb)=0.002765, p(c3)=0.001073
+
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (UNCHANGED)
+Total Elapsed            : 342.7s
