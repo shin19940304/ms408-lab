@@ -3965,7 +3965,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ヴォイニッチ検証新聞 全21号 合本アーカイブ（第1号〜第21号）</title>
+  <title>ヴォイニッチ検証新聞 全22号 合本アーカイブ（第1号〜第22号）</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     .news-serif { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif; }
@@ -3973,17 +3973,17 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <!-- STICKY 21-EDITION NEWSPAPER ARCHIVE HEADER -->
+  <!-- STICKY 22-EDITION NEWSPAPER ARCHIVE HEADER -->
   <nav class="sticky top-0 z-30 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)] shadow-sm">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2 py-0.5 text-xs font-black bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">縮刷版アーカイブ</span>
-          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号＋特別総集編＋第16号〜第21号</h1>
+          <h1 class="news-serif text-sm sm:text-base font-black">ヴォイニッチ検証新聞 第1号〜第14号＋特別総集編＋第16号〜第22号</h1>
         </div>
         <div class="flex items-center gap-1.5 text-xs">
           <button id="arch_prev" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">← 前の号</button>
-          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 21 号 / 21</span>
+          <span id="arch_indicator" class="font-mono font-bold px-2 text-[var(--muted-foreground)]">第 22 号 / 22</span>
           <button id="arch_next" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-bold cursor-pointer disabled:opacity-40">次の号 →</button>
         </div>
       </div>
@@ -3997,7 +3997,7 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
   </main>
 
   <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
-    全21号すべての集計値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
+    全22号すべての集計値は原本 <code class="font-mono">ZL3b-n.txt</code>（読み取り専用・乱数種 <code class="font-mono">SEED=42</code>）の単一再現ログと1対1一致｜編集：ジェミニ
   </footer>
 
   <!-- SHARED ARCHIVAL SCAN LIGHTBOX -->
@@ -4059,7 +4059,8 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
       { id: 'v7_3', short: '第18号 ★絵先行と大判シート制作順', note: '背高クッション・大判シート執筆復元' },
       { id: 'v7_3_review', short: '第19号 ★Carbon査読・6大反証決着', note: '最強暗号自滅・製本説否定・6修正' },
       { id: 'v8_2', short: '第20号 ★相性圧縮限界と書き手1', note: '4.5k圧縮64.5%・書き手1境目特定' },
-      { id: 'v8_2_review', short: '第21号 ★Carbon査読・非加法と冊子罠', note: '足し算否定・水浴び1冊子罠を解明' }
+      { id: 'v8_2_review', short: '第21号 ★Carbon査読・非加法と冊子罠', note: '足し算否定・水浴び1冊子罠を解明' },
+      { id: 'v8_3a_review', short: '第22号 ★Carbon査読・自然言語グレー逆転合格', note: '8部屋膨張と107頁目盛り罠を論破' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -4124,6 +4125,11 @@ def build_v8_2_review() -> Dict[str, str]:
     return build_v8_2_review_edition(masthead, wrap_broadsheet, sidebar_photos)
 
 
+def build_v8_3a_review() -> Dict[str, str]:
+    from newspaper_v8_3a_review import build_v8_3a_review_edition
+    return build_v8_3a_review_edition(masthead, wrap_broadsheet, sidebar_photos)
+
+
 def main() -> None:
     scans = extract_verified_scans()
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -4151,8 +4157,9 @@ def main() -> None:
     ed_v73r = build_v7_3_review()
     ed_v82 = build_v8_2()
     ed_v82r = build_v8_2_review()
+    ed_v83ar = build_v8_3a_review()
 
-    for ed in editions + [ed_v63, ed_v63r, ed_v70, ed_v70r, ed_plain, ed_v71, ed_v72, ed_v73, ed_v73r, ed_v82, ed_v82r]:
+    for ed in editions + [ed_v63, ed_v63r, ed_v70, ed_v70r, ed_plain, ed_v71, ed_v72, ed_v73, ed_v73r, ed_v82, ed_v82r, ed_v83ar]:
         out_path = REPORTS_DIR / ed["filename"]
         full_html = wrap_standalone(ed["title"], ed["prefix"], ed["body"], ed["script"], scans)
         out_path.write_text(full_html, encoding="utf-8")
@@ -4243,9 +4250,14 @@ def main() -> None:
     script_chunks.append(ed_v82["script"])
 
     panel_chunks.append(
-        f'<section id="arch_panel_v8_2_review">\n{ed_v82r["body"]}\n</section>'
+        f'<section id="arch_panel_v8_2_review" class="hidden">\n{ed_v82r["body"]}\n</section>'
     )
     script_chunks.append(ed_v82r["script"])
+
+    panel_chunks.append(
+        f'<section id="arch_panel_v8_3a_review">\n{ed_v83ar["body"]}\n</section>'
+    )
+    script_chunks.append(ed_v83ar["script"])
 
     archive_html = ARCHIVE_SHELL.replace("__ARCHIVE_PANELS__", "\n\n".join(panel_chunks))
     archive_html = archive_html.replace("__ARCHIVE_SCRIPTS__", "\n\n".join(script_chunks))
@@ -4254,10 +4266,10 @@ def main() -> None:
     archive_html = archive_html.replace("__B64_ZOOM__", scans["zoom"])
 
     ARCHIVE_OUT_REPO.write_text(archive_html, encoding="utf-8")
-    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=57, check_unique_ids=True)
+    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=59, check_unique_ids=True)
     if ARTIFACT_DIR.exists() and ARCHIVE_OUT_REPO.resolve() != ARCHIVE_OUT_ART.resolve():
         shutil.copy2(ARCHIVE_OUT_REPO, ARCHIVE_OUT_ART)
-        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=57, check_unique_ids=True)
+        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=59, check_unique_ids=True)
 
     total_arch_svg = len(re.findall(r"<svg\b", archive_html))
     print(

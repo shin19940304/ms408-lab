@@ -1,0 +1,73 @@
+======================================================================================================================
+INDEPENDENT THIRD-PARTY PEER REVIEW & ADVERSARIAL STRESS-TEST SUITE: PHASE v8.3a (`Carbon` Audit)
+======================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | PYTHONHASHSEED = 42 | GKF(5) Seeds = [(1442, 5042, 520), (1942, 5242, 820), (2442, 5442, 520)]
+
+======================================================================================================================
+[AUDIT 1] CODE INTEGRITY, LOG PARITY, POISON-CANARY PROOF & 4 CONCRETE DEFECTS IN `v8.3a`
+======================================================================================================================
+  [1.1] ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+        Canonical P_body         : 3996 lines, 31893 tokens, 7886 types across 204 folios
+  [1.2] v8.3a Log Anchor Integrity : 12/12 headline anchors VERIFIED in `logs/run_v8_3a_nl_controls.log`
+  [1.3] Active Poison-Canary `Clean Compact-4k5 (Latin-native) `: 366/366 tokens 100.000% bit-identical (ZERO leakage)
+  [1.3] Active Poison-Canary `Compact-4k5-Capped (<=4,493 Lat) `: 366/366 tokens 100.000% bit-identical (ZERO leakage)
+  [1.4] PYTHONHASHSEED=1 vs 2 Determinism (`Compact-4k5-Capped <=4,493`): 771b17ca9721aca6 == 771b17ca9721aca6 (100% IDENTICAL)
+
+  [1.5] Bug 3A-1 & Bug 3A-2 Exact Fold-0 Parameter Audit (`ALL_INCLUSIVE` +25 & `ACTIVE` w/ `use_waves`):
+        Voynich Scribe 2 (ref ceiling, waves=ON)          | strata=1 | ALL_INCL= 4493 | ACTIVE= 4493
+        Voynich Scribe 1 (Currier-A,   waves=ON)          | strata=1 | ALL_INCL= 5204 | ACTIVE= 5204
+        v8.3a Dirty-HLI Dante (204f, It-decomp OVERRUN!)  | strata=8 | ALL_INCL=14739 | ACTIVE=14716
+        Clean 1-Author Dante (204f, It-decomp uncapped)   | strata=1 | ALL_INCL= 6606 | ACTIVE= 6602
+        Clean 1-Author Dante (`Compact-4k5-Capped` <=4493) | strata=1 | ALL_INCL= 4491 | ACTIVE= 4487
+        v8.3a Dirty-HLI Pliny (107f, Lat-decomp OVERRUN!) | strata=2 | ALL_INCL= 7234 | ACTIVE= 7222
+        Clean 1-Author Pliny (107f, Lat-decomp uncapped)  | strata=1 | ALL_INCL= 5397 | ACTIVE= 5391
+        Clean 1-Author Pliny (`Compact-4k5-Capped` <=4493) | strata=1 | ALL_INCL= 4490 | ACTIVE= 4484
+
+======================================================================================================================
+[AUDIT 2] DECONFOUNDING `Bug 3A-1` & `Bug 3A-2` ON DANTE ITALIAN (204f, 31,893 TOK, 3-SEED `GKF(5)`)
+======================================================================================================================
+  [2.1] Fold-by-Fold Anatomy of `v8.3a` Seed-0 Dante (`88.5%` = Fold-0 Fake-HLI Collapse):
+        v8.3a Dirty-HLI (8 strata, 14739p) : fold acc@0.5 = [61.3, 96.2, 97.6, 95.2, 91.2] | Fold0 meanP(syn)=0.538 | comb=88.5% (TPR=99.5%, TNR=77.5%, paired=99.5%, AUC=0.964)
+        Clean 1-Author  (1 stratum, 6606p): fold acc@0.5 = [97.5, 98.8, 97.6, 97.6, 95.0] | Fold0 meanP(syn)=0.428 | comb=97.3% (TPR=100.0%, TNR=94.6%, paired=100.0%, AUC=0.999)
+  [2.2] 3-Seed GKF(5) Clean 1-Author Dante vs `Compact-4k5` (uncapped)   (   6606p): word=93.5% | bi=93.8% | char3=89.9% | comb=96.7±0.6% | paired= 99.7% | AUC=0.999 -> PASS (>=90%)
+  [2.2] 3-Seed GKF(5) Clean 1-Author Dante vs `Compact-4k5-Capped`       (<=4,493p): word=94.0% | bi=98.3% | char3=85.0% | comb=97.0±0.3% | paired= 99.8% | AUC=0.999 -> PASS (>=90%)
+
+======================================================================================================================
+[AUDIT 3] SOLVING THE PLINY `acc@0.5 = 73.8%` vs `AUC = 0.977` PARADOX (`Bug 3A-3`: 8,994-TOK THRESHOLD SHIFT)
+======================================================================================================================
+  [3.1] Threshold-Shift Anatomy on Seed-0 Pliny (`Latin-native`, 107f / 8,994 tok, `inner_K=2` 40% vs 80% train):
+        v8.3a Dirty-HLI Pliny (Lat, 7234p): acc@0.5=73.8% (TPR= 99.1%, TNR=48.6%, meanP real/syn=0.589/0.500) | paired= 98.1% | AUC=0.977
+        Clean 1-Author  Pliny (Lat, 5397p): acc@0.5=81.8% (TPR=100.0%, TNR=63.6%, meanP real/syn=0.595/0.494) | paired= 99.1% | AUC=0.989
+
+  [3.2] Controlled Length-Truncation Proof (`204f / 31,893 tok` -> `107f / 8,994 tok`, Seed 0 `inner_K=2`):
+        REAL Voynich   204f (31,893 tok, Compact-4k5) | acc@0.5= 59.3% | paired= 79.4% | AUC=0.739 | word acc/pair=53.2/ 60.8% | c3 acc/pair=66.2/ 79.9%
+        REAL Voynich   107f ( 8,994 tok, Compact-4k5) | acc@0.5= 53.3% | paired= 76.6% | AUC=0.706 | word acc/pair=50.9/ 54.2% | c3 acc/pair=62.6/ 77.6%
+        Clean Dante    204f (31,893 tok, It-native)   | acc@0.5= 97.3% | paired=100.0% | AUC=0.999 | word acc/pair=93.9/100.0% | c3 acc/pair=90.7/ 98.5%
+        Clean Dante    107f ( 8,994 tok, It-native!)  | acc@0.5= 79.4% | paired= 99.1% | AUC=0.981 | word acc/pair=76.2/ 89.7% | c3 acc/pair=73.4/ 95.3%
+        Clean Pliny    107f ( 8,994 tok, Lat-native)  | acc@0.5= 81.8% | paired= 99.1% | AUC=0.989 | word acc/pair=83.2/ 93.5% | c3 acc/pair=79.4/ 99.1%
+        Clean Pliny    107f ( 8,994 tok, It-mismatch) | acc@0.5= 95.8% | paired= 99.1% | AUC=0.999 | word acc/pair=97.7/ 99.1% | c3 acc/pair=93.0/ 99.1%
+
+  [3.3] 3-Seed Clean Single-Author `Pliny Latin (Latin-native)` (`inner_K=2` + Symmetric `inner_K=5` Seed-0 Calibration):
+        Clean Pliny (Lat) vs `Compact-4k5` (uncapped) (   5397p) | 3-seed inner_K=2: acc@0.5=81.5±1.5% | paired= 99.1±0.0% | AUC=0.989 
+        Clean Pliny (Lat) vs `Compact-4k5-Capped`     (<=4,493p) | 3-seed inner_K=2: acc@0.5=78.7±1.3% | paired= 98.1±0.8% | AUC=0.988 || inner_K=5 s0: acc@0.5=91.1% (AUC=0.996)
+        Clean Pliny (Lat) vs `C12v4r-True2k3`         (<=2,500p) | Seed-0 inner_K=2: acc@0.5=84.1% | paired=100.0% | AUC=0.997 || inner_K=5 s0: acc@0.5=95.8% (AUC=0.999)
+        Symmetric Voynich Matched-107f Control        (Seed 0)   | inner_K=2: acc@0.5=53.3% (AUC=0.706) || inner_K=5: acc@0.5=69.2% (AUC=0.873, Delta_NL=+22.0pp)
+
+======================================================================================================================
+[AUDIT 4] MORPHOLOGICAL DECOMPOSITION & CORE-BREVITY AUDIT (`VOYNICH` vs `DANTE IT` vs `PLINY IT/LAT`)
+======================================================================================================================
+  [4.1] REAL Voynich (204f, 31,893t, Voynich decomp) | types=7886 (hpx=71.5%) | B=75 cov=99.94% | mean|M*|=1.90 | |M*|<=2= 76.2% | <=1atom+Top80Tmpl= 79.2%
+  [4.1] Dante Italian (204f, 31,893t, Italian-native) | types=6218 (hpx=62.6%) | B=75 cov=95.27% | mean|M*|=2.39 | |M*|<=2= 58.3% | <=1atom+Top80Tmpl= 64.3%
+  [4.1] Pliny Latin (107f, 8,994t, Italian-mismatch) | types=4175 (hpx=72.7%) | B=75 cov=95.62% | mean|M*|=4.75 | |M*|<=2= 22.0% | <=1atom+Top80Tmpl= 32.5%
+  [4.1] Pliny Latin (107f, 8,994t, Latin-native)     | types=4175 (hpx=72.7%) | B=75 cov=96.93% | mean|M*|=4.05 | |M*|<=2= 23.8% | <=1atom+Top80Tmpl= 40.0%
+
+======================================================================================================================
+[AUDIT 5] PRE-FLIGHT VALIDATION OF `Compact-lambda` LLR PRUNER FOR PHASE v8.3 BLOCK B (SEED 0 `GKF(5)`)
+======================================================================================================================
+  [5.1] Ceiling Bit-Identity (`budget=9,008` incl. Hand-4 `all` fallback vs unpruned `Clean Compact-4k5`): 31893/31893 OOF tokens 100.000% IDENTICAL | Seed-0 comb=59.3% (AUC=0.739)
+  [5.2] Mid-Frontier Sanity (`Compact-lambda @ <=3,500` all-incl on BOTH S1 & S2, max fold stratum=3500p):
+        Voynich 204f Seed 0: word=52.7% | bi=60.3% | char3=65.2% | (p,s)=58.8% | comb=60.5% (AUC=0.740) | BifZ=-2.59 (p=0.0070)
+
+[DONE] ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED) | Total Elapsed: 461.9s
