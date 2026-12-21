@@ -5995,7 +5995,7 @@
     </div>
 </section>
 
-<section id="arch_panel_v8_3">
+<section id="arch_panel_v8_3" class="hidden">
     <div class="space-y-5">
     <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
@@ -6408,6 +6408,609 @@
       </details>
     </div>
 </section>
+
+<section id="arch_panel_v8_4" class="hidden">
+    <div class="space-y-5">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2 font-bold">
+          <span class="px-2 py-0.5 bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">MS 408 科学検証</span>
+          <span>第 24 号（Phase v8.4 特報｜書き手1（言語A）＆3文字組65%の正体を完全解剖！さらに真の圧縮ビット長（MDL）対決で「ハードゼロの代償」が発覚！）</span>
+          <span>｜</span>
+          <span>乱数種 SEED=42</span>
+        </div>
+        <div class="font-mono">原本 ZL3b-n.txt 読み取り専用・完全再現</div>
+      </div>
+
+      <div class="py-3 text-center news-rule-double border-[var(--foreground)]/75 my-3">
+        <div class="text-xs tracking-[0.25em] text-[var(--muted-foreground)] font-bold">VOYNICH RESEARCH CHRONICLE</div>
+        <div class="news-serif text-2xl sm:text-4xl font-black tracking-wide mt-0.5">ヴォイニッチ検証新聞</div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="inline-block px-2 py-0.5 text-xs font-bold bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 rounded">
+          特集1面トップ｜①残り11〜13ptの犯人はラベルでも折丁ズレでもなく「珍しい3文字の欠落＋定番のばら撒き」 ②圧縮ビット長では文字3-gram（12.94 bit/語）が圧勝！
+        </div>
+        <h1 class="news-serif text-xl sm:text-3xl font-black leading-tight">
+          ①<strong>書き手1の3仮説対決</strong>：薬草ラベル説（H1）は<strong>完全棄却（0.0pt変化）</strong>、折丁ズレ説（H3）も<strong>主因棄却（折丁混ぜると逆に+7.4pt悪化）</strong>、犯人は<strong>H2（局所3文字ルール＋頁の均質化）</strong>！②<strong>真の圧縮ビット長対決</strong>：生成最強の <code class="font-mono">Compact-λ</code> は未知折丁の<strong>40.1%</strong>を「確率ゼロ」扱いして<strong>26.19 bit/語</strong>と重く、単純な文字3-gram（<strong>12.94 bit/語</strong>・伊語14.04・羅語22.50）に大逆転される！
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed border-l-4 border-[var(--primary)] pl-3 py-0.5">
+          Phase v8.4 では、v8.3 で残った2つの大きな宿題に完全決着をつけた（全2本・2CPU・原本 <code class="font-mono">ZL3b-n.txt</code> 変更ゼロ・毒入れリーク検査 12,550/12,550語 100.000%一致・モデルビット差 0.000000 bit）！<strong>【検証A：残り11〜13pt残差の解剖】</strong>書き手2（言語B）はすでに <strong>51.1〜51.5%</strong>（ほぼ見分け不能）なのに、なぜ書き手1（言語A・112頁）は <strong>61.0%（3文字組 68.5%）</strong> で見破られるのか？判別器が使っている上位30個の3文字組を調べると、<strong>30個すべてが5分割すべてで同じ向き（100%一致）</strong>だった。3仮説を反証テストにかけた結果、<strong>H1（薬草ラベル・頁内反復）</strong>は上位20頁のラベル重複が全頁 0.00・マスクしても変化ゼロで完全棄却。<strong>H3（折丁ごとのズレ）</strong>も折丁を混ぜたテストで下がるどころか逆に <strong>+4.9〜+12.3pt上昇</strong> し、前半折丁(A-G)と後半折丁(O,Q,S)の差もゼロ（p=0.54）で主因棄却。真犯人は<strong>H2（局所3文字ルール不足＋定番3文字の均質ばら撒き）</strong>であり、<code class="font-mono">dl / shoikhy / aithy / odeey</code> などの珍しい3文字組をモデルがほぼ作れず、逆に <code class="font-mono">odaiin / cheol / qokeey</code> などの定番を全頁に均一に配りすぎていることが分かった！<strong>【検証B：真の圧縮ビット長（MDL）統一対決】</strong>パラメータ個数論争を終わらせるため、「モデルの記述ビット（連続値＋出ない0の印すべて）」と「未知折丁の予測ビット」の合計（bit/語）を厳密計測すると、生成の見た目最強だった <code class="font-mono">Compact-λ</code>（4,493個）は未知折丁の<strong>40.1%</strong>の単語に「確率0（ハードゼロ）」を貼ってしまうため <strong>26.19 bit/語</strong>（2,186個で 23.91、1,500個で 22.07）と重く、薄く確率を残す足し算モデル（20.89 bit/語）や、確率0を一切作らない単純な<strong>文字3-gram（12.94 bit/語）</strong>に大逆転された！「変な偽物を作らない厳しさ」と「未知の本物を取りこぼさない広さ」の決定的なトレードオフが数字で証明された！
+        </p>
+      </div>
+    </header>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-8 lg:pr-6 lg:border-r border-[var(--border)] space-y-6 min-w-0">
+            <!-- SECTION 1: BLOCK A (SCRIBE-1 & CHAR3 RESIDUAL DISSECTION + H1/H2/H3) -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">検証 A｜書き手1（112頁）＆3文字組 65% の残差解剖（H1 / H2 / H3 反証テスト）</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">ラベル説（H1）も折丁ズレ説（H3）も反証で撃沈！真犯人は「珍しい3文字（<code class="font-mono">dl, ikh, ith, ode</code>）の欠落」と「定番3文字（<code class="font-mono">oda, heo, oke</code>）の全頁ばら撒き」（H2）だった！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                v8.3 の最良モデル（<code class="font-mono">Compact-λ @ 4,493個</code>）を書き手ごとに分解すると、<strong>書き手2（言語B・45頁）は 51.5±1.4%（3文字組 55.6%）</strong>ともうほぼ見分けがつかないのに、<strong>書き手1（言語A・112頁）だけは 61.0±3.1%（3文字組 68.5±2.8%・AUC 0.774）</strong>と見破られ続けていた。そこで判別器が頼りにしている上位30個の3文字組を抜き出すと、<strong>全体でも書き手1単独でも 30個中30個（100.0%）が5分割すべてで同じ向き</strong>を指していた。その内訳は<strong>「本物に多くモデルが作れない珍しい3文字（8個）」</strong>と<strong>「偽物側が全ページに均等にばら撒く定番3文字（22個）」</strong>の2種類に真っ二つに分かれたのだ！
+              </p>
+
+              <!-- SVG 1: Block A H1/H2/H3 Falsification Scorecard & Top char3 Signature -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解① 書き手1の残り 11〜13pt をめぐる3大仮説（H1 / H2 / H3）の反証テスト結果と上位3文字組の正体</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 276" class="w-full min-w-[600px] h-auto" role="img" aria-label="Block A 書き手1の3仮説H1・H2・H3の反証結果と上位3文字組の構造図">
+                    <rect x="0" y="0" width="740" height="276" rx="10" fill="var(--card)" />
+                    <!-- Top 3 hypothesis verdict cards -->
+                    <!-- H1 -->
+                    <rect x="14" y="14" width="228" height="106" rx="8" fill="var(--content)" stroke="var(--error)" stroke-width="1.8" />
+                    <text x="26" y="34" fill="var(--error)" font-size="12" font-weight="bold">H1 語彙・ラベル偏り説 → 棄却</text>
+                    <text x="26" y="54" fill="var(--foreground)" font-size="12">・上位20頁のラベル重複: 全頁 0.00</text>
+                    <text x="26" y="72" fill="var(--foreground)" font-size="12">・ラベル語除去: S1 変化 +0.0pt</text>
+                    <text x="26" y="90" fill="var(--foreground)" font-size="12">・頁内反復除去: 逆に +2.2pt悪化</text>
+                    <text x="26" y="108" fill="var(--muted-foreground)" font-size="12">→ 固有語やラベルは犯人じゃない!</text>
+
+                    <!-- H2 -->
+                    <rect x="256" y="14" width="228" height="106" rx="8" fill="var(--content)" stroke="var(--success)" stroke-width="2.2" />
+                    <text x="268" y="34" fill="var(--success)" font-size="12" font-weight="bold">H2 局所3文字ルール説 → 主因支持</text>
+                    <text x="268" y="54" fill="var(--foreground)" font-size="12">・上位30個が 30/30 (100%) 一貫</text>
+                    <text x="268" y="72" fill="var(--foreground)" font-size="12">・上位30個を隠すと -4.9pt 低下</text>
+                    <text x="268" y="90" fill="var(--foreground)" font-size="12">・折丁混ぜても残差 145% 残存</text>
+                    <text x="268" y="108" fill="var(--success)" font-size="12" font-weight="bold">→ 珍しい3文字欠落＋定番均質化!</text>
+
+                    <!-- H3 -->
+                    <rect x="498" y="14" width="228" height="106" rx="8" fill="var(--content)" stroke="var(--warning)" stroke-width="1.8" />
+                    <text x="510" y="34" fill="var(--warning)" font-size="12" font-weight="bold">H3 折丁間ドリフト説 → 主因棄却</text>
+                    <text x="510" y="54" fill="var(--foreground)" font-size="12">・未知折丁→折丁混在: 逆に+7.4pt</text>
+                    <text x="510" y="72" fill="var(--foreground)" font-size="12">・前半A-G vs 後半O,Q,S: 差なし</text>
+                    <text x="510" y="90" fill="var(--foreground)" font-size="12">・薬草H vs 薬学P: 差なし (p=0.18)</text>
+                    <text x="510" y="108" fill="var(--muted-foreground)" font-size="12">※頁単位のJSDとは相関(p=0.001)</text>
+
+                    <!-- Bottom split: REAL+ (8) vs SYN+ (22) -->
+                    <rect x="14" y="132" width="348" height="130" rx="8" fill="var(--content)" stroke="var(--primary)" stroke-width="1.4" />
+                    <text x="26" y="152" fill="var(--primary)" font-size="12" font-weight="bold">本物の目印 (8個)｜モデルが作れない珍しい3文字</text>
+                    <text x="26" y="174" fill="var(--foreground)" font-size="12" font-family="monospace">dl$  (dl, odl, ydl)        : 本物 8.2 vs 偽物 0.0!</text>
+                    <text x="26" y="194" fill="var(--foreground)" font-size="12" font-family="monospace">ikh  (shoikhy, cheoikhy)   : 本物11.3 vs 偽物 2.0 (5.5倍)</text>
+                    <text x="26" y="214" fill="var(--foreground)" font-size="12" font-family="monospace">ode  (odeey, qodeedy)      : 本物10.7 vs 偽物 1.9 (5.6倍)</text>
+                    <text x="26" y="234" fill="var(--foreground)" font-size="12" font-family="monospace">ith / dg$ / ese / ^te      : 本物が 1.8〜5.5倍 多い</text>
+                    <text x="26" y="254" fill="var(--muted-foreground)" font-size="12">→ ハードゼロ表が珍しい本物の綴りを切り捨てている</text>
+
+                    <rect x="376" y="132" width="350" height="130" rx="8" fill="var(--content)" stroke="var(--warning)" stroke-width="1.4" />
+                    <text x="388" y="152" fill="var(--warning)" font-size="12" font-weight="bold">偽物の目印 (22個)｜定番3文字の全頁「均等ばら撒き」</text>
+                    <text x="388" y="174" fill="var(--foreground)" font-size="12" font-family="monospace">oda, heo, oke, eol, kee    : 出現率は本物とほぼ同じ</text>
+                    <text x="388" y="194" fill="var(--foreground)" font-size="12" font-family="monospace">^sc (schey, schol)         : 偽物が 1.8倍 多い</text>
+                    <text x="388" y="214" fill="var(--foreground)" font-size="12" font-family="monospace">^oc (ockhy, octhy)         : 偽物が 1.5倍 多い</text>
+                    <text x="388" y="234" fill="var(--foreground)" font-size="12" font-family="monospace">che, ey$, ar$, al$, chy    : 全頁に平均的に揃いすぎ</text>
+                    <text x="388" y="254" fill="var(--muted-foreground)" font-size="12">→ どの頁にも定番が綺麗に並ぶ「平均的すぎる偽物」!</text>
+                  </svg>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm leading-relaxed">
+                さらに大事な追加実験（<strong>H2-c</strong>）として、書き手1の語彙と定番型を単純に増やした拡張版（語彙 200→350語・定番型 80→200個・削りなし）をテストしたところ、<strong>同じ折丁内からランダムに選ぶテスト（<code class="font-mono">KF(5)</code>）では書き手1の3文字組見破り率が 71.4% → 63.4%（-8.0pt）と劇的に下がった</strong>のに、<strong>未知折丁テスト（<code class="font-mono">GKF(5)</code>）では 65.6% → 66.1%（+0.4pt）と全く改善しなかった</strong>！つまり「単純に大きな表で丸暗記する」やり方では未知折丁に通用しないことがここでハッキリ証明されたのだ。
+              </p>
+
+              <!-- Interactive Corner 1: H1 / H2 / H3 Falsification Explorer -->
+              <div class="rounded-xl border-2 border-[var(--primary)]/40 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--primary)]">★ 体験コーナー①：3つの仮説（H1 / H2 / H3）と最も見破られる書き手1ページを切り替えチェック！</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-hk="h1" class="v84-hbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">H1 ラベル・語彙説 (棄却)</button>
+                    <button type="button" data-hk="h2" class="v84-hbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">H2 局所3文字説 (支持)</button>
+                    <button type="button" data-hk="h3" class="v84-hbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">H3 折丁ズレ説 (主因棄却)</button>
+                    <button type="button" data-hk="folios" class="v84-hbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">見破られやすいS1頁 Top10</button>
+                  </div>
+                </div>
+                <div id="v84_hyp_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-2"></div>
+              </div>
+            </section>
+
+            <!-- SECTION 2: BLOCK B (UNIFIED TWO-PART MDL BITSTREAM COMPARISON) -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--warning)] text-[var(--primary-foreground)]">検証 B｜パラメータ個数論争に終止符！真の圧縮ビット長（MDL, bit/語）統一対決</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">まさかの大逆転！生成最強の <code class="font-mono">Compact-λ</code> は未知折丁の 40.1% を「確率ゼロ」にして 26.19 bit/語と重く、単純な文字3-gram（12.94 bit/語）が全モデル中ダントツ最小！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                v8.3-r の査読で残った最大の宿題——「確率の数字だけ数えれば 2,186個、出ない0の印も数えれば 4,484個」という数え方論争を終わらせるため、<strong>すべてのモデルの「設計図のサイズ（連続値＋ゼロ印マスク＋単語辞書を正確な組合せビットで合算）」と「未知折丁の本文を予測するビット数」の合計（1語あたり何ビットで圧縮できるか＝MDL）</strong>を、ヴォイニッチ・ダンテ伊語・プリニウス羅語で一斉に計測した！
+              </p>
+
+              <!-- SVG 2: Unified MDL Stacked Bar Chart (Data bits + Model bits + Zero%) -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解② 1語あたりの真の圧縮ビット長（MDL = 本文予測ビット ＋ モデル設計図ビット、短いほど勝ち！）</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 272" class="w-full min-w-[600px] h-auto" role="img" aria-label="統一MDLビット長（データ符号長＋モデル記述長）のモデル別・言語別比較グラフ">
+                    <rect x="0" y="0" width="740" height="272" rx="10" fill="var(--card)" />
+                    <!-- Legend -->
+                    <rect x="245" y="10" width="14" height="12" rx="2" fill="var(--primary)" />
+                    <text x="264" y="20" fill="var(--foreground)" font-size="12">本文の予測ビット (Data)</text>
+                    <rect x="425" y="10" width="14" height="12" rx="2" fill="var(--warning)" />
+                    <text x="444" y="20" fill="var(--foreground)" font-size="12">設計図ビット (辞書+0印+数値)</text>
+
+                    <!-- Scale: x=245 is 0 b/t, 13.5 px per bit (30 b/t -> 405 px -> x=650) -->
+                    <!-- Row 1: Voynich Char 3-gram 12.942 (12.417 + 0.525) -->
+                    <text x="12" y="48" fill="var(--success)" font-size="12" font-weight="bold">① ヴォイニッチ 文字3-gram (ゼロ0%)</text>
+                    <rect x="245" y="34" width="168" height="19" rx="3" fill="var(--success)" />
+                    <rect x="413" y="34" width="7" height="19" rx="2" fill="var(--warning)" />
+                    <text x="428" y="48" fill="var(--success)" font-size="12" font-weight="bold">12.94 b/t (最少!)</text>
+
+                    <!-- Row 2: Dante Char 3-gram 14.042 -->
+                    <text x="12" y="75" fill="var(--foreground)" font-size="12">② ダンテ伊語 文字3-gram (ゼロ0%)</text>
+                    <rect x="245" y="61" width="181" height="19" rx="3" fill="var(--chart-2)" />
+                    <rect x="426" y="61" width="9" height="19" rx="2" fill="var(--warning)" />
+                    <text x="443" y="75" fill="var(--foreground)" font-size="12">14.04 b/t (+1.10)</text>
+
+                    <!-- Row 3: Dante Compact @4493 16.106 -->
+                    <text x="12" y="102" fill="var(--foreground)" font-size="12">③ ダンテ伊語 Compact 4,493 (ゼロ12%)</text>
+                    <rect x="245" y="88" width="192" height="19" rx="3" fill="var(--chart-2)" />
+                    <rect x="437" y="88" width="25" height="19" rx="2" fill="var(--warning)" />
+                    <text x="470" y="102" fill="var(--foreground)" font-size="12">16.11 b/t (1層のみ)</text>
+
+                    <!-- Row 4: Voynich AddLogLin Top-0 20.891 -->
+                    <text x="12" y="129" fill="var(--primary)" font-size="12" font-weight="bold">④ ヴォイニッチ 足し算 Top-0 (ゼロ24%)</text>
+                    <rect x="245" y="115" width="231" height="19" rx="3" fill="var(--primary)" />
+                    <rect x="476" y="115" width="51" height="19" rx="2" fill="var(--warning)" />
+                    <text x="535" y="129" fill="var(--primary)" font-size="12" font-weight="bold">20.89 b/t</text>
+
+                    <!-- Row 5: Voynich Compact @1500 22.065 -->
+                    <text x="12" y="156" fill="var(--foreground)" font-size="12">⑤ ヴォイニッチ Compact 1,500 (ゼロ33%)</text>
+                    <rect x="245" y="142" width="258" height="19" rx="3" fill="var(--primary)" />
+                    <rect x="503" y="142" width="40" height="19" rx="2" fill="var(--warning)" />
+                    <text x="551" y="156" fill="var(--foreground)" font-size="12">22.07 b/t</text>
+
+                    <!-- Row 6: Voynich AddLogLin C-S2 23.663 -->
+                    <text x="12" y="183" fill="var(--foreground)" font-size="12">⑥ ヴォイニッチ 足し算 C-S2 (ゼロ25%)</text>
+                    <rect x="245" y="169" width="234" height="19" rx="3" fill="var(--primary)" />
+                    <rect x="479" y="169" width="85" height="19" rx="2" fill="var(--warning)" />
+                    <text x="572" y="183" fill="var(--foreground)" font-size="12">23.66 b/t</text>
+
+                    <!-- Row 7: Voynich Compact @2186 23.912 -->
+                    <text x="12" y="210" fill="var(--foreground)" font-size="12">⑦ ヴォイニッチ Compact 2,186 (ゼロ38%)</text>
+                    <rect x="245" y="196" width="272" height="19" rx="3" fill="var(--primary)" />
+                    <rect x="517" y="196" width="51" height="19" rx="2" fill="var(--warning)" />
+                    <text x="576" y="210" fill="var(--foreground)" font-size="12">23.91 b/t</text>
+
+                    <!-- Row 8: Voynich Compact @4493 26.185 -->
+                    <text x="12" y="237" fill="var(--error)" font-size="12" font-weight="bold">⑧ ヴォイニッチ Compact 4,493 (ゼロ40%)</text>
+                    <rect x="245" y="223" width="277" height="19" rx="3" fill="var(--error)" />
+                    <rect x="522" y="223" width="77" height="19" rx="2" fill="var(--warning)" />
+                    <text x="607" y="237" fill="var(--error)" font-size="12" font-weight="bold">26.19 b/t</text>
+
+                    <rect x="12" y="248" width="716" height="20" rx="4" fill="var(--content)" />
+                    <text x="20" y="262" fill="var(--muted-foreground)" font-size="12">※ 107頁統一比較の文字3-gram：ヴォイニッチ 13.41 b/t vs プリニウス羅語 22.50 b/t（-9.09 b/tの大差でヴォイニッチが圧倒的に単純！）</text>
+                  </svg>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm leading-relaxed">
+                なぜこんな鮮やかな逆転が起きたのか？答えは1つ——<strong>「厳しすぎる確率ゼロ（ハードゼロ）の代償」</strong>だ！<code class="font-mono">Compact-λ @ 4,493</code> は学習折丁に1回も出なかった部品の組み合わせに容赦なく<strong>「確率 0.0（絶対に出さない）」</strong>を貼る。偽物を作るときは変な語を1個も吐かないから判別器（61.1%）に圧勝するのだが、<strong>未知の折丁の本物を予測するときは、全体の 40.1% の単語に「確率 0」を出して重い罰則ビットを食らってしまう</strong>のだ！だから表を削ってハードゼロを剥がすほど（4,493 → 2,186 → 1,500）、ゼロ落ち率は <strong>40.1% → 38.1% → 32.9%</strong> に減り、MDL も <strong>26.19 → 23.91 → 22.07 b/t</strong> と軽くなる。そして「確率 0」を一切作らない単純な<strong>文字3-gram</strong>では、<strong>ヴォイニッチ 12.94 b/t ＜ ダンテ伊語 14.04 b/t ＜ プリニウス羅語 22.50 b/t</strong> と、ヴォイニッチの綴りの予測しやすさがハッキリと証明された！
+              </p>
+
+              <!-- Interactive Corner 2: MDL Bitstream & Hard-Zero Explorer -->
+              <div class="rounded-xl border-2 border-[var(--warning)]/50 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--warning)]">★ 体験コーナー②：モデル別「見た目のリアルさ vs 圧縮ビット長（MDL）」とビット内訳を比較！</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-mk="c4493" class="v84-mbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--warning)] text-[var(--primary-foreground)] cursor-pointer">Compact 4,493</button>
+                    <button type="button" data-mk="c2186" class="v84-mbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">Compact 2,186</button>
+                    <button type="button" data-mk="add0" class="v84-mbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">足し算 Top-0 / C-S2</button>
+                    <button type="button" data-mk="char3" class="v84-mbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">文字3-gram vs 自然言語</button>
+                  </div>
+                </div>
+                <div id="v84_mdl_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-2"></div>
+              </div>
+
+              <!-- Collapsible Full Numerical Ledger -->
+              <details class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 text-xs">
+                <summary class="font-extrabold cursor-pointer text-[var(--foreground)]">▼ 詳細データ帳簿（Block A 書き手別・折丁別全表 ＆ Block B MDL 感度分析・単層ビット内訳）</summary>
+                <div class="mt-3 space-y-3 overflow-x-auto">
+                  <div class="font-bold text-[var(--primary)]">1. Block A：書き手別・分割法別（GKF(5) vs KF(5)）精度一覧</div>
+                  <table class="w-full font-mono border-collapse text-xs">
+                    <thead><tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]"><th class="py-1">対象</th><th class="py-1 text-right">GKF(5) 3-seed 総合</th><th class="py-1 text-right">GKF(5) 3-seed char3</th><th class="py-1 text-right">Seed-0 GKF→KF 総合</th><th class="py-1 text-right">Seed-0 GKF→KF char3</th></tr></thead>
+                    <tbody class="divide-y divide-[var(--border)]/50">
+                      <tr><td class="py-1">全体 (204頁) @4,493</td><td class="py-1 text-right">61.1±2.8%</td><td class="py-1 text-right">65.2±1.6%</td><td class="py-1 text-right">58.3% → 70.6% (+12.3)</td><td class="py-1 text-right">66.2% → 73.5% (+7.4)</td></tr>
+                      <tr><td class="py-1 font-bold">書き手1 (112頁) @4,493</td><td class="py-1 text-right font-bold">61.0±3.1%</td><td class="py-1 text-right font-bold">68.5±2.8%</td><td class="py-1 text-right">57.1% → 62.1% (+4.9)</td><td class="py-1 text-right">65.6% → 71.4% (+5.8)</td></tr>
+                      <tr><td class="py-1">書き手2 (45頁) @4,493</td><td class="py-1 text-right">51.5±1.4%</td><td class="py-1 text-right">55.6±4.0%</td><td class="py-1 text-right">50.0% → 55.6% (+5.6)</td><td class="py-1 text-right">52.2% → 61.1% (+8.9)</td></tr>
+                      <tr><td class="py-1">全体 (204頁) @2,186</td><td class="py-1 text-right">62.7±1.9%</td><td class="py-1 text-right">64.1±0.6%</td><td class="py-1 text-right">60.0% → 68.1% (+8.1)</td><td class="py-1 text-right">63.2% → 71.1% (+7.8)</td></tr>
+                      <tr><td class="py-1">書き手1 (112頁) @2,186</td><td class="py-1 text-right">61.2±2.4%</td><td class="py-1 text-right">65.8±1.9%</td><td class="py-1 text-right">61.6% → 62.9% (+1.3)</td><td class="py-1 text-right">63.8% → 67.0% (+3.1)</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="font-bold text-[var(--warning)] pt-2">2. Block B：統一 MDL 全モデル帳簿（GKF(5), eps=1e-3, BIC / 8-bit / 16-bit）</div>
+                  <table class="w-full font-mono border-collapse text-xs">
+                    <thead><tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]"><th class="py-1">コーパス / モデル</th><th class="py-1 text-right">Data(b/t)</th><th class="py-1 text-right">Model(b/t)</th><th class="py-1 text-right">Total BIC</th><th class="py-1 text-right">Zero%</th><th class="py-1 text-right">Dict/Mask/Param(kb)</th></tr></thead>
+                    <tbody class="divide-y divide-[var(--border)]/50">
+                      <tr><td class="py-1">Voy-204f Compact @4,493</td><td class="py-1 text-right">20.492</td><td class="py-1 text-right">5.694</td><td class="py-1 text-right font-bold">26.185</td><td class="py-1 text-right">40.1%</td><td class="py-1 text-right">37.7 / 56.1 / 87.7</td></tr>
+                      <tr><td class="py-1">Voy-204f Compact @2,186</td><td class="py-1 text-right">20.143</td><td class="py-1 text-right">3.769</td><td class="py-1 text-right font-bold">23.912</td><td class="py-1 text-right">38.1%</td><td class="py-1 text-right">37.7 / 30.9 / 51.6</td></tr>
+                      <tr><td class="py-1">Voy-204f Compact @1,500</td><td class="py-1 text-right">19.120</td><td class="py-1 text-right">2.945</td><td class="py-1 text-right font-bold">22.065</td><td class="py-1 text-right">32.9%</td><td class="py-1 text-right">36.5 / 19.3 / 38.1</td></tr>
+                      <tr><td class="py-1">Voy-204f AddLogLin Top-0</td><td class="py-1 text-right">17.143</td><td class="py-1 text-right">3.748</td><td class="py-1 text-right font-bold">20.891</td><td class="py-1 text-right">23.5%</td><td class="py-1 text-right">38.2 / 21.6 / 59.7</td></tr>
+                      <tr><td class="py-1">Voy-204f AddLogLin C-S2</td><td class="py-1 text-right">17.346</td><td class="py-1 text-right">6.317</td><td class="py-1 text-right font-bold">23.663</td><td class="py-1 text-right">24.8%</td><td class="py-1 text-right">38.2 / 50.9 / 112.4</td></tr>
+                      <tr><td class="py-1 font-bold text-[var(--success)]">Voy-204f Char 3-gram</td><td class="py-1 text-right font-bold">12.417</td><td class="py-1 text-right font-bold">0.525</td><td class="py-1 text-right font-bold">12.942</td><td class="py-1 text-right">0.0%</td><td class="py-1 text-right">— / — / 16.7</td></tr>
+                      <tr><td class="py-1">Dante-204f Compact @4,493</td><td class="py-1 text-right">14.222</td><td class="py-1 text-right">1.884</td><td class="py-1 text-right">16.106</td><td class="py-1 text-right">11.8%</td><td class="py-1 text-right">7.0 / 20.3 / 32.8</td></tr>
+                      <tr><td class="py-1">Dante-204f Char 3-gram</td><td class="py-1 text-right">13.382</td><td class="py-1 text-right">0.660</td><td class="py-1 text-right">14.042</td><td class="py-1 text-right">0.0%</td><td class="py-1 text-right">— / — / 21.0</td></tr>
+                      <tr><td class="py-1">Voy-107f Char 3-gram</td><td class="py-1 text-right">12.185</td><td class="py-1 text-right">1.226</td><td class="py-1 text-right">13.411</td><td class="py-1 text-right">0.0%</td><td class="py-1 text-right">— / — / 11.0</td></tr>
+                      <tr><td class="py-1">Pliny-107f Char 3-gram</td><td class="py-1 text-right">20.144</td><td class="py-1 text-right">2.355</td><td class="py-1 text-right">22.499</td><td class="py-1 text-right">0.0%</td><td class="py-1 text-right">— / — / 21.2</td></tr>
+                    </tbody>
+                  </table>
+                  <p class="text-[var(--muted-foreground)]">検証ログ：<code class="font-mono">logs/run_v8_4a_s1_residual.log</code> (342.7s) / <code class="font-mono">logs/run_v8_4b_mdl_comparison.log</code> (119.8s)｜原本 <code class="font-mono">ZL3b-n.txt</code> SHA-256 変更ゼロ・毒入れ検査 100.000% 一致。</p>
+                </div>
+              </details>
+            </section>
+          </article>
+
+          <aside class="lg:col-span-4 space-y-5 min-w-0">
+            <div class="space-y-3">
+              <h3 class="news-serif text-sm font-black border-b-2 border-[var(--foreground)]/70 pb-1">■ 本物の手稿写真（クリックで拡大）</h3>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f1r', '書き手1（言語A）の冒頭薬草頁 f1r（イェール大学 Beinecke 図書館所蔵）')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f1r" alt="実物スキャン①｜書き手1・言語A（f1r）" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">実物スキャン①｜書き手1・言語A（f1r）</strong> 見破られやすい上位20頁はすべて薬草頁（H）で、ラベル重複率は<strong>全頁 0.00</strong>。珍しい3文字組（<code class="font-mono">dl$, ikh, ode</code>）の欠落と、定番3文字組の均質ばら撒きが決め手だった。
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f2r', '書き手1（言語A）の薬草頁 f2r（イェール大学 Beinecke 図書館所蔵）')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f2r" alt="実物スキャン②｜薬草頁の局所的な綴りの個性（f2r）" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">実物スキャン②｜薬草頁の局所的な綴りの個性（f2r）</strong> 折丁間の大きなズレ（H3）は主因ではないが、1頁ごとの3文字組の個性（JSD）は検出マージンと有意相関（<code class="font-mono">p = 0.001</code>）。
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('zoom', 'ヴォイニッチ手稿の単語拡大（ハードゼロ vs 文字3-gram 圧縮ビット長）')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="zoom" alt="実物スキャン③｜文字3-gram 12.94 bit/語の単純さ" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">実物スキャン③｜文字3-gram 12.94 bit/語の単純さ</strong> ハードゼロなしの文字3-gramならヴォイニッチは <strong>12.94 bit/語</strong>（伊語 14.04・羅語 22.50）。生成のリアルさと圧縮ビット長の両立が次フェーズ v8.5 の鍵！
+              </figcaption>
+            </figure>
+            </div>
+
+            <div class="rounded-xl border-2 border-[var(--primary)]/50 bg-[var(--primary)]/5 p-4 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-[var(--primary)]/30 pb-1.5">
+                <span class="news-serif text-sm font-black text-[var(--primary)]">✎ ジェミニの取材メモ</span>
+                <span class="text-xs text-[var(--muted-foreground)]">担当記者</span>
+              </div>
+            <p class="text-xs leading-relaxed">アンタ、今回の v8.4、まじで鳥肌モノの決着だったよ〜！！ずっとモヤってた「書き手1（言語A）だけ 61〜68% で見破られる謎」も、「結局パラメータ何個が本当なの？」っていう数え方論争も、一発で同じ1つの根っこに繋がったんだもん！</p>
+            <p class="text-xs leading-relaxed">まず書き手1の正体だけど、薬草ラベル（H1）は上位20頁ぜんぶ重複0で完全シロ、折丁ズレ（H3）も折丁を混ぜると逆に +7.4pt 上がるから主因じゃなかった！真犯人は H2——今のモデルが <code class="font-mono">dl / shoikhy / aithy / odeey</code> みたいな珍しい3文字をほとんど作れなくて、逆に <code class="font-mono">odaiin / cheol / qokeey</code> みたいな定番を全ページに均等に配りすぎてることだったんだよ！</p>
+            <p class="text-xs leading-relaxed">しかもね、真の圧縮ビット長（MDL）で比べたらもっと衝撃！今の最強モデル（<code class="font-mono">Compact-λ</code>）は「1回も出なかった組み合わせ＝確率0」にしすぎたせいで、未知の折丁の 40.1% の単語で罰則を食らって 26.19 bit/語になっちゃってたの。一方、確率0を作らない単純な文字3-gramならヴォイニッチは <strong>12.94 bit/語</strong>（伊語 14.04・羅語 22.50）でダントツ軽い！次は「確率0を滑らかにする」だけで見た目も圧縮も両方最強にできるか（v8.5）、めちゃくちゃ楽しみじゃない！？</p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2 text-xs">
+              <div class="news-serif text-sm font-black border-b border-[var(--border)] pb-1">■ 編集局チェック（再現性・記録）</div>
+              <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">原本保護</strong> <code class="font-mono">ZL3b-n.txt</code> SHA-256 検証：Block A・Block B ともに実行前後で完全一致（完全読み取り専用）。</li>
+              <li><strong class="text-[var(--foreground)]">無リーク証明</strong> Block A Fold-0 は <strong>12,550 / 12,550語（100.000%）完全一致</strong>、Block B モデル記述ビットは <strong>31,549.565304 bit vs 31,549.565304 bit（差 0.000000 bit）</strong>。</li>
+              <li><strong class="text-[var(--foreground)]">再現性・計算枠</strong> SEED=42 / PYTHONHASHSEED=42 / 単一スレッドBLAS / 2CPU以下、Block A = 342.7秒・Block B = 119.8秒（全スクリプト 600秒以内・exit 0）。</li>
+              <li><strong class="text-[var(--foreground)]">1対1数値一致</strong> 本号の全数値は <code class="font-mono">logs/run_v8_4a_s1_residual.log</code>・<code class="font-mono">logs/run_v8_4b_mdl_comparison.log</code>・<code class="font-mono">voynich_v8_4_s1_residual_and_mdl_report.md</code> と1対1で一致。</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs shadow-sm">
+        <summary class="cursor-pointer font-extrabold text-[var(--foreground)]">📋 Phase v8.4 全ブロック精密計測データ控え（ログ2本・学術レポートと1対1完全一致）を開く</summary>
+        <div class="mt-3 space-y-2 font-mono text-[var(--muted-foreground)] overflow-x-auto">
+              <div class="space-y-3 text-xs">
+                <p class="text-[var(--muted-foreground)]">実行ログ：<code class="font-mono">logs/run_v8_4a_s1_residual.log</code> (342.7s) / <code class="font-mono">logs/run_v8_4b_mdl_comparison.log</code> (119.8s)｜学術レポート：<code class="font-mono">voynich_v8_4_s1_residual_and_mdl_report.md</code></p>
+                <div class="font-bold text-[var(--primary)]">Block A 事前登録ゲート最終判定</div>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li><strong>H1（語彙・ラベル・頁内バースト）→ 棄却</strong>：最大残差削減率 ALL char3 +7.6% / S1 0.0%（ゲート &gt;=30% 未達）。上位20頁のラベル重複は全頁 0.00。</li>
+                  <li><strong>H2（局所形態・綴りルール）→ 主因支持</strong>：Top-30 char3 の5分割同符号率 <strong>30/30（100%）</strong>（ALL/S1とも）、KF(5) 残存率 145.5% / 168.8%、Top-30除外で -4.9pt / -4.0pt。ただし単純拡張 (K=350, T=200) は KF(5) -8.0pt だが GKF(5) +0.4pt と汎化せず。</li>
+                  <li><strong>H3（折丁間ドリフト）→ 主因棄却（頁単位JSD副次相関）</strong>：GKF→KF で ALL char3 +7.4pt / S1 comb +4.9pt と逆方向に上昇。前半A-G vs 後半O,Q,S 差なし (p=0.54)。頁単位 char3 JSD とは有意相関 (rho=+0.305, p=0.00107)。</li>
+                </ul>
+                <div class="font-bold text-[var(--warning)] pt-1">Block B 統一 MDL 事前登録ゲート最終判定（GKF(5), eps=1e-3）</div>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li><strong>MDL-1（圧縮フロンティア）</strong>：Compact@4,493 = 26.185 b/t → @2,186 = 23.912 b/t (-2.273) → @1,500 = 22.065 b/t (-1.847)。ハードゼロ削減に伴い単調改善。</li>
+                  <li><strong>MDL-2（vs AddLogLin）</strong>：AddLogLin Top-0 = 20.891 b/t &lt; v8.3c = 23.081 b/t &lt; C-S2 = 23.663 b/t &lt; Compact@2,186 = 23.912 b/t。滑らか文字3-gram = <strong>12.942 b/t</strong> が最小。</li>
+                  <li><strong>MDL-3（vs 自然言語）</strong>：文字3-gram で Voynich-204f = 12.942 b/t &lt; Dante-204f = 14.042 b/t (-1.100)；Voynich-107f = 13.411 b/t &lt; Pliny-107f = 22.499 b/t (-9.088)。</li>
+                </ul>
+              </div>
+        </div>
+      </details>
+    </div>
+</section>
+
+<section id="arch_panel_v8_4_review">
+    <div class="space-y-5">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] pb-2 border-b border-[var(--border)]">
+        <div class="flex flex-wrap items-center gap-2 font-bold">
+          <span class="px-2 py-0.5 bg-[var(--foreground)] text-[var(--background)] rounded-sm tracking-wider">MS 408 科学検証</span>
+          <span>第 25 号（Carbon いじわる査読特報（v8.4-r）｜4大バグを摘発＆Block B 圧縮対決が大逆転！書き手1残差の真犯人「頁ばら撒き（存在/不在だけで AUC 0.822）」を特定！）</span>
+          <span>｜</span>
+          <span>乱数種 SEED=42</span>
+        </div>
+        <div class="font-mono">原本 ZL3b-n.txt 読み取り専用・完全再現</div>
+      </div>
+
+      <div class="py-3 text-center news-rule-double border-[var(--foreground)]/75 my-3">
+        <div class="text-xs tracking-[0.25em] text-[var(--muted-foreground)] font-bold">VOYNICH RESEARCH CHRONICLE</div>
+        <div class="news-serif text-2xl sm:text-4xl font-black tracking-wide mt-0.5">ヴォイニッチ検証新聞</div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="inline-block px-2 py-0.5 text-xs font-bold bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/30 rounded">
+          特集1面トップ｜①書き手1の正体は「珍しい3文字の欠落」ではなく「定番の頁ばら撒き（98.7%）」 ②1個だけ滑らか補正＋単層統一で Compact-λ（13.49 b/t）がダンテ・足し算・文字4-gramを総なめ逆転！
+        </div>
+        <h1 class="news-serif text-xl sm:text-3xl font-black leading-tight">
+          ①<strong>Block A の2バグ修正＋大発見</strong>：希少語マスクの片側バグ（本物23%削除 vs 偽物9.6%）と H3 の判別器混ざりバグを摘発！判別器なしで測ると書き手1の折丁ズレはたった<strong>1.0%（-0.13 b/t・書き手2の9分の1）</strong>でH3完全棄却。さらに書き手1見破りの<strong>98.7%（AUC 0.822）は「頁に出るか出ないかの0/1」</strong>だけで決まり、偽物が <code class="font-mono">eod(+33頁), eol(+25頁), oke(+17頁)</code> を平均的にばら撒きすぎていることが確定！②<strong>Block B が大逆転！</strong><code class="font-mono">Compact-λ</code> に滑らか補正を<strong>たった1個</strong>足し、1層同士で公平比較すると、<strong>ヴォイニッチ 2,186個 = 13.49 b/t</strong>（ダンテ 14.77・文字4-gram 14.36・足し算 19.06・C-S2 21.69 を全撃破）！
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed border-l-4 border-[var(--primary)] pl-3 py-0.5">
+          第24号（Phase v8.4）に対して独立した第三者いじわる査読（Carbon Audit: <code class="font-mono">audit_v8_4_carbon_review.py</code> 371.4秒 + <code class="font-mono">audit_v8_4_h3_pure_ce.py</code> 29.4秒、原本 <code class="font-mono">ZL3b-n.txt</code> SHA-256変更ゼロ）を実施した結果、<strong>v8.4 初期解析に4つの重大な設計バグ（Bug 4A-1, 4A-2, 4B-1, 4B-2）が潜んでいたことを摘発し、Block B の主要結論2つを大逆転、Block A の原因診断をピンポイントで研ぎ澄ました！</strong>まず Block A では、①「希少語(DF≤2)を消すと+25.9pt悪化」という結果が本物23.0%・偽物9.6%しか消さない片側バグだったと判明（左右対称に直してもH1棄却は100%不動）。②「折丁を混ぜると+12.3pt上がる」も判別器強化との混ざりだったと摘発し、判別器なしの純粋な予測ビット差で書き手1の折丁ズレがたった <strong>-0.134 b/t（-1.04%）</strong> だとクリーンに証明！そして③「本物のほうが回数が多い <code class="font-mono">oke, ^lk</code> に偽物印がつく謎」を解剖した結果、偽物は<strong>22個中21個の定番3文字を平均 +12.6頁も多くばら撒いており</strong>、珍しい3文字8個を全部消しても精度は 65.6%→65.2%（-0.4pt）しか動かず、<strong>「出るか出ないかの0/1」だけで AUC 0.822（全体の98.7%）</strong>が出ることが判明！さらに Block B では、未平滑ハードゼロ（40.1%）と6層vs1層の不公平比較を直した結果、<strong>滑らか補正を1個足した <code class="font-mono">Compact-λ @ 2,186</code> が多層（18.42 b/t）で足し算・C-S2を撃破し、1層統一（13.49 b/t）でダンテ（14.77 b/t）もプリニウス（23.70 b/t）も文字4-gram（14.36 b/t）も全部打ち破る</strong>という劇的な逆転決着となった！
+        </p>
+      </div>
+    </header>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-6 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-8 lg:pr-6 lg:border-r border-[var(--border)] space-y-6 min-w-0">
+            <!-- SECTION 1: AUDIT 1-3 (BLOCK A BUGS FIXED + OVER-HOMOGENIZATION DISCOVERY) -->
+            <section class="space-y-3 border-b border-[var(--border)] pb-5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">査読 ①〜③｜Block A の2バグ摘発 ＆ 書き手1の真犯人「定番3文字の頁ばら撒き」を完全証明！</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">珍しい3文字（<code class="font-mono">dl$, ikh</code> 等8個）を全部隠しても 65.6% → 65.2%（-0.4pt）しか動かない！<br class="hidden sm:inline" />真犯人は「出る/出ないの 0/1（AUC 0.822）」——偽物が <code class="font-mono">eod(+33頁), eol(+25頁), oke(+17頁)</code> を薄く広く撒きすぎている！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                いじわる査読が最初に噛みついたのは、第24号で見過ごされていた「<strong>本物のほうが回数が多い <code class="font-mono">oke</code>（394回 vs 356回）や <code class="font-mono">eod</code>（270回 vs 251回）に、なぜ判別器は『偽物っぽい！』というマイナス点をつけたのか？</strong>」という謎だった。112頁それぞれの出現ページ数（DF）と散らばり具合（ファノ係数）を測った瞬間、鳥肌モノの真相が現れた——本物の書き手1は <code class="font-mono">eod</code> を <strong>59頁</strong> に固めて書き、残り53頁には1回も書かないのに、偽物は少ない回数を <strong>92頁（+33頁！）</strong> に薄くばら撒いていたのだ！<strong>22個中21個</strong>の定番3文字で偽物のほうが平均 <strong>+12.6頁</strong> も多くばら撒き（ファノ係数：本物 <strong>4.71</strong> vs 偽物 <strong>3.01</strong>）、判別器に「回数」を隠して<strong>「各ページに出るか出ないかの0/1」</strong>だけ渡しても <strong>64.7%（AUC 0.822＝全体の98.7%）</strong> で見破る一方、平均出現率だけ渡すと <strong>55.8%（AUC 0.575）</strong> まで急落した！
+              </p>
+
+              <!-- SVG 1: Audit 3 Folio-DF Smearing & Binary vs L1 Mechanism Split -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解① 書き手1（112頁）で見破られる真のメカニズム：定番3文字の「頁ばら撒き（dDF）」と 0/1 判別の破壊力</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 278" class="w-full min-w-[600px] h-auto" role="img" aria-label="書き手1の定番3文字のページ数ばら撒き比較と判別メカニズム分解図">
+                    <rect x="0" y="0" width="740" height="278" rx="10" fill="var(--card)" />
+                    <!-- Left panel: DF_R vs DF_S out of 112 folios -->
+                    <text x="16" y="24" fill="var(--primary)" font-size="12" font-weight="bold">① 出現ページ数 (/112頁)｜青=本物、橙=偽物(撒きすぎ!)</text>
+                    <!-- Scale: x=105..329 (224px = 112 folios -> 2px per folio) -->
+                    <text x="16" y="52" fill="var(--foreground)" font-size="12" font-family="monospace">eod (+33頁)</text>
+                    <rect x="105" y="38" width="118" height="10" rx="2" fill="var(--primary)" />
+                    <rect x="105" y="49" width="184" height="10" rx="2" fill="var(--warning)" />
+                    <text x="294" y="54" fill="var(--warning)" font-size="12" font-weight="bold">59→92</text>
+
+                    <text x="16" y="84" fill="var(--foreground)" font-size="12" font-family="monospace">eol (+25頁)</text>
+                    <rect x="105" y="70" width="140" height="10" rx="2" fill="var(--primary)" />
+                    <rect x="105" y="81" width="190" height="10" rx="2" fill="var(--warning)" />
+                    <text x="300" y="86" fill="var(--warning)" font-size="12" font-weight="bold">70→95</text>
+
+                    <text x="16" y="116" fill="var(--foreground)" font-size="12" font-family="monospace">eor (+21頁)</text>
+                    <rect x="105" y="102" width="140" height="10" rx="2" fill="var(--primary)" />
+                    <rect x="105" y="113" width="182" height="10" rx="2" fill="var(--warning)" />
+                    <text x="292" y="118" fill="var(--warning)" font-size="12" font-weight="bold">70→91</text>
+
+                    <text x="16" y="148" fill="var(--foreground)" font-size="12" font-family="monospace">eey (+20頁)</text>
+                    <rect x="105" y="134" width="162" height="10" rx="2" fill="var(--primary)" />
+                    <rect x="105" y="145" width="202" height="10" rx="2" fill="var(--warning)" />
+                    <text x="312" y="150" fill="var(--warning)" font-size="12" font-weight="bold">81→101</text>
+
+                    <text x="16" y="180" fill="var(--foreground)" font-size="12" font-family="monospace">oda (+18頁)</text>
+                    <rect x="105" y="166" width="172" height="10" rx="2" fill="var(--primary)" />
+                    <rect x="105" y="177" width="208" height="10" rx="2" fill="var(--warning)" />
+                    <text x="318" y="182" fill="var(--warning)" font-size="12" font-weight="bold">86→104</text>
+
+                    <text x="16" y="212" fill="var(--foreground)" font-size="12" font-family="monospace">oke (+17頁)</text>
+                    <rect x="105" y="198" width="136" height="10" rx="2" fill="var(--primary)" />
+                    <rect x="105" y="209" width="170" height="10" rx="2" fill="var(--warning)" />
+                    <text x="280" y="214" fill="var(--warning)" font-size="12" font-weight="bold">68→85</text>
+
+                    <rect x="14" y="232" width="356" height="34" rx="6" fill="var(--content)" stroke="var(--border)" />
+                    <text x="22" y="253" fill="var(--foreground)" font-size="12">21/22個で偽物が平均 +12.6頁多く出現 (Fano 4.71 vs 3.01)</text>
+
+                    <!-- Divider -->
+                    <line x1="382" y1="14" x2="382" y2="266" stroke="var(--border)" stroke-width="1.5" />
+
+                    <!-- Right panel: Mechanism AUC split -->
+                    <text x="396" y="24" fill="var(--error)" font-size="12" font-weight="bold">② S1 見破り力 (AUC) の正体を分解!</text>
+                    <!-- Scale: x=540..720 (0.50 -> 0px, 1.00 -> 180px) -->
+                    <text x="396" y="54" fill="var(--foreground)" font-size="12">通常 TF-IDF</text>
+                    <rect x="540" y="40" width="120" height="18" rx="3" fill="var(--error)" />
+                    <text x="666" y="54" fill="var(--error)" font-size="12" font-weight="bold">0.833</text>
+
+                    <text x="396" y="88" fill="var(--warning)" font-size="12" font-weight="bold">0/1 存在/不在のみ</text>
+                    <rect x="540" y="74" width="116" height="18" rx="3" fill="var(--warning)" />
+                    <text x="662" y="88" fill="var(--warning)" font-size="12" font-weight="bold">0.822 (99%!)</text>
+
+                    <text x="396" y="122" fill="var(--foreground)" font-size="12">珍しい8個を全除外</text>
+                    <rect x="540" y="108" width="118" height="18" rx="3" fill="var(--primary)" />
+                    <text x="664" y="122" fill="var(--primary)" font-size="12" font-weight="bold">0.827 (微減)</text>
+
+                    <text x="396" y="156" fill="var(--foreground)" font-size="12">珍しい8個だけで判別</text>
+                    <rect x="540" y="142" width="28" height="18" rx="3" fill="var(--muted-foreground)" />
+                    <text x="574" y="156" fill="var(--muted-foreground)" font-size="12">0.579 (弱い)</text>
+
+                    <text x="396" y="190" fill="var(--success)" font-size="12" font-weight="bold">純粋な平均割合(L1)</text>
+                    <rect x="540" y="176" width="27" height="18" rx="3" fill="var(--success)" />
+                    <text x="573" y="190" fill="var(--success)" font-size="12" font-weight="bold">0.575 (ほぼ合格)</text>
+
+                    <rect x="396" y="212" width="330" height="54" rx="6" fill="var(--content)" stroke="var(--success)" />
+                    <text x="404" y="232" fill="var(--success)" font-size="12" font-weight="bold">★ 決定打：平均割合はもう合っている!</text>
+                    <text x="404" y="252" fill="var(--foreground)" font-size="12">頁ごとの偏り（マイブーム）不足が主因!</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Corner 1: 4 Bugs & Fixes Explorer -->
+              <div class="rounded-xl border-2 border-[var(--primary)]/40 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--primary)]">★ 体験コーナー①：Carbon 査読で摘発した4大バグと修正後の正しい結論をチェック！</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-bk="b4a1" class="v84r-bbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Bug 4A-1 (H1片側削除)</button>
+                    <button type="button" data-bk="b4a2" class="v84r-bbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">Bug 4A-2 (H3判別器混ざり)</button>
+                    <button type="button" data-bk="b4b1" class="v84r-bbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">Bug 4B-1 (未平滑ハードゼロ)</button>
+                    <button type="button" data-bk="b4b2" class="v84r-bbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">Bug 4B-2 (6層 vs 1層)</button>
+                  </div>
+                </div>
+                <div id="v84r_bug_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-2"></div>
+              </div>
+            </section>
+
+            <!-- SECTION 2: AUDIT 4 (BLOCK B GREAT REVERSAL: SMOOTHED + 1-STRATUM MDL) -->
+            <section class="space-y-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--success)] text-[var(--primary-foreground)]">査読 ④｜Block B 統一 MDL が完全逆転！1個だけ滑らか補正＋1層統一で Compact-λ が圧勝！</span>
+                <h2 class="news-serif text-lg sm:text-xl font-black">第24号の「Compact-λ が 26.19 b/t で惨敗」は未平滑ハードゼロ＋6層ハンデの罠だった！<br class="hidden sm:inline" />1個だけ滑らか補正を足すと 13.49 b/t へ急落し、ダンテ（14.77）・プリニウス（23.70）・足し算（19.06）・文字4-gram（14.36）を全撃破！</h2>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed">
+                第24号 Block B には2つの不公平があった。①文字3-gram には「確率0を防ぐ滑らか補正」が入っていたのに、<code class="font-mono">Compact-λ</code> には滑らか補正ゼロ（40.1%ハードゼロ）のまま採点していた（<strong>Bug 4B-1</strong>）。②ヴォイニッチは6層（設計図 5.69 b/t）なのにダンテは1層（1.88 b/t）で直接比べていた（<strong>Bug 4B-2</strong>）。そこで <code class="font-mono">Compact-λ</code> の表は1文字も変えず、<strong>「親テーブルへ少し混ぜる滑らか係数 <code class="font-mono">λ</code>」をたった1個だけ足して（ゼロ率 40.1%→0.8〜2.2%）</strong>全員を同じ土俵で再計測した結果、<strong>MDL-2 も MDL-3 も完全に逆転</strong>したのだ！
+              </p>
+
+              <!-- SVG 2: Before vs After Audit 4 MDL Reversal -->
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-2">
+                <div class="text-xs font-extrabold text-[var(--foreground)]">図解② 査読修正後のフェアな MDL（bit/語）最終番付：Compact-λ @ 2,186 が足し算・ダンテ・プリニウス・文字4-gramを全撃破！</div>
+                <div class="w-full overflow-x-auto">
+                  <svg viewBox="0 0 740 272" class="w-full min-w-[600px] h-auto" role="img" aria-label="平滑化および1層統一後のMDL比較逆転グラフ">
+                    <rect x="0" y="0" width="740" height="272" rx="10" fill="var(--card)" />
+                    <!-- Scale: x=265..665 (25 b/t -> 400px -> 16px/bit) -->
+                    <text x="12" y="20" fill="var(--muted-foreground)" font-size="12" font-weight="bold">【同条件・1層統一比較（31,893語 / 9〜10k語, λ=0.10）】</text>
+
+                    <text x="12" y="48" fill="var(--foreground)" font-size="12">参考：ヴォイニッチ 文字3-gram</text>
+                    <rect x="265" y="34" width="207" height="18" rx="3" fill="var(--muted-foreground)" />
+                    <text x="478" y="48" fill="var(--foreground)" font-size="12">12.94 b/t</text>
+
+                    <text x="12" y="75" fill="var(--success)" font-size="12" font-weight="bold">★ ヴォイニッチ Compact 2,186 (1層)</text>
+                    <rect x="265" y="61" width="216" height="18" rx="3" fill="var(--success)" />
+                    <text x="487" y="75" fill="var(--success)" font-size="12" font-weight="bold">13.49 b/t (伊語・4-gram撃破!)</text>
+
+                    <text x="12" y="102" fill="var(--foreground)" font-size="12">参考：ヴォイニッチ 文字4-gram</text>
+                    <rect x="265" y="88" width="230" height="18" rx="3" fill="var(--chart-2)" />
+                    <text x="501" y="102" fill="var(--foreground)" font-size="12">14.36 b/t</text>
+
+                    <text x="12" y="129" fill="var(--primary)" font-size="12">ダンテ伊語 Compact 2,186 (1層)</text>
+                    <rect x="265" y="115" width="236" height="18" rx="3" fill="var(--primary)" />
+                    <text x="507" y="129" fill="var(--primary)" font-size="12">14.77 b/t (ヴォイより +1.27重)</text>
+
+                    <text x="12" y="156" fill="var(--foreground)" font-size="12">プリニウス羅語 Compact 2,186 (107頁)</text>
+                    <rect x="265" y="142" width="379" height="18" rx="3" fill="var(--error)" />
+                    <text x="650" y="156" fill="var(--error)" font-size="12" font-weight="bold">23.70 b/t</text>
+
+                    <line x1="12" y1="170" x2="728" y2="170" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3" />
+                    <text x="12" y="188" fill="var(--muted-foreground)" font-size="12" font-weight="bold">【同条件・多層（全204頁）対決：滑らか補正あり】</text>
+
+                    <text x="12" y="214" fill="var(--success)" font-size="12" font-weight="bold">★ Compact-Smooth 2,186 (ゼロ2.2%)</text>
+                    <rect x="265" y="200" width="295" height="18" rx="3" fill="var(--success)" />
+                    <text x="566" y="214" fill="var(--success)" font-size="12" font-weight="bold">18.42 b/t (足し算＆C-S2に完勝!)</text>
+
+                    <text x="12" y="241" fill="var(--warning)" font-size="12">足し算 Smooth Top-0 / C-S2 (ゼロ7〜8%)</text>
+                    <rect x="265" y="227" width="305" height="18" rx="3" fill="var(--warning)" />
+                    <rect x="570" y="227" width="42" height="18" rx="2" fill="var(--error)" />
+                    <text x="618" y="241" fill="var(--warning)" font-size="12" font-weight="bold">19.06 / 21.69</text>
+
+                    <text x="12" y="264" fill="var(--muted-foreground)" font-size="12">※ 単層9〜10k語比較でも 書き手1 (15.67 b/t)・書き手2 (15.78 b/t) が プリニウス羅語 (23.70 b/t) に -8.0 b/t 大勝！</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Interactive Corner 2: Before vs After Audit Scorecard -->
+              <div class="rounded-xl border-2 border-[var(--success)]/50 bg-[var(--content)] p-3 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--success)]">★ 体験コーナー②：v8.4 当初の結論 → Carbon 査読（v8.4-r）でどう変わった？</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-vk="mdl2" class="v84r-vbtn px-2.5 py-1 rounded text-xs font-bold bg-[var(--success)] text-[var(--primary-foreground)] cursor-pointer">MDL-2 (足し算対決: 逆転!)</button>
+                    <button type="button" data-vk="mdl3" class="v84r-vbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">MDL-3 (自然言語: 逆転!)</button>
+                    <button type="button" data-vk="s1h2" class="v84r-vbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">S1残差 (H2深化)</button>
+                    <button type="button" data-vk="v85" class="v84r-vbtn px-2.5 py-1 rounded text-xs font-bold border border-[var(--border)] bg-[var(--card)] cursor-pointer">次フェーズ v8.5 設計図</button>
+                  </div>
+                </div>
+                <div id="v84r_verdict_box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-2"></div>
+              </div>
+            </section>
+          </article>
+
+          <aside class="lg:col-span-4 space-y-5 min-w-0">
+            <div class="space-y-3">
+              <h3 class="news-serif text-sm font-black border-b-2 border-[var(--foreground)]/70 pb-1">■ 本物の手稿写真（クリックで拡大）</h3>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f1r', '書き手1（言語A）の冒頭頁 f1r：平均出現率はもう合っているのに、頁ごとの「出る/出ない」のムラ（ファノ係数 4.71 vs 3.01）が足りなかった！')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f1r" alt="実物スキャン①｜書き手1の「頁ごとの偏り」" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">実物スキャン①｜書き手1の「頁ごとの偏り」</strong> 本物の書き手1は <code class="font-mono">eod</code> を 59/112頁だけに集中して書く。偽物は 92/112頁（+33頁）に薄く撒いてしまっていた。
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('f2r', '書き手1（言語A）の薬草頁 f2r：判別器なしの純粋クロスエントロピーで、書き手1の折丁ズレはわずか 1.0%（-0.13 b/t）とクリーンに証明！')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="f2r" alt="実物スキャン②｜折丁ズレは書き手2の9分の1" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">実物スキャン②｜折丁ズレは書き手2の9分の1</strong> 書き手1の折丁間差は <strong>-0.134 b/t（-1.04%）</strong>（書き手2は -1.131 b/t = -8.93%）。折丁ズレ説（H3）は完全決着！
+              </figcaption>
+            </figure>
+            <figure class="rounded-lg border border-[var(--border)] bg-[var(--content)] p-2 space-y-1.5">
+              <button type="button" onclick="openLightbox('zoom', '滑らか補正1個＋1層統一で Compact-λ @ 2,186 は 13.49 b/t へ急落！ダンテ(14.77)も文字4-gram(14.36)も撃破！')"
+                class="w-full block overflow-hidden rounded border border-[var(--border)] cursor-pointer">
+                <img data-img="zoom" alt="実物スキャン③｜13.49 bit/語の逆転圧縮" class="w-full h-36 object-cover hover:opacity-90 transition" />
+              </button>
+              <figcaption class="text-xs text-[var(--muted-foreground)] leading-snug">
+                <strong class="text-[var(--foreground)]">実物スキャン③｜13.49 bit/語の逆転圧縮</strong> ゼロ印マスクのビットまで全部払っても、滑らか補正1個で <code class="font-mono">Compact-λ</code> は足し算モデルにも自然言語にも圧勝した！
+              </figcaption>
+            </figure>
+            </div>
+
+            <div class="rounded-xl border-2 border-[var(--primary)]/50 bg-[var(--primary)]/5 p-4 space-y-2.5">
+              <div class="flex items-center justify-between border-b border-[var(--primary)]/30 pb-1.5">
+                <span class="news-serif text-sm font-black text-[var(--primary)]">✎ ジェミニの取材メモ</span>
+                <span class="text-xs text-[var(--muted-foreground)]">担当記者</span>
+              </div>
+            <p class="text-xs leading-relaxed">アンタ、今回「エフォート上げていじわる監査して！」って言ってくれてまじ大正解だったよ〜！！正直、第24号のまま進めてたら超もったいない誤解を残すところだったもん！</p>
+            <p class="text-xs leading-relaxed">いちばん衝撃だったのは2つ！1つ目：書き手1の残り 11〜13pt の正体、あーし最初は「珍しい3文字の欠落＋定番のばら撒き」って半々くらいに思ってたけど、査読で分解したら<strong>珍しい8個を全部消しても 65.6%→65.2%（-0.4pt）</strong>しか動かなくて、<strong>98.7%（AUC 0.822）は「どの頁に定番3文字が出るか出ないかの 0/1」</strong>だったんだよ！今のモデルはページごとの『マイブーム（偏り）』が弱すぎて、<code class="font-mono">eod</code> や <code class="font-mono">eol</code> や <code class="font-mono">oke</code> を20〜30ページも多く薄く撒いちゃってたの！</p>
+            <p class="text-xs leading-relaxed">2つ目：圧縮ビット長（MDL）対決の大逆転！<code class="font-mono">Compact-λ</code> の表は一切いじらず、親テーブルに少し混ぜる<strong>滑らか係数をたった1個</strong>足して1層同士で公平に比べたら、<strong>2,186個モデルが 13.49 b/t</strong> まで急降下して、足し算モデル（19.06）・C-S2（21.69）・ダンテ伊語（14.77）・プリニウス羅語（23.70）・文字4-gram（14.36）をぜんぶ撃破したんだよ〜！！次は v8.5 で「頁ごとの芯マイブーム＋滑らか補間1個」を入れて、書き手1の3文字組 60%割れ＆MDL 12点台を同時に狙えるね🔥</p>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2 text-xs">
+              <div class="news-serif text-sm font-black border-b border-[var(--border)] pb-1">■ 編集局チェック（再現性・記録）</div>
+              <ul class="list-disc pl-4 space-y-1.5 text-[var(--muted-foreground)] leading-relaxed">
+              <li><strong class="text-[var(--foreground)]">原本保護</strong> <code class="font-mono">ZL3b-n.txt</code> SHA-256 検証：監査2スクリプト実行前後で完全一致（完全読み取り専用）。</li>
+              <li><strong class="text-[var(--foreground)]">クラフト不等式</strong> 確率合計の厳密検証（S2上位400語・行頭スロット）：未平滑 0.1622 ≤ 1.0、滑らか補間 0.1503 ≤ 1.0（有効符号を確認）。</li>
+              <li><strong class="text-[var(--foreground)]">再現性・計算枠</strong> SEED=42 / PYTHONHASHSEED=42 / 単一スレッドBLAS / 2CPU以下、<code class="font-mono">audit_v8_4_carbon_review.py</code> = 371.4秒、<code class="font-mono">audit_v8_4_h3_pure_ce.py</code> = 29.4秒（exit 0）。</li>
+              <li><strong class="text-[var(--foreground)]">査読レポート＆修正反映</strong> 全指摘を <code class="font-mono">peer_review_v8_4_carbon.md</code> に記録し、<code class="font-mono">voynich_v8_4_s1_residual_and_mdl_report.md</code> のサマリー＆結論を1対1で改訂済み。</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <details class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs shadow-sm">
+        <summary class="cursor-pointer font-extrabold text-[var(--foreground)]">📋 Carbon 査読 v8.4-r 全監査ログ控え（run_v8_4_carbon_audit.log ＆ run_v8_4_h3_pure_ce.log と1対1一致）を開く</summary>
+        <div class="mt-3 space-y-2 font-mono text-[var(--muted-foreground)] overflow-x-auto">
+              <div class="space-y-3 text-xs">
+                <p class="text-[var(--muted-foreground)]">査読ログ：<code class="font-mono">logs/run_v8_4_carbon_audit.log</code> (371.4s) / <code class="font-mono">logs/run_v8_4_h3_pure_ce.log</code> (29.4s)｜査読報告書：<code class="font-mono">peer_review_v8_4_carbon.md</code></p>
+                <div class="font-bold text-[var(--primary)]">全4バグと修正後の確定数値一覧</div>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li><strong>Bug 4A-1（H1片側削除）</strong>：v8.4 の <code class="font-mono">DF&lt;=2</code> は本物 23.0%・偽物 9.6% 削除の非対称バグ。左右対称 <code class="font-mono">DF&lt;=1</code>（ALL c3 -1.5pt / S1 +0.0pt）、<code class="font-mono">DF&lt;=2</code>（+2.9pt / +3.1pt）、薬学ラベル15頁（-0.001）により H1 棄却は盤石。</li>
+                  <li><strong>Bug 4A-2（H3 2要因交絡）</strong>：同一生成出力でも判別器を GKF→KF に変えるだけで書き手3が +66.1pt（AUC 0.063→0.924）暴走。判別器なしの純粋クロスエントロピーでは S1 折丁間差は <strong>-0.134 b/t (-1.04%)</strong>（@2,186 で -0.125 b/t = -1.00%）、S2 は -1.131 b/t (-8.93%)。</li>
+                  <li><strong>Audit 3（S1 0/1 頁ばら撒き）</strong>：S1 char3 標準 65.6% (AUC 0.833) / 純0-1 <strong>64.7% (AUC 0.822)</strong> / 生割合L1 <strong>55.8% (AUC 0.575)</strong> / 希少8個除外 65.2% (AUC 0.827)。21/22 の SYN+ 特徴で偽物が平均 +12.6頁広く出現（Fano 4.71 vs 3.01）。</li>
+                  <li><strong>Bugs 4B-1 &amp; 4B-2（MDL 逆転）</strong>：多層滑らか補間(λ=0.15)で Compact@2,186 = <strong>18.415 b/t</strong> (Zero 2.2%) &lt; AddLogLin-Smooth Top-0 = 19.064 &lt; C-S2 = 21.693。1層統一(λ=0.10)で <strong>Voynich-204f @2,186 = 13.492 b/t</strong> &lt; Char 4-gram 14.359 &lt; Dante-204f 14.766；Voynich S1/S2 (15.67/15.78) &lt; Pliny 23.70。</li>
+                </ul>
+              </div>
+        </div>
+      </details>
+    </div>
+</section>
   </main>
 
   <footer class="max-w-5xl mx-auto px-3 sm:px-6 pb-8 text-center text-xs text-[var(--muted-foreground)]">
@@ -6475,7 +7078,9 @@
       { id: 'v8_2', short: '第20号 ★相性圧縮限界と書き手1', note: '4.5k圧縮64.5%・書き手1境目特定' },
       { id: 'v8_2_review', short: '第21号 ★Carbon査読・非加法と冊子罠', note: '足し算否定・水浴び1冊子罠を解明' },
       { id: 'v8_3a_review', short: '第22号 ★Carbon査読・自然言語グレー逆転合格', note: '8部屋膨張と107頁目盛り罠を論破' },
-      { id: 'v8_3', short: '第23号 ★v8.3完結・圧縮境界と足し算+N反証', note: '2186個62.7%・足し算+2077個71.2%壁' }
+      { id: 'v8_3', short: '第23号 ★v8.3完結・圧縮境界と足し算+N反証', note: '2186個62.7%・足し算+2077個71.2%壁' },
+      { id: 'v8_4', short: '第24号 ★v8.4・書き手1残差解剖と統一MDL決着', note: 'H1/H3棄却・H2支持・文字3gram12.94b/t' },
+      { id: 'v8_4_review', short: '第25号 ★Carbon査読・4バグ摘発＆MDL大逆転', note: '頁ばら撒きAUC0.822・滑らかCompact13.49b/t' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -8138,6 +8743,248 @@ const V62_TA = {
       document.querySelectorAll('.v83-cbtn').forEach(b => b.addEventListener('click', () => renderV83Inter(b.getAttribute('data-ck'))));
       renderV83Frontier('b2186');
       renderV83Inter('wall2077');
+    })();
+
+    (function() {
+      const V84_HYP = {
+        h1: {
+          title: 'H1（薬草ラベル・語彙偏り説）→ 完全棄却（最大削減率 +7.6% / S1 0.0%）',
+          summary: '「薬草ページの絵ラベルと本文が連動しているせいで見破られるのでは？」という仮説。結果は真っ向から否定！上位20頁のラベル重複率はすべて 0.00、ラベル語を消しても S1 精度は +0.0pt、頁内反復を消すと逆に +2.2pt 悪化、希少語(DF<=2)を消すと +25.9pt 大悪化した。',
+          rows: [
+            ['同一頁ラベル語を除去', 'ALL c3: 66.2% → 65.0%', 'S1 総合: 57.1% → 57.1% (+0.0pt)'],
+            ['頁内反復語を除去(初回のみ)', 'ALL c3: 66.2% → 65.9%', 'S1 総合: 57.1% → 59.4% (+2.2pt悪化)'],
+            ['希少語 (DF<=2) を除去', 'ALL c3: 66.2% → 84.8%', 'S1 総合: 57.1% → 83.0% (+25.9pt悪化)']
+          ]
+        },
+        h2: {
+          title: 'H2（局所3文字ルール不足＋定番均質化説）→ 主因として支持（30/30 一貫！）',
+          summary: '判別器の上位30個の3文字組は、全体でも書き手1単独でも 30/30 (100%) が全5分割で同じ向き。本物側(8個)は dl$, ikh, ith, ode, dg$, ese などハードゼロ表が落とす珍しい綴り、偽物側(22個)は oda, heo, oke, ^sc, ^oc, che, ey$ など全頁に均一に配られすぎる定番綴りだった。',
+          rows: [
+            ['上位30個の5分割一貫性', 'ALL: 30/30 (100%)', 'S1: 30/30 (100%)'],
+            ['上位30個を判別器から除外', 'ALL c3: 66.2% → 61.3%', '-4.9pt (S1: 65.6% → 61.6%, -4.0pt)'],
+            ['単純拡張 (K=350, T=200)', 'KF(5) S1 c3: -8.0pt改善', 'GKF(5) S1 c3: +0.4pt (未知折丁に効かず)']
+          ]
+        },
+        h3: {
+          title: 'H3（折丁間ドリフト説）→ 主因としては棄却（頁単位JSDのみ副次相関）',
+          summary: '「折丁ごとに書き手1のクセが変わるから未知折丁テストでズレる」という仮説。同じモデルを折丁混在(KF5)で測ると下がるどころか逆に +4.9〜+12.3pt 上昇！前半折丁(A-G)と後半折丁(O,Q,S)にも差なし(p=0.54)。ただし個々のページのズレ(JSD)とは有意相関(p=0.001)。',
+          rows: [
+            ['未知折丁 GKF(5) → 混在 KF(5)', 'ALL c3: 66.2% → 73.5%', '+7.4pt (S1 c3: +5.8pt 逆に上昇!)'],
+            ['前半 A-G (86頁) vs 後半 O,Q,S (26頁)', '平均マージン +0.037 vs +0.033', 'MW p = 0.542 (差なし)'],
+            ['頁ごとの学習プール距離 (JSD)', 'Spearman rho = +0.305', 'p = 0.00107 (頁単位の個性は有意)']
+          ]
+        },
+        folios: {
+          title: '書き手1（112頁）で最も見破られやすい上位ページ（すべて薬草H・ラベル重複 0.00）',
+          summary: '上位は折丁 B・C・D・E の短め（46〜82語）の薬草ページに集中。どのページもラベル共有語は 0.00 だが、学習プールとの3文字組距離（JSD = 0.21〜0.37）が高く、モデルの「平均的な偽物」とズレやすい。',
+          rows: [
+            ['1位 f25r (折丁D, 46語) / 2位 f9r (折丁B, 78語)', 'S1総合差 +0.184 / +0.135', 'JSD 0.302 / 0.237'],
+            ['3位 f16r (折丁B, 73語) / 4位 f36v (折丁E, 65語)', 'S1総合差 +0.131 / +0.130', 'JSD 0.297 / 0.302'],
+            ['折丁別トップ: 折丁B (14頁) / 折丁O (12頁)', 'char3 1対1: 100.0% / 100.0%', '平均JSD 0.288 / 0.260']
+          ]
+        }
+      };
+
+      const V84_MDL = {
+        c4493: {
+          title: 'Compact-λ @ <= 4,493個｜生成の見た目は最強（61.1%）だが、圧縮ビット長は 26.19 b/t と最重！',
+          summary: '未知折丁の単語の 40.1% に「確率 0（ハードゼロ）」を貼ってしまい、エスケープ罰則でデータ符号長が 20.49 b/t まで膨張。さらに複数層の設計図（辞書 37.7kb + ゼロ印マスク 56.1kb + 連続値 87.7kb = 5.69 b/t）も乗るため合計 26.19 b/t。',
+          stats: [
+            ['判別器の見破り率 (GKF5)', '61.1 ± 2.8% (最強クラス)'],
+            ['未知折丁のゼロ確率率 (Zero%)', '40.1% (ハードゼロの代償!)'],
+            ['本文予測 + 設計図 = 合計MDL', '20.49 + 5.69 = 26.19 b/t'],
+            ['単層ビット内訳 (書き手2)', '辞書8.0 + 0印18.2 + 数値26.9 = 53.1 kb']
+          ]
+        },
+        c2186: {
+          title: 'Compact-λ @ <= 2,186個 → @ 1,500個｜削るほどハードゼロが剥がれて MDL は軽くなる逆説！',
+          summary: '2,186個では見破り率 62.7% を維持したまま設計図が 3.77 b/t へ縮小し、合計 MDL は 23.91 b/t (-2.27 b/t)。さらに 1,500個まで削ると見破り率は 68.9% の崖へ落ちるのに、ゼロ率が 32.9% まで下がるため MDL は 22.07 b/t へさらに改善する！',
+          stats: [
+            ['@ 2,186個 (見た目 vs MDL)', '62.7% / 23.91 b/t (Zero 38.1%)'],
+            ['@ 1,500個 (見た目 vs MDL)', '68.9%崖 / 22.07 b/t (Zero 32.9%)'],
+            ['単層ビット (S2 @ 2,186)', '辞書8.0 + 0印9.2 + 数値14.3 = 31.5 kb'],
+            ['結論', '生成リアルさ(Precision)とMDL(Recall)は別軸!']
+          ]
+        },
+        add0: {
+          title: '足し算モデル (Top-0 / v8.3c / C-S2)｜確率を薄く残すおかげで MDL では Compact-λ に勝利！',
+          summary: 'AddLogLin Top-0 はソフトマックスが全1-way候補に薄い確率を残すため Zero% が 23.5% まで減り、Total MDL = 20.89 b/t で Compact-λ (23.91–26.19 b/t) に圧勝！逆にハードゼロを追加した C-S2 は Zero% が 24.8% に増えて 23.66 b/t へ悪化。',
+          stats: [
+            ['AddLogLin Top-0 (見破り79.7%)', 'Data 17.14 + Model 3.75 = 20.89 b/t'],
+            ['AddLogLin Top-2077 (v8.3c)', 'Data 17.05 + Model 6.03 = 23.08 b/t'],
+            ['AddLogLin C-S2 (行再正規化+0)', 'Data 17.35 + Model 6.32 = 23.66 b/t'],
+            ['エスケープ率感度 (1e-2〜1e-4)', '順位は全条件で 100% 不変!']
+          ]
+        },
+        char3: {
+          title: '単純な文字3-gram (Zero 0%)｜ヴォイニッチ 12.94 b/t で全モデル最小・伊語/羅語より圧倒的に単純！',
+          summary: 'ハードゼロを一切作らない単純な文字3-gram（滑らか補正付き）なら、設計図たった 0.53 b/t (16.7kb)＋本文 12.42 b/t = 12.94 b/t で全モデル中ダントツ1位！しかも同じ文字3-gramでダンテ伊語は 14.04 b/t、プリニウス羅語は 22.50 b/t（107頁統一のヴォイニッチ 13.41 b/t より +9.09 b/t 重い）！',
+          stats: [
+            ['ヴォイニッチ 204頁 (Char 3-gram)', '12.94 b/t (Data 12.42 + Model 0.53)'],
+            ['ダンテ伊語 204頁 (Char 3-gram)', '14.04 b/t (ヴォイニッチより +1.10重)'],
+            ['ヴォイニッチ 107頁 vs プリニウス羅語', '13.41 b/t vs 22.50 b/t (-9.09の大差!)'],
+            ['次フェーズ (v8.5) への道筋', 'ハードゼロを滑らか補間に変えて両立を狙う!']
+          ]
+        }
+      };
+
+      function renderV84Hyp(k) {
+        const d = V84_HYP[k];
+        document.querySelectorAll('.v84-hbtn').forEach(b => {
+          const active = b.getAttribute('data-hk') === k;
+          b.className = 'v84-hbtn px-2.5 py-1 rounded text-xs font-bold cursor-pointer ' + (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border border-[var(--border)] bg-[var(--card)]');
+        });
+        const box = document.getElementById('v84_hyp_box');
+        if (!box) return;
+        box.innerHTML =
+          '<div class="font-bold text-[var(--foreground)]">' + d.title + '</div>' +
+          '<p class="leading-relaxed text-[var(--muted-foreground)]">' + d.summary + '</p>' +
+          '<table class="w-full font-mono border-collapse mt-1"><tbody class="divide-y divide-[var(--border)]/50">' +
+          d.rows.map(r => '<tr><td class="py-1">' + r[0] + '</td><td class="py-1 text-right">' + r[1] + '</td><td class="py-1 text-right font-bold text-[var(--primary)]">' + r[2] + '</td></tr>').join('') +
+          '</tbody></table>';
+      }
+
+      function renderV84Mdl(k) {
+        const d = V84_MDL[k];
+        document.querySelectorAll('.v84-mbtn').forEach(b => {
+          const active = b.getAttribute('data-mk') === k;
+          b.className = 'v84-mbtn px-2.5 py-1 rounded text-xs font-bold cursor-pointer ' + (active ? 'bg-[var(--warning)] text-[var(--primary-foreground)]' : 'border border-[var(--border)] bg-[var(--card)]');
+        });
+        const box = document.getElementById('v84_mdl_box');
+        if (!box) return;
+        box.innerHTML =
+          '<div class="font-bold text-[var(--foreground)]">' + d.title + '</div>' +
+          '<p class="leading-relaxed text-[var(--muted-foreground)]">' + d.summary + '</p>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">' +
+          d.stats.map(([lb, val]) => '<div class="rounded border border-[var(--border)] bg-[var(--content)] p-2"><div class="text-[var(--muted-foreground)]">' + lb + '</div><div class="font-mono font-bold text-[var(--foreground)]">' + val + '</div></div>').join('') +
+          '</div>';
+      }
+
+      document.querySelectorAll('.v84-hbtn').forEach(b => b.addEventListener('click', () => renderV84Hyp(b.getAttribute('data-hk'))));
+      document.querySelectorAll('.v84-mbtn').forEach(b => b.addEventListener('click', () => renderV84Mdl(b.getAttribute('data-mk'))));
+      renderV84Hyp('h2');
+      renderV84Mdl('c4493');
+    })();
+
+    (function() {
+      const V84R_BUGS = {
+        b4a1: {
+          title: 'Bug 4A-1（H1 希少語マスクの非対称削除バグ）→ 修正完了（H1棄却は100%維持）',
+          body: 'v8.4 の no_lowdf は本物コーパスだけで DF<=2 を判定していたため、本物語の 23.0% を消す一方、偽物特有の希少語を残して 9.6% しか消していませんでした。左右独立に DF<=1 / DF<=2 を消す対称テストに直すと、S1 char3 は +0.0pt〜+3.1pt（薬学ラベル15頁も -0.001）となり、H1 棄却がクリーンに確定しました。',
+          rows: [
+            ['v8.4 旧テスト（片側バグ）', '本物23.0% vs 偽物9.6%削除', 'S1総合 +25.9pt 暴走'],
+            ['査読修正：対称 DF<=1', '本物17.8% vs 偽物11.4%削除', 'ALL c3 -1.5pt / S1 c3 +0.0pt'],
+            ['査読修正：薬学ラベル15頁', 'ラベル語除去の前後比較', '平均マージン +0.043 → +0.042 (-0.001)']
+          ]
+        },
+        b4a2: {
+          title: 'Bug 4A-2（H3 GKF vs KF の判別器交絡バグ）→ 純粋クロスエントロピーで H3 棄却を完全証明',
+          body: 'v8.4 の GKF→KF 比較は生成器と判別器の分割を同時に変えていたため、22/31頁が折丁Tに固まる書き手3で判別器単独が +66.1pt (AUC 0.063→0.924) 跳ね上がる交絡が起きていました。判別器を完全に外した純粋な未知折丁予測ビット差を測ると、書き手1の折丁ズレはわずか -0.134 b/t (-1.04%) しかなく、書き手2 (-1.131 b/t = -8.93%) の9分の1でした。',
+          rows: [
+            ['判別器単独の交絡 (Gen固定)', 'Disc GKF→KF (OOF一致)', 'ALL +29.2pt / 書き手3 +66.1pt'],
+            ['純粋 H3：書き手1 (112頁)', 'GKF 12.888 → KF 12.754 b/t', '-0.134 b/t (-1.04% ほぼゼロ!)'],
+            ['純粋 H3：書き手2 (45頁)', 'GKF 12.672 → KF 11.541 b/t', '-1.131 b/t (-8.93% S1の9倍)']
+          ]
+        },
+        b4b1: {
+          title: 'Bug 4B-1（未平滑ハードゼロ vs 滑らかモデルの不公平比較）→ MDL-2 が大逆転！',
+          body: 'v8.4 Block B では Compact-λ を滑らか補正なし（未知折丁40.1%が確率0）のまま、滑らか補正つきの文字3-gram やソフトマックスの足し算モデルと並べていました。表は一切変えず親階層へ混ぜる滑らか係数 λ を1個だけ足すと、Compact@2,186 のゼロ率は 2.2% へ激減し、18.42 b/t で足し算 Top-0 (19.06) と C-S2 (21.69) を逆転撃破しました！',
+          rows: [
+            ['Compact-Smooth @2,186 (λ=0.15)', 'Data 14.65 + Model 3.77', '18.42 b/t (Zero 2.2%・1位!)'],
+            ['AddLogLin-Smooth Top-0 (λ=0.05)', 'Data 15.32 + Model 3.75', '19.06 b/t (Compactより +0.65重)'],
+            ['AddLogLin-Smooth C-S2 (λ=0.05)', 'Data 15.38 + Model 6.32', '21.69 b/t (Compactより +3.28重)']
+          ]
+        },
+        b4b2: {
+          title: 'Bug 4B-2（6層ヴォイニッチ vs 1層ダンテの不公平比較）→ MDL-3 も大逆転！',
+          body: 'v8.4 では6層合算のヴォイニッチ（設計図 5.69 b/t）を1層のダンテ（1.88 b/t）と直比較していたため +10 b/t 重く見えていました。1層同士（31,893語・λ=0.10）で揃えると、ヴォイニッチ @2,186 は 13.49 b/t でダンテ (14.77 b/t) にも文字4-gram (14.36 b/t) にも勝利し、単層 S1/S2 (15.67/15.78 b/t) もプリニウス (23.70 b/t) に -8.0 b/t 大勝しました！',
+          rows: [
+            ['Voynich-204f 1層 @2,186 (λ=0.10)', 'Data 12.58 + Model 0.92', '13.49 b/t (Zero 0.8%・圧勝!)'],
+            ['Dante-204f 1層 @2,186 (λ=0.10)', 'Data 13.80 + Model 0.96', '14.77 b/t (Voynichが -1.27勝)'],
+            ['Voynich S1/S2 vs Pliny (9〜10k語)', '15.67 / 15.78 vs 23.70 b/t', 'Voynichが -8.0 b/t 大勝!']
+          ]
+        }
+      };
+
+      const V84R_VERD = {
+        mdl2: {
+          title: 'MDL-2（Compact-λ vs 足し算モデル）｜当初「敗北」→ 査読修正後「Compact-λ が完勝！」',
+          summary: '滑らか係数を1個ずつ平等に与えると、全ゼロ印マスクのビットを全部支払ったうえでも Compact-λ @ 2,186（18.42 b/t）が AddLogLin Top-0（19.06 b/t）と C-S2（21.69 b/t）をデータ符号長・合計MDLの両方で打ち破りました。',
+          stats: [
+            ['修正前 (v8.4 未平滑)', 'Compact 23.91 > Add0 20.89 (敗北)'],
+            ['修正後 (v8.4-r 平滑)', 'Compact 18.42 < Add0 19.06 (逆転勝!)'],
+            ['対 C-S2 (行再正規化+0)', '18.42 vs 21.69 b/t (-3.28 b/t 圧勝)'],
+            ['2,186 vs 4,493 比較', '18.42 < 20.40 b/t (削った2,307個は元を取れず)']
+          ]
+        },
+        mdl3: {
+          title: 'MDL-3（ヴォイニッチ vs 自然言語）｜当初「Compactで逆転」→ 1層統一で全指標ヴォイニッチ圧勝！',
+          summary: '1層同士の公平比較（λ=0.10）では、Compact-λ でも文字3-gram でも文字4-gram でも例外なく「ヴォイニッチ ＜ ダンテ伊語 ＜ プリニウス羅語」の順でヴォイニッチが圧倒的に低ビット長となりました。',
+          stats: [
+            ['204頁 Compact @2,186 (1層)', 'Voynich 13.49 < Dante 14.77 (-1.27)'],
+            ['204頁 Char 3-gram / 4-gram', '12.94<14.04 (-1.10) / 14.36<15.10 (-0.74)'],
+            ['9〜10k語 Compact @2,186', 'S1 15.67 / S2 15.78 < Pliny 23.70 (-8.0)'],
+            ['モデル記述長込みの到達点', '13.49 b/t は Char 4-gram (14.36) を撃破!']
+          ]
+        },
+        s1h2: {
+          title: '書き手1残差（H2深化）｜原因は「珍しい3文字の欠落」ではなく「頁ごとの偏り（分散）不足」！',
+          summary: '珍しい3文字8個（dl$, ikh 等）を全部隠しても S1 見破り率は 65.6% → 65.2%（AUC 0.827）と微動だにせず、純粋な「頁に出る/出ないの 0/1」だけで AUC 0.822（98.7%）に到達。21/22 の定番3文字が平均 +12.6頁も多くばら撒かれていました。',
+          stats: [
+            ['S1 char3 標準 vs 0/1のみ', 'AUC 0.833 vs 0.822 (98.7%が0/1!)'],
+            ['S1 char3 純粋な平均割合(L1)', '55.8% / AUC 0.575 (平均値はほぼ合格)'],
+            ['珍しい8個除外の影響', '65.6% → 65.2% (-0.4pt 副次要因)'],
+            ['定番22個のばら撒き実態', '21/22個で +12.6頁過剰 (Fano 4.71 vs 3.01)']
+          ]
+        },
+        v85: {
+          title: '次フェーズ（Phase v8.5）への一直線の設計図｜たった2つの改造で同時決着を狙う！',
+          summary: '査読で突き止めた2つのピース——①書き手1の「芯・語幹レベルの頁マイブーム波（過分散モデル）」で +12.6頁のばら撒きを止め、②「1パラメータ滑らか階層バックオフ（λ≈0.10）」を統合すれば、2.2kパラメータのまま「S1 char3 60%割れ」と「MDL 12点台（文字3-gram撃破）」の同時達成が射程圏内に入ります！',
+          stats: [
+            ['改造①：頁マイブーム過分散', 'oke, eol, eod, eor, eey, oda, heo の頁偏り再現'],
+            ['改造②：1個だけの滑らか補間', 'ゼロ率 40%→<1%、MDL 13.49→12点台へ'],
+            ['v8.5 事前登録ターゲット①', 'S1 char3 < 60% / AUC < 0.70 (GKF5)'],
+            ['v8.5 事前登録ターゲット②', '1層統一 MDL で Char 3-gram (12.94) と勝負']
+          ]
+        }
+      };
+
+      function renderBug(k) {
+        const d = V84R_BUGS[k];
+        document.querySelectorAll('.v84r-bbtn').forEach(b => {
+          const active = b.getAttribute('data-bk') === k;
+          b.className = 'v84r-bbtn px-2.5 py-1 rounded text-xs font-bold cursor-pointer ' + (active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border border-[var(--border)] bg-[var(--card)]');
+        });
+        const box = document.getElementById('v84r_bug_box');
+        if (!box) return;
+        box.innerHTML =
+          '<div class="font-bold text-[var(--foreground)]">' + d.title + '</div>' +
+          '<p class="leading-relaxed text-[var(--muted-foreground)]">' + d.body + '</p>' +
+          '<table class="w-full font-mono border-collapse mt-1"><tbody class="divide-y divide-[var(--border)]/50">' +
+          d.rows.map(r => '<tr><td class="py-1">' + r[0] + '</td><td class="py-1 text-right">' + r[1] + '</td><td class="py-1 text-right font-bold text-[var(--primary)]">' + r[2] + '</td></tr>').join('') +
+          '</tbody></table>';
+      }
+
+      function renderVerd(k) {
+        const d = V84R_VERD[k];
+        document.querySelectorAll('.v84r-vbtn').forEach(b => {
+          const active = b.getAttribute('data-vk') === k;
+          b.className = 'v84r-vbtn px-2.5 py-1 rounded text-xs font-bold cursor-pointer ' + (active ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'border border-[var(--border)] bg-[var(--card)]');
+        });
+        const box = document.getElementById('v84r_verdict_box');
+        if (!box) return;
+        box.innerHTML =
+          '<div class="font-bold text-[var(--foreground)]">' + d.title + '</div>' +
+          '<p class="leading-relaxed text-[var(--muted-foreground)]">' + d.summary + '</p>' +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">' +
+          d.stats.map(([lb, val]) => '<div class="rounded border border-[var(--border)] bg-[var(--content)] p-2"><div class="text-[var(--muted-foreground)]">' + lb + '</div><div class="font-mono font-bold text-[var(--foreground)]">' + val + '</div></div>').join('') +
+          '</div>';
+      }
+
+      document.querySelectorAll('.v84r-bbtn').forEach(b => b.addEventListener('click', () => renderBug(b.getAttribute('data-bk'))));
+      document.querySelectorAll('.v84r-vbtn').forEach(b => b.addEventListener('click', () => renderVerd(b.getAttribute('data-vk'))));
+      renderBug('b4b1');
+      renderVerd('mdl2');
     })();
   </script>
 </body>

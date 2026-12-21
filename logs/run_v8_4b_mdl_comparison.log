@@ -1,0 +1,71 @@
+============================================================================================================================
+PHASE v8.4 BLOCK B: UNIFIED TWO-PART MDL (BITS / TOKEN) COMPARISON — VOYNICH vs ADDLOGLIN vs NATURAL LANGUAGE
+============================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | PYTHONHASHSEED = 42 | Default Escape eps = 0.001
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+Corpora loaded: Voynich 204f (31893 tok) | Dante 204f (31893 tok) | Pliny 107f (8994 tok) | Voynich-107f (8994 tok)
+
+============================================================================================================================
+[B.0] ACTIVE POISON-CANARY ZERO-LEAKAGE CHECK ON MODEL BITSTREAM (Fold 0)
+============================================================================================================================
+  Poison-Canary Model Bits (S2 @ 2,186): clean=31549.565304 vs poisoned=31549.565304 (diff=0.000000 bits) -> ZERO LEAKAGE VERIFIED
+
+============================================================================================================================
+[B.1] VOYNICH 204f (31,893 TOK) UNIFIED TWO-PART MDL LEDGER (QUIRE-DISJOINT GKF(5), ALL ACTIVE STRATA)
+============================================================================================================================
+  Model (Voynich 204f, GKF5)           Data(b/t)  ModelBIC  TotalBIC |  Tot(8b) Tot(16b) |  Zero% | Dict(kb) Mask(kb) Param(kb)
+  -----------------------------------------------------------------------------------------------------------------------------
+  Compact-lambda @ <= 4,493               20.492     5.694    26.185 |   26.918   30.402 |  40.1% |     37.7     56.1      87.7
+  Compact-lambda @ <= 2,186               20.143     3.769    23.912 |   24.407   26.520 |  38.1% |     37.7     30.9      51.6
+  Compact-lambda-Deep @ <= 1,500          19.120     2.945    22.065 |   22.459   24.049 |  32.9% |     36.5     19.3      38.1
+  AddLogLin + Top-0 (1-Way Masked)        17.143     3.748    20.891 |   21.472   23.925 |  23.5% |     38.2     21.6      59.7
+  AddLogLin + Top-2077 (v8.3c)            17.050     6.031    23.081 |   24.198   28.841 |  23.5% |     38.2     41.7     112.4
+  AddLogLin + Top-2077 (C-S2)             17.346     6.317    23.663 |   24.781   29.424 |  24.8% |     38.2     50.9     112.4
+  Ref: Word Unigram                       16.540     9.300    25.839 |   25.981      --- |  20.9% |      ---      ---     296.6
+  Ref: Char 3-gram (Markov-2)             12.417     0.525    12.942 |   12.973      --- |   0.0% |      ---      ---      16.7
+
+  Escape-Rate Sensitivity (Data bits/tok & Total BIC bits/tok across eps in {1e-2, 1e-3, 1e-4}):
+    Compact-lambda @ 4,493      : eps=1e-02: data=19.166 tot=24.860 | eps=1e-03: data=20.492 tot=26.185 | eps=1e-04: data=21.822 tot=27.516
+    Compact-lambda @ 2,186      : eps=1e-02: data=18.882 tot=22.651 | eps=1e-03: data=20.143 tot=23.912 | eps=1e-04: data=21.409 tot=25.178
+    Compact-lambda @ 1,500      : eps=1e-02: data=18.032 tot=20.978 | eps=1e-03: data=19.120 tot=22.065 | eps=1e-04: data=20.213 tot=23.158
+    AddLogLin Top-0             : eps=1e-02: data=16.369 tot=20.117 | eps=1e-03: data=17.143 tot=20.891 | eps=1e-04: data=17.923 tot=21.671
+    AddLogLin Top-2077 (v8.3c)  : eps=1e-02: data=16.275 tot=22.306 | eps=1e-03: data=17.050 tot=23.081 | eps=1e-04: data=17.829 tot=23.860
+    AddLogLin Top-2077 (C-S2)   : eps=1e-02: data=16.527 tot=22.844 | eps=1e-03: data=17.346 tot=23.663 | eps=1e-04: data=18.170 tot=24.487
+
+  Single-Stratum Model Bit Breakdown (Compact-lambda @ 4,493 vs @ 2,186 vs @ 1,500):
+    @ <= 4493 | S2: d_cont=4116, mask_ind=4552, dict=  8.0kb, mask= 18.2kb, paramBIC= 26.9kb, TOT=  53.1kb (5.470 b/t)
+             | S1: d_cont=4198, mask_ind=4615, dict=  8.0kb, mask= 17.3kb, paramBIC= 26.8kb, TOT=  52.1kb (5.338 b/t)
+    @ <= 2186 | S2: d_cont=2186, mask_ind=2430, dict=  8.0kb, mask=  9.2kb, paramBIC= 14.3kb, TOT=  31.5kb (3.250 b/t)
+             | S1: d_cont=2186, mask_ind=2403, dict=  8.0kb, mask=  8.5kb, paramBIC= 14.0kb, TOT=  30.4kb (3.117 b/t)
+    @ <= 1500 | S2: d_cont=1498, mask_ind=1545, dict=  8.0kb, mask=  3.9kb, paramBIC=  9.8kb, TOT=  21.8kb (2.242 b/t)
+             | S1: d_cont=1500, mask_ind=1555, dict=  8.0kb, mask=  4.1kb, paramBIC=  9.6kb, TOT=  21.7kb (2.222 b/t)
+
+============================================================================================================================
+[B.2] NATURAL-LANGUAGE CONTROLS UNIFIED MDL (DANTE IT 204f, PLINY LAT 107f vs MATCHED-107f VOYNICH)
+============================================================================================================================
+  Model (Corpus & Model, GKF5)           Data(b/t)  ModelBIC  TotalBIC |  Tot(8b) Tot(16b) |  Zero% | Dict(kb) Mask(kb) Param(kb)
+  -----------------------------------------------------------------------------------------------------------------------------
+  Voynich-204f | Compact @ <= 4,493       20.492     5.694    26.185 |   26.918   30.402 |  40.1% |     37.7     56.1      87.7
+  Voynich-204f | Compact @ <= 2,186       20.143     3.769    23.912 |   24.407   26.520 |  38.1% |     37.7     30.9      51.6
+  Dante-204f   | Compact @ <= 4,493       14.222     1.884    16.106 |   16.203   17.330 |  11.8% |      7.0     20.3      32.8
+  Dante-204f   | Compact @ <= 2,186       14.025     0.961    14.986 |   15.033   15.581 |   7.8% |      7.0      7.7      16.0
+  Dante-204f   | Word Unigram             13.728     7.114    20.842 |   20.956      --- |  14.8% |      ---      ---     226.9
+  Dante-204f   | Char 3-gram              13.382     0.660    14.042 |   14.085      --- |   0.0% |      ---      ---      21.0
+  -----------------------------------------------------------------------------------------------------------------------------
+  Voynich-107f | Compact @ <= 4,493       17.728     7.825    25.552 |   26.812   31.719 |  30.7% |     16.0     21.6      32.8
+  Voynich-107f | Char 3-gram              12.185     1.226    13.411 |   13.578      --- |   0.0% |      ---      ---      11.0
+  Pliny-107f   | Compact @ <= 4,493       22.686     6.323    29.010 |   29.807   33.801 |  27.5% |      8.5     19.6      28.8
+  Pliny-107f   | Word Unigram             23.817    17.955    41.772 |   42.394      --- |  40.2% |      ---      ---     161.5
+  Pliny-107f   | Char 3-gram              20.144     2.355    22.499 |   22.867      --- |   0.0% |      ---      ---      21.2
+
+============================================================================================================================
+[B.3] BLOCK B PRE-REGISTERED MDL DECISION GATES
+============================================================================================================================
+  MDL-1 (Frontier) : Compact@4493=26.185 -> Compact@2186=23.912 (-2.273 b/t) -> Compact@1500=22.065 (-1.847 b/t)
+  MDL-2 (vs AddLL) : Compact@2186=23.912 vs AddLogLin-v83c=23.081 (+0.832 b/t) vs C-S2=23.663 (+0.249 b/t)
+  MDL-3 (vs NL)    : Voynich-204f@4493=26.185 vs Dante-204f@4493=16.106 (+10.079 b/t) | Voynich-107f=25.552 vs Pliny-107f=29.010 (-3.458 b/t)
+
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (UNCHANGED)
+Total Elapsed            : 119.8s
