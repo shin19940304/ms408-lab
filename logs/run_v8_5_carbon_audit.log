@@ -1,0 +1,132 @@
+====================================================================================================================
+CARBON ADVERSARIAL PEER-REVIEW AUDIT: PHASE v8.5 (BLOCKS A & B, COMMIT `47d9aa3`)
+====================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : NumPy 2.5.5 | SciPy 1.18.1 | scikit-learn 1.9.1
+Determinism : SEED = 42 | PYTHONHASHSEED = 42 | BLAS threads = 1 | workers = 2
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+
+====================================================================================================================
+[AUDIT 0] INTEGRITY, LOG PARITY, OUTER/INNER POISON-CANARY, `t=6` `sample == score` & `K=6` BIC AUDIT
+====================================================================================================================
+  [0.1] Tabular Report-vs-Log Parity: 7/7 tabular anchors VERIFIED 1-to-1 across 3 committed logs.
+  [0.1] Defect 5-0 Exposed (Unlogged Prose Claims & Pre-Reg Drift): Report §1 & Issue #26 quote ['94.2%', '0.994', '+0.6f', '67.2–74.8%'] from
+        uncommitted scratch runs (absent from all 3 logs), and `fit_folio_topics(K=6)` replaced pre-registered `DM-Part`
+        without a plan amendment (`DM-Part` `_rel_tilt` is formally executed and logged below in `[0.5]`).
+  [0.2] Outer Poison-Canary (`s_te`, K=6+w200+l05): 12550/12550 (100.000% bit-identical)
+  [0.2] Inner KFold(2) Poison-Canary (`s_tr` + `fit_folio_topics`): 9844/9844 (100.000% bit-identical, topics 100.000% identical)
+
+  [0.3] Bug 5-1 Exposed (`sample != score` via Non-Canonical Morphological Ambiguity + `""->"ol"` Redirect):
+        S1 Vocabulary Ambiguity : 3246/3291 (98.6%) real S1 types have >= 2 valid assembly paths!
+        `t=6` MC Test (`N=40000`, `hist=['daiin', 'chedy', 'qokedy', 'daiin', 'shedy']`, `cnt_w['daiin']=2`, `loc_m>0`, `topic=0`):
+          Non-canonical assembly draws = 943/40000 (2.36%) | Empty->`ol` redirects = 0/40000
+          Topic-0 Kraft sum (8863 types): v8.5_canonical = 0.861935 <= 1.0 | exact_all_paths = 0.877728 <= 1.0
+          K=6 Mixture Kraft sum (8863 types): v8.5_canonical = 0.859842 <= 1.0 | exact_all_paths = 0.874644 <= 1.0
+          Max |p_emp - p_score| : v8.5 = 0.00234 -> exact_all_paths = 0.00158 | Lost mass / TVD >= 0.00790
+          Word `qokol `: p_emp=0.01120 | p_v85=0.00886 (emp/v85=   1.3x) | p_allpaths=0.01045 (emp-all=+0.00075)
+          Word `ol    `: p_emp=0.00810 | p_v85=0.00728 (emp/v85=   1.1x) | p_allpaths=0.00808 (emp-all=+0.00002)
+          Word `qol   `: p_emp=0.00100 | p_v85=0.00030 (emp/v85=   3.4x) | p_allpaths=0.00086 (emp-all=+0.00014)
+          Word `cheol `: p_emp=0.01640 | p_v85=0.01601 (emp/v85=   1.0x) | p_allpaths=0.01624 (emp-all=+0.00016)
+          Word `ldy   `: p_emp=0.00020 | p_v85=0.00000 (emp/v85= 111.5x) | p_allpaths=0.00029 (emp-all=-0.00009)
+
+  [0.4] Bug 5-2 / K=6 BIC Parameter Accounting Audit (`(K-1)*(1+|top_p|+|top_m|+|top_s|)`):
+        Actual `n_free_params` charged (NOT 215!): Voynich = 200 (|top|=7,16,16; only 7 prefixes exist!) | Dante = 200 | Pliny = 210
+        Omitted topic subset-mask + `shrink_k` bits (Fold 0): +73.4 mask + 7.1 scalar = +80.5 bits (+0.0025 b/t)
+        Over-charged inactive `use_waves=False` params (16p): -113.9 bits (-0.0036 b/t) -> Net 1S_Mod adjustment = -0.0010 b/t (negligible!)
+
+  [0.5] Defect 5-0 Formal Logged Verification of Independent `DM-Part` (`_rel_tilt`, ap=15, am=10, as=15, @2186 Seed-0):
+        `DM-Part` Indep Tilt : ALL_comb=87.0% | ALL_c3=84.3% | S1_c3=82.1% (AUC 0.936) | dDF22=-4.8f (CONFIRMED DEGRADATION)
+  [0.6] Bug 5-3 Exposed (Block B Table 3.1 Regime Mismatch: 1-Stratum MDL `13.750 b/t` vs Multi-Stratum Gen `60.3%`):
+        v8.5 Table 3.1 mixed 1-Stratum MDL (`13.750 b/t`, unconditioned `sg1`) with Multi-Stratum Gen (`60.3%`, HLI-conditioned `19.209 b/t`!).
+        TRUE 1-Stratum `K6_w200_l05` (`13.750 b/t`) Generator Realism (Seed-0 GKF5):
+          ALL_comb=82.1% (vs MS 60.3% -> +21.8pp!) | ALL_c3=77.9% | S1_c3=97.8% (AUC 0.997) | S2_comb=85.6% (MS was ~51-55%)
+
+====================================================================================================================
+[AUDIT 1] BLOCK A: SCRIBE-1 `K=6` TOPIC ANATOMY, `eod (+20f)` RANK-17 CUTOFF & `@ 2,186` vs `@ 4,493`
+====================================================================================================================
+  [1.1] Pooled S1 (112f: 95 H, 16 P, 1 A): NMI(topic, section)=0.263 (ARI=0.096) | NMI(topic, quire)=0.383 (ARI=0.179)
+        Topic 0 (n=18f): sections={'P': 14, 'H': 4} | top_quires={'S': 10, 'O': 6, 'C': 2}
+        Topic 1 (n=25f): sections={'H': 25} | top_quires={'A': 7, 'D': 7, 'F': 4, 'G': 4}
+        Topic 2 (n=28f): sections={'H': 28} | top_quires={'B': 12, 'C': 6, 'E': 4, 'F': 2}
+        Topic 3 (n=16f): sections={'H': 14, 'P': 2} | top_quires={'D': 4, 'E': 4, 'A': 3, 'C': 2}
+        Topic 4 (n=18f): sections={'T': 1, 'H': 17} | top_quires={'A': 5, 'G': 4, 'Q': 4, 'O': 3}
+        Topic 5 (n= 7f): sections={'H': 7} | top_quires={'F': 2, 'G': 2, 'B': 1, 'C': 1}
+  [1.1] Pure S1-Herbal Stratum ('1','A','H') (95f): NMI(topic, section)=0.000 (ARI=0.000) | NMI(topic, quire)=0.273 (ARI=0.086)
+        Topic 0 (n=13f): sections={'H': 13} | top_quires={'O': 5, 'Q': 3, 'C': 2, 'G': 2}
+        Topic 1 (n=15f): sections={'H': 15} | top_quires={'C': 5, 'B': 4, 'F': 2, 'G': 2}
+        Topic 2 (n=18f): sections={'H': 18} | top_quires={'B': 8, 'D': 3, 'A': 3, 'C': 2}
+        Topic 3 (n=23f): sections={'H': 23} | top_quires={'A': 7, 'D': 5, 'F': 4, 'G': 4}
+        Topic 4 (n=12f): sections={'H': 12} | top_quires={'G': 4, 'A': 2, 'F': 2, 'C': 1}
+        Topic 5 (n=14f): sections={'H': 14} | top_quires={'C': 4, 'D': 3, 'E': 3, 'B': 2}
+  [1.1] Defect 5A-1 (S1 Pharma 16f Silent Topic Drop when `< 12 = 2*K` folios): F0:out=10f(fit=False)/in=[8, 2](fit=[False, True]), F1:out=16f(fit=True)/in=[8, 8](fit=[False, False]), F2:out=6f(fit=False)/in=[3, 3](fit=[False, False]), F3:out=16f(fit=True)/in=[8, 8](fit=[False, False]), F4:out=16f(fit=True)/in=[10, 6](fit=[False, False])
+
+  [1.2] Root Cause of Residual `eod (+20f)` vs Collapsed `eol (+3f)` / `eey (+6f)`:
+        S1 Suffix Ranks #8..#18: [(8, 'eey', 333), (9, 'eol', 328), (10, 's', 318), (11, 'ar', 238), (12, 'ody', 214), (13, 'eor', 208), (14, 'dy', 189), (15, 'al', 188), (16, 'd', 156), (17, 'eody', 138), (18, 'in', 126)]
+        `max_parts=(10,16,16)` cuts off suffixes at Rank #16 (`'d'`, 156 tok), leaving Rank #17 `'eody'` (138 tok)
+        with FLAT multiplier `1.000` across all 6 topics! Of 270 S1 `eod`-bearing tokens, 167 (61.9%) use
+        suffix `'eody'/'eeody'` (Rank >=17) and 87 (32.2%) use internal core `ms[1:]='eo'` (untouched by `m0`-only `topic_m`)!
+        Counterfactual Test (`max_parts=(10,24,24), shrink_k=6, min_mult=0.04`, @2186 Seed-0):
+          `eod` dDF stays high (+20f -> +24f, FanoS 4.7) & Top-22 dDF dilutes (+4.2f -> +5.0f, |dDF| 7.4f) | S1_c3: 62.9% -> 63.8% (AUC 0.776), ALL_comb=61.8% (proving K=6 cluster averaging + ms[1:] blindness!)
+
+  [1.3] Why `@ <= 2,186` (3s S1_c3 `62.1%`) Outperforms `@ <= 4,493` (`64.7%` at l=0.00, `67.1%` at l=0.02):
+        Fold-0 S1-Herbal 2/3-way rows (`d_m3..d_s_tmpl_p`): @4493 retains 351 rows (24 tiny <=2-outcome rows) vs @2186's 178 rows (22 <=2-outcome rows).
+        Unpruned train-quire 3-way rows overfit held-out quires (`A0_base` itself worsens `66.4% -> 68.3%`), AND adding `lam=0.02`
+        across deeper 4-5 level active hierarchies at `@4493` smears `dDF` (`+4.0f -> +5.3f`, S1_c3 `64.7% -> 67.1%`), whereas at `@2186`
+        pruned 2-level hierarchies + `lam=0.02` reduce variance (`SD: 3.9% -> 0.7%`, `dDF: +4.5f -> +4.2f`, S1_c3 `63.4% -> 62.1%`).
+
+====================================================================================================================
+[AUDIT 2] BLOCK A-GATE: CLEAN DANTE ITALIAN `@ <= 4,493` (`97.0% -> 94.8%`) FACTOR-BY-FACTOR ABLATION
+====================================================================================================================
+  [2.1] Parameter Budget Note: At `bud=4493`, adding `K=6` topics (+200p) + 2 scalars pushes Dante total params to
+        `4491 + 200 + 2 = 4693` (> 4,493 budget overrun by +200p! Strict cap requires `stem_bud=4291`).
+
+  [2.2] Seed-0 Full 7-Cell Factor Decomposition on Clean Dante Italian (`204f, 31,893 tok`, It-native):
+  Cell                TotP |   comb    TPR    TNR  paired     AUC |   word  char3
+  --------------------------------------------------------------------------------------
+  D0_v83a_echo        4491 |  97.1%  99.5%  94.6%  100.0%  0.9993 |  95.1%  84.8%
+  D2_waves_echo       4491 |  97.3%  99.5%  95.1%  100.0%  0.9988 |  94.1%  85.8%
+  D1_unif_base        4491 |  97.8%  99.5%  96.1%   99.5%  0.9989 |  94.9%  86.3%
+  D3_K6_only          4691 |  98.0% 100.0%  96.1%  100.0%  0.9989 |  93.1%  86.8%
+  D4_w200_only        4492 |  95.1%  97.5%  92.6%  100.0%  0.9940 |  90.4%  81.1%
+  D5_K6_w200_l02      4693 |  95.3%  96.1%  94.6%   99.5%  0.9940 |  89.5%  81.9%
+  D6_strict_4493      4493 |  95.3%  97.1%  93.6%   98.5%  0.9921 |  86.8%  79.9%
+
+  [2.3] 3-Seed `GKF(5)` Factor Attribution (`D0_v83a_echo=97.0±0.3%` [v8.3a-r] -> `D5_K6_w200_l02=94.8±0.8%` [v8.5]):
+        D3_K6_only      : comb= 97.0±0.8% | TPR= 99.7% TNR= 94.3% | paired= 99.5% | AUC=0.9985 | char3= 84.8%
+        D4_w200_only    : comb= 96.0±0.7% | TPR= 97.9% TNR= 94.1% | paired=100.0% | AUC=0.9950 | char3= 80.0%
+
+====================================================================================================================
+[AUDIT 3] BLOCK B: UNCAPPED & ALL-PATHS EXACT `sample == score` MDL vs SYMMETRIC `CHAR 3-GRAM` SHOWDOWN
+====================================================================================================================
+  [3.1] Exact 2x2 Decomposition (`remove_cap` x `sum_all_paths`) on 1-Stratum Voynich-204f `@ <= 2,186` (vs C3 = 12.942 b/t):
+  Model          Uncapped AllPaths |    Data  Model Total_MDL   vs_C3  Zero%
+  ------------------------------------------------------------------------------
+  base_l10       False    False    |  12.850  0.916    13.766  +0.824  2.08%
+  base_l10       False    True     |  12.751  0.916    13.667  +0.724  2.08%
+  base_l10       True     False    |  12.406  0.916    13.322  +0.380  0.08%
+  base_l10       True     True     |  12.310  0.916    13.226  +0.284  0.08%
+  K6_l05         False    False    |  12.729  0.962    13.691  +0.749  2.09%
+  K6_l05         False    True     |  12.628  0.962    13.590  +0.648  2.08%
+  K6_l05         True     False    |  12.283  0.962    13.245  +0.302  0.10%
+  K6_l05         True     True     |  12.184  0.962    13.146  +0.204  0.08%
+  K6_w200_l05    False    False    |  12.788  0.962    13.750  +0.808  2.08%
+  K6_w200_l05    False    True     |  12.698  0.962    13.661  +0.718  2.08%
+  K6_w200_l05    True     False    |  12.355  0.962    13.318  +0.375  0.10%
+  K6_w200_l05    True     True     |  12.267  0.962    13.229  +0.287  0.09%
+
+  [3.2] Uncapped Unified Generator Realism Check (`ms_K6_w200_l05_uncap`, `remove_cap=True` in BOTH sample & score, Seed-0):
+        Capped v8.5 `K6_w200_l05` (logged) : ALL_comb=60.3% | ALL_c3=61.8% | S1_c3=64.7% (AUC 0.740)
+        Uncapped    `K6_w200_l05` (audited): ALL_comb=61.5% | ALL_c3=61.5% | S1_c3=59.8% (AUC 0.758) | S1_comb=60.7% | dDF22=+3.7f
+
+  [3.3] Symmetric Folio-Cached `Char 3-gram` Showdown (MDL `b/t` AND `sample == score` Generator Realism):
+        Char 3-gram (static Laplace 0.5)            : Data=12.417 + Mod=0.525 = Total 12.942 b/t (+0.000 vs static C3)
+        Char 3-gram + Word Polya (alpha_w=200)      : Data=12.395 + Mod=0.525 = Total 12.920 b/t (-0.022 vs static C3)
+        Char 3-gram + Word Polya (alpha_w=800)      : Data=12.280 + Mod=0.525 = Total 12.805 b/t (-0.137 vs static C3)
+        Char 3-gram + Char3 Polya (alpha_c3=150)    : Data=12.107 + Mod=0.525 = Total 12.632 b/t (-0.310 vs static C3)
+        Char 3-gram + Char3 Polya (alpha_c3=50) ★   : Data=11.952 + Mod=0.525 = Total 12.477 b/t (-0.466 vs static C3)
+        `Char 3-gram + Char3 Polya(50)` Generator Realism (Seed-0 GKF5): ALL_comb=88.0% (AUC 0.9536) | ALL_c3=75.0% | word=91.9% -> DECISIVELY FAKE!
+
+====================================================================================================================
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED 100% UNCHANGED)
+Total Carbon Audit Elapsed: 573.4s (EXIT 0)
+====================================================================================================================

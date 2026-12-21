@@ -80,7 +80,7 @@ During pre-production diagnostics on `Compact-DM-Smooth`, three distinct dispers
 | `A3_unif_K6_l02` | `4,493` | `94.8 ± 0.8%` | `0.9911 ± 0.0022` | `79.8 ± 1.5%` | FAIL (`-0.2pp`) |
 | `A3_unif_K6_l05` | `4,493` | `94.9 ± 0.2%` | `0.9925 ± 0.0020` | `80.7 ± 0.3%` | FAIL (`-0.1pp`) |
 
-- **Fact**: At the compression frontier (`@ <= 2,186`), Clean Dante Italian stays at **`98.8–99.1%` (`AUC 0.9987–0.9989`)**, preserving a massive **`+38.2pp`** separation from Voynich (`60.8%`). At the larger `@ <= 4,493` budget, adding `K=6` folio topics + word cache nudges Dante from `97.0%` (v8.3a) down to `94.8–94.9%` (`AUC 0.991–0.993`), sitting `0.1–0.2pp` below the strict `95.0%` threshold (demonstrating why the `@ <= 2,186` frontier is the cleaner separator).
+- **Fact**: At the compression frontier (`@ <= 2,186`), Clean Dante Italian stays at **`98.8–99.1%` (`AUC 0.9987–0.9989`)**, preserving a massive **`+38.2pp`** separation from Voynich (`60.8%`). At the larger `@ <= 4,493` budget, Dante sits at `94.8–94.9%` (`AUC 0.991–0.993`), `0.1–0.2pp` below `95.0%` (**Post-Audit Erratum [Audit 2]**: factor ablation in `logs/run_v8_5_carbon_audit.log` proves **`K=6` topics alone do NOT lower Dante** [`D3_K6_only = 98.0%` Seed-0; `97.0 ± 0.8%` 3-seed, `AUC = 0.9985`]; the drop is driven by the `alpha_w = 200` word Polya cache [`D4_w200_only = 95.1%` Seed-0; `96.0 ± 0.7%` 3-seed], with `paired_acc = 98.5–100.0%` intact; note also `4,491 + 200 + 2 = 4,693p` overran `4,493` by `+200p`, though strict `4,493p` `D6_strict_4493` gives identical `95.3%` on Seed-0).
 
 ---
 
@@ -88,9 +88,11 @@ During pre-production diagnostics on `Compact-DM-Smooth`, three distinct dispers
 
 ### 3.1 Trade-Off Curve on the Identical Single Model (`sample == score`, `@ <= 2,186`, `GKF(5)`)
 
+> **[Post-Audit Regime Erratum — `Bug 5-3` (`logs/run_v8_5_carbon_audit.log`, `[0.6]`)]**: In the table below, `1S Data / 1S Mod / 1S Total MDL` (`13.750 b/t`) are evaluated on the **unconditioned 1-Stratum model `(sg1, tm1)`**, whereas `ALL comb / ALL char3 / S1 char3` (`60.3% / 61.8% / 64.7%`) are evaluated on the **HLI-conditioned Multi-Stratum generator `(stems_out, tmm)`**, whose matching Multi-Stratum MDL is **`MS Total MDL = 19.209 b/t`**. Running the `13.750 b/t` 1-Stratum model directly as an unconditioned generator yields **`ALL comb = 82.1%`, `ALL char3 = 77.9%`, `S1 char3 = 97.8% (AUC = 0.997)`, `S2 comb = 85.6%`**. Zero `lam` trade-off holds cleanly *within* Multi-Stratum (`19.730 -> 19.209 b/t` and `60.8% -> 60.3%` from `lam = 0.02 -> 0.05`), while 1-Stratum MDL vs. Multi-Stratum realism must be read as separate conditioning regimes.
+
 Reference baselines (`[B.1]`): `Word Unigram = 25.839 b/t` (`Data 16.540 + Model 9.300`), **`Char 3-gram = 12.942 b/t`** (`Data 12.417 + Model 0.525`).
 
-| Model (`sample == score`, `@ <= 2,186`) | `1S Data` (`b/t`) | `1S Mod` (`b/t`) | **`1S Total MDL`** | `vs Char 3-gram` | `1S Zero%` | `MS Total MDL` | `MS Zero%` | `ALL comb` | `ALL char3` | `S1 char3` (`AUC`) |
+| Model (`sample == score`, `@ <= 2,186`) | `1S Data` (`b/t`) | `1S Mod` (`b/t`) | **`1S Total MDL`** | `vs Char 3-gram` | `1S Zero%` | `MS Total MDL` | `MS Zero%` | `MS ALL comb` | `MS ALL char3` | `MS S1 char3` (`AUC`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `base_l00` (`lam=0.00`, no DM) | `13.209` | `0.916` | `14.125` | `+1.183` | `4.8%` | `23.854` | `37.7%` | `65.4%` | `65.0%` | `69.2%` (`0.826`) |
 | `base_l02` (`lam=0.02`, no DM) | `12.830` | `0.916` | `13.746` | `+0.803` | `2.1%` | — | — | `67.6%` | `68.1%` | `66.5%` (`0.801`) |
@@ -105,15 +107,16 @@ Reference baselines (`[B.1]`): `Word Unigram = 25.839 b/t` (`Data 16.540 + Model
 | `K6_4493_l05` (`@ <= 4,493`) | `13.006` | `1.892` | `14.898` | `+1.955` | `2.1%` | — | — | — | — | — |
 
 ### 3.2 Key Block B Findings
-1. **Zero Generation-Compression Trade-Off at `lam = 0.02–0.05`**: Putting `lam = 0.05` directly into the **same** generator/scorer (`K6_w200_l05`) simultaneously yields the **best generation realism** (`ALL comb = 60.3%`, `ALL char3 = 61.8%`) AND the **lowest `Data` bits** (`12.788 b/t`, `1S Total MDL = 13.750 b/t`), proving that v8.4-r's smoothing gain does not require separate generator vs. scorer models.
+1. **Zero Generation-Compression Trade-Off Over `lam` Within Fixed Conditioning (`lam = 0.02–0.05`)**: Putting `lam = 0.05` directly into the **same** Multi-Stratum generator/scorer (`K6_w200_l05`) simultaneously yields the **best Multi-Stratum generation realism** (`ALL comb = 60.3%`, `ALL char3 = 61.8%`) AND lowers Multi-Stratum MDL (`19.730 -> 19.209 b/t`), while on 1-Stratum it achieves the lowest `Data` bits (`12.788 b/t`, `1S Total MDL = 13.750 b/t`; see §5 for uncapped + exact all-paths `13.229 / 13.146 b/t`).
 2. **Component Attribution in Data Bits**:
    - Smoothing `lam = 0.00 -> 0.05` saves **`-0.369 b/t`** (`13.157 -> 12.788 b/t`) by cutting hard zeros `4.7% -> 2.1%`.
-   - `K=6` correlated latent folio topics save **`-0.070 b/t`** in Data bits (`w200_l05: 12.858 -> K6_w200_l05: 12.788`), paying for their `+0.046 b/t` BIC model cost with a net **`-0.024 b/t`** Total MDL improvement.
-   - Word Polya Urn (`alpha_w = 200`) improves **multi-stratum MDL** by **`-0.401 b/t`** (`19.014 -> 18.613 b/t`), whereas on 1-stratum it slightly costs `+0.032 b/t` (because re-weighting toward seen folio words slightly penalizes novel words, ~70% of folio tokens).
-3. **Why `Char 3-gram` (`12.942 b/t`) Still Leads by `-0.808 b/t`**:
-   - Two transparent, structural reasons account for the exact `+0.808 b/t` gap between `K6_w200_l05` (`13.750 b/t`) and `Char 3-gram` (`12.942 b/t`):
-     1. **Model description overhead (`+0.437 b/t`)**: `Char 3-gram` stores only a tiny character trigram table (`0.525 b/t`), whereas `K6_w200_l05` pays `0.962 b/t` for word/slot/template/topic structure (which is what gives it `60.3%` realism vs `Char 3-gram`'s `> 95%` fake detection).
-     2. **Strict generator-matched `max_steps` / length-8 truncation (`+0.371 b/t` Data)**: Enforcing 100% `sample == score` identity means words exceeding the free-chain step/length cap (`2.1%` vs v8.4-r's `0.8%` unaligned scorer) fall back to the `eps=1e-3` escape code, adding `~0.27 b/t` relative to v8.4-r's `13.492 b/t`.
+   - `K=6` correlated latent folio topics save **`-0.070 b/t`** in Data bits (`w200_l05: 12.858 -> K6_w200_l05: 12.788`), paying for their `+0.046 b/t` BIC model cost (`200` free params on Voynich/Dante, `210` on Pliny) with a net **`-0.024 b/t`** Total MDL improvement.
+   - Word Polya Urn (`alpha_w = 200`) improves **multi-stratum MDL** by **`-0.401 b/t`** (`19.014 -> 18.613 b/t`), whereas on 1-stratum it slightly costs `+0.032` to `+0.083 b/t` (because re-weighting toward seen folio words slightly penalizes novel words, ~70% of folio tokens).
+3. **Why `Char 3-gram` (`12.942 b/t` Static / `12.477 b/t` Cached) Still Leads Pure 1-Stratum MDL**:
+   - Three structural components account for the `+0.808 b/t` gap between v8.5 `K6_w200_l05` (`13.750 b/t`) and static `Char 3-gram` (`12.942 b/t`), as resolved by Carbon Audit `[3.1]–[3.3]`:
+     1. **`max_steps` / 8-char truncation (`+0.432 b/t`) + canonical-only path loss (`+0.089 b/t`)**: Removing length caps in *both* `sample` and `score` (`Zero%: 2.08% -> 0.10%`) and summing over all morphological assembly paths drops `K6_w200_l05` **`13.750 -> 13.229 b/t`** (`K6_l05` -> **`13.146 b/t`**, beating static `Char 3-gram`'s `Data = 12.417 b/t` by `-0.15` to `-0.23 b/t`!).
+     2. **Model description overhead (`+0.437 b/t`)**: `Char 3-gram` stores only a tiny character trigram table (`0.525 b/t`) vs `0.962 b/t` for word/slot/template/topic tables.
+     3. **Symmetric folio cache (`12.477 b/t`)**: Granting `Char 3-gram` a `+1`-parameter folio character-transition Polya cache (`alpha_c3 = 50`) lowers it to **`12.477 b/t`**, preserving a `-0.67` to `-0.75 b/t` pure-MDL lead while still failing generation realism completely (**`ALL comb = 88.0%`, `word = 91.9%`**).
 
 ### 3.3 Matched 1-Stratum Natural-Language MDL Controls (`[B.3]`, `K6+w200`, `lam=0.05`, `@ <= 2,186`)
 
@@ -125,15 +128,31 @@ Reference baselines (`[B.1]`): `Word Unigram = 25.839 b/t` (`Data 16.540 + Model
 | **Voynich-S2 (`45f, 9,707` tok)** | `12.670` | `3.348` | **`16.018`** | `1.6%` | — | **vs Pliny: `-10.340 b/t`!** |
 | Pliny-107f (`8,994` tok, Lat-native) | `22.862` | `3.496` | `26.358` | `22.0%` | `22.499` | — |
 
-- Under the exact unified `sample == score` model, **Voynich-204f (`13.750 b/t`) widens its lead over Clean Dante Italian (`15.446 b/t`) to `-1.696 b/t`** (even beating Dante's `Char 3-gram` `14.042 b/t`!), and **Voynich S1/S2 (`16.02–16.22 b/t`) crush Pliny Latin (`26.36 b/t`) by more than `-10.1 b/t`**.
+- Under the unified Kraft-valid model, **Voynich-204f (`13.750 b/t`) widens its lead over Clean Dante Italian (`15.446 b/t`) to `-1.696 b/t`** (even beating Dante's `Char 3-gram` `14.042 b/t`!), and **Voynich S1/S2 (`16.02–16.22 b/t`) crush Pliny Latin (`26.36 b/t`) by more than `-10.1 b/t`**.
 
 ---
 
 ## 4. Scientific Conclusions & Interpretation (Separated from Measured Facts)
 
-1. **Block A Verdict — `PARTIAL` (Substantial Progress, Clear Remaining Mechanism)**:
-   - Replacing ad-hoc generation-only waves/echoes with a strictly unified model (`K=6` train-only correlated latent folio topics + `alpha_w = 200` word Polya Urn + `lam = 0.02`) cuts 3-seed S1 `char3` by **`-4.3pp` (`66.4% -> 62.1%`)**, drops S1 `combined` into the 50s (**`58.8 ± 1.1%`**), slashes Top-22 `SYN+` over-spreading by **more than half (`+9.3f -> +4.2f`)**, and passes the Clean Dante Italian gate at **`99.0 ± 0.5%`** (`@ <= 2,186`).
-   - Importantly, independent part-level overdispersion failed decisively (`67–95%`), demonstrating that Voynich's folio-level variation is **correlated across parts (folio-specific stem/affix styles)** rather than independent per-slot noise. Breaking below `60%` on 3-seed S1 `char3` will likely require finer-grained, zero-inflated stem-family topic models (explicitly modeling why `eod`, `heo`, `^sa` are absent on 30–50% of S1 pages).
-2. **Block B Verdict — `UNIFICATION ACHIEVED` / `Char 3-gram Showdown: NOT YET (+0.81 b/t)`**:
-   - Generation and compression are now **100% unified in a single Kraft-valid probability model** (`sample == score`, MC err `0.0025`, zero-leakage `100.000%`), with **zero trade-off** at `lam = 0.05` (`ALL comb = 60.3%`, 1-stratum `MDL = 13.750 b/t`, multi-stratum `19.209 b/t`).
-   - Voynich's structural compressibility advantage over natural languages is even stronger under the unified model (`-1.70 b/t` vs Dante, `-10.1 b/t` vs Pliny), while the remaining `+0.81 b/t` gap to `Char 3-gram` (`12.942 b/t`) cleanly quantifies the exact description-length price (`+0.44 b/t` model + `+0.37 b/t` cap/data) of capturing full word, slot, and folio-topic realism.
+1. **Block A Verdict — `PARTIAL` (Substantial Progress, Pinpointed Remaining Mechanism)**:
+   - Replacing ad-hoc generation-only waves/echoes with `K=6` train-only correlated latent folio topics + `alpha_w = 200` word Polya Urn + `lam = 0.02` cuts 3-seed S1 `char3` by **`-4.3pp` (`66.4% -> 62.1%`)**, drops S1 `combined` into the 50s (**`58.8 ± 1.1%`**), slashes Top-22 `SYN+` over-spreading by **more than half (`+9.3f -> +4.2f`)**, and passes the Clean Dante Italian gate at **`99.0 ± 0.5%`** (`@ <= 2,186`).
+   - Independent part-level overdispersion failed decisively (`ALL comb = 87.0%`, `S1 char3 = 82.1%` logged under `SEED = 42`), demonstrating that Voynich's folio-level variation is **correlated across parts** rather than independent per-slot noise. Breaking below `60%` on 3-seed S1 `char3` requires modeling zero-inflated full-stem families (`ms[1:]` + suffixes beyond Rank #16 such as Rank-#17 `'eody'`, which vary within `K=6` global clusters).
+2. **Block B Verdict — `UNIFICATION ACHIEVED (AFTER ALL-PATHS & REGIME SEPARATION)` / `Char 3-gram Pure-MDL Showdown: NOT YET`**:
+   - Once `max_steps`/8-char caps are removed from both sampler and scorer and all morphological paths `(p, ms, s)` are marginalized (`Bug 5-1` fix), exact `sample == score` 1-Stratum MDL reaches **`13.229 b/t`** on `K6_w200_l05` and **`13.146 b/t`** on `K6_l05` (`Zero% = 0.08–0.09%`), while Multi-Stratum uncapped generation maintains/improves realism (`ALL comb = 61.5%`, `ALL char3 = 61.5%`, `S1 char3 = 59.8%`).
+   - Pure 1-Stratum MDL remain won by `Char 3-gram` (`12.942 b/t` static; **`12.477 b/t`** with symmetric `Char3 Polya(50)`), whereas `Char 3-gram + Char3 Polya(50)` fails folio realism (`88.0%` combined, `91.9%` word), establishing a crisp quantitative boundary between local character-level compressibility and multi-stratum word/slot generative structure.
+
+---
+
+## 5. Carbon Adversarial Peer-Review Errata & Addendum (`docs/reviews/peer_review_v8_5_carbon.md`, `logs/run_v8_5_carbon_audit.log`)
+
+Independent Carbon audit (`scripts/audit/audit_v8_5_carbon_review.py`, `573.4s`, exit `0`, `ZL3b-n.txt` SHA-256 unchanged, outer `12,550/12,550` and inner `9,844/9,844` poison-canaries `100.000%` bit-identical) verified all tabular numbers and documented five concrete qualifications/fixes:
+
+1. **`Defect 5-0` (Unlogged §1 Diagnostic Claims & Pre-Reg Drift)**: §1's exploratory figures (`94.2%`, `0.994`, `+0.6f`, `67.2–74.8%`) originated from uncommitted pre-production diagnostics, and `fit_folio_topics(K=6)` replaced pre-registered `DM-Part`. Formal logged execution of `DM-Part` (`_rel_tilt`, `ap=15, am=10, as=15`, `@ <= 2,186` Seed-0) confirms `ALL comb = 87.0%`, `ALL char3 = 84.3%`, `S1 char3 = 82.1% (AUC = 0.936)`.
+2. **`Bug 5-1` (`sample != score` via Non-Canonical Morphological Paths)**: `98.6%` (`3,246/3,291`) of S1 word types admit `>= 2` valid `(p, ms, s)` paths (`2.36%` of draws at `t=6` are non-canonical, e.g. `qol` 3.4x, `ldy` 111.5x). Because `dfn` is injective, canonical-only `score_folio_unified` is a **strictly Kraft-valid upper-bound code** (`K=6` mixture Kraft sum at `t=6` = `0.859842 <= 0.874644 <= 1.0`) that penalized v8.5 MDL by `+0.089` to `+0.101 b/t`. Exact all-paths DP restores `sample == score`.
+3. **`Bug 5-2` (`K=6` BIC Parameter Count)**: Actual `n_free_params` charged is **`200`** on Voynich & Dante (`7` prefixes) and **`210`** on Pliny (`9` prefixes), not `215`; omitted subset-mask + `shrink_k` bits (`+80.5` bits) vs `16` over-charged inactive wave params (`-113.9` bits) net to `-0.0010 b/t`.
+4. **`Bug 5-3` (Table 3.1 1-Stratum MDL vs Multi-Stratum Generator Regime Separation)**: Clarified inline in §3.1 above (`13.750 b/t` 1-Stratum generator scores `ALL comb = 82.1%`; `60.3%` Multi-Stratum generator has `19.209 b/t` Multi-Stratum MDL).
+5. **Audits 1–3 Structural Resolutions**:
+   - **Audit 1**: Inside pure S1-Herbal (`95f`), `ARI(topic, quire) = 0.086` (`NMI = 0.273`), confirming cross-quire folio micro-styles (`Defect 5A-1`: S1-Pharma `16f` drops `< 12f` to `None` in `2/5` outer & `9/10` inner splits). Residual `eod (+20f)` stems from Rank-#17 suffix `'eody'` (`61.9%` of S1 `eod` tokens, 1 rank below Top-16 `'d'`) + internal `ms[1:] = 'eo'` (`32.2%`) + `K=6` cluster averaging (`(10,24,24)` counterfactual stays `+24f`).
+   - **Audit 2**: Corrected in §2.4 (`K=6` topics alone keep Dante `@ 4,493` at `97.0 ± 0.8%` 3-seed / `98.0%` Seed-0; `alpha_w = 200` drives the `94.8%` boundary while `paired_acc = 98.5–100.0%` and `AUC >= 0.991` remain intact).
+   - **Audit 3**: Uncapped + exact all-paths 1-Stratum MDL reaches **`13.229 b/t`** (`K6_w200_l05`) and **`13.146 b/t`** (`K6_l05`), while symmetric `Char 3-gram + Char3 Polya(50)` reaches **`12.477 b/t`** (`ALL comb = 88.0%` fake).
+
