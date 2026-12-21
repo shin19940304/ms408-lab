@@ -1,0 +1,84 @@
+==========================================================================================================================
+PHASE v8.3c: `SteelMan-AddLogLin-1WayMasked` + TOP-N 2/3-WAY INTERACTIONS SCAN (`Block C`, Seed-0 Grid & Controls)
+==========================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | PYTHONHASHSEED = 42 | max_workers = 2 (BLAS=1)
+Grid        : Top-N = (0, 100, 300, 500, 1000, 2077) | Controls (Random-N, Freq-N) @ N = (500, 2077) | Time guard = 540s
+
+  [0.1] ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+        Canonical Voynich P_body : 3996 lines, 31893 tokens across 204 folios
+
+==========================================================================================================================
+[C.0] ACTIVE POISON-CANARY (`Top-500`), OPTIMIZER CONVERGENCE (`Caveat C3`) & S2/S1 CANDIDATE POOL LEDGER
+==========================================================================================================================
+  [C.0a] Active Poison-Canary (`Top-500`, Fold 0): 12550/12550 tokens 100.000% bit-identical (ZERO test leakage)
+  [C.0b] Optimizer Convergence Audit (`Caveat C3`, L-BFGS `n_iter_` on `(W_s, W_m0, W_mc)`):
+         `v8.2r` `(max_iter=50, tol=1e-2)`  | S2 iters=(14, 9, 5) (ALL=2416) | S1 iters=(8, 9, 12) (ALL=2557)
+         Strict  `(max_iter=300, tol=1e-4)` | S2 iters=(98, 84, 111) (ALL=3031) | S1 iters=(103, 84, 100) (ALL=3253)
+  [C.0c] Attested 2/3-Way Candidate Pool Size: S2 = 7178 cells (>= 2,077) | S1 = 8620 cells (>= 2,077)
+         Scribe 1 (Lang A)  | Top-500: 2-way=281, 3-way=219 {'M02_p': 9, 'M03_slp': 25, 'MC2_m1': 81, 'MC3_m21': 79, 'MC3_pm1': 26, 'S2_m1': 88, 'S2_sl9': 30, 'S2_tm': 55, 'S3_m21': 42, 'S3_pm1': 17, 'S3_ptm': 15, 'S3_slp': 15, 'T2_pt': 18}
+                            | Top-2077: 2-way= 735, 3-way=1342 {'M02_p': 36, 'M03_slp': 77, 'MC2_m1': 174, 'MC3_m21': 390, 'MC3_pm1': 219, 'S2_m1': 171, 'S2_sl9': 106, 'S2_tm': 198, 'S3_m21': 216, 'S3_pm1': 192, 'S3_ptm': 135, 'S3_slp': 113, 'T2_pt': 50}
+         Scribe 2 (Lang B)  | Top-500: 2-way=294, 3-way=206 {'M02_p': 4, 'M03_slp': 18, 'MC2_m1': 118, 'MC3_m21': 79, 'MC3_pm1': 42, 'S2_m1': 74, 'S2_sl9': 19, 'S2_tm': 59, 'S3_m21': 27, 'S3_pm1': 16, 'S3_ptm': 17, 'S3_slp': 7, 'T2_pt': 20}
+                            | Top-2077: 2-way= 710, 3-way=1367 {'M02_p': 35, 'M03_slp': 86, 'MC2_m1': 195, 'MC3_m21': 392, 'MC3_pm1': 245, 'S2_m1': 149, 'S2_sl9': 60, 'S2_tm': 196, 'S3_m21': 212, 'S3_pm1': 188, 'S3_ptm': 173, 'S3_slp': 71, 'T2_pt': 75}
+
+  [C.0d] Top 12 Concrete Voynich 2/3-Way Morphological Interactions (Overall LLR Ranking):
+         #01 [2-way] MC_2(M1=e -> l)                              | obs=   2 | G^2=  359.1 | gamma=-4.000 (x0.02)
+         #02 [2-way] S_2(M_last=d -> -y)                          | obs=  41 | G^2=  322.3 | gamma=-1.915 (x0.15)
+         #03 [2-way] MC_2(M1=ee -> o)                             | obs= 216 | G^2=  311.3 | gamma=+1.489 (x4.43)
+         #04 [2-way] MC_2(M1=ai -> i)                             | obs= 158 | G^2=  262.9 | gamma=+1.624 (x5.08)
+         #05 [2-way] MC_2(M1=o -> l)                              | obs= 804 | G^2=  234.0 | gamma=+0.592 (x1.81)
+         #06 [2-way] MC_2(M1=ch -> ch)                            | obs=  15 | G^2=  229.0 | gamma=-2.371 (x0.09)
+         #07 [2-way] MC_2(M1=ai -> l)                             | obs=  29 | G^2=  228.9 | gamma=-1.913 (x0.15)
+         #08 [2-way] MC_2(M1=o -> o)                              | obs=   9 | G^2=  219.4 | gamma=-2.719 (x0.07)
+         #09 [2-way] S_2(M_last=d -> -aiin)                       | obs= 378 | G^2=  218.1 | gamma=+0.867 (x2.38)
+         #10 [2-way] S_2(M_last=e -> -0)                          | obs=  49 | G^2=  215.3 | gamma=-1.552 (x0.21)
+         #11 [2-way] MC_2(M1=ee -> l)                             | obs=   4 | G^2=  200.7 | gamma=-3.270 (x0.04)
+         #12 [2-way] MC_2(M1=t -> ch)                             | obs= 303 | G^2=  178.1 | gamma=+0.876 (x2.40)
+  [C.0e] Top 10 Pure 3-Way Incremental Voynich Morphological Interactions (Beyond 2-Way):
+         #01 [3-way] M0_3(sl=start,P=0 -> ch)                     | obs=  49 | G^2_resid= 136.9 | gamma=-1.277 (x0.28)
+         #02 [3-way] M0_3(sl=start,P=0 -> t)                      | obs= 224 | G^2_resid= 118.2 | gamma=+0.877 (x2.40)
+         #03 [3-way] M0_3(sl=start,P=o -> p)                      | obs=   2 | G^2_resid= 109.4 | gamma=-3.279 (x0.04)
+         #04 [3-way] MC_3(M2=q,M1=o -> k)                         | obs=  46 | G^2_resid= 101.7 | gamma=+1.705 (x5.50)
+         #05 [3-way] M0_3(sl=start,P=0 -> sh)                     | obs=  57 | G^2_resid=  94.7 | gamma=-1.142 (x0.32)
+         #06 [3-way] S_3(M2=a,M1=l -> -0)                         | obs=  11 | G^2_resid=  83.5 | gamma=-2.658 (x0.07)
+         #07 [3-way] MC_3(M2=i,M1=k -> h)                         | obs=  19 | G^2_resid=  78.6 | gamma=+3.260 (x26.05)
+         #08 [3-way] S_3(M2=a,M1=r -> -0)                         | obs=  24 | G^2_resid=  75.0 | gamma=-1.675 (x0.19)
+         #09 [3-way] S_3(M2=d,M1=l -> -0)                         | obs=  40 | G^2_resid=  70.0 | gamma=+0.989 (x2.69)
+         #10 [3-way] MC_3(M2=e,M1=d -> y)                         | obs=  73 | G^2_resid=  67.6 | gamma=+1.972 (x7.19)
+
+==========================================================================================================================
+[C.1 - C.3] SEED-0 `GKF(5)` SCAN: `Top-N` (`0..2,077`), `Random-N` & `Freq-N` CONTROLS, `C3` & `+6-Slot Lexicon` BRIDGE
+==========================================================================================================================
+  [Timing] All 5 folds x 13 Seed-0 streams generated in 407.1s (elapsed 424.2s) | Fold max `n_iter_` (C3 strict) = (114, 124, 125)
+  [Parity] `N=0` vs `v8.2r SteelMan-AddLogLin-1WayMasked`: 31893/31893 OOF tokens 100.000% BIT-IDENTICAL!
+
+  Configuration                                     | S2/S1/maxF       | Typ(Hpx%)   | word  bi    char3 ps    comb(AUC)    | S1 c3/cb  S2 c3/cb  | BifZ(p)       
+  --------------------------------------------------------------------------------------------------------------------------------------------------
+  Top-0 (Base AddLogLin-1WayMasked)                 | 2416/2557/2917   | 5829(68.3%) |  64.5  66.7  81.6  72.5  79.9(0.881) | 83.9/81.2 61.1/55.6 | -3.10(0.0010)
+  Top-0 (Strict C3: max_iter=300, tol=1e-4)         | 3031/3253/3637   | 5901(68.5%) |  65.4  66.2  82.8  74.3  78.9(0.881) | 82.1/82.6 68.9/55.6 | -2.28(0.0120)
+  Top-100 (LLR 2/3-Way Interactions)                | 2516/2657/3017   | 6176(68.8%) |  63.7  65.2  77.7  70.1  77.9(0.879) | 76.3/77.2 58.9/55.6 | -1.64(0.0480)
+  Top-300 (LLR 2/3-Way Interactions)                | 2716/2857/3217   | 6281(69.0%) |  59.8  64.5  74.3  74.8  72.5(0.844) | 73.7/75.9 58.9/51.1 | -1.93(0.0270)
+  Top-500 (LLR 2/3-Way Interactions)                | 2916/3057/3417   | 6197(68.4%) |  59.8  64.5  72.8  70.6  73.5(0.832) | 72.3/71.9 56.7/53.3 | -1.93(0.0275)
+  Top-1000 (LLR 2/3-Way Interactions)               | 3416/3557/3917   | 6311(69.2%) |  58.6  60.5  72.3  69.1  72.5(0.808) | 72.3/73.7 57.8/52.2 | -2.03(0.0250)
+  Top-2077 (LLR 2/3-Way Interactions)               | 4493/4634/4994   | 6399(69.7%) |  60.5  60.5  73.3  71.1  71.3(0.818) | 70.1/72.8 56.7/52.2 | -2.19(0.0125)
+  Freq-500 (Raw-Count Control)                      | 2916/3057/3417   | 6319(70.0%) |  64.0  63.0  79.2  70.1  78.4(0.858) | 85.7/84.4 56.7/54.4 | -2.05(0.0215)
+  Freq-2077 (Raw-Count Control)                     | 4493/4634/4994   | 6400(70.2%) |  60.3  64.2  72.3  73.0  71.6(0.822) | 72.3/71.0 60.0/52.2 | -2.05(0.0215)
+  Random-500 (Uniform-Cell Control)                 | 2916/3057/3417   | 6035(68.1%) |  61.5  64.7  80.4  72.8  79.2(0.872) | 78.1/76.8 67.8/57.8 | -2.26(0.0110)
+  Random-2077 (Uniform-Cell Control)                | 4493/4634/4994   | 6202(68.7%) |  62.0  61.0  77.7  70.1  76.0(0.837) | 75.0/76.8 55.6/51.1 | -1.99(0.0255)
+  [C.3 Bridge] AddLogLin + 6-Slot Lexicon (N=0)     | 2732/2949/3369   | 5898(68.0%) |  66.9  63.0  82.1  66.4  80.1(0.893) | 85.3/84.4 61.1/55.6 | -2.95(0.0010)
+  [C.3 Bridge] AddLogLin + 6-Slot Lexicon (Top-500) | 3232/3449/3869   | 6242(69.8%) |  61.8  65.9  76.2  64.2  74.3(0.827) | 75.0/75.0 54.4/55.6 | -2.17(0.0155)
+
+==========================================================================================================================
+[C.4] PRE-REGISTERED HYPOTHESIS VERDICTS (`v8_3_experiment_plan.md` Section C.3, Seed-0 Selection)
+==========================================================================================================================
+  1. [Caveat C3 Convergence] `N=0` (`max_iter=50, tol=1e-2`) = 79.9% vs Strict (`max_iter=300, tol=1e-4`) = 78.9% (Delta = -0.98pp)
+  2. [Intermediate True2k3 Parity <= 75.0% (same aux)] First N reaching <= 75.0%: N_True2k3 = 300
+  3. [Back to the 60s <= 69.9%]                       Smallest N reaching <= 69.9%: N* = None
+  4. [Strict Compact-4k5 Band <= 65.5%]               Smallest N reaching <= 65.5%: N*_strict = None
+  5. [Control Specificity @ N= 500] Top-500=73.5% vs Freq-500=78.4% (Delta=+4.9pp) vs Random-500=79.2% (Delta=+5.6pp)
+  5. [Control Specificity @ N=2077] Top-2077=71.3% vs Freq-2077=71.6% (Delta=+0.2pp) vs Random-2077=76.0% (Delta=+4.7pp)
+  6. [Primary H3 Seed-0 Verdict] REFUTED (Top-2077 = 71.3% > 69.9% under shared-lexicon aux mechanics)
+  7. [C.3 Diagnostic Bridge (`+6-Slot Lexicon`)] Shared-Lex N=0 (79.9%) -> +Top-500 (73.5%, -6.4pp) | +6-Slot-Lex N=0 (80.1%, +0.2pp) -> +6-Slot-Lex + Top-500 (74.3%, -5.6pp)
+
+  [0.2] ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (UNCHANGED) | Total wall time: 503.5s
