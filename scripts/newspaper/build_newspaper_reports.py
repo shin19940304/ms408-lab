@@ -4063,7 +4063,8 @@ ARCHIVE_SHELL = """<!DOCTYPE html>
       { id: 'v8_3a_review', short: '第22号 ★Carbon査読・自然言語グレー逆転合格', note: '8部屋膨張と107頁目盛り罠を論破' },
       { id: 'v8_3', short: '第23号 ★v8.3完結・圧縮境界と足し算+N反証', note: '2186個62.7%・足し算+2077個71.2%壁' },
       { id: 'v8_4', short: '第24号 ★v8.4・書き手1残差解剖と統一MDL決着', note: 'H1/H3棄却・H2支持・文字3gram12.94b/t' },
-      { id: 'v8_4_review', short: '第25号 ★Carbon査読・4バグ摘発＆MDL大逆転', note: '頁ばら撒きAUC0.822・滑らかCompact13.49b/t' }
+      { id: 'v8_4_review', short: '第25号 ★Carbon査読・4バグ摘発＆MDL大逆転', note: '頁ばら撒きAUC0.822・滑らかCompact13.49b/t' },
+      { id: 'v8_5', short: '第26号 ★v8.5・頁マイブーム6トピック＆生成＝圧縮完全統一', note: 'S1ばら撒き半減・完全同一1モデル13.75b/t＆ダンテ99.0%' }
     ];
 
     let archCur = ARCH_META.length - 1;
@@ -4148,6 +4149,11 @@ def build_v8_4_review() -> Dict[str, str]:
     return build_v8_4_review_edition(masthead, wrap_broadsheet, sidebar_photos)
 
 
+def build_v8_5() -> Dict[str, str]:
+    from newspaper_v8_5 import build_v8_5_edition
+    return build_v8_5_edition(masthead, wrap_broadsheet, sidebar_photos)
+
+
 def main() -> None:
     scans = extract_verified_scans()
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -4179,8 +4185,9 @@ def main() -> None:
     ed_v83 = build_v8_3()
     ed_v84 = build_v8_4()
     ed_v84r = build_v8_4_review()
+    ed_v85 = build_v8_5()
 
-    for ed in editions + [ed_v63, ed_v63r, ed_v70, ed_v70r, ed_plain, ed_v71, ed_v72, ed_v73, ed_v73r, ed_v82, ed_v82r, ed_v83ar, ed_v83, ed_v84, ed_v84r]:
+    for ed in editions + [ed_v63, ed_v63r, ed_v70, ed_v70r, ed_plain, ed_v71, ed_v72, ed_v73, ed_v73r, ed_v82, ed_v82r, ed_v83ar, ed_v83, ed_v84, ed_v84r, ed_v85]:
         out_path = REPORTS_DIR / ed["filename"]
         full_html = wrap_standalone(ed["title"], ed["prefix"], ed["body"], ed["script"], scans)
         out_path.write_text(full_html, encoding="utf-8")
@@ -4291,9 +4298,14 @@ def main() -> None:
     script_chunks.append(ed_v84["script"])
 
     panel_chunks.append(
-        f'<section id="arch_panel_v8_4_review">\n{ed_v84r["body"]}\n</section>'
+        f'<section id="arch_panel_v8_4_review" class="hidden">\n{ed_v84r["body"]}\n</section>'
     )
     script_chunks.append(ed_v84r["script"])
+
+    panel_chunks.append(
+        f'<section id="arch_panel_v8_5">\n{ed_v85["body"]}\n</section>'
+    )
+    script_chunks.append(ed_v85["script"])
 
     archive_html = ARCHIVE_SHELL.replace("__ARCHIVE_PANELS__", "\n\n".join(panel_chunks))
     archive_html = archive_html.replace("__ARCHIVE_SCRIPTS__", "\n\n".join(script_chunks))
@@ -4302,10 +4314,10 @@ def main() -> None:
     archive_html = archive_html.replace("__B64_ZOOM__", scans["zoom"])
 
     ARCHIVE_OUT_REPO.write_text(archive_html, encoding="utf-8")
-    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=62, check_unique_ids=True)
+    verify_html_file(ARCHIVE_OUT_REPO, scans, min_svgs=64, check_unique_ids=True)
     if ARTIFACT_DIR.exists() and ARCHIVE_OUT_REPO.resolve() != ARCHIVE_OUT_ART.resolve():
         shutil.copy2(ARCHIVE_OUT_REPO, ARCHIVE_OUT_ART)
-        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=62, check_unique_ids=True)
+        verify_html_file(ARCHIVE_OUT_ART, scans, min_svgs=64, check_unique_ids=True)
 
     total_arch_svg = len(re.findall(r"<svg\b", archive_html))
     print(
