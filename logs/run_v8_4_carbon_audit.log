@@ -1,0 +1,82 @@
+============================================================================================================================
+CARBON ADVERSARIAL PEER-REVIEW AUDIT: PHASE v8.4 (BLOCKS A & B, COMMIT 2d4d689)
+============================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | PYTHONHASHSEED = 42 | workers = 2
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+
+============================================================================================================================
+[AUDIT 1] BUG 4A-1: SYMMETRIC H1 RARE-WORD ABLATION & S1 PHARMA vs HERBAL LABEL AUDIT
+============================================================================================================================
+  Bug 4A-1 Diagnosis (v8.4 asymmetric DF<=2 mask): drops 23.0% of REAL tokens vs ONLY 9.6% of SYN tokens!
+  Symmetric DF <= 1 (drop R=17.8%, S=11.4%): ALL c3=64.7% (-1.5pp) cb=61.5% (+3.2pp) | S1 c3=65.6% (+0.0pp) cb=60.3% (+3.1pp)
+  Symmetric DF <= 2 (drop R=23.0%, S=15.1%): ALL c3=69.1% (+2.9pp) cb=66.4% (+8.1pp) | S1 c3=68.8% (+3.1pp) cb=68.8% (+11.6pp)
+  S1 Label-Bearing Folios: total=19 (Herbal H=4/95, Pharma P=15/16) | Pharma P mean c3_margin: +0.043 -> no_label +0.042 (-0.001)
+
+============================================================================================================================
+[AUDIT 2] BUG 4A-2: CLEAN 2x2 FACTORIAL (`Gen_Split in {GKF, KF}` x `Disc_Split in {GKF, KF}`, Seed-0 @ <= 4,493)
+============================================================================================================================
+  2x2 Factorial Cell                  |    ALL cb / c3 (AUC) |     S1 cb / c3 (AUC) |     S2 cb / c3 (AUC) |     S3 cb / c3 (AUC)
+  -------------------------------------------------------------------------------------------------------------------------
+  Gen=GKF, Disc=GKF (v8.4 inner_K=2)  |  58.3/ 66.2 (0.735) |  57.1/ 65.6 (0.800) |  50.0/ 52.2 (0.445) |  38.7/ 45.2 (0.140)
+  Gen=GKF, Disc=GKF (OOF-matched)     |  33.3/ 39.5 (0.267) |  21.9/ 31.7 (0.126) |  23.3/ 22.2 (0.137) |   9.7/  8.1 (0.063)
+  Gen=KF , Disc=GKF (PURE H3 TEST)    |  60.0/ 67.9 (0.662) |  49.6/ 60.7 (0.474) |  40.0/ 43.3 (0.368) |  62.9/ 62.9 (0.738)
+  Gen=GKF, Disc=KF  (PURE DISC EFF)   |  62.5/ 66.4 (0.694) |  50.9/ 58.9 (0.512) |  66.7/ 66.7 (0.684) |  75.8/ 75.8 (0.924)
+  Gen=KF , Disc=KF  (OOF-matched)     |  51.7/ 66.2 (0.523) |  37.5/ 54.9 (0.325) |  12.2/ 31.1 (0.068) |  30.6/ 54.8 (0.258)
+  Gen=KF , Disc=KF  (v8.4 inner_K=2)  |  70.6/ 73.5 (0.826) |  62.1/ 71.4 (0.826) |  55.6/ 61.1 (0.700) |  61.3/ 82.3 (0.813)
+
+  Pure Generator Effect (H3: Gen GKF->KF, Disc=GKF fixed): ALL cb=+26.7pp c3=+28.4pp | S1 cb=+27.7pp c3=+29.0pp
+  Pure Discriminator Effect (Disc GKF->KF, Gen=GKF fixed): ALL cb=+29.2pp c3=+27.0pp | S1 cb=+29.0pp c3=+27.2pp | S3 cb=+66.1pp (AUC 0.063->0.924)
+
+============================================================================================================================
+[AUDIT 3] SOLVING THE TOP-30 `SYN+` PARADOX: FOLIO-DF SPREAD & FANO OVERDISPERSION ANATOMY (SCRIBE 1, 112f)
+============================================================================================================================
+  char3    Dir      Coef |    Tok(R/S) | DF_R / DF_S (/112)   dDF |  Fano_R  Fano_S
+  oda      SYN+   -0.522 |  317 /  339 |     86 / 104         +18 |    3.31    1.55
+  heo      SYN+   -0.463 |  607 /  656 |     90 / 108         +18 |    8.24    5.91
+  oke      SYN+   -0.429 |  394 /  356 |     68 / 85          +17 |   11.50    7.36
+  ^sa      SYN+   -0.423 |  118 /  139 |     50 / 68          +18 |    2.42    1.76
+  eol      SYN+   -0.390 |  384 /  388 |     70 / 95          +25 |   10.64    7.60
+  kee      SYN+   -0.360 |  290 /  260 |     71 / 80           +9 |    6.21    3.07
+  eeo      SYN+   -0.359 |  197 /  189 |     54 / 71          +17 |    5.06    4.14
+  eor      SYN+   -0.350 |  228 /  240 |     70 / 91          +21 |    4.54    1.97
+  ech      REAL+  +0.341 |   17 /   15 |     15 / 13           -2 |    1.08    1.13
+  eod      SYN+   -0.340 |  270 /  251 |     59 / 92          +33 |    5.76    2.67
+  eey      SYN+   -0.339 |  388 /  392 |     81 / 101         +20 |    5.58    2.61
+  ^yc      SYN+   -0.324 |  104 /  104 |     60 / 63           +3 |    1.49    1.36
+  chy      SYN+   -0.319 |  560 /  614 |     99 / 106          +7 |    3.09    3.39
+  oes      SYN+   -0.317 |    1 /    2 |      1 / 2            +1 |    0.99    0.98
+  ^ck      SYN+   -0.310 |  147 /  143 |     60 / 74          +14 |    2.88    1.50
+  ar$      SYN+   -0.307 |  404 /  367 |     94 / 101          +7 |    3.55    2.15
+  ey$      SYN+   -0.305 |  898 /  871 |    106 / 110          +4 |    8.51    3.99
+  che      SYN+   -0.303 |  891 /  934 |    107 / 111          +4 |    7.31    5.05
+  Summary across ALL 22 SYN+ Top-30 S1 trigrams: SYN has higher folio DF in 21/22 (mean dDF=+12.6 folios); REAL has higher Fano overdispersion in 19/22 (mean Fano R=4.71 vs S=3.01)!
+  S1 char3 Mechanism Split (GKF5, 112f):
+    Standard sublinear TF-IDF : acc=65.6%, AUC=0.833
+    Pure Binary Presence/Abs  : acc=64.7%, AUC=0.822  <-- presence/absence alone!
+    Raw L1 Relative Frequency : acc=55.8%, AUC=0.575
+    ONLY 8 REAL+ rare c3      : acc=56.2%, AUC=0.579 | Exclude 8 REAL+  : acc=65.2%, AUC=0.827
+    ONLY 22 SYN+ spread c3    : acc=60.3%, AUC=0.685 | Exclude 22 SYN+  : acc=61.2%, AUC=0.799
+
+============================================================================================================================
+[AUDIT 4] BUGS 4B-1..4B-3: FAIR 1-PARAM SMOOTHED MDL, MATCHED 1-STRATUM COMPARISON & KRAFT SUM CHECK
+============================================================================================================================
+  [AUDIT 4.0] Kraft Inequality Sanity Check (sum over top-400 distinct S2 word types at p1_start): raw=0.1622 <= 1.0, smoothed(lam=0.10)=0.1503 <= 1.0 (PASS)
+
+  [AUDIT 4.1] Voynich-204f Multi-Stratum MDL: Unsmoothed (v8.4) vs 1-Param Smoothed Backoff (`lam=0.05` & `0.15`):
+    Compact-Smooth (lam=0.05) | @4493: data=15.616 mod=5.694 TOT=21.310 (Zero=2.7%) | @2186: data=15.463 mod=3.770 TOT=19.233 (Zero=2.6%) | @1500: data=15.248 mod=2.946 TOT=18.194 (Zero=2.6%)
+    Compact-Smooth (lam=0.15) | @4493: data=14.706 mod=5.694 TOT=20.400 (Zero=2.2%) | @2186: data=14.645 mod=3.770 TOT=18.415 (Zero=2.2%) | @1500: data=14.572 mod=2.946 TOT=17.518 (Zero=2.2%)
+    AddLogLin-Smooth (lam=0.05)| Top-0: data=15.315 mod=3.749 TOT=19.064 (Zero=7.1%) | C-S2 : data=15.375 mod=6.318 TOT=21.693 (Zero=8.4%)
+    Ref: Char 4-gram (Voy 204f)| data=12.597 mod=1.762 TOT=14.359 b/t
+
+  [AUDIT 4.2] Matched 1-Stratum Apple-to-Apple MDL (`lam=0.00` unsmoothed vs `lam=0.10` smoothed, `@ <= 4,493` & `@ <= 2,186`):
+    Voynich-204f (1-stratum, 31,893t) | Raw@4493=16.638 (Z=13.7%) | Smooth@4493=14.460 (D=12.61+M=1.85, Z= 0.8%) | Smooth@2186=13.492 (D=12.58+M=0.92)
+    Dante-204f   (1-stratum, 31,893t) | Raw@4493=16.106 (Z=11.8%) | Smooth@4493=15.381 (D=13.50+M=1.88, Z= 5.2%) | Smooth@2186=14.766 (D=13.80+M=0.96)
+    Voynich-S1   (1-stratum,  9,758t) | Raw@4493=21.986 (Z=22.9%) | Smooth@4493=18.541 (D=12.89+M=5.65, Z= 0.8%) | Smooth@2186=15.668 (D=12.56+M=3.11)
+    Voynich-S2   (1-stratum,  9,707t) | Raw@4493=21.900 (Z=25.3%) | Smooth@4493=17.884 (D=12.67+M=5.21, Z= 0.7%) | Smooth@2186=15.779 (D=12.56+M=3.22)
+    Pliny-107f   (1-stratum,  8,994t) | Raw@4493=29.010 (Z=27.5%) | Smooth@4493=26.489 (D=20.17+M=6.32, Z= 8.1%) | Smooth@2186=23.696 (D=20.35+M=3.35)
+    Char 4-gram (1-stratum ref)      | Voy-204f=14.359 b/t vs Dante-204f=15.095 b/t (-0.736) | Pliny-107f=27.425 b/t
+
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (UNCHANGED)
+Total Elapsed            : 371.4s

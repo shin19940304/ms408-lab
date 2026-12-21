@@ -1,0 +1,50 @@
+======================================================================================================================
+PHASE v8.3b: SINGLE-FAMILY ALL-INCLUSIVE PARAMETER COMPRESSION FRONTIER (`2,186` TO `4,493`, BLOCK B)
+======================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | PYTHONHASHSEED = 42 | GKF(5) Seeds = [(1442, 5042, 520), (1942, 5242, 820), (2442, 5442, 520)] | workers = 2
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+Canonical P_body         : 3996 lines, 31893 tokens, 204 folios
+
+======================================================================================================================
+[B.0] FULL-STRATUM ALL-INCLUSIVE PARAMETER ACCOUNTING (`K=200, B=75, T=80` FIXED)
+======================================================================================================================
+  Compact-lambda @ <= 4493 | Scribe 2 ALL_INCL = 4493 | Scribe 1 ALL_INCL = 4493 (STRICT <= 4493)
+  Compact-lambda @ <= 4000 | Scribe 2 ALL_INCL = 4000 | Scribe 1 ALL_INCL = 4000 (STRICT <= 4000)
+  Compact-lambda @ <= 3500 | Scribe 2 ALL_INCL = 3500 | Scribe 1 ALL_INCL = 3500 (STRICT <= 3500)
+  Compact-lambda @ <= 3000 | Scribe 2 ALL_INCL = 2999 | Scribe 1 ALL_INCL = 3000 (STRICT <= 3000)
+  Compact-lambda @ <= 2186 | Scribe 2 ALL_INCL = 2184 | Scribe 1 ALL_INCL = 2186 (STRICT <= 2186)
+  Legacy Clean Compact-4k5 | Scribe 2 ALL_INCL = 4493 | Scribe 1 ALL_INCL = 5204 (Hand-4 `all` fallback = 9008)
+  Legacy C12v4r-True2k3    | Scribe 2 ALL_INCL = 2186 | Scribe 1 ALL_INCL = 2427
+
+[time] all 5 Voynich multi-budget 3-seed folds finished at 294.7s
+[time] all 5 Clean Dante multi-budget folds finished at 346.6s
+[time] all evaluations finished at 428.3s
+
+======================================================================================================================
+[B.1] ANCHOR PARITY (`H2-identity`) & 3-SEED COMPRESSION FRONTIER (`GKF(5)`, `204` FOLIOS)
+======================================================================================================================
+  [H2-identity] `Compact-lambda @ <=9,008` vs unpruned `Clean Compact-4k5` Seed 0: 31893/31893 OOF tokens 100.000% BIT-IDENTICAL | Seed-0 comb=59.3% (3-seed ref: 61.5±2.0%, BifZ=-2.55±1.30) -> PASS
+  [Anchor-2k3 ] Legacy `C12v4r-True2k3` Seed 0 reproduced: comb=75.0% (AUC=0.851, BifZ=-2.37; 3-seed ref: 75.9±0.7%, BifZ=-3.17±0.75) -> PASS
+
+  Compact-lambda @ <= 4493 | S2/S1/maxF=4493/4493/4493 | w=53.8±1.6 bi=55.6±0.9 c3=65.2±1.6 ps=61.5±2.4 | comb=61.1±2.8% (AUC=0.726) | S1/S2(s0)=57.1/50.0% | BifZ=-2.51±1.32 (2/3)
+  Compact-lambda @ <= 4000 | S2/S1/maxF=4000/4000/4000 | w=54.1±1.7 bi=57.4±0.4 c3=64.5±1.2 ps=62.2±3.8 | comb=61.0±1.7% (AUC=0.722) | S1/S2(s0)=57.1/50.0% | BifZ=-2.47±1.31 (2/3)
+  Compact-lambda @ <= 3500 | S2/S1/maxF=3500/3500/3500 | w=53.3±1.1 bi=59.2±0.8 c3=66.3±1.0 ps=63.0±3.4 | comb=62.5±2.8% (AUC=0.737) | S1/S2(s0)=61.6/51.1% | BifZ=-3.26±0.74 (3/3)
+  Compact-lambda @ <= 3000 | S2/S1/maxF=2999/3000/3000 | w=53.8±0.9 bi=60.7±0.8 c3=66.7±1.8 ps=64.7±3.9 | comb=63.1±1.8% (AUC=0.741) | S1/S2(s0)=61.2/52.2% | BifZ=-2.59±0.74 (3/3)
+  Compact-lambda @ <= 2186 | S2/S1/maxF=2184/2186/2186 | w=56.5±0.6 bi=64.3±0.6 c3=64.1±0.6 ps=65.4±0.4 | comb=62.7±1.9% (AUC=0.738) | S1/S2(s0)=61.6/50.0% | BifZ=-3.32±0.63 (3/3)
+
+======================================================================================================================
+[B.2] PRE-REGISTERED HYPOTHESIS TESTS (`H2-family`, `H2-smooth vs H2-cliff`, `H2-B*`) & DANTE CONTROLS
+======================================================================================================================
+  [H2-family] `Compact-lambda @ <=2,186` (62.7±1.9%) vs `C12v4r-True2k3` (75.9±0.7%): |Delta| = 13.2pp -> EXCEEDS 4.0pp (FAMILY-SPECIFIC ARCHITECTURE GAP)
+  [Step] 4493 -> 4000: Delta_comb = -0.1pp ( -5.0% of total +1.6pp rise)
+  [Step] 4000 -> 3500: Delta_comb = +1.5pp ( 90.0% of total +1.6pp rise)
+  [Step] 3500 -> 3000: Delta_comb = +0.6pp ( 35.0% of total +1.6pp rise)
+  [Step] 3000 -> 2186: Delta_comb = -0.3pp (-20.0% of total +1.6pp rise)
+  [H2-smooth vs H2-cliff] Verdict: CLIFF AT 4000->3500 (90.0% >= 60%)
+  [H2-B*] Minimal budget with 3-seed `combined <= 65.5%` (= 61.5% + 2*SD): B* = 2186 (62.7±1.9%)
+  [NL Control] Clean 1-Author Dante (204f) vs `Compact-lambda @ <=3000` (maxF=3000p): word=94.4% | bi=98.3% | char3=92.6% | comb=98.0% | paired=100.0% | AUC=0.999 -> PASS (>=90%)
+  [NL Control] Clean 1-Author Dante (204f) vs `Compact-lambda @ <=2186` (maxF=2186p): word=97.1% | bi=99.0% | char3=97.8% | comb=100.0% | paired=100.0% | AUC=1.000 -> PASS (>=90%)
+
+[DONE] ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED) | Total Elapsed: 428.3s

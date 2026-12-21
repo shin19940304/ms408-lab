@@ -1,0 +1,19 @@
+====================================================================================================
+Phase v8.5 Block A-Gate: Clean Dante Italian (204f, 3-Seed GKF(5), It-native)
+====================================================================================================
+Python 3.12.16 | NumPy 2.5.5 | SciPy 1.18.1 | scikit-learn 1.9.1
+SEED = 42 | PYTHONHASHSEED = 42 | BLAS threads = 1
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+Clean Dante Italian : 204 folios, 31893 tokens (single-author metadata)
+
+Config             Bud | Dante comb (3s)      AUC (3s) |    char3 (3s) | Gate (>=95%)
+--------------------------------------------------------------------------------------
+A3_unif_K6_w200   2186 |  98.8±0.4%     0.9987±0.0005 |  94.3±1.2%  | PASS (>=95%)
+A3_unif_K6_l02    2186 |  99.0±0.5%     0.9989±0.0006 |  94.7±0.2%  | PASS (>=95%)
+A3_unif_K6_l05    2186 |  99.1±0.2%     0.9987±0.0010 |  93.3±0.8%  | PASS (>=95%)
+A3_unif_K6_w200   4493 |  94.9±0.1%     0.9923±0.0017 |  80.3±1.2%  | FAIL (<95%)
+A3_unif_K6_l02    4493 |  94.8±0.8%     0.9911±0.0022 |  79.8±1.5%  | FAIL (<95%)
+A3_unif_K6_l05    4493 |  94.9±0.2%     0.9925±0.0020 |  80.7±0.3%  | FAIL (<95%)
+
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED)
+Total elapsed: 433.4s

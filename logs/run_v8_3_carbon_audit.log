@@ -1,0 +1,77 @@
+========================================================================================================================
+PHASE v8.3-r: CARBON ADVERSARIAL PEER-REVIEW AUDIT (BLOCKS B & C, COMMIT b15c0a3)
+========================================================================================================================
+Environment : Python 3.12.16 (Linux-6.18.65-x86_64-with-glibc2.39)
+Libraries   : numpy=2.5.5, scipy=1.18.1, sklearn=1.9.1
+Determinism : SEED = 42 | PYTHONHASHSEED = 42 | max_workers = 2 (BLAS=1)
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+Canonical P_body         : 3996 lines, 31893 tokens, 204 folios
+
+========================================================================================================================
+[AUDIT 0] BLOCK B ACTIVE POISON-CANARY (`Compact-lambda @ <=2,186`) & LOG DISCREPANCY CHECK
+========================================================================================================================
+  [0.1] Block B Active Poison-Canary (`Compact-lambda @ <=2,186`, Fold 0): 12550/12550 tokens 100.000% BIT-IDENTICAL (ZERO test leakage, maxF=2186)
+  [0.2] Report L114 Discrepancy Verified: v8.2r `(max_iter=50, tol=1e-2)` actual L-BFGS `n_iter_` = S2 (14, 9, 5) / S1 (8, 9, 12) (NOT `(50, 50, 50)` as misstated in report L114)
+
+========================================================================================================================
+[AUDIT 1] BLOCK B EXACT PARAMETER ACCOUNTING, UNPRUNABLE FLOOR, ZERO-MASK AUDIT & `valid_pm0/valid_ms`
+========================================================================================================================
+
+  --- Scribe 2 (Lang B) ---
+  Unprunable Fixed Floor in `b83` (`lex_tables` + 1-way + `d_slot_pe_p` + `p_use_lex/wave/rhos`): 1454 ALL_INCL (tabular=1429)
+    -> Includes HIDDEN 2-way `d_slot_pe_p` omitted from pruner: 0 params!
+    -> `lex_tables` (557p, union=200w, slot sizes={'after_fig': 57, 'before_fig': 43, 'end': 137, 'mid': 198, 'p1_start': 11, 'p2_start': 117})
+    -> 1-way base: d_m0_p=106, d_m1=354, d_s_m1=292, d_slot_p=51, g_p/m/s=6/31/32
+  Surviving Prunable Tables @ <=2,186 (sum=730p, ALL_INCL=2184):
+    -> {'m1_trans_ratio': 16, 'pe_p_ratio': 30, 'pe_s_ratio': 16, 'pe_m0_ratio': 28, 'd_tmpl_p': 160, 'd_s_tmpl_p': 39, 'd_s_tmpl': 41, 'd_m3': 95, 'd_m2': 104, 'r_m0_slot': 6, 'd_s_pml': 64, 'd_s_pm': 127, 'r_s_slot': 4}
+  Zero-Mask Binary Indicator Accounting @ <=2,186:
+    -> 6-slot lex non-zero entries = 563 | zero entries vs 6x200 = 637 | zero entries vs 6xunion = 637
+    -> 1-way support entries (`d_m0_p + d_m1 + d_s_m1`) = 824 {'pm0': 113, 'm1': 387, 'sm1': 324, 'tot': 824}
+    -> Report's claimed dual ledger (2,184 + 637 + 796 = 3,617) OMITS surviving 2/3-way support masks!
+    -> Surviving 2/3-way + `d_slot_pe_p` support entries = +853 {'d_slot_pe_p': 0, 'd_tmpl_p': 167, 'd_m3': 128, 'd_m2': 149, 'd_s_pml': 85, 'd_s_pm': 177, 'd_s_tmpl_p': 69, 'd_s_tmpl': 78}
+    -> Full All-Table Mask-Inclusive DoF @ <=2,186 (simplex + 6-slot lex mask + 1-way mask + 2/3-way mask + d_slot_p mask): 2184 + 563 + 824 + 853 + 60 = 4484
+  `valid_pm0` / `valid_ms` Recomputation Drift (`4,493 -> 2,186`):
+    -> valid_pm0: 62 -> 62 (Delta=+0)
+    -> valid_ms : 268 -> 265 (Delta=-3)
+
+  --- Scribe 1 (Lang A) ---
+  Unprunable Fixed Floor in `b83` (`lex_tables` + 1-way + `d_slot_pe_p` + `p_use_lex/wave/rhos`): 1697 ALL_INCL (tabular=1672)
+    -> Includes HIDDEN 2-way `d_slot_pe_p` omitted from pruner: 0 params!
+    -> `lex_tables` (636p, union=200w, slot sizes={'after_fig': 97, 'before_fig': 77, 'end': 130, 'mid': 199, 'p1_start': 15, 'p2_start': 124})
+    -> 1-way base: d_m0_p=119, d_m1=420, d_s_m1=374, d_slot_p=53, g_p/m/s=6/31/33
+  Surviving Prunable Tables @ <=2,186 (sum=489p, ALL_INCL=2186):
+    -> {'m1_trans_ratio': 4, 'pe_p_ratio': 4, 'pe_s_ratio': 8, 'pe_m0_ratio': 8, 'd_tmpl_p': 174, 'd_s_tmpl_p': 44, 'd_s_tmpl': 17, 'd_m3': 69, 'd_m2': 39, 'r_m0_slot': 2, 'd_s_pml': 61, 'd_s_pm': 54, 'r_s_slot': 5}
+  Zero-Mask Binary Indicator Accounting @ <=2,186:
+    -> 6-slot lex non-zero entries = 642 | zero entries vs 6x200 = 558 | zero entries vs 6xunion = 558
+    -> 1-way support entries (`d_m0_p + d_m1 + d_s_m1`) = 985 {'pm0': 126, 'm1': 453, 'sm1': 406, 'tot': 985}
+    -> Report's claimed dual ledger (2,184 + 637 + 796 = 3,617) OMITS surviving 2/3-way support masks!
+    -> Surviving 2/3-way + `d_slot_pe_p` support entries = +652 {'d_slot_pe_p': 0, 'd_tmpl_p': 181, 'd_m3': 94, 'd_m2': 90, 'd_s_pml': 79, 'd_s_pm': 92, 'd_s_tmpl_p': 77, 'd_s_tmpl': 39}
+    -> Full All-Table Mask-Inclusive DoF @ <=2,186 (simplex + 6-slot lex mask + 1-way mask + 2/3-way mask + d_slot_p mask): 2186 + 642 + 985 + 652 + 62 = 4527
+  `valid_pm0` / `valid_ms` Recomputation Drift (`4,493 -> 2,186`):
+    -> valid_pm0: 69 -> 69 (Delta=+0)
+    -> valid_ms : 334 -> 319 (Delta=-15)
+
+========================================================================================================================
+[AUDIT 2 & AUDIT 3] RUNNING DEEP LOWER-BOUND CLIFF (2,186 -> 500) & STEEL-MAN BLOCK C (Top-2077)
+========================================================================================================================
+  [Timing] Audit 2 (Deep Lower-Bound 2186/1500/1000/500) finished in 66.4s (elapsed 74.9s)
+  [Timing] Audit 3 (Steel-Man Block C S1/S2/S3 @ Top-2077) finished in 151.8s (elapsed 226.6s)
+
+========================================================================================================================
+[AUDIT 2 RESULTS] BLOCK B TRUE LOWER-BOUND CLIFF TEST (`Compact-lambda-Deep`, SEED-0 `GKF(5)`)
+========================================================================================================================
+  Compact-lambda-Deep @ <= 2186 | S2/S1/maxF=2184/2186/2186 | Typ=5438(66.9%) | w= 55.6 bi= 64.5 c3= 63.2 ps= 65.9 | comb= 60.0% (AUC=0.739) | BifZ=-2.80(0.0020)
+  Compact-lambda-Deep @ <= 1500 | S2/S1/maxF=1455/1500/1500 | Typ=5780(72.0%) | w= 60.8 bi= 63.5 c3= 65.0 ps= 66.2 | comb= 68.9% (AUC=0.780) | BifZ=-1.09(0.1389)
+  Compact-lambda-Deep @ <= 1000 | S2/S1/maxF=1000/ 977/1000 | Typ=6276(74.4%) | w= 76.0 bi= 77.5 c3= 74.3 ps= 74.8 | comb= 79.4% (AUC=0.840) | BifZ=-1.24(0.1089)
+  Compact-lambda-Deep @ <=  500 | S2/S1/maxF= 488/ 480/ 500 | Typ=6511(74.5%) | w= 90.2 bi= 87.0 c3= 89.0 ps= 86.8 | comb= 90.0% (AUC=0.921) | BifZ=+0.17(0.5612)
+
+========================================================================================================================
+[AUDIT 3 RESULTS] STEEL-MAN BLOCK C FALSIFICATION (`AddLogLin + Top-2077`, SEED-0 `GKF(5)`)
+========================================================================================================================
+  Ref (v8.3c log): AddLogLin + Top-2077 (`obs>=1`, `±4.0` clip, override, Shared-Lex) | comb= 71.3% (AUC=0.818) | c3= 73.3 w= 60.5 bi= 60.5 ps= 71.1
+  Ref (v8.3c2 log): D1 Top-2077 (`obs>=0`, `±4.0` clip, override, Shared-Lex)         | comb= 73.3% (AUC=0.793) | c3= 71.6 w= 58.8 bi= 64.0 ps= 71.8
+  C-S1: Top-2077 (Unclip ±12 + Hard-Zero + Add-2Way, Shared-Lex)  | maxF=4994 | Typ=6399(69.8%) | w= 61.3 bi= 67.4 c3= 71.6 ps= 70.8 | comb= 72.3% (AUC=0.795) | BifZ=-2.63(0.0065)
+  C-S2: Top-2077 (Exact Row-Renorm + Hard-Zero, Shared-Lex)       | maxF=4994 | Typ=6475(70.5%) | w= 58.8 bi= 65.0 c3= 71.1 ps= 71.1 | comb= 69.1% (AUC=0.791) | BifZ=-2.24(0.0105)
+  C-S3: Top-2077 (Full Compact-4k5 Aux + Row-Renorm + Hard-Zero)  | maxF=5815 | Typ=6667(70.1%) | w= 60.0 bi= 68.6 c3= 69.9 ps= 67.6 | comb= 71.1% (AUC=0.812) | BifZ=-2.25(0.0155)
+
+[DONE] ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED) | Total Elapsed: 256.2s

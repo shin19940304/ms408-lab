@@ -1,0 +1,14 @@
+============================================================================================================
+PHASE v8.4-r SUPPLEMENT: DISCRIMINATOR-FREE PURE H3 (GKF5 vs KF5 CROSS-ENTROPY ON S1 & S2)
+============================================================================================================
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+
+  Scribe 1 (Lang A, 112f, 9,758t):
+    Compact-Smooth(0.10) @4493 | GKF data=12.888 (tot=18.541) -> KF data=12.754 (tot=18.391) | Delta_data=-0.134 b/t (-1.04%)
+    Compact-Smooth(0.10) @2186 | GKF data=12.560 (tot=15.668) -> KF data=12.435 (tot=15.543) | Delta_data=-0.125 b/t (-1.00%)
+
+  Scribe 2 (Lang B, 45f, 9,707t):
+    Compact-Smooth(0.10) @4493 | GKF data=12.672 (tot=17.884) -> KF data=11.541 (tot=16.832) | Delta_data=-1.131 b/t (-8.93%)
+    Compact-Smooth(0.10) @2186 | GKF data=12.564 (tot=15.779) -> KF data=11.429 (tot=14.672) | Delta_data=-1.135 b/t (-9.03%)
+
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (UNCHANGED) | Elapsed: 29.4s
