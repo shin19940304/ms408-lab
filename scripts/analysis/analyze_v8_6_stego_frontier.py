@@ -94,7 +94,28 @@ def make_payload_bits(seed: int, n_bits: int = 32768) -> list[int]:
 # =============================================================================
 # 1. EXACT REVERSIBLE CODERS: CANONICAL HUFFMAN (TOP-R / FULL) & 32-BIT RANGE
 # =============================================================================
-def _prepare_candidates(ks, ws, top_r: int | None = None, normalize: bool = True) -> tuple[list, list[float]]:
+def _prepare_candidates(
+    ks,
+    ws,
+    top_r: int | None = None,
+    normalize: bool = True,
+    c_compat_ties: bool = False,
+) -> tuple[list, list[float]]:
+    if c_compat_ties and top_r is not None:
+        items = [(-float(w), i) for i, w in enumerate(ws) if w > 0.0]
+        if not items:
+            return [ks[0]], [1.0]
+        if len(items) > top_r:
+            items = heapq.nsmallest(top_r, items)
+        else:
+            items.sort()
+        ck = [ks[i] for _, i in items]
+        cw = [-nw for nw, _ in items]
+        if not normalize:
+            return ck, cw
+        inv = 1.0 / sum(cw)
+        return ck, [w * inv for w in cw]
+
     if isinstance(ws, np.ndarray):
         if top_r is None:
             if (ws > 0.0).all():
@@ -170,6 +191,7 @@ def _canonical_huffman_table(
     probs: list[float],
     sorted_desc: bool = False,
     mode: str = "both",
+    c_compat_ties: bool = False,
 ) -> tuple[list[tuple[int, int]] | None, dict[tuple[int, int], int] | None]:
     """
     Deterministic O(n) Canonical Huffman table (2-queue algorithm, zero heapq/recursion).
@@ -185,7 +207,7 @@ def _canonical_huffman_table(
         if mode == "codes":
             return [(1, 0), (1, 1)], None
         return [(1, 0), (1, 1)], {(1, 0): 0, (1, 1): 1}
-    if n == 3:
+    if n == 3 and not c_compat_ties:
         if sorted_desc:
             i0, i1, i2 = 0, 1, 2
         else:
@@ -208,6 +230,9 @@ def _canonical_huffman_table(
 
     if sorted_desc:
         leaf_w = probs[::-1]
+    elif c_compat_ties:
+        asc_idx = sorted(range(n), key=lambda i: (probs[i], -i))
+        leaf_w = [probs[i] for i in asc_idx]
     else:
         asc_idx = sorted(range(n), key=probs.__getitem__)
         leaf_w = [probs[i] for i in asc_idx]
@@ -853,7 +878,7 @@ class HuffmanStegoEncoder:
                 self.pos = self._c_pos.value
                 self.entropy_sum = self._c_ent.value
                 return ks[idx]
-        ck, cw = _prepare_candidates(ks, ws, self.top_r, normalize=False)
+        ck, cw = _prepare_candidates(ks, ws, self.top_r, normalize=False, c_compat_ties=True)
         n = len(ck)
         if n <= 1:
             return ck[0]
@@ -862,7 +887,7 @@ class HuffmanStegoEncoder:
             self.entropy_sum += -sum((w * inv) * math.log2(w * inv) for w in cw if w > 0.0)
         if n == 2:
             return ck[self._next_bit()]
-        _, dmap = _canonical_huffman_table(cw, sorted_desc=self.sorted_desc, mode="dmap")
+        _, dmap = _canonical_huffman_table(cw, sorted_desc=self.sorted_desc, mode="dmap", c_compat_ties=True)
         code = 0
         L = 0
         while True:
@@ -911,7 +936,7 @@ class HuffmanStegoDecoder:
                 if on > 0:
                     self.out_bits.extend(self._out_buf[:on])
                 return
-        ck, cw = _prepare_candidates(ks, ws, self.top_r, normalize=False)
+        ck, cw = _prepare_candidates(ks, ws, self.top_r, normalize=False, c_compat_ties=True)
         n = len(ck)
         if n <= 1:
             return
@@ -925,7 +950,7 @@ class HuffmanStegoDecoder:
         if n == 2:
             self.out_bits.append(idx)
             return
-        sym_codes, _ = _canonical_huffman_table(cw, sorted_desc=self.sorted_desc, mode="codes")
+        sym_codes, _ = _canonical_huffman_table(cw, sorted_desc=self.sorted_desc, mode="codes", c_compat_ties=True)
         L, code = sym_codes[idx]
         for shift in range(L - 1, -1, -1):
             self.out_bits.append((code >> shift) & 1)
