@@ -176,6 +176,21 @@ Yale University Beinecke Rare Book & Manuscript Library 公式 IIIF マニフェ
 - Block A4 の `Compact-DM-Smooth` 再評価では、全5翻字バリアント（Unicode 統合記号含む）を一切のケース変換や語彙足切りなしで公正比較するため、単一結合 `min_df=1` `W+B+C` 特徴量による統一評価器を採用した。このため絶対値（`T0 @ 2186 = 70.7%`）は `v8.5` の `min_df=2` ブロック正規化評価（`60.8%〜61.4%`）と直接加算・減算すべきではなく、**同一尺度上の5バリアント間比較**として読む必要がある。
 - Block B の原本スキャン目視確認は代表6葉について実施した。残る12件（特に非 `P_body` ラベル3件 `f68r1.30`, `f68r2.7`, `fRos.33`）の物理的筆致も同様に Yale IIIF で追試可能である。
 
+### 4.4 Phase v8.7-r 敵対的ピアレビュー監査（Carbon Audit）による追試・バグ修正・訂正補遺
+
+> 本節は独立監査スクリプト [`scripts/audit/audit_v8_7_carbon_review.py`](../../scripts/audit/audit_v8_7_carbon_review.py) および1対1実行ログ [`logs/run_v8_7_carbon_audit.log`](../../logs/run_v8_7_carbon_audit.log)（`482.2s`、詳細レポート：[`docs/reviews/peer_review_v8_7_carbon.md`](../reviews/peer_review_v8_7_carbon.md)）による査読追試・訂正記録である。第1〜3節の本体実行ログとの1対1数値対応（`235 / 235` トークン完全一致）を非破壊で保持するため、査読で特定された実装バグ修正・本家 `v8.5` 尺度再評価・自然言語対照・補足目視結果をここに併記する。
+
+1. **Block A4 における `K=6` トピック無効化バグ（`Bug A4-1`）と部品分解境界シフト（`Bug 0-C`）の修正・全5翻字毒入れ監査**:
+   - **原因特定**: 本体スクリプト `analyze_v8_7_eva_sensitivity_and_2d_audit.py` L596 の `cdm.sample_folio_unified(sg_c[sk], fls, rng, cfg, top_c[sk])` において、`fit_folio_topics` の戻り値が第6引数 `topic_mults` ではなく第5位置引数 `wave_mults` に渡されていたため（`cfg.use_waves=False`）、`K=6` 潜在フォリオトピック混合が不発となっていた（Fold-0 実測で `n_topics=6` と `n_topics=1` が `12,550 / 12,550` 語 `100.000%` 一致）。
+   - **修正後の全5翻字無リーク確認**: `K=6` トピック抽出を本家 `v8.5` 仕様通りに有効化した上で、全5翻字（`T0, T0c, T1, T2, T3`）すべてに対して外側テストおよび内側 `KFold(2)` 能動的毒入れ監査を実施し、**全5系統 `100.000%` 無リーク**（`T0/T1/T2/T3`: `Outer = 12550/12550`, `Inner = 9844/9844`；`T0c`: `Outer = 13545/13545`, `Inner = 10537/10537`）を確認した。
+   - **本家 `v8.5` 評価器（`min_df=2/3`・行内限定 `bi:`・語内 `^w$` `c3:`・サブセット内 OOF・`lowercase=False`）による再評価**: `K=6` 修正済みモデルを本家 `v8.5` 評価器で再評価すると、`@ <= 2,186`（3シード `GKF(5)`）において **`T0 = 60.8±0.4%` (`S2_cb = 52.6%`)、`T0c = 61.5±0.5%` (`S2_cb = 53.7%`)、`T1 = 62.3±0.9%` (`S2_cb = 52.2%`)、`T2 = 61.7±0.9%` (`S2_cb = 54.8%`)、`T3 = 61.0±0.7%` (`S2_cb = 53.3%`)**（`@ <= 4,493` Seed-0 でも `ALL_cb = 59.1%〜62.7%`、`S2_cb = 51.1%〜53.3%`；明示的3ブロック個別 L2 正規化 `[L2(W)|L2(B)|L2(C)]/sqrt(3)` でも `@ 2186` `ALL_cb = 62.6%〜66.1%`, `S2_cb = 53.3%〜55.2%`）へ一斉に収束した。すなわち第2.4節・第4.1節における `70.7%〜76.8%`（および `T0c` の `+6.1pp` 上昇）は `_folio_feat_dict` の語境界空白またぎ `char3`・改行またぎ `word_bigram`・`min_df=1` Hapax 暗記（および `Bug A4-1`）による評価器アーティファクトであり、**本家 `v8.5` 尺度では `T0c` を含む全5翻字で `ALL_cb ≈ 60〜62%`・`S2_cb ≈ 52〜55%` の結論が例外なく不変**である。
+   - **部品分解・Unicode 接尾辞境界修復対照（`Bug 0-C`）**: `make_variant_decomp_fn` の接頭辞残余長条件緩和（`>=2` → `>=1` による `ol, or, dy` 等 `T1: 43` 型 / `1,100` 語、`T2: 621` 型 / `2,101` 語、`T3: 898` 型 / `2,569` 語の移動）および `T2` における ASCII 固定 `_fine_prev_end` の Unicode 接尾辞落ち（`aiin→aιn`, `eey→εy`, `eedy→εdy` 等 `6,780` 語 `21.26%`）を完全修復した `T2_iso_fix`（Seed-0 `@ <= 2,186`）でも `v8.5 ALL_cb = 64.7%` (`AUC 0.787`), `S2_cb = 54.4%` にとどまり、結論 H1 は揺るがない。
+2. **自然言語コントロール（Clean Dante Italian / Clean Pliny Latin）との同一定義 $H_2$ 定量比較**:
+   - 同一定義で計測した `Clean Dante Italian`（204葉 `31,893` 語：Raw $H_{2,\text{int}} = 2.987$, $H_{2,\text{str}} = 3.125$ bits）および `Clean Pliny Latin`（107葉 `8,994` 語：Raw $H_{2,\text{int}} = 3.217$, $H_{2,\text{str}} = 3.363$ bits）に対し、自然言語側にも `T2` 相当の多文字合字統合（`NL_T2Lig`: Dante `3.042 / 3.187`, Pliny `3.276 / 3.402` bits）や `T3` 相当の連続重字統合（`NL_T3Gem`: Dante `2.924 / 3.122`, Pliny `3.203 / 3.353` bits）を施しても、ヴォイニッチ `T2`（`2.401 / 2.367` bits）・`T3`（`2.237 / 2.264` bits）との間には **`+0.642〜+0.966 bits`（$H_{2,\text{str}}$ で `+0.755〜+1.089 bits`）の明確な乖離**が維持される。
+3. **Block B 全行網羅監査・補足原本スキャン目視・先行研究（D'Imperio 1978）の位置づけ**:
+   - `ZL3b-n.txt` 全 `8,510` 物理行は `#` コメント/空行 `2,898` ＋ フォリオヘッダ `227` ＋ 実ローカス `5,385` 行（非コメント行計 `5,612` 行；計画書・ログ見出しの `5,612 loci` はヘッダ込み非コメント行数であり実ローカス数は `5,385`）から成り、`<!...>` コメント内 `@NNN;` 4件・複数 `@NNN;` 共起11行・単独 `@NNN;` 段落頭9件・非またがり `@NNN;` 合字22種27件・筆跡コメント3件（`f54v.1 ckhey<!bar interrupted>` は原本目視により `ckh` 内部ベンチ横棒のインク途切れと確認）を含め、**18件以外の見落とし2次元またがり背高文字は `0` 件**である。
+   - 高解像度原本スキャンにて最長13文字またがり **`f42r.1`** および未目視だった非 `P_body` ラベル3件すべて（**`f68r1.30`**, **`f68r2.7`**, **`fRos.33`［右上 NE ロゼット Circle 7 外周 `7:13`］**）を補足目視した結果、ラベル3件はいずれも直上に先行行のない開放された図版空白余白内に描かれており、`<%>` 段落1行目と同一の物理的余白条件を満たすことが確認された。なお、分割背高文字が段落1行目とラベルにのみ現れるという定性的観察自体は **Mary D'Imperio (1978, *The Voynich Manuscript: An Elegant Enigma*)** により指摘されており、本フェーズ（`v8.7` / `v8.7-r`）の貢献はそれを `ZL3b-n.txt` 全 `5,385` ローカス上で厳密に全数定量化（本文 `15/15` $p = 4.607 \times 10^{-12}$ ＋ ラベル `3/3` ＝ `18/18`）し、内包文字列の非反復性と開放上余白でのカリグラフィー装飾イニシャル機構として統一実証した点にある。
+
 ---
 
 ## 5. 再現コマンド
@@ -189,4 +204,9 @@ PYTHONHASHSEED=42 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 set -o pipefail && mkdir -p logs && \
   PYTHONHASHSEED=42 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   python3 -u scripts/analysis/analyze_v8_7_eva_sensitivity_and_2d_audit.py | tee logs/run_v8_7_eva_sensitivity_and_2d_audit.log
+
+# Phase v8.7-r Carbon 敵対的ピアレビュー独立監査フル実行（K=6修復・v8.5尺度再評価・NL対照・全8,510行網羅監査, 482.2秒）
+set -o pipefail && mkdir -p logs && \
+  PYTHONHASHSEED=42 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -u scripts/audit/audit_v8_7_carbon_review.py | tee logs/run_v8_7_carbon_audit.log
 ```
