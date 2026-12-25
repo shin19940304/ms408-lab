@@ -1,70 +1,68 @@
-# Phase v8.6 Technical Report: Constructive Steganography Capacity Frontier & 15th-Century Historical Feasibility (`C12v4-Stego` & `v8.5-Unified-Stego`)
+# Phase v8.6 検証レポート：構成的ステガノグラフィー容量フロンティアと15世紀手作業妥当性の検証（`C12v4-Stego` & `v8.5-Unified-Stego`）
 
-- **Issue**: GitHub Issue #15 (`C12v4-Stego` 構成的ステガノグラフィー検証：Phase v8.6)
-- **Branch**: `feat/v8-6-stego-capacity-and-historical-feasibility`
-- **Single Reproducible Script**: [`scripts/analysis/analyze_v8_6_stego_frontier.py`](../../scripts/analysis/analyze_v8_6_stego_frontier.py)
-- **1-to-1 Execution Log**: [`logs/run_v8_6_stego_frontier.log`](../../logs/run_v8_6_stego_frontier.log)
-- **Pre-Registered Plan**: [`docs/planning/v8_6_stego_experiment_plan.md`](../planning/v8_6_stego_experiment_plan.md)
-- **Environment & Determinism**: `Python 3.12.16 | NumPy 2.5.5 | SciPy 1.18.1 | scikit-learn 1.9.1`, `SEED = 42`, `PYTHONHASHSEED = 42`, `OMP/OPENBLAS/MKL_NUM_THREADS = 1`, `max_workers = 2`, `C_ACCEL = True`, total runtime **`544.6s`** (`< 600s` budget).
-- **Source Corpus Integrity**: `ZL3b-n.txt` strictly read-only, pre- and post-run SHA-256 verified identical:
-  `bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc`.
+- **対象 Issue**: GitHub Issue #15（`C12v4-Stego` 構成的ステガノグラフィー検証：Phase v8.6）
+- **ブランチ**: `feat/v8-6-stego-capacity-and-historical-feasibility`
+- **単一再現スクリプト**: [`scripts/analysis/analyze_v8_6_stego_frontier.py`](../../scripts/analysis/analyze_v8_6_stego_frontier.py)
+- **1対1実行ログ**: [`logs/run_v8_6_stego_frontier.log`](../../logs/run_v8_6_stego_frontier.log)
+- **事前登録計画書**: [`docs/planning/v8_6_stego_experiment_plan.md`](../planning/v8_6_stego_experiment_plan.md)
+- **実行環境・再現性条件**: `Python 3.12.16 | NumPy 2.5.5 | SciPy 1.18.1 | scikit-learn 1.9.1`, `SEED = 42`, `PYTHONHASHSEED = 42`, `OMP/OPENBLAS/MKL_NUM_THREADS = 1`, `max_workers = 2`, `C_ACCEL = True`, 総実行時間 **`544.6s`**（`< 600s` 基準内）。
+- **元データ完全保護**: `ZL3b-n.txt` 読み取り専用・実行前後 SHA-256 完全一致確認済み：
+  `bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc`
 
-> **Editorial Standard**: In accordance with project governance (`AGENTS.md`), **Measured Facts** (every number matching `logs/run_v8_6_stego_frontier.log` 1-to-1) and **Interpretations / Scientific Boundaries** are strictly separated throughout this report.
-
----
-
-## Executive Summary
-
-Phase v8.6 evaluates constructive steganography over two Voynich MS408 procedural generators—**Reference A** (`Clean Compact-4k5`, `4,470` Scribe-2 free parameters, 7-frame quire/bifolio AR(1) waves) and **Reference B** (`v8.5` unified `sample == score` core `K6+w200+l02/l05` at `<= 2,186` parameters)—under 3-seed Quire-Disjoint `GKF(5)` evaluation, Active Poison-Canary zero-leakage auditing, exhaustive `100.000%` bit-exact decoding verification, and 15th-century manual paper-table & scribal-error propagation experiments.
-
-1. **Statistical Identifiability Limit (Modern Stateful Exact-Range Stego)**:
-   - Replacing truncated Canonical Huffman (`R=16`) with **Exact 32-bit Integer Arithmetic / Range Steganography (`Range_Exact`)** simultaneously **increases capacity** (`5.525 -> 7.047 bits/word` on Ref-A; `5.276 -> 7.037 bits/word` on Ref-B) and **eliminates statistical degradation relative to the unencoded generator**:
-     - On Reference A (`3-seed GKF(5)`): `A_Range_Exact` matches `A_Plain` at **`ALL_cb = 64.5 ± 1.4%`** vs. **`64.5 ± 0.5%`** (`dALL_cb = -0.00pp`), **`S2_cb = 52.2%`** vs. **`52.2%`**, `Hapax = 65.5%` vs. `65.8%`, and preserves **`Strict 7-Frame Bifolio Z = -2.83 ± 1.30`** (vs. `A_Plain = -1.99 ± 1.08`, Seed-0 `-3.33, p = 0.0010`), with **`612/612` (`100.000%`)** bit-exact decoding.
-     - On Reference B (`3-seed GKF(5)`): `B_Range_Exact_l02` embeds **`7.037 bits/word`** (`StepH = 7.044`, `44.5%` of held-out MDL `15.8189 bits/tok`) at **`ALL_cb = 62.5 ± 0.5%`** vs. `B_Plain_l02 = 61.4 ± 0.3%` (`AUC = 0.767` vs. `0.763`; `S2_cb = 53.0%` vs. `52.6%`), with **`612/612` (`100.000%`)** bit-exact decoding.
-2. **Diagnosis of Prototype Degradation (`R=16` Truncation & Dyadic Rounding)**:
-   - Sweeping `R ∈ {2, 4, 8, 16, 32, Full, Exact-Range}` and scope (`lex_only`, `atom_only`, `all`) proves that `R=16` Huffman's sharp detectability jump (`+16.09pp` on Ref-A, `+23.3pp` on Ref-B) is caused primarily by truncating the 200-word lexicon (`A_Huff_R16_lex`: `ALL_cb = 77.7%` vs. `A_Huff_R16_atom`: `64.7%`), while dyadic rounding in `A_Huff_Full` still weakens Seed-0 `Bifolio Z` (`-0.90, p = 0.1908`) compared to `A_Range_Exact` (`-3.33, p = 0.0010`).
-3. **15th-Century Historical & Operational Feasibility (Stealth vs. Error-Tolerance Trade-off)**:
-   - Modern stateful schemes (`A_Huff_R16`, `A_Huff_Full`, `A_Range_Exact`, `B_Range_l02`) suffer **catastrophic error propagation** under a single midpoint scribal error across all `N_f = 204` OOF folios: post-error bit accuracy collapses to random chance (**`50.84%–50.94%`** for `Range_Exact` substitution; **`47.17%–50.78%`** for omission), corrupting **`272.0–278.5` bits/folio** with **`0.0%–0.5%`** self-synchronization.
-   - Historically operable static paper-table schemes (`6–96` entries, `0.723–1.788 bits/word`) face an explicit **Stealth vs. Robustness Trade-off**:
-     - Fixed-width static rules (`H1_Manual_2Choice`, `H2a_Manual_4Way_Fixed2b`, `H3_Manual_Static_Parts`) recover **`98.04%–99.21%`** of post-error bits (**`100.0%` self-sync**, `< 1` bit lost) under single-word substitution, **but** are detected at **`78.9%–100.0%`** (`H2a`: `78.9%`, `H1`: `94.2%`, `H3`: `100.0%`) and still lose bit alignment on single-word omission (`0.5%–15.2%` sync).
-     - Static variable-length coding (`H2b_Manual_4Way_VarLen`) lowers detection modestly (`78.9% -> 74.3%`) at the cost of destroying substitution self-sync (`100.0% -> 12.7%`, `55.75%` post-error accuracy).
+> **記述原則（`AGENTS.md` 準拠）**: 本レポートでは、`logs/run_v8_6_stego_frontier.log` の出力数値と1対1で一致する **計測事実（第1〜4節）** と、それに基づく **解釈・歴史的妥当性・科学的境界（第5節）** を厳格に分離して記述する。
 
 ---
 
-## 1. Measured Facts: Part 0 — Integrity, Kraft/Identity & Active Poison-Canary Audit
+## 要旨（Executive Summary）
 
-All baseline checks passed with zero discrepancies (`logs/run_v8_6_stego_frontier.log`, lines 11–16, 28–29, 104–105):
+Phase v8.6 では、ヴォイニッチ手稿（`ZL3b-n.txt`, `P_body` 全204フォリオ・31,893語）に対する2つの無意味手続き生成モデル——**基準モデル A**（`Clean Compact-4k5`、Scribe 2 自由パラメータ数 `4,470`、7フレーム折丁／二つ折り波付き）および **基準モデル B**（`v8.5` 統一 `sample == score` コア `K6+w200+l02/l05`、自由パラメータ数 `<= 2,186`）——の選択ゆらぎに任意のビット列を可逆に埋め込む構成的ステガノグラフィーを実装し、3シード折丁分離交差検証（Quire-Disjoint `GKF(5)`）・能動的毒入れ無リーク監査・15世紀の紙表ルールおよび1語誤記エラー伝播監査を実施した。
 
-| Check | Scope | Measured Result | Status |
+1. **統計的識別限界（現代的状態依存 `Range_Exact` ステガノグラフィー）**:
+   - 上位 `R=16` 打ち切りハフマン符号を、打ち切りなしの **32ビット厳密整数算術／レンジ符号（`Range_Exact`）** に置き換えることで、**埋め込み容量の拡大**（基準A：`5.525 -> 7.047 bits/word`、基準B：`5.276 -> 7.037 bits/word`）と**無暗号ベースラインに対する統計的劣化の解消**が同時に達成された。
+   - **基準A（3シード `GKF(5)`）**: `A_Range_Exact` は **`612/612` フォリオ（`100.000%`）Bit-Exact 可逆復号**を満たしつつ、`ALL_cb = 64.5 ± 1.4%`（無暗号 `A_Plain = 64.5 ± 0.5%`、対応差 **`dALL_cb = -0.00pp`**）、`S2_cb = 52.2%`（`A_Plain = 52.2%`）、`Hapax = 65.5%`（`A_Plain = 65.8%`）、`Strict 7-Frame Bifolio Z = -2.83 ± 1.30`（`A_Plain = -1.99 ± 1.08`、Seed-0 `-3.33, p = 0.0010`）を記録した。
+   - **基準B（3シード `GKF(5)`、`<= 2,186` パラメータ）**: `B_Range_Exact_l02` は **`7.037 bits/word`**（生成ステップエントロピー `StepH = 7.044`、ホールドアウト MDL `15.8189 bits/tok` の `44.5%`）を **`612/612`（`100.000%`）** 可逆復号で埋め込み、`ALL_cb = 62.5 ± 0.5%`（無暗号 `B_Plain_l02 = 61.4 ± 0.3%`、`AUC 0.767 vs 0.763`、`S2_cb 53.0% vs 52.6%`）となった。
+2. **`R=16` 試作版における劣化原因の特定**:
+   - `R ∈ {2, 4, 8, 16, 32, Full, Exact-Range}` と対象スコープ（`lex_only`, `atom_only`, `all`）のスイープにより、`R=16` ハフマンの検出率悪化（基準A `+16.09pp`、基準B `+23.3pp`）の主因は **200語の定番語リスト（`lex`）を上位16語へ切断したこと**（`A_Huff_R16_lex = 77.7%` vs `A_Huff_R16_atom = 64.7%`）にあり、さらに打ち切りを除去した `A_Huff_Full` でも2進確率丸めにより Seed-0 `Bifolio Z` が `-0.90 (p = 0.1908)` に弱化すること（`A_Range_Exact` では `-3.33, p = 0.0010` に回復）が確認された。
+3. **15世紀の歴史的・運用的妥当性と1語誤記エラー伝播**:
+   - 現代的な動的状態依存方式（`A_Huff_R16`, `A_Huff_Full`, `A_Range_Exact`, `B_Range_l02`）は、全204フォリオの中盤で**たった1語の置換または脱落**が生じただけで、エラー以降のビット一致率が偶然水準（`Range_Exact` 置換 **`50.84%〜50.94%`**、脱落 **`49.20%〜49.69%`**、破損 **`272.0〜278.5` bits/folio**、自己同期率 **`0.0%〜0.5%`**）へ壊滅的に崩壊する。
+   - 一方、15世紀に紙の対応表で手作業運用できる静的ルール（表サイズ `6〜96` 項目、容量 `0.723〜1.788 bits/word`）では、固定ビット長方式（`H1`, `H2a`, `H3`）が1語置換に対して **`98.04%〜99.21%`** のビット一致率（**自己同期率 `100.0%`**、破損 `0.6〜0.7` bits）を示すものの、分類器に **`78.9%〜100.0%`** で検出され、1語脱落時には同様に同期を失う（自己同期率 `0.5%〜15.2%`）。静的可変長符号（`H2b`）で検出率を `74.3%` に下げると、1語置換時の自己同期率が `12.7%`（一致率 `55.75%`）へ崩壊する。
+
+---
+
+## 1. 計測事実（Part 0）：整合性・Kraft正規化・能動的毒入れ無リーク監査
+
+`logs/run_v8_6_stego_frontier.log`（11〜16行、28〜29行、104〜105行）における実測結果は以下の通りである。
+
+| 監査項目 | 対象範囲 | 実測結果（ログ1対1） | 判定 |
 | :--- | :--- | :--- | :---: |
-| `ZL3b-n.txt` SHA-256 (Pre = Post) | Full source corpus | `bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc` | PASS |
-| Real `P_body` Reference Metrics | 204 folios, 31,893 tokens | `Hapax = 71.49%`, `Strict 7-Frame Bifolio Z = -4.61 (p = 0.0005)` | BASELINE |
-| Ref-A (`Clean Compact-4k5`) Param Count | Scribe 2 | `4,470` free parameters | VERIFIED |
-| Ref-B (`K6+w200+l02 @ <=2186`) Kraft & MC | `t=2`, `n_draws=6000` | `Kraft sum = 0.6287 (ok: True)`, `MC max\|err\| top-15 = 0.0025 (ok: True)` | PASS |
-| Active Poison-Canary (Fold-0, Ref-A `Range_Exact`) | 40 test folios (12,550 tok) | `12550/12550 (100.000% bit-identical)` | ZERO LEAK |
-| Active Poison-Canary (Fold-0, Ref-B `Range_l02`) | 40 test folios (12,550 tok) | `12550/12550 (100.000% bit-identical)` | ZERO LEAK |
-| Active Poison-Canary (Fold-0, Manual `H2a_4Way`) | 40 test folios (12,550 tok) | `12550/12550 (100.000% bit-identical)` | ZERO LEAK |
-| Full Pipeline Runtime | 10 balanced fold blocks + 42 OOF evals | `484.8s` gen/decode/MDL/err + `44.9s` eval = **`544.6s`** total | `< 600s` |
+| `ZL3b-n.txt` SHA-256（Pre = Post） | 元コーパス全体 | `bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc` | PASS |
+| 実コーパス `P_body` 基準値 | 204フォリオ・31,893語 | `Hapax = 71.49%`, `Strict 7-Frame Bifolio Z = -4.61 (p = 0.0005)` | 基準値 |
+| 基準A（`Clean Compact-4k5`）自由パラメータ数 | Scribe 2 | `4,470` | 確認済 |
+| 基準B（`K6+w200+l02 @ <=2186`）Kraft & MC 検定 | `t=2`, `n_draws=6000` | `Kraft sum = 0.6287 (ok: True)`, `MC max\|err\| top-15 = 0.0025 (ok: True)` | PASS |
+| 能動的毒入れ監査（Fold-0, 基準A `Range_Exact`） | テスト40葉（12,550語） | `12550/12550 (100.000% bit-identical)` | 無リーク |
+| 能動的毒入れ監査（Fold-0, 基準B `Range_l02`） | テスト40葉（12,550語） | `12550/12550 (100.000% bit-identical)` | 無リーク |
+| 能動的毒入れ監査（Fold-0, 手作業 `H2a_4Way`） | テスト40葉（12,550語） | `12550/12550 (100.000% bit-identical)` | 無リーク |
+| パイプライン総実行時間 | 10並列ブロック＋42 OOF評価 | 生成・復号・MDL・誤記監査 `484.8s` ＋ 分類・`BifZ` 評価 `44.9s` ＝ **`544.6s`** | `< 600s` |
 
 ---
 
-## 2. Measured Facts: Part 1 — Reference A (`Clean Compact-4k5`) & Capacity–Detectability Frontier
+## 2. 計測事実（Part 1）：基準モデル A（`Clean Compact-4k5`）と容量・検出率フロンティア
 
-### 2.1 Part 1A: 3-Seed Quire-Disjoint `GKF(5)` Comparison (`logs/run_v8_6_stego_frontier.log`, lines 36–42)
+### 2.1 Part 1A：3シード折丁分離 `GKF(5)` 比較（ログ 36〜42行）
 
-| Model | Bits/w | DecOK | `ALL_cb` (3s) | `ALL_AUC` (3s) | `ALL_c3` (3s) | `word` | `wbi` | `CB_cb` | `S1_cb` | `S2_cb` | `S3_cb` | `Hapax` | `BifZ` (3s) |
+| モデル | Bits/w | DecOK | `ALL_cb` (3s) | `ALL_AUC` (3s) | `ALL_c3` (3s) | `word` | `wbi` | `CB_cb` | `S1_cb` | `S2_cb` | `S3_cb` | `Hapax` | `BifZ` (3s) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `A_Plain` | `0.000` | `612/612` | `64.5±0.5%` | `0.739±0.012` | `67.4±1.0%` | `53.8%` | `52.5%` | `54.1%` | `62.6%` | `52.2%` | `41.4%` | `65.8%` | `-1.99±1.08` |
 | `A_Huff_R16` | `5.525` | `612/612` | `80.6±2.6%` | `0.901±0.013` | `74.8±1.2%` | `80.9%` | `74.2%` | `72.4%` | `82.4%` | `67.0%` | `60.8%` | `69.7%` | `-1.73±0.93` |
 | `A_Range_Exact` | `7.047` | `612/612` | `64.5±1.4%` | `0.760±0.013` | `68.6±2.1%` | `57.5%` | `54.5%` | `56.0%` | `64.7%` | `52.2%` | `40.9%` | `65.5%` | `-2.83±1.30` |
 
-**Paired Delta vs. `A_Plain` (3-seed mean)**:
+**`A_Plain` との3シード平均対応差（Paired Delta）**:
 - `A_Huff_R16 - A_Plain`: `dALL_cb = +16.09pp`, `dAUC = +0.1614`, `dchar3 = +7.43pp`, `dHapax = +3.89pp`, `dBifZ = +0.26`
 - `A_Range_Exact - A_Plain`: `dALL_cb = -0.00pp`, `dAUC = +0.0204`, `dchar3 = +1.23pp`, `dHapax = -0.32pp`, `dBifZ = -0.84`
 
-### 2.2 Part 1B: Seed-0 Capacity vs. Detectability Frontier (`R` Truncation & Target Scope Sweep, lines 49–60)
+### 2.2 Part 1B：Seed-0 容量 vs 検出率フロンティア（打ち切り数 `R`・対象スコープ分解、ログ 49〜60行）
 
-| Config | Bits/w | StepH | DecOK | `ALL_cb` | `AUC` | `ALL_c3` | `word` | `wbi` | `CB_cb` | `S1_cb` | `S2_cb` | `Hapax` | `BifZ` | `Bif_p` |
+| 構成 | Bits/w | StepH | DecOK | `ALL_cb` | `AUC` | `ALL_c3` | `word` | `wbi` | `CB_cb` | `S1_cb` | `S2_cb` | `Hapax` | `BifZ` | `Bif_p` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `A_Plain` | `0.000` | `0.000` | `204/204` | `64.2%` | `0.743` | `66.2%` | `54.2%` | `54.4%` | `52.5%` | `64.3%` | `51.1%` | `65.4%` | `-2.06` | `0.0200` |
 | `A_Huff_R2` | `2.103` | `1.942` | `204/204` | `94.4%` | `0.998` | `90.2%` | `89.2%` | `81.4%` | `90.1%` | `97.3%` | `73.3%` | `44.1%` | `-2.36` | `0.0110` |
@@ -79,110 +77,96 @@ All baseline checks passed with zero discrepancies (`logs/run_v8_6_stego_frontie
 | `A_Range_lex` | `3.843` | `3.853` | `204/204` | `--` | `--` | `--` | `--` | `--` | `--` | `--` | `--` | `65.6%` | `-2.31` | `0.0120` |
 | `A_Range_atom` | `3.179` | `3.187` | `204/204` | `--` | `--` | `--` | `--` | `--` | `--` | `--` | `--` | `64.6%` | `-1.21` | `0.1159` |
 
-**Measured Frontier Observations**:
-1. Relaxing `R` monotonically **increases capacity** (`2.103 -> 3.680 -> 4.830 -> 5.564 -> 6.153 -> 7.185 bits/w`) while monotonically **decreasing detectability** (`ALL_cb`: `94.4% -> 90.2% -> 84.8% -> 78.9% -> 71.8% -> 61.8%`; `AUC`: `0.998 -> 0.968 -> 0.932 -> 0.895 -> 0.828 -> 0.745`).
-2. Scope decomposition at `R=16` isolates the distortion source: `A_Huff_R16_lex` (`2.306 bits/w`) produces **`ALL_cb = 77.7%`**, `AUC = 0.895`, `word = 78.2%`—matching `A_Huff_R16` (`78.9%`, `0.895`, `78.7%`)—whereas `A_Huff_R16_atom` (`3.282 bits/w`) stays at **`ALL_cb = 64.7%`**, `word = 56.9%`, `S2_cb = 50.0%` (with only `char3` rising from `66.2%` to `71.6%`).
-3. Removing truncation in `A_Huff_Full` removes the `ALL_cb` penalty (`61.8%`), yet Seed-0 `Bifolio Z` weakens to `-0.90 (p = 0.1908)`. Switching to exact non-dyadic `A_Range_Exact` restores `Bifolio Z = -3.33 (p = 0.0010)` on Seed-0 (`-2.83 ± 1.30` across 3 seeds) while embedding `7.054 bits/w` (`99.7%` of `StepH = 7.072`).
-4. On `A_Range_Exact`, the total capacity (`7.054 bits/w`) decomposes cleanly into lexicon choices (`A_Range_lex`: `3.843 bits/w`) plus atom/template assembly choices (`A_Range_atom`: `3.179 bits/w`; sum `7.022 bits/w`, matching `7.054` within small state-path variation).
+**フロンティア計測事実の要点**:
+1. 打ち切り候補数 `R` を緩めるほど、**埋め込み容量が単調増加**（`2.103 -> 3.680 -> 4.830 -> 5.564 -> 6.153 -> 7.185 bits/w`）すると同時に、**分類器検出率が単調減少**（`ALL_cb`: `94.4% -> 90.2% -> 84.8% -> 78.9% -> 71.8% -> 61.8%`、`AUC`: `0.998 -> 0.968 -> 0.932 -> 0.895 -> 0.828 -> 0.745`）した。
+2. `R=16` のスコープ分解では、定番語選択のみに適用した `A_Huff_R16_lex`（`2.306 bits/w`）が `ALL_cb = 77.7%`, `AUC = 0.895`, `word = 78.2%` と全体適用 `A_Huff_R16`（`78.9%`, `0.895`, `78.7%`）にほぼ一致した一方、部品組立のみに適用した `A_Huff_R16_atom`（`3.282 bits/w`）は `ALL_cb = 64.7%`, `word = 56.9%`, `S2_cb = 50.0%` にとどまった（`ALL_c3` のみ `66.2% -> 71.6%`）。
+3. 打ち切りを完全に外した `A_Huff_Full` は `ALL_cb = 61.8%` まで低下するが、Seed-0 の `Bifolio Z` は `-0.90 (p = 0.1908)` にとどまった。2進丸めを行わない `A_Range_Exact` では Seed-0 `Bifolio Z = -3.33 (p = 0.0010)`（3シード平均 `-2.83 ± 1.30`）が維持され、容量 `7.054 bits/w` は定番語分（`A_Range_lex = 3.843`）と部品組立分（`A_Range_atom = 3.179`、合計 `7.022`）の和に対応した。
 
 ---
 
-## 3. Measured Facts: Part 2 — Reference B (`v8.5` Unified Core @ `<= 2,186`) & MDL–Capacity Link
+## 3. 計測事実（Part 2）：基準モデル B（`v8.5` 統一コア @ `<= 2,186`）と MDL・容量対応
 
-### 3.1 Part 2A: 3-Seed Quire-Disjoint `GKF(5)` Comparison (`K6+w200+l02`, lines 67–69)
+### 3.1 Part 2A：3シード折丁分離 `GKF(5)` 比較（`K6+w200+l02`、ログ 67〜69行）
 
-| Model | Bits/w | StepH | DecOK | `ALL_cb` (3s) | `ALL_AUC` (3s) | `ALL_c3` (3s) | `CB_cb` | `S1_c3` | `S2_cb` | `S3_cb` | `Hapax` |
+| モデル | Bits/w | StepH | DecOK | `ALL_cb` (3s) | `ALL_AUC` (3s) | `ALL_c3` (3s) | `CB_cb` | `S1_c3` | `S2_cb` | `S3_cb` | `Hapax` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `B_Plain_l02` | `0.000` | `0.000` | `612/612` | `61.4±0.3%` | `0.763±0.011` | `61.5±0.8%` | `56.8%` | `61.2%` | `52.6%` | `44.6%` | `51.8%` |
 | `B_Huff_R16_l02` | `5.276` | `5.223` | `612/612` | `84.7±2.0%` | `0.955±0.004` | `75.7±0.2%` | `73.5%` | `81.0%` | `70.4%` | `56.5%` | `66.8%` |
 | `B_Range_Exact_l02` | `7.037` | `7.044` | `612/612` | `62.5±0.5%` | `0.767±0.006` | `63.7±1.7%` | `58.8%` | `64.4%` | `53.0%` | `48.4%` | `51.4%` |
 
-### 3.2 Part 2B: Supplementary `l02/l05` Capacity Audit & Held-Out MDL Correspondence (lines 72–78)
+### 3.2 Part 2B：補足 `l02/l05` 容量監査およびホールドアウト MDL 対応（ログ 72〜78行）
 
-| Variant (`<= 2,186` params) | Held-Out MDL (`bits/tok`) | Zero-Prob Fallback Tokens | Exact-Range Cap (`bits/w`) | Exact-Range `StepH` | Cap / MDL Ratio | `Huff-R16` Cap (`bits/w`) | `Huff-Full` Cap (`bits/w`) | DecOK |
+| 統一モデル構成（`<= 2,186`） | ホールドアウト MDL (`bits/tok`) | ゼロ確率エスケープ語数 | `Exact-Range` 容量 (`bits/w`) | `Exact-Range` `StepH` | 容量 / MDL 比 | `Huff-R16` 容量 (`bits/w`) | `Huff-Full` 容量 (`bits/w`) | DecOK |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `K6+w200+l02` | `15.8189` | `1,519 / 31,893` | `7.037` | `7.038` | `44.5%` | `5.255` (s0) / `5.276` (3s) | `7.169` (`Hapax 51.3%`) | `204/204` (`100%`) |
 | `K6+w200+l05` | `15.2977` | `1,229 / 31,893` | `7.076` | `7.092` | `46.3%` | `5.304` (`Hapax 68.8%`) | `--` | `204/204` (`100%`) |
 
-**Measured Correspondence**:
-- Even under the strict `<= 2,186`-parameter unified core where `sample == score`, `B_Range_Exact_l02` achieves **`7.037 bits/word`** (`99.9%` of generative `StepH = 7.044`) while shifting `ALL_cb` by only `+1.1pp` (`61.4% -> 62.5%`), `AUC` by `+0.004` (`0.763 -> 0.767`), `S2_cb` by `+0.4pp` (`52.6% -> 53.0%`), and `Hapax` by `-0.4pp` (`51.8% -> 51.4%`).
-- By contrast, `B_Huff_R16_l02` loses `1.761 bits/word` of capacity (`5.276` vs. `7.037`) while inflating detectability by `+23.3pp` (`ALL_cb = 84.7%`, `AUC = 0.955`) and distorting `Hapax` by `+15.0pp` (`51.8% -> 66.8%`).
-- Increasing smoothing from `lam=0.02` to `lam=0.05` lowers held-out MDL by `0.5212 bits/tok` (`15.8189 -> 15.2977`, reducing zero-prob escapes from `1,519` to `1,229`) and slightly raises Exact-Range capacity (`7.037 -> 7.076 bits/w`, `46.3%` of MDL).
-
 ---
 
-## 4. Measured Facts: Part 3 — 15th-Century Manual Paper Tables & 1-Word Scribal Error Propagation
+## 4. 計測事実（Part 3）：15世紀の紙表ルールと1語誤記エラー伝播監査
 
-### 4.1 Part 3A: Detectability of 15th-Century Static Paper-Table Schemes (3-Seed `GKF(5)`, lines 85–88)
+### 4.1 Part 3A：15世紀手作業・紙表4方式の3シード `GKF(5)` 検出率（ログ 85〜88行）
 
-| Manual Scheme | Table Size | Rule Summary | Bits/w | DecOK | `ALL_cb` (3s) | `ALL_AUC` (3s) | `ALL_c3` (3s) | `CB_cb` | `S1_cb` | `S2_cb` | `S3_cb` | `Hapax` | `BifZ` (3s) |
+| 手作業スキーム | 表項目数 | ルール概要 | Bits/w | DecOK | `ALL_cb` (3s) | `ALL_AUC` (3s) | `ALL_c3` (3s) | `CB_cb` | `S1_cb` | `S2_cb` | `S3_cb` | `Hapax` | `BifZ` (3s) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `H1_Manual_2Choice` | `6` | 3 binary switches (`ch↔sh`, `-dy↔-ey`, `o-↔qo-`) | `0.732` | `612/612` | `94.2±1.1%` | `0.988±0.003` | `92.5±0.6%` | `82.1%` | `94.2%` | `71.5%` | `51.6%` | `65.0%` | `-2.09±1.69` |
-| `H2a_Manual_4Way_Fixed2b` | `96` | 24 freq-matched 4-word quartets (fixed 2b) | `0.826` | `612/612` | `78.9±1.4%` | `0.904±0.009` | `77.9±0.2%` | `62.6%` | `94.6%` | `53.3%` | `50.5%` | `65.8%` | `-1.75±0.67` |
-| `H2b_Manual_4Way_VarLen` | `96` | 24 skewed 4-word quartets (static 1–3b) | `0.723` | `612/612` | `74.3±1.1%` | `0.880±0.009` | `76.8±1.2%` | `63.2%` | `88.5%` | `53.0%` | `48.4%` | `65.8%` | `-2.05±0.59` |
-| `H3_Manual_Static_Parts` | `8` | Top-4 prefix (2b) + Top-4 suffix (2b) | `1.788` | `612/612` | `100.0±0.0%` | `1.000±0.000` | `100.0±0.0%` | `100.0%` | `100.0%` | `99.6%` | `100.0%` | `63.3%` | `-1.74±0.86` |
+| `H1_Manual_2Choice` | `6` | 3種の2択スイッチ（`ch↔sh`, `-dy↔-ey`, `o-↔qo-`） | `0.732` | `612/612` | `94.2±1.1%` | `0.988±0.003` | `92.5±0.6%` | `82.1%` | `94.2%` | `71.5%` | `51.6%` | `65.0%` | `-2.09±1.69` |
+| `H2a_Manual_4Way_Fixed2b` | `96` | 頻度近接4単語組×24セット（固定2ビット） | `0.826` | `612/612` | `78.9±1.4%` | `0.904±0.009` | `77.9±0.2%` | `62.6%` | `94.6%` | `53.3%` | `50.5%` | `65.8%` | `-1.75±0.67` |
+| `H2b_Manual_4Way_VarLen` | `96` | 偏り付き4単語組×24セット（静的1〜3ビット） | `0.723` | `612/612` | `74.3±1.1%` | `0.880±0.009` | `76.8±1.2%` | `63.2%` | `88.5%` | `53.0%` | `48.4%` | `65.8%` | `-2.05±0.59` |
+| `H3_Manual_Static_Parts` | `8` | 上位4接頭辞（2b）＋上位4接尾辞（2b） | `1.788` | `612/612` | `100.0±0.0%` | `1.000±0.000` | `100.0±0.0%` | `100.0%` | `100.0%` | `99.6%` | `100.0%` | `63.3%` | `-1.74±0.86` |
 
-*(Reference baseline on the identical underlying plain folios: `A_Plain` = `ALL_cb 64.5±0.5%`, `AUC 0.739±0.012`, `S1_cb 62.6%`, `S2_cb 52.2%`.)*
+（※ 同一平文土台 `A_Plain` の基準値：`ALL_cb 64.5±0.5%`, `AUC 0.739±0.012`, `S1_cb 62.6%`, `S2_cb 52.2%`。）
 
-### 4.2 Part 3B: Exhaustive Single-Word Scribal Error Propagation Audit (`N_f = 204` OOF Folios, lines 95–102)
+### 4.2 Part 3B：1語誤記エラー伝播監査（全 `N_f = 204` OOF フォリオ網羅、ログ 95〜102行）
 
-A single error is injected at the midpoint payload-bearing token of each folio (`N_f = 204` for every scheme): (1) **Substitution** (replacing 1 token with an in-class / plausible alternative token) and (2) **Omission** (dropping 1 token).
+各フォリオ中盤のペイロード担持語1箇所に対し、(1) **1語置換（Sub）** および (2) **1語脱落（Omit）** を注入した際のエラー以降の復号結果は以下の通りである。
 
-| Scheme | `N_f` | Sub PostAcc | Sub BadBits | Sub Sync% | Omit PostAcc | Omit BadBits | Omit Sync% | Operational Requirement |
+| スキーム | `N_f` | 置換後一致率 (`Sub PostAcc`) | 置換破損ビット (`Sub BadB`) | 置換自己同期率 (`Sub Sync%`) | 脱落後一致率 (`Omit PostAcc`) | 脱落破損ビット (`Omit BadB`) | 脱落自己同期率 (`Omit Sync%`) | 運用に必要な計算・記憶負荷 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `A_Huff_R16` | `204` | `58.17%` | `179.0` | `11.8%` | `47.17%` | `223.8` | `0.0%` | `~4,470p` + dynamic Huffman tree/word |
-| `A_Huff_Full` | `204` | `58.89%` | `232.2` | `5.4%` | `50.78%` | `275.9` | `0.0%` | `~4,470p` + full dynamic Huffman/word |
-| `A_Range_Exact` | `204` | `50.84%` | `272.7` | `0.5%` | `49.20%` | `278.5` | `0.0%` | `~4,470p` + 32-bit range state/word |
-| `B_Range_l02` | `204` | `50.94%` | `272.0` | `0.0%` | `49.69%` | `276.5` | `0.0%` | `<=2,186p` + Polya + 32-bit range/word |
-| `H1_Manual_2Ch` | `204` | `98.04%` | `0.6` | `100.0%` | `49.40%` | `29.2` | `1.0%` | `6` entries (memorizable, 0 dynamic state) |
-| `H2a_Manual_4F2` | `204` | `98.15%` | `0.7` | `100.0%` | `49.18%` | `31.9` | `0.5%` | `96` entries (1 parchment spread, 0 state) |
-| `H2b_Manual_4VL` | `204` | `55.75%` | `23.8` | `12.7%` | `49.50%` | `27.9` | `0.5%` | `96` entries (1 spread, var-len bits, 0 state) |
-| `H3_Manual_Parts` | `204` | `99.21%` | `0.7` | `100.0%` | `57.10%` | `61.2` | `15.2%` | `8` entries (memorizable, 0 dynamic state) |
+| `A_Huff_R16` | `204` | `58.17%` | `179.0` | `11.8%` | `47.17%` | `223.8` | `0.0%` | 約4,470パラメータ＋1語ごとの動的ハフマン木構築 |
+| `A_Huff_Full` | `204` | `58.89%` | `232.2` | `5.4%` | `50.78%` | `275.9` | `0.0%` | 約4,470パラメータ＋1語ごとの全候補動的ハフマン木 |
+| `A_Range_Exact` | `204` | `50.84%` | `272.7` | `0.5%` | `49.20%` | `278.5` | `0.0%` | 約4,470パラメータ＋1語ごとの32ビット区間演算 |
+| `B_Range_l02` | `204` | `50.94%` | `272.0` | `0.0%` | `49.69%` | `276.5` | `0.0%` | 2,186以下＋Polya更新＋1語ごとの32ビット区間演算 |
+| `H1_Manual_2Ch` | `204` | `98.04%` | `0.6` | `100.0%` | `49.40%` | `29.2` | `1.0%` | 表6項目（暗記可能・動的状態ゼロ） |
+| `H2a_Manual_4F2` | `204` | `98.15%` | `0.7` | `100.0%` | `49.18%` | `31.9` | `0.5%` | 表96項目（羊皮紙見開き1枚・動的状態ゼロ） |
+| `H2b_Manual_4VL` | `204` | `55.75%` | `23.8` | `12.7%` | `49.50%` | `27.9` | `0.5%` | 表96項目（見開き1枚・可変長ビット・動的状態ゼロ） |
+| `H3_Manual_Parts` | `204` | `99.21%` | `0.7` | `100.0%` | `57.10%` | `61.2` | `15.2%` | 表8項目（暗記可能・動的状態ゼロ） |
 
 ---
 
-## 5. Interpretations, Mechanistic Analysis & Scientific Boundaries
+## 5. 解釈・メカニズム分析・科学的境界の整理
 
-> The following statements are analytical interpretations grounded in the measured facts above, clearly separated from raw measurements.
+> 以下は第1〜4節の計測事実に基づく分析的解釈および境界整理であり、計測事実そのものとは区別される。
 
-### 5.1 Resolving the Issue #15 Prototype Diagnostics (Hypothesis H1 Confirmed)
-- **Why `R=16` Huffman degraded detectability (`+16.09pp` on Ref-A, `+23.3pp` on Ref-B)**:
-  - The Issue #15 prototype (`C12v4-Stego`, single-seed `R=16` Huffman, `3.84 bits/w`, `ALL_cb = 61.03%`, `char3 = 67.89%`, `Bifolio Z = -0.95`) truncated candidates to top-16 and assigned dyadic code lengths $2^{-\ell_i}$.
-  - In our full-scope implementation (`A_Huff_R16`, `5.525 bits/w`), truncating the 200-word lexicon (`lex`) to top-16 eliminates ranks 17–200 (where topic-, scribe-, and frame-specific vocabulary resides). Part 1B's scope ablation (`A_Huff_R16_lex = 77.7%` vs. `A_Huff_R16_atom = 64.7%`) directly confirms that lexicon truncation accounts for virtually the entire `ALL_cb` and `word` detectability jump.
-  - Furthermore, even with zero truncation (`A_Huff_Full`, `7.185 bits/w`, `ALL_cb = 61.8%`), dyadic probability rounding perturbs fine-grained 7-frame bifolio drift ratios (Seed-0 `Bifolio Z = -0.90, p = 0.1908`).
-  - **Exact 32-bit Integer Arithmetic / Range Steganography (`Range_Exact`)** solves both failure modes simultaneously: it preserves exact conditional weights across the full support, yielding **`7.047 bits/word`** (`~1.84x` the prototype's `3.84 bits/w`) with **`dALL_cb = -0.00pp`** vs. `A_Plain` and strong **`Strict 7-Frame Bifolio Z = -2.83 ± 1.30`** (Seed-0 `-3.33, p = 0.0010`).
+### 5.1 試作版（`R=16` ハフマン）における劣化メカニズムの解明（仮説 H1 支持）
+- Issue #15 速報値で観察された `char3` 上昇や `Bifolio Z` 弱化、および今回のフルスコープ `A_Huff_R16` / `B_Huff_R16_l02` における大幅な検出率上昇（`+16.09pp` / `+23.3pp`）は、ステガノグラフィー自体の限界ではなく、**① 200語定番語リストを上位16語で切断したことによる中・低頻度語彙の消失**（`A_Huff_R16_lex = 77.7%` vs `A_Huff_R16_atom = 64.7%`）、および **② ハフマン符号の2進確率丸めによる微細な7フレーム比率の歪み**（`A_Huff_Full` の Seed-0 `Bifolio Z = -0.90` vs `A_Range_Exact = -3.33`）の2要因によって説明される。
+- 打ち切りも2進丸めも伴わない `Range_Exact` を用いれば、容量を **`7.037〜7.047 bits/word`** まで引き上げながら、無暗号生成モデルとの統計的有意差をほぼ完全に消去できる。
 
-### 5.2 Explaining the Unified MDL vs. Stego Capacity Gap (Hypothesis H2 Confirmed)
-- On Reference B (`K6+w200+l02/l05 @ <= 2,186`), realized Exact-Range capacity (`7.037–7.076 bits/w`) tracks step entropy `StepH` (`7.038–7.092 bits/w`) to within `~0.2%`, yet equals `44.5%–46.3%` of Quire-Disjoint held-out MDL (`15.2977–15.8189 bits/tok`).
-- This gap is mathematically expected from two non-pathological terms:
-  1. **Cross-Entropy vs. Self-Entropy**: Held-out MDL measures $H(P_{\text{real}}, Q) = H(Q) + D_{\mathrm{KL}}(P_{\text{real}} \| Q)$ plus escape penalties on `1,229–1,519` unseen/zero-probability tokens (`CharUnigramCode`), whereas generative stego capacity is bounded by the model's own entropy $H(Q)$.
-  2. **Unencoded Synchronized Routing Gates**: To guarantee 1-pass `100.000%` reversibility without latent-path ambiguity, binary structural switches (Polya reuse vs. inner draw, bigram/echo gates, lex vs. assemble, template vs. free-chain, and topic assignment) are driven by the synchronized PRNG rather than payload bits (~1.5–2.5 bits/word reserved for structural framing).
+### 5.2 統一モデルにおけるホールドアウト MDL とステゴ容量の関係（仮説 H2 支持）
+- 基準B（`K6+w200+l02/l05 @ <= 2,186`）において、`Range_Exact` の実測容量（`7.037〜7.076 bits/w`）はペイロード担持ステップの生成自己エントロピー `StepH`（`7.038〜7.092 bits/w`）の `99.8%` 以上を達成している。
+- 一方で実コーパスのホールドアウト MDL（`15.2977〜15.8189 bits/tok`）に対して `44.5%〜46.3%` に位置するのは、① ホールドアウト MDL が自己エントロピー $H(Q)$ に加えて実データとの乖離 $D_{\mathrm{KL}}(P_{\text{real}} \| Q)$ および未知語文字エスケープ符号長（`1,229〜1,519` 語）を含む交差エントロピーであること、② 1パス `100.000%` 可逆復号のため構造分岐ゲート（Polya再利用・bigram/echo・定番語 vs 組立・テンプレート選択）を同期乱数側に割り当てていることによる整合的な結果である。
 
-### 5.3 The Stealth vs. Error-Tolerance Boundary for 15th-Century Operation (Hypotheses H3 & H4 Confirmed)
-- **What statistical testing CANNOT exclude (Statistical Identifiability Limit)**:
-  - Because `A_Range_Exact` (`7.047 bits/w`) and `B_Range_Exact_l02` (`7.037 bits/w`) are statistically indistinguishable from their plain zero-meaning generators under our strongest Quire-Disjoint `GKF(5)` classifiers, **corpus statistics alone cannot mathematically prove the absence of an embedded payload**. Across `31,893` `P_body` tokens, `~7.04 bits/word` represents an information-theoretic covert capacity of **`~224.5 kbits` (`~28.1 KB`)**—enough to hold an entire compressed medieval treatise.
-- **What historical/operational constraints DO exclude (15th-Century Feasibility Limit)**:
-  - Achieving that statistical invisibility requires computing dynamic context-dependent probability tables over `2,186–4,470` parameters with Polya-urn frequency updates and 32-bit interval renormalization on every single word—computational operations that were not invented until the 20th century (Shannon/Huffman 1952; Rissanen/Pasco arithmetic coding 1976).
-  - Even setting aside computational inventiveness, Part 3B demonstrates an **insurmountable operational failure mode**: under a **single-word scribal slip** (1 misread word or 1 skipped word halfway through a folio), `A_Range_Exact` and `B_Range_l02` lose **all subsequent payload bits** (`50.84%–50.94%` accuracy = coin flip, `272.0–278.5` corrupted bits, `0.0%–0.5%` self-synchronization). Copying a 204-folio manuscript by hand with quill and ink without single-word errors per folio is historically unrealistic.
-  - Conversely, when restricted to **15th-century static paper tables** (`0` dynamic state, `6–96` entries):
-    - Fixed-width static rules (`H1`, `H2a`, `H3`) handle a single-word substitution gracefully (**`98.04%–99.21%` post-error accuracy, `100.0%` self-sync, `0.6–0.7` bad bits**), **but** leave clear statistical signatures (**`ALL_cb = 78.9%–100.0%`**, `AUC = 0.904–1.000`, `S1_cb = 94.2%–100.0%`). Even the best manual scheme (`H2a_Manual_4Way_Fixed2b`, 96-entry parchment spread), which hides well on Scribe 2 (`53.3%`), is exposed on Scribe 1 (`94.6%`) and overall (`78.9%`)—and STILL collapses on a single skipped word (`49.18%` accuracy, `0.5%` self-sync) unless explicit word/line synchronization markers are added.
-    - Attempting to improve manual stealth via static variable-length codes (`H2b_Manual_4Way_VarLen`, `ALL_cb = 74.3%`) sacrifices substitution self-synchronization (`100.0% -> 12.7%`, `55.75%` post-error accuracy).
+### 5.3 「統計的識別限界」と「15世紀の手作業妥当性」の厳格な境界（仮説 H3・H4 支持）
+1. **統計テストだけでは排除できない領域（統計的識別限界）**:
+   - `A_Range_Exact`（`7.047 bits/w`）および `B_Range_Exact_l02`（`7.037 bits/w`）が無暗号モデルと同等の検出率にとどまる以上、**コーパスの統計的特徴量のみから「可逆な隠しメッセージが数学的に存在しない」と証明することは原理的に不可能**である。31,893語全体で `約224.5 kbits`（`約28.1 KB`）の情報容量が存在しうることは、情報理論上の事実として認めなければならない。
+2. **歴史的・運用的制約によって強く棄却される領域（15世紀の手作業妥当性）**:
+   - しかし、その「AIに検出されない埋め込み」を実行するには、2,186〜4,470個のパラメータと Polya 頻度更新から1語ごとに条件付き確率分布を再計算し、32ビット区間演算を行う必要がある（算術符号の発明自体が1976年である）。
+   - さらに決定的な運用上の壁として、Part 3B が示した通り、`Range_Exact` は**1ページの中でたった1語を書き間違えるか書き飛ばした瞬間に、そのページ後半の約272〜279ビットすべてがコイントス水準（約50%）へ全滅し、二度と自己同期しない**。204フォリオを手書きで筆写する中世の制作環境において、誤記耐性ゼロの動的状態符号を手作業運用することは非現実的である。
+   - 逆に、15世紀の筆記者が現実的に運用できる**静的な紙の対応表（6〜96項目）**に落とすと、固定ビット表（`H1`, `H2a`, `H3`）は1語の書き間違いに対して `100.0%` 自己同期する代わりに統計分布の歪みから **`78.9%〜100.0%` で検出**され（最も優れた96項目表 `H2a` でも Scribe 1 で `94.6%` 検出、かつ1語脱落では自己同期率 `0.5%` で崩壊）、可変長表（`H2b`）にすると1語置換でも自己同期性を失う（`12.7%`）。
 
-### 5.4 Methodological Caveats & Open Questions
-1. **Unmodeled Manual Constructions**: Part 3 tests four canonical static paper-table families (`6–96` entries, post-applied to plain folios). A hypothetical 15th-century scribe using scribe-specific homophone tables *paired* with explicit per-line reset markers could reduce omission damage (limiting loss to 1 line rather than 1 folio) and narrow the Scribe-1 gap (`94.6%`), though at the cost of maintaining multiple large scribe-specific parchment tables and still remaining well above plain-model stealth.
-2. **Baseline Classifier Strictness**: Both `A_Plain` (`64.5 ± 0.5%`) and `B_Plain_l02` (`61.4 ± 0.3%`) are evaluated under the Phase v8.5a 5-fold Quire-Disjoint inner-CV harness; all stego conclusions rely on **paired same-fold, same-seed deltas** (`dALL_cb`, `dAUC`, `dBifZ`) against these matched plain baselines.
-3. **Consistency with Project Governance**: No retracted hypotheses from prior phases were reused; `ZL3b-n.txt` remained untouched; every metric in Sections 1–4 matches `logs/run_v8_6_stego_frontier.log` 1-to-1.
+### 5.4 本検証の留保事項（Methodological Caveats）
+- Part 3 の手作業検証は代表的な4系統の静的紙表（6〜96項目）を対象としている。仮に「筆記者・セクションごとに別々の大規模同音異字表を用意し、かつ1行ごとに明示的なビット同期リセット規則を設ける」ような複合手作業体系を想定すれば、脱落エラーの影響範囲を1ページ全体から1行単位へ局所化し Scribe 1 の検出率を下げる余地は残るが、その場合でも複数枚の専用大型対応表の維持管理負荷と無暗号モデルとの統計的乖離は依然として残る。
+- `AGENTS.md` に記載された過去の撤回済み仮説は一切使用しておらず、第1〜4節のすべての数値は `logs/run_v8_6_stego_frontier.log` と1対1で一致している。
 
 ---
 
-## 6. Reproducibility Command
+## 6. 再現コマンド
 
 ```bash
-# Fast smoke verification (Fold-0, Seed-0, all 11 schemes + Poison-Canary, ~10s)
+# 高速スモークテスト（Fold-0, Seed-0, 全11スキーム可逆復号＋毒入れ監査＋誤記伝播, 約10秒）
 PYTHONHASHSEED=42 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   python3 scripts/analysis/analyze_v8_6_stego_frontier.py --smoke
 
-# Full Phase v8.6 benchmark (3-seed GKF(5), frontier sweep, MDL, 204-folio error audit, 544.6s)
+# Phase v8.6 本番フルベンチマーク（3シード GKF(5)・フロンティア・MDL・204葉誤記監査, 544.6秒）
 set -o pipefail && mkdir -p logs && \
   PYTHONHASHSEED=42 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   python3 -u scripts/analysis/analyze_v8_6_stego_frontier.py | tee logs/run_v8_6_stego_frontier.log
