@@ -1,0 +1,116 @@
+======================================================================================================================
+Phase v8.8-r (Carbon Adversarial Peer-Review Audit): Integrity, Workshop Asymmetry Falsification & Oracle/BiKL Audit
+======================================================================================================================
+Python 3.11.2 | NumPy 2.1.3 | SciPy 1.15.2 | scikit-learn 1.9.1
+SEED = 42 | PYTHONHASHSEED = 42 | BLAS threads = 1
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+
+======================================================================================================================
+[AUDIT 0] BIDIRECTIONAL PARITY, ALL-MODEL POISON-CANARY, INDEPENDENT <=2,186 AUDIT & C2/C3 KRAFT BOUNDARY
+======================================================================================================================
+  [0.1] Log <-> Report Sec 1..4 Bidirectional Parity: Forward=260/260 (unquoted_secondary_top4_coefs=9) | Reverse=237/237 | Log lines=77 | PASS=True
+  [0.2] All-Model Active Poison-Canary Zero-Leakage (Fold-0 Outer incl. Unseen Quire M/T Strata + Inner KFold(2)):
+        C2_v88_BiKL_Unif2186     (MaxP=2185) | Outer=12550/12550 (100.000%) | Inner=9844/9844 (100.000%)
+        C2d_ExactDamp_Unif2186   (MaxP=2186) | Outer=12550/12550 (100.000%) | Inner=9844/9844 (100.000%)
+        C3_v88_BiKL_Echo2186     (MaxP=2186) | Outer=12550/12550 (100.000%) | Inner=9844/9844 (100.000%)
+        O1_Oracle_Unigram_Full   (Oracle   ) | Outer=12550/12550 (100.000%) | Inner=9844/9844 (100.000%)
+        O2_Oracle_Unigram_NoRep  (Oracle   ) | Outer=12550/12550 (100.000%) | Inner=9844/9844 (100.000%)
+        O3_Oracle_Bigram_Full    (Oracle   ) | Outer=12550/12550 (100.000%) | Inner=9844/9844 (100.000%)
+  [0.3] Independent Param Audit: Voynich strata_checks=204 (max_per_stratum=2186 <= 2186, max_active_fold_sum=9738; incl. +9 strict-scalar stress PASS) | Dante strata_checks=10 (max_per_stratum=2186 <= 2186)
+        1-Stratum Unprunable Floor Diagnosis (100% P_body 31,893w): compact_4k5 floor=2028 (>1984 stem cap!) vs compact_2k4 floor=1584 (<=1984 stem cap, +400p headroom)
+  [0.4] Exhaustive 7,886-Type Kraft Sum @ t=2: prev='qokedy' C2=0.7526, C2d=0.7518 | prev='daiin' C2=0.7677, C2d=0.7547 (all <=1.0: True)
+        Joint P('daiin','daiin') Sample-vs-Score Identity (N=12000): C2 th=0.0004 vs emp=0.0002 (|err|=0.0002, unified) | C2d th=0.0002 vs emp=0.0000 (|err|=0.0002, unified) | C3 emp=0.0001 vs undamped_scorer=0.0004 (`after_fig` bare-gallows rate C2=4.25% -> C3=0.10% heuristic)
+  [0.5] Exact `sample == score` Holdout Two-Part MDL Audit (Strict <=2,186p per Model/Stratum, lam=0.05):
+        1S_v85_c4k5_Strict2186 (bi=0)        | MaxP=2174 | bi=  0..  0 | Data=12.839 + Model=0.892 = Total 13.731 b/tok (Zero=2.08%)
+        1S_v88_c4k5_BiKL2186 (floor-starv)   | MaxP=2174 | bi=  0..  1 | Data=12.839 + Model=0.893 = Total 13.732 b/tok (Zero=2.08%)
+        1S_v88r_c2k4_Legacy2186 (bi=0)       | MaxP=2186 | bi=  0..  0 | Data=12.851 + Model=0.877 = Total 13.729 b/tok (Zero=2.08%)
+        1S_v88r_c2k4_BiKL2186 (+headroom)    | MaxP=2186 | bi= 74.. 99 | Data=12.815 + Model=0.914 = Total 13.729 b/tok (Zero=2.08%)
+        1S_v88r_c2k4_BiKL_ExactDamp2186      | MaxP=2186 | bi= 74.. 99 | Data=12.819 + Model=0.914 = Total 13.733 b/tok (Zero=2.08%)
+        MS_C1_Legacy_Strict2186 (per-str)    | MaxP=2186 | bi=  6.. 20 | Data=15.233 + Model=3.383 = Total 18.616 b/tok (Zero=3.85%)
+        MS_C2_BiKL_Strict2186   (per-str)    | MaxP=2186 | bi= 71..182 | Data=15.209 + Model=3.425 = Total 18.634 b/tok (Zero=3.85%)
+
+======================================================================================================================
+[AUDIT 1] BLOCK A ADVERSARIAL TESTS: CLOSED-UNIVERSE BIAS, EQUAL-3,726w CONTROL, REVERSE ASYMMETRY & CURRIER A/B
+======================================================================================================================
+  [1.1] `decompose_chain` Closed Part Universe across Entire P_body (31,893w): |U_P|=7, |U_M|=36, |U_S|=34 (Total=77 parts)
+        `BUDGETS_V81[75] = (7, 32, 36)` -> nP=7==|U_P|, nS=36>|U_S|=34 (`min_count=1`: ZERO suffix truncation!)
+
+  [1.2] Equal-Token (N = 3,726 words) Lexical Economy Control (20 Random Folio-Permutation Draws):
+  Stratum @ N=3,726 words      |        Types |  Hapax%  Top50%  Top200%  -e(e)dy%  AdjRep%
+  ----------------------------------------------------------------------------------------------
+  S1_Early (Q=A..C, exact)     | 1539.0± 0.0 |  74.01%  36.96%   58.02%     0.00%   0.958%
+  S1_Late  (Q=D..S, 20d)       | 1645.4±18.2 |  74.62%  32.74%   54.20%     0.28%   1.041%
+  S1_All   (Hand 1, 20d)       | 1608.5±26.2 |  74.43%  33.91%   55.41%     0.17%   1.048%
+  S2_Early (first 3,726w)      | 1365.0± 0.0 |  70.92%  39.32%   62.08%    19.59%   1.013%
+  S2_All   (Hand 2, 20d)       | 1313.3±40.6 |  71.20%  40.98%   64.45%    21.69%   0.962%
+  S3_Early (first 3,726w)      | 1739.0± 0.0 |  76.37%  29.95%   52.04%    11.03%   0.881%
+  S3_All   (Hand 3, 20d)       | 1647.5±68.5 |  73.90%  32.04%   53.76%    14.07%   0.775%
+
+  [1.3] 5-Threshold Sensitivity & Reverse-Direction Coverage Asymmetry (@ Equal Source Size N = 3,726 words):
+  Threshold Regime       |  S1e->S2  S1e+edy->S2  S2e->S1 (Rev)   Rev-Fwd Fisher p(Rev vs Fwd) |  S1e->S3  S3e->S1
+  ------------------------------------------------------------------------------------------------------------------
+  b_parts=75 (min_c=1)   |   78.07%       99.95%         99.37%   +21.31pp            0.000e+00 |   85.63%   99.78%
+  b_parts=65 (7,25,33)   |   75.99%       97.71%         97.85%   +21.86pp            0.000e+00 |   84.03%   97.62%
+  b_parts=50 (7,20,23)   |   72.86%       94.24%         90.39%   +17.52pp           5.633e-226 |   78.09%   89.49%
+  Freq >= 10 (min_c=10)  |   77.24%       99.11%         94.64%   +17.40pp           1.905e-284 |   82.77%   95.59%
+  Freq >= 25 (min_c=25)  |   71.47%       91.90%         88.20%   +16.73pp           1.685e-190 |   75.18%   93.39%
+        Top-80 Compound-Template Overlap: |T(S1e)&T(S2e)|=33/80, |T(S1e)&T(S3e)|=35/80 | Top-200 Staple Overlap: |L(S1e)&L(S2e)|=72/200, |L(S1e)&L(S3e)|=73/200
+        Directional Holdout Cross-Entropy (Trained on Equal N=3,726w, <=1,984p stem): S1_Early->S2_All = 16.983 b/tok vs S2_Early->S1_All = 15.866 b/tok (diff=+1.117) | Within-scribe S1e->S1_Late = 14.483 vs S2e->S2_Tail = 12.373 b/tok
+
+  [1.4] Currier A/B x Illustration Section x Quire Stratification of `-edy/-eedy` (Physical Order vs Register Test):
+        H1_CurrierA_Herbal_Early (Q=A..C)   | Fol=46, Tok= 3726 | -edy=   0, -eedy=   0, Total=   0 (  0.00%)
+        H1_CurrierA_Herbal_Late  (Q=D..Q)   | Fol=50, Tok= 3896 | -edy=   3, -eedy=   2, Total=   5 (  0.13%)
+        H1_CurrierA_Pharma_Late  (Q=O,S)    | Fol=16, Tok= 2136 | -edy=   6, -eedy=   6, Total=  12 (  0.56%)
+        H3_CurrierA_Stars        (Q=H)      | Fol= 2, Tok=  687 | -edy=   5, -eedy=   1, Total=   6 (  0.87%)
+        H2_CurrierB_Herbal_Mixed (Q=D..G)   | Fol=20, Tok= 2204 | -edy= 260, -eedy=  52, Total= 312 ( 14.16%)
+        H5_CurrierB_Herbal_Mixed (Q=F,H)    | Fol= 6, Tok=  548 | -edy=  74, -eedy=  26, Total= 100 ( 18.25%)
+        H3_CurrierB_Herbal       (Q=Q)      | Fol= 6, Tok=  500 | -edy=  34, -eedy=  13, Total=  47 (  9.40%)
+        H2_CurrierB_Bio          (Q=M)      | Fol=19, Tok= 5753 | -edy=1164, -eedy= 423, Total=1587 ( 27.59%)
+        H3_CurrierB_Stars        (Q=T)      | Fol=22, Tok= 9604 | -edy= 958, -eedy= 526, Total=1484 ( 15.45%)
+        Same-Quire Herbal Test (Q=D..G, all Herbal): H1_A=4/3085 (0.13%) vs H2_B=312/2204 (14.16%), Fisher p=1.553e-117
+        Within-Scribe Hand-3 Test (Same Scribe!): H3_CurrierA=6/687 (0.87%) vs H3_CurrierB=1531/10104 (15.15%, 17.3x jump), Fisher p=3.024e-38
+
+======================================================================================================================
+[AUDIT 2] ORACLE OOV / THRESHOLD-SHIFT DISSECTION & `BiKL` SIGNED-KL / TRUE-PMI ROBUSTNESS
+======================================================================================================================
+  [2.1] Unseen-Quire OOV Census across GKF(5): Global_Tok_OOV=6669/31893 (20.91%) | Stratum_Pool_Tok_OOV=13463/31893 (42.21%: S1=32.32%, S2=35.10%, S3=56.74%)
+        Bigram OOV: Global=23305/27154 (85.83%) | Stratum_Pool=25929/27154 (95.49%; Quire T 9,604w falls back to Quire Q 500w pool!)
+  [2.2] Algebraic Invariance of Signed KL vs `abs(log(p/pb))` on Voynich `fast_bi_w`: pr < pb terms = 0/6235 (0.000%) | Surviving bigram set exact match @ stem<=1984 = 64/64 strata (Jaccard=1.000)
+        3-Seed x 5-Fold Generated Token Bit-Identity (`C2_v88_AbsKL` vs `C2s_SignedKL`): 95679/95679 (100.000%)
+
+  [2.3] 3-Seed Quire-Disjoint GKF(5) Full Audit Table (Standard Acc@0.5 + Calibration-Free AUC / MedCal / 2AFC):
+  Model                      MaxP |  ALL_cb(3s) Pred1% MedCal   2AFC ALL_AUC |   wbi S1_cb S1_AUC S2_cb S2_AUC | AdjRep%  d_d
+  ----------------------------------------------------------------------------------------------------------------------------
+  O1_Oracle_Unigram_Full   Oracle |  55.7± 2.4%  87.6%  59.8%  67.5%   0.639 | 67.9% 57.4%  0.715 50.0%  0.592 |  0.547% 25.0
+  O2_Oracle_Unigram_NoRep  Oracle |  56.1± 2.1%  86.5%  60.0%  67.0%   0.641 | 69.1% 57.1%  0.715 50.0%  0.592 |  0.156%  7.3
+  O3_Oracle_Bigram_Full    Oracle |  52.9± 0.5%  96.9%  78.4%  87.3%   0.834 | 54.9% 54.2%  0.822 50.7%  0.784 |  0.724%  9.0
+  O4_Oracle_Unigram_Pol200 Oracle |  55.2± 0.5%  87.7%  68.1%  78.1%   0.707 | 69.6% 53.4%  0.748 52.6%  0.651 |  1.024% 26.7
+  C1_v85_Legacy_2186         2186 |  61.9± 1.1%  79.9%  71.7%  83.8%   0.755 | 66.3% 62.6%  0.794 53.0%  0.694 |  1.604% 78.3
+  C2_v88_AbsKL_Unif2186      2186 |  61.2± 0.2%  80.3%  70.4%  81.7%   0.744 | 60.5% 58.3%  0.744 53.0%  0.666 |  1.570% 71.3
+  C2s_SignedKL_Unif2186      2186 |  61.2± 0.2%  80.3%  70.4%  81.7%   0.744 | 60.5% 58.3%  0.744 53.0%  0.666 |  1.570% 71.3
+  C2a_AllSignedKL_Unif2186   2186 |  62.4± 0.9%  78.1%  69.6%  83.3%   0.738 | 58.7% 59.1%  0.747 53.3%  0.672 |  1.586% 70.7
+  C2p_AllSigned_PMI2186      2186 |  61.9± 1.2%  78.4%  68.8%  82.8%   0.736 | 58.8% 58.0%  0.752 53.3%  0.671 |  1.569% 74.7
+  C2d_ExactDamp_Unif2186     2186 |  60.5± 1.3%  79.9%  69.6%  81.7%   0.743 | 59.1% 59.4%  0.747 54.1%  0.675 |  0.594% 27.0
+  C3_v88_BiKL_Echo2186       2186 |  60.3± 1.4%  80.6%  70.8%  83.2%   0.750 | 59.2% 58.0%  0.776 53.0%  0.711 |  0.589% 21.7
+  C2g_1S_Global2186_c2k4     2186 |  79.3± 0.8%  54.3%  83.3%  92.8%   0.917 | 66.3% 96.9%  0.997 87.0%  0.944 |  1.372% 68.0
+
+  [2.4] Equal-Token (~3,726w, 20 draws) Classifier Subsampling Control across S1, S2, S3 (Seed-0 `C2_v88_AbsKL_Unif2186`):
+        Scribe 1   | Matched ~3,726w (42.9f, 3743.6w): Acc@0.5= 58.0± 3.9%, AUC=0.641±0.041 | Full (112f): Acc@0.5= 58.0%, AUC=0.726
+        Scribe 2   | Matched ~3,726w (17.1f, 3775.0w): Acc@0.5= 52.3± 4.1%, AUC=0.591±0.110 | Full ( 45f): Acc@0.5= 51.1%, AUC=0.664
+        Scribe 3   | Matched ~3,726w (12.8f, 3775.1w): Acc@0.5= 52.5± 6.5%, AUC=0.345±0.091 | Full ( 31f): Acc@0.5= 56.5%, AUC=0.265
+
+  [2.5] Quire-Disjoint GKF(5) vs Quire-Stratified Folio-Disjoint SKF(5) (Seed-0 Inter-Quire Drift Decomposition):
+        O1_Oracle_Unigram_Full   | GKF(5): Acc= 54.2%, AUC=0.645, 2AFC= 71.6% -> SKF(5): Acc= 57.8%, AUC=0.666, 2AFC= 65.7% (dAUC=+0.021)
+        O3_Oracle_Bigram_Full    | GKF(5): Acc= 52.2%, AUC=0.853, 2AFC= 89.7% -> SKF(5): Acc= 52.9%, AUC=0.852, 2AFC= 86.3% (dAUC=-0.001)
+        O4_Oracle_Unigram_Pol200 | GKF(5): Acc= 54.7%, AUC=0.726, 2AFC= 80.4% -> SKF(5): Acc= 54.9%, AUC=0.731, 2AFC= 76.5% (dAUC=+0.005)
+        C2_v88_AbsKL_Unif2186    | GKF(5): Acc= 61.0%, AUC=0.738, 2AFC= 82.4% -> SKF(5): Acc= 68.4%, AUC=0.831, 2AFC= 83.8% (dAUC=+0.093)
+        C2d_ExactDamp_Unif2186   | GKF(5): Acc= 62.3%, AUC=0.751, 2AFC= 83.3% -> SKF(5): Acc= 67.9%, AUC=0.823, 2AFC= 85.3% (dAUC=+0.072)
+
+  [2.6] Clean Dante Italian Gate across Signed-KL & ExactDamp Variants (Strict <= 2,186p, 3-Seed GKF(5)):
+        D2_v88_AbsKL_2186        (MaxP=2186 <= 2186) | Dante comb= 98.9±0.3% (AUC 0.9982) | char3= 96.2% | Gate >=95%: PASS
+        D2s_SignedKL_2186        (MaxP=2186 <= 2186) | Dante comb= 98.9±0.3% (AUC 0.9982) | char3= 96.2% | Gate >=95%: PASS
+        D2a_AllSignedKL_2186     (MaxP=2186 <= 2186) | Dante comb= 99.3±0.2% (AUC 0.9987) | char3= 96.8% | Gate >=95%: PASS
+        D2d_ExactDamp_2186       (MaxP=2186 <= 2186) | Dante comb= 98.9±0.6% (AUC 0.9980) | char3= 97.0% | Gate >=95%: PASS
+
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED)
+Total elapsed: 555.3s
