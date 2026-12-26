@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ヴォイニッチ手稿 予測変換キーボード | ms408-lab</title>
+<meta property="og:title" content="ヴォイニッチ手稿 予測変換キーボード | ms408-lab">
+<meta property="og:description" content="パーツを組み合わせて、本物のヴォイニッチ手稿（全226ページ・37,688語）での出現回数と続きの頻出候補をリアルタイム逆引き。">
+<style>
+:root{--bg:#f4f1ea;--kbd-bg:#ebe6dc;--line:#ded7c9;--ink:#2b2118;--muted:#706355;--ok:#1d6b45;--ok-bg:#e7f5ee;--rare:#9a5b13;--rare-bg:#fef3e2;--zero:#7a6f64;--zero-bg:#efebe3;--key-bg:#fff;--key-shadow:0 2px 0 #cfc7b8;--key-active:#2b2118}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+.sticky-top{position:sticky;top:0;z-index:100;background:rgba(255,253,249,.97);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line);box-shadow:0 4px 16px rgba(43,33,24,.08)}
+.top-main{max-width:680px;margin:0 auto;padding:12px 14px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.glyph-display{display:flex;align-items:center;gap:10px;min-height:50px}
+.glyph-pill{background:#faf5eb;border:1.5px solid var(--line);border-radius:12px;padding:6px 14px;min-width:88px;min-height:48px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.placeholder-txt{font-size:12.5px;color:#9e9182;font-weight:600}
+.mini-actions{display:flex;gap:6px}
+.icon-btn{border:1px solid var(--line);background:#f6f2ea;color:var(--ink);border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.icon-btn:hover{background:#eae3d6}
+.hit-box{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto}
+@media(max-width:520px){.hit-box{align-items:flex-start;margin-left:0;width:100%}}
+.hit-badge{display:inline-flex;align-items:baseline;gap:5px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.hit-badge.ok{background:var(--ok-bg);color:var(--ok)}
+.hit-badge.rare{background:var(--rare-bg);color:var(--rare)}
+.hit-badge.zero{background:var(--zero-bg);color:var(--zero)}
+.hit-num{font-size:19px;font-weight:800}
+.hit-sub{font-size:11.5px;color:var(--muted)}
+.predict-strip{background:#f2ede3;border-top:1px solid var(--line)}
+.predict-inner{max-width:680px;margin:0 auto;padding:7px 14px;display:flex;align-items:center;gap:8px}
+.predict-label{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.predict-scroll{display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px;flex:1}
+.predict-scroll::-webkit-scrollbar{display:none}
+.cand-btn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #d7cebf;border-radius:10px;padding:4px 10px;cursor:pointer;flex-shrink:0;color:var(--ink);transition:transform .1s,border-color .12s}
+.cand-btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.cand-btn.exact{background:var(--ok-bg);border-color:#96cbb0}
+.cand-cnt{font-size:11px;font-weight:700;color:var(--muted)}
+.cand-empty{font-size:12px;color:#9b8e7e}
+.wrap{max-width:680px;margin:0 auto;padding:14px 12px 44px}
+.lead{margin:0 0 12px;font-size:12.5px;color:var(--muted);padding:0 2px}
+.kbd-panel{background:var(--kbd-bg);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:14px}
+.row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;padding:0 2px}
+.row-title{font-size:12.5px;font-weight:800;color:var(--ink)}
+.row-hint{font-size:11px;color:var(--muted)}
+.key-grid{display:flex;flex-wrap:wrap;gap:7px}
+.vkey{display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:42px;padding:4px 10px;border-radius:10px;border:1px solid #d5ccbc;background:var(--key-bg);color:var(--ink);box-shadow:var(--key-shadow);cursor:pointer;font-size:12.5px;font-weight:700;transition:transform .08s,background .12s,border-color .12s}
+.vkey:hover{border-color:var(--ink)}
+.vkey:active{transform:translateY(1px);box-shadow:0 1px 0 #cfc7b8}
+.vkey.next-hot{background:#f2fbf6;border-color:#9ecfb4}
+.vkey.selected{background:var(--key-active);color:#fff;border-color:var(--key-active);box-shadow:0 2px 0 #140f0a}
+.vkey.dim{opacity:.48}
+.vkey.selected.dim{opacity:1}
+.footer-note{text-align:center;font-size:11px;color:var(--muted);margin-top:12px}
+.footer-note a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="sticky-top">
+  <div class="top-main">
+    <div class="glyph-display">
+      <div class="glyph-pill" id="stickyGlyph"><span class="placeholder-txt">読込中…</span></div>
+      <div class="mini-actions">
+        <button class="icon-btn" id="btnBack">⌫ 戻す</button>
+        <button class="icon-btn" id="btnClear">クリア</button>
+      </div>
+    </div>
+    <div class="hit-box">
+      <div class="hit-badge zero" id="hitBadge">ホンモノ出現：<span class="hit-num">—</span></div>
+      <div class="hit-sub" id="hitSub">全226ページ・37,688語から逆引き</div>
+    </div>
+  </div>
+  <div class="predict-strip">
+    <div class="predict-inner">
+      <span class="predict-label" id="predictLabel">予測変換</span>
+      <div class="predict-scroll" id="predictScroll"></div>
+    </div>
+  </div>
+</div>
+<main class="wrap">
+  <p class="lead">下のパーツを組み合わせると、本物のヴォイニッチ手稿（全226ページ・37,688語）での出現回数と、続きの頻出候補をリアルタイムで確認できます。</p>
+  <section class="kbd-panel">
+    <div><div class="row-head"><span class="row-title">① あたま</span><span class="row-hint">最初につけるパーツ（なしOK）</span></div><div class="key-grid" id="pKeys"></div></div>
+    <div><div class="row-head"><span class="row-title">② なか</span><span class="row-hint">緑＝今の続きで実在語あり／2個まで連結OK</span></div><div class="key-grid" id="mKeys"></div></div>
+    <div><div class="row-head"><span class="row-title">③ しっぽ</span><span class="row-hint">緑＝そのままホンモノに実在する語が完成</span></div><div class="key-grid" id="sKeys"></div></div>
+  </section>
+  <div class="footer-note">データ出典：<a href="https://github.com/shin19940304/ms408-lab" target="_blank" rel="noopener">ms408-lab</a> / ZL3b-n.txt（全226ページ・37,688語・8,662種類）</div>
+</main>
+<script>
+(async()=>{
+const res = await fetch("./data.json");
+const DATA = await res.json();
+const ATOMS = DATA.A, P_LIST = DATA.P, M_LIST = DATA.M, S_LIST = DATA.S, WORD_INDEX = DATA.W;
+const WORDS_BY_FREQ = Object.keys(WORD_INDEX).sort((a,b)=>WORD_INDEX[b][0]-WORD_INDEX[a][0]);
+function tokenizeAtoms(str){
+  const out=[];let i=0;
+  while(i<str.length){
+    let matched=false;
+    for(const k of ["ckh","cfh","cth","cph","ch","sh"]){if(str.startsWith(k,i)){out.push(k);i+=k.length;matched=true;break;}}
+    if(!matched){out.push(str[i]);i++;}
+  }
+  return out;
+}
+function shiftPath(dStr,dx){
+  const toks=dStr.match(/[MC]|-?\d+(?:\.\d+)?/g)||[],out=[];let i=0;
+  while(i<toks.length){
+    const c=toks[i++];out.push(c);
+    if(c==="M"){out.push((+toks[i++]+dx).toFixed(1),toks[i++]);}
+    else if(c==="C"){for(let k=0;k<3;k++)out.push((+toks[i++]+dx).toFixed(1),toks[i++]);}
+  }
+  return out.join(" ");
+}
+function buildWordPaths(str){
+  const paths=[];let cx=0;
+  for(const tk of tokenizeAtoms(str)){const def=ATOMS[tk];if(!def)continue;for(const p of def[1])paths.push(shiftPath(p,cx));cx+=def[0];}
+  return {w:Math.max(12,cx),paths};
+}
+function renderMiniSvg(str,h=34){
+  const {w,paths}=buildWordPaths(str),dw=Math.round(w*h/54);
+  return `<svg viewBox="0 0 ${w} 54" width="${dw}" height="${h}" style="display:block;overflow:visible;">${paths.map(d=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}</svg>`;
+}
+const state = {selP:"qo", selM:[], selS:"", overrideWord:null};
+const currentWord = () => state.overrideWord !== null ? state.overrideWord : state.selP + state.selM.join("") + state.selS;
+function lev1(a,b){
+  if(a===b||Math.abs(a.length-b.length)>1)return false;
+  let i=0,j=0,d=0;
+  while(i<a.length&&j<b.length){
+    if(a[i]===b[j]){i++;j++;}
+    else{if(++d>1)return false; if(a.length>b.length)i++; else if(b.length>a.length)j++; else{i++;j++;}}
+  }
+  if(i<a.length||j<b.length)d++;
+  return d===1;
+}
+const hasPrefixMatch = p => !p || WORDS_BY_FREQ.some(w=>w.startsWith(p));
+function getPredictions(w){
+  if(!w)return{label:"よく出る語",items:WORDS_BY_FREQ.slice(0,14).map(x=>({word:x,count:WORD_INDEX[x][0],exact:false}))};
+  const m=[];
+  for(let i=0;i<WORDS_BY_FREQ.length&&m.length<14;i++){const c=WORDS_BY_FREQ[i];if(c.startsWith(w))m.push({word:c,count:WORD_INDEX[c][0],exact:c===w});}
+  if(m.length)return{label:"予測変換",items:m};
+  const n=[];
+  if(w.length>=2){for(let i=0;i<WORDS_BY_FREQ.length&&n.length<10;i++){const c=WORDS_BY_FREQ[i];if(Math.abs(c.length-w.length)<=1&&lev1(w,c))n.push({word:c,count:WORD_INDEX[c][0],exact:false});}}
+  return{label:"近い実在語",items:n};
+}
+function renderStickyAndPredict(){
+  const w=currentWord(), gEl=document.getElementById("stickyGlyph"), bEl=document.getElementById("hitBadge"), sEl=document.getElementById("hitSub");
+  if(!w){gEl.innerHTML='<span class="placeholder-txt">パーツをタップ</span>';bEl.className="hit-badge zero";bEl.innerHTML='ホンモノ出現：<span class="hit-num">—</span>';sEl.textContent="全226ページ・37,688語から逆引き";}
+  else{
+    gEl.innerHTML=renderMiniSvg(w,36);
+    const info=WORD_INDEX[w];
+    if(info){
+      const [cnt,nf,ss]=info;
+      bEl.className=cnt===1?"hit-badge rare":"hit-badge ok";
+      bEl.innerHTML=cnt===1?'ホンモノに <span class="hit-num">1</span> 回だけ登場':`ホンモノに <span class="hit-num">${cnt.toLocaleString()}</span> 回 登場`;
+      sEl.textContent=`${nf}ページに出現（${ss.split(",").join(", ")}${nf>5?" ほか":""}）`;
+    }else{bEl.className="hit-badge zero";bEl.innerHTML='ホンモノには <span class="hit-num">0</span> 回（未登場）';sEl.textContent="実物の手稿にはこの形の単語はありません";}
+  }
+  const pred=getPredictions(w);
+  document.getElementById("predictLabel").textContent=pred.label;
+  const sc=document.getElementById("predictScroll");
+  sc.innerHTML="";
+  if(!pred.items.length){sc.innerHTML='<span class="cand-empty">該当する候補はありません</span>';}
+  else{pred.items.forEach(it=>{const b=document.createElement("button");b.className="cand-btn"+(it.exact?" exact":"");b.innerHTML=`${renderMiniSvg(it.word,22)}<span class="cand-cnt">${it.count}回</span>`;b.onclick=()=>{state.selP="";state.selM=[];state.selS="";state.overrideWord=it.word;renderAll();};sc.appendChild(b);});}
+}
+function renderKeyboard(){
+  const act=state.overrideWord===null&&(state.selP||state.selM.length||state.selS);
+  const pBox=document.getElementById("pKeys");pBox.innerHTML="";
+  P_LIST.forEach(p=>{const b=document.createElement("button");b.className="vkey"+(state.overrideWord===null&&state.selP===p&&act?" selected":"");b.innerHTML=p?renderMiniSvg(p,24):"なし";b.onclick=()=>{state.overrideWord=null;state.selP=(state.selP===p&&p!=="")?"":p;renderAll();};pBox.appendChild(b);});
+  const mBox=document.getElementById("mKeys");mBox.innerHTML="";
+  const pre=state.overrideWord===null?(state.selP+state.selM.join("")):"";
+  M_LIST.forEach(mv=>{const b=document.createElement("button");const sel=state.overrideWord===null&&state.selM.includes(mv);const ok=hasPrefixMatch((state.selM.length>=2?state.selP:pre)+mv);b.className="vkey"+(sel?" selected":(pre?(ok?" next-hot":" dim"):""));b.innerHTML=renderMiniSvg(mv,24);b.onclick=()=>{state.overrideWord=null;if(state.selM.length===1&&state.selM[0]===mv)state.selM=[];else if(state.selM.length>=2)state.selM=[mv];else state.selM.push(mv);renderAll();};mBox.appendChild(b);});
+  const sBox=document.getElementById("sKeys");sBox.innerHTML="";
+  const stem=state.overrideWord===null?(state.selP+state.selM.join("")):"";
+  S_LIST.forEach(sv=>{const b=document.createElement("button");const sel=state.overrideWord===null&&state.selS===sv&&act;const real=stem.length>0&&Boolean(WORD_INDEX[stem+sv]);b.className="vkey"+(sel?" selected":(real?" next-hot":(stem.length>0?" dim":"")));b.innerHTML=sv?renderMiniSvg(sv,24):"なし";b.onclick=()=>{state.overrideWord=null;state.selS=(state.selS===sv&&sv!=="")?"":sv;renderAll();};sBox.appendChild(b);});
+}
+function renderAll(){renderStickyAndPredict();renderKeyboard();}
+document.getElementById("btnBack").onclick=()=>{if(state.overrideWord!==null)state.overrideWord=null;else if(state.selS)state.selS="";else if(state.selM.length)state.selM.pop();else if(state.selP)state.selP="";renderAll();};
+document.getElementById("btnClear").onclick=()=>{state.selP="";state.selM=[];state.selS="";state.overrideWord=null;renderAll();};
+renderAll();
+})();
+</script>
+</body>
+</html>

@@ -540,7 +540,10 @@ def sample_folio_unified(
     wave_mults: dict | None = None,
     topic_mults: tuple[dict, dict, dict] | None = None,
 ) -> list[dict]:
-    rng = np.random.default_rng(seed)
+    if isinstance(seed, np.random.RandomState):
+        rng = np.random.Generator(seed._bit_generator)
+    else:
+        rng = np.random.default_rng(seed)
     dfn = sg["decomp_fn"]
     loc_m = {}
     para_rec = []

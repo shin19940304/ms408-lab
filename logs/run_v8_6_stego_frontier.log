@@ -1,0 +1,105 @@
+====================================================================================================================
+Phase v8.6: Constructive Steganography Capacity Frontier & 15th-Century Historical Feasibility
+====================================================================================================================
+Python 3.12.16 | NumPy 2.5.5 | SciPy 1.18.1 | scikit-learn 1.9.1
+SEED = 42 | PYTHONHASHSEED = 42 | BLAS threads = 1 | C_ACCEL = True
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+
+====================================================================================================================
+[PART 0] REAL CORPUS REFERENCE METRICS, KRAFT/IDENTITY & ACTIVE POISON-CANARY AUDIT
+====================================================================================================================
+  REAL P_body (204f, 31,893 tok): Hapax = 71.49% | Strict 7-Frame Bifolio Z = -4.61 (p = 0.0005)
+  Ref-A (Clean Compact-4k5) S2 free params = 4,470
+  Ref-B (v8.5 Unified K6+w200+l02 @ <=2186): Kraft sum t=2 = 0.6287 (ok: True) | MC max|err| top-15 = 0.0025 (ok: True)
+  Active Poison-Canary Fold-0 (Ref-A Range_Exact ): 12550/12550 (100.000% bit-identical)
+  Active Poison-Canary Fold-0 (Ref-B Range_l02   ): 12550/12550 (100.000% bit-identical)
+  Active Poison-Canary Fold-0 (Manual H2a_4Way   ): 12550/12550 (100.000% bit-identical)
+    [Fold 0 Block-A done (40 folios) in 113.6s]
+    [Fold 1 Block-A done (40 folios) in 131.9s]
+    [Fold 2 Block-A done (42 folios) in 110.0s]
+    [Fold 3 Block-A done (42 folios) in 109.0s]
+    [Fold 4 Block-A done (40 folios) in 107.1s]
+    [Fold 1 Block-B done (40 folios) in 98.2s]
+    [Fold 2 Block-B done (42 folios) in 65.2s]
+    [Fold 0 Block-B done (40 folios) in 82.4s]
+    [Fold 3 Block-B done (42 folios) in 72.1s]
+    [Fold 4 Block-B done (40 folios) in 67.9s]
+
+  [All 5 folds (10 balanced blocks) generated + 100% Bit-Exact decoded + MDL + Error-Prop completed in 484.8s]
+  [All 42 OOF classifier & Bifolio Z evaluations completed in 44.9s]
+
+====================================================================================================================
+[PART 1A] REFERENCE A (`Clean Compact-4k5`): 3-SEED QUIRE-DISJOINT GKF(5) COMPARISON
+====================================================================================================================
+Model           | Bits/w   DecOK |  ALL_cb (3s)     ALL_AUC       ALL_c3   word    wbi |  CB_cb  S1_cb  S2_cb  S3_cb |  Hapax   BifZ (3s)
+------------------------------------------------------------------------------------------------------------------------------------
+A_Plain         |  0.000 612/612 |  64.5± 0.5%  0.739±0.012   67.4± 1.0%  53.8%  52.5% |  54.1%  62.6%  52.2%  41.4% |  65.8% -1.99±1.08
+A_Huff_R16      |  5.525 612/612 |  80.6± 2.6%  0.901±0.013   74.8± 1.2%  80.9%  74.2% |  72.4%  82.4%  67.0%  60.8% |  69.7% -1.73±0.93
+A_Range_Exact   |  7.047 612/612 |  64.5± 1.4%  0.760±0.013   68.6± 2.1%  57.5%  54.5% |  56.0%  64.7%  52.2%  40.9% |  65.5% -2.83±1.30
+
+  [Paired Delta vs A_Plain (3-seed mean)]
+    A_Huff_R16      - A_Plain: dALL_cb = +16.09pp | dAUC = +0.1614 | dchar3 = +7.43pp | dHapax = +3.89pp | dBifZ = +0.26
+    A_Range_Exact   - A_Plain: dALL_cb = -0.00pp | dAUC = +0.0204 | dchar3 = +1.23pp | dHapax = -0.32pp | dBifZ = -0.84
+
+====================================================================================================================
+[PART 1B] REFERENCE A CAPACITY vs DETECTABILITY FRONTIER (SEED-0: R TRUNCATION & TARGET SCOPE SWEEP)
+====================================================================================================================
+Config            | Bits/w  StepH   DecOK | ALL_cb    AUC ALL_c3   word    wbi |  CB_cb  S1_cb  S2_cb |  Hapax   BifZ  Bif_p
+----------------------------------------------------------------------------------------------------------------------------
+A_Plain           |  0.000  0.000 204/204 |  64.2%  0.743  66.2%  54.2%  54.4% |  52.5%  64.3%  51.1% |  65.4%  -2.06 0.0200
+A_Huff_R2         |  2.103  1.942 204/204 |  94.4%  0.998  90.2%  89.2%  81.4% |  90.1%  97.3%  73.3% |  44.1%  -2.36 0.0110
+A_Huff_R4         |  3.680  3.568 204/204 |  90.2%  0.968  86.8%  86.5%  81.1% |  77.2%  93.8%  66.7% |  63.0%  -1.79 0.0400
+A_Huff_R8         |  4.830  4.740 204/204 |  84.8%  0.932  80.1%  84.1%  77.7% |  75.9%  91.5%  70.0% |  69.7%  -2.50 0.0090
+A_Huff_R16        |  5.564  5.487 204/204 |  78.9%  0.895  73.3%  78.7%  73.3% |  69.8%  80.8%  63.3% |  70.0%  -2.33 0.0090
+A_Huff_R32        |  6.153  6.076 204/204 |  71.8%  0.828  74.5%  68.4%  66.9% |  59.9%  71.4%  54.4% |  69.9%  -1.36 0.0889
+A_Huff_Full       |  7.185  7.093 204/204 |  61.8%  0.745  65.7%  56.6%  56.9% |  53.7%  58.5%  50.0% |  67.0%  -0.90 0.1908
+A_Range_Exact     |  7.054  7.072 204/204 |  65.7%  0.762  70.6%  59.3%  53.7% |  54.9%  65.6%  51.1% |  65.9%  -3.33 0.0010
+A_Huff_R16_lex    |  2.306  2.325 204/204 |  77.7%  0.895  72.5%  78.2%  72.8% |  66.0%  79.9%  63.3% |  68.0%  -1.95 0.0340
+A_Huff_R16_atom   |  3.282  3.191 204/204 |  64.7%  0.784  71.6%  56.9%  55.9% |  55.6%  63.4%  50.0% |  67.5%  -1.60 0.0609
+A_Range_lex       |  3.843  3.853 204/204 |    --    --      --     --     --  |    --     --     --  |  65.6%  -2.31 0.0120
+A_Range_atom      |  3.179  3.187 204/204 |    --    --      --     --     --  |    --     --     --  |  64.6%  -1.21 0.1159
+
+====================================================================================================================
+[PART 2A] REFERENCE B (`v8.5` UNIFIED CORE `K6+w200+l02` @ <= 2,186): 3-SEED GKF(5) COMPARISON
+====================================================================================================================
+Model              | Bits/w  StepH   DecOK |  ALL_cb (3s)     ALL_AUC       ALL_c3 |  CB_cb  S1_c3  S2_cb  S3_cb |  Hapax
+------------------------------------------------------------------------------------------------------------------------------
+B_Plain_l02        |  0.000  0.000 612/612 |  61.4± 0.3%  0.763±0.011   61.5± 0.8% |  56.8%  61.2%  52.6%  44.6% |  51.8%
+B_Huff_R16_l02     |  5.276  5.223 612/612 |  84.7± 2.0%  0.955±0.004   75.7± 0.2% |  73.5%  81.0%  70.4%  56.5% |  66.8%
+B_Range_Exact_l02  |  7.037  7.044 612/612 |  62.5± 0.5%  0.767±0.006   63.7± 1.7% |  58.8%  64.4%  53.0%  48.4% |  51.4%
+
+  [PART 2B] REFERENCE B `l02/l05` SUPPLEMENTARY CAPACITY AUDIT (ALL 204 OOF FOLIOS) & MDL-CAPACITY LINK
+    B_Huff_Full_l02    | Bits/w= 7.169 | StepH= 7.097 | DecOK=204/204 | Hapax= 51.3%
+    B_Huff_R16_l05     | Bits/w= 5.304 | StepH= 5.253 | DecOK=204/204 | Hapax= 68.8%
+    B_Range_Exact_l05  | Bits/w= 7.076 | StepH= 7.092 | DecOK=204/204 | Hapax= 53.0%
+
+  [Unified `sample == score` Held-Out MDL (bits/tok) vs Realized Stego Capacity (bits/word)]
+    K6+w200+l02 (@ <=2186): Held-out MDL = 15.8189 bits/tok (zeros=1519/31893) | Exact-Range Cap = 7.037 bits/w (StepH = 7.038, 44.5% of MDL) | Huff-R16 Cap = 5.255 bits/w
+    K6+w200+l05 (@ <=2186): Held-out MDL = 15.2977 bits/tok (zeros=1229/31893) | Exact-Range Cap = 7.076 bits/w (StepH = 7.092, 46.3% of MDL) | Huff-R16 Cap = 5.304 bits/w
+
+====================================================================================================================
+[PART 3A] 15TH-CENTURY MANUAL PAPER-TABLE SCHEMES: 3-SEED QUIRE-DISJOINT GKF(5) DETECTABILITY
+====================================================================================================================
+Manual Scheme            Tbl | Bits/w   DecOK |  ALL_cb (3s)     ALL_AUC       ALL_c3 |  CB_cb  S1_cb  S2_cb  S3_cb |  Hapax   BifZ (3s)
+------------------------------------------------------------------------------------------------------------------------------------
+H1_Manual_2Choice          6 |  0.732 612/612 |  94.2± 1.1%  0.988±0.003   92.5± 0.6% |  82.1%  94.2%  71.5%  51.6% |  65.0% -2.09±1.69
+H2a_Manual_4Way_Fixed2b   96 |  0.826 612/612 |  78.9± 1.4%  0.904±0.009   77.9± 0.2% |  62.6%  94.6%  53.3%  50.5% |  65.8% -1.75±0.67
+H2b_Manual_4Way_VarLen    96 |  0.723 612/612 |  74.3± 1.1%  0.880±0.009   76.8± 1.2% |  63.2%  88.5%  53.0%  48.4% |  65.8% -2.05±0.59
+H3_Manual_Static_Parts     8 |  1.788 612/612 | 100.0± 0.0%  1.000±0.000  100.0± 0.0% | 100.0% 100.0%  99.6% 100.0% |  63.3% -1.74±0.86
+
+====================================================================================================================
+[PART 3B] SINGLE-WORD SCRIBAL ERROR PROPAGATION AUDIT (OOF FOLIOS, N_f PER SCHEME, MIDPOINT 1-WORD ERROR)
+====================================================================================================================
+Scheme           N_f | Sub PostAcc  Sub BadB Sub Sync% | Omit PostAcc Omit BadB Omit Sync% | Operational Requirement
+----------------------------------------------------------------------------------------------------------------------------
+A_Huff_R16       204 |      58.17%     179.0     11.8% |       47.17%     223.8       0.0% | ~4,470p + dynamic Huffman tree/word
+A_Huff_Full      204 |      58.89%     232.2      5.4% |       50.78%     275.9       0.0% | ~4,470p + full dynamic Huffman/word
+A_Range_Exact    204 |      50.84%     272.7      0.5% |       49.20%     278.5       0.0% | ~4,470p + 32-bit range state/word
+B_Range_l02      204 |      50.94%     272.0      0.0% |       49.69%     276.5       0.0% | <=2,186p + Polya + 32-bit range/word
+H1_Manual_2Ch    204 |      98.04%       0.6    100.0% |       49.40%      29.2       1.0% | 6 entries (memorizable, 0 dynamic state)
+H2a_Manual_4F2   204 |      98.15%       0.7    100.0% |       49.18%      31.9       0.5% | 96 entries (1 parchment spread, 0 state)
+H2b_Manual_4VL   204 |      55.75%      23.8     12.7% |       49.50%      27.9       0.5% | 96 entries (1 spread, var-len bits, 0 state)
+H3_Manual_Parts  204 |      99.21%       0.7    100.0% |       57.10%      61.2      15.2% | 8 entries (memorizable, 0 dynamic state)
+
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED)
+Total elapsed: 544.6s
