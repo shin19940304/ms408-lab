@@ -1,0 +1,77 @@
+====================================================================================================================
+Phase v8.8: Workshop Origin Asymmetry (S1 Early Q=A..C -> S2..S5), Full-Vocab Oracle Ceiling & BiKL Pruning Repair
+====================================================================================================================
+Python 3.11.2 | NumPy 2.1.3 | SciPy 1.15.2 | scikit-learn 1.9.1
+SEED = 42 | PYTHONHASHSEED = 42 | BLAS threads = 1
+ZL3b-n.txt SHA-256 (Pre) : bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED READ-ONLY)
+
+====================================================================================================================
+[PART 0] BUG 8.3-BI PROOF, KRAFT/MC IDENTITY, STRICT <= 2,186 CAP & OUTER+INNER POISON-CANARY
+====================================================================================================================
+  [0.1] Bug 8.3-bi Proof (Scribe 1, N_bi=90): Legacy max(sc)=0.0000 (zero_cnt=90/90) -> Repaired BiKL max(sc)=319.10, surviving @ stem<=1984: 49/90 keys
+  [0.2] Repaired BiKL Kraft & MC Identity (stem<=1984, 49 active bigrams): Kraft sum t=2 = 0.5958 (<=1.0: True) | MC max|err| top-15 = 0.0025 (ok: True)
+  [0.3] Active Poison-Canary (BiKL + Strict <=2186p, max_obs_params=2185): Outer=12550/12550 (100.000%) | Inner KFold(2)=9844/9844 (100.000%)
+
+====================================================================================================================
+[BLOCK A] WORKSHOP ORIGIN ASYMMETRY: SCRIBE 1 EARLY QUIRES (Q=A..C) -> SCRIBES 2..5
+====================================================================================================================
+  [A.1] Per-Scribe Lexical Economy, Staple Reliance & `-edy/-eedy` Innovation Profile:
+  Stratum              | Folios  Tokens  Types Tok/Fol |  Hapax%  Top50%  Top200%  -e(e)dy%  AdjRep%
+  ------------------------------------------------------------------------------------------------------
+  S1_Early (Q=A..C)    |     46    3726   1539    81.0 |  74.01%  36.96%   58.02%     0.00%   0.958%
+  S1_Late  (Q=D..S)    |     66    6032   2353    91.4 |  74.03%  32.61%   53.43%     0.28%   1.054%
+  S1_All   (Hand 1)    |    112    9758   3291    87.1 |  72.11%  33.18%   53.86%     0.17%   1.018%
+  S2_All   (Hand 2)    |     45    9707   2613   215.7 |  70.11%  40.07%   62.81%    21.88%   0.953%
+  S3_All   (Hand 3)    |     31   10833   3614   349.5 |  72.41%  31.57%   52.32%    14.23%   0.800%
+  S4_All   (Hand 4)    |      8     351    271    43.9 |  85.24%  37.04%   79.77%     1.14%   0.987%
+  S5_All   (Hand 5)    |      7     813    538   116.1 |  80.67%  31.86%   58.43%    17.47%   0.732%
+
+  [A.2] Cross-Scribe Compact Part-Grammar Coverage Matrix (% of Target Tokens Covered by Source `(allow_P, allow_M, allow_S)`):
+  Source Inventory (|P|,|M|,|S|)     |  S1_Early   S1_Late    S1_All    S2_All    S3_All     S4+S5
+  ------------------------------------------------------------------------------------------------
+  S1_Early Q=A..C (46f) (7,32,32)    |    99.92%    99.64%    99.74%    78.07%    85.63%    87.29%
+  S1_Early + {'edy','eedy'} (7,32,34) |    99.92%    99.92%    99.92%    99.95%    99.86%    99.83%
+  S1_All (112f) (7,32,34)            |    99.92%    99.92%    99.92%    99.95%    99.86%    99.83%
+  S2_All (45f) (7,32,33)             |    99.62%    99.60%    99.61%    99.99%    99.80%   100.00%
+  S3_All (31f) (7,32,34)             |    99.70%    99.83%    99.78%    99.98%    99.97%   100.00%
+  Exact Inventory Delta `S1_All - S1_Early` : P=[], M=[], S=['edy', 'eedy']
+  Exact Inventory Delta `S2_All - S1_Early` : P=[], M=['x'], S=['edy', 'eedy']
+  Exact Inventory Delta `S3_All - S1_Early` : P=[], M=['x'], S=['edy', 'eedy']
+
+====================================================================================================================
+[BLOCK B & C] 3-SEED QUIRE-DISJOINT GKF(5): FULL-VOCABULARY ORACLES vs STRICT <= 2,186 COMPACT MODELS
+====================================================================================================================
+  Real Corpus `P_body` Reference (204f, 31,893 tok, 7,886 types): AdjRep = 0.910%, `daiin_daiin` = 11
+  Model                      MaxP |   ALL_cb (3s)  ALL_AUC |   word    wbi  char3 |  S1_cb  S1_c3  S2_cb |  AdjRep%  d_d
+  ----------------------------------------------------------------------------------------------------------------
+  O1_Oracle_Unigram_Full   Oracle |  55.7± 2.4%     0.639  |  52.2%  67.9%  57.4% |  57.4%  59.4%  50.0% |   0.547% 25.0
+  O2_Oracle_Unigram_NoRep  Oracle |  56.1± 2.1%     0.641  |  52.0%  69.1%  56.7% |  57.1%  59.5%  50.0% |   0.156%  7.3
+  O3_Oracle_Bigram_Full    Oracle |  52.9± 0.5%     0.834  |  53.0%  54.9%  57.0% |  54.2%  57.4%  50.7% |   0.724%  9.0
+  C0_v85_Legacy_2388p        2388 |  60.9± 0.4%     0.757  |  57.5%  65.2%  61.7% |  58.8%  62.1%  52.6% |   1.569% 76.7
+  C1_v85_Strict_2186p        2186 |  61.9± 1.1%     0.755  |  57.4%  66.3%  62.0% |  62.6%  63.7%  53.0% |   1.604% 78.3
+  C2_v88_BiKL_Unif2186       2186 |  61.2± 0.2%     0.744  |  58.4%  60.5%  61.6% |  58.3%  60.9%  53.0% |   1.570% 71.3
+  C3_v88_BiKL_Echo2186       2186 |  60.3± 1.4%     0.750  |  56.1%  59.2%  62.5% |  58.0%  62.9%  53.0% |   0.589% 21.7
+
+  [A.3] Folio-Count Sample-Size Control on `C3_v88_BiKL_Echo2186` (Seed-0):
+        Scribe 1 Full (N=112f): acc= 58.9% (AUC 0.768) | Scribe 1 Matched-N (N=45f, 20 draws): acc= 58.1±5.0% (AUC 0.662) | Scribe 2 Full (N=45f): acc= 52.2% (AUC 0.688)
+
+  [C.2] Top Word-Bigram Classifier Feature Shift (Seed-0 ALL 204f `word_bigram` sum_coef across 5 folds):
+        C1_v85_Strict_2186p    | daiin_daiin= -5.39, chol_daiin= +3.16 | Top-4: bi:daiin_daiin(-5.39), bi:s_aiin(+4.47), bi:or_aiin(+3.47), bi:chol_daiin(+3.16)
+        C2_v88_BiKL_Unif2186   | daiin_daiin= -5.35, chol_daiin= -0.55 | Top-4: bi:daiin_daiin(-5.35), bi:s_aiin(+4.34), bi:or_aiin(+3.27), bi:s_ar(+2.03)
+        C3_v88_BiKL_Echo2186   | daiin_daiin= -1.12, chol_daiin= +0.14 | Top-4: bi:chol_chol(+4.21), bi:s_aiin(+4.15), bi:s_or(+3.11), bi:or_aiin(+2.73)
+
+====================================================================================================================
+[BLOCK C.3] CLEAN DANTE ITALIAN GATE (204f, 31,893 tok, It-Native, Strict <= 2,186 Total Params, 3-Seed GKF(5))
+====================================================================================================================
+  D1_v85_Strict_2186p    (MaxP=2186 <= 2186) | Dante comb= 98.8±0.4% (AUC 0.9993) | char3= 94.5% | Gate >=95%: PASS
+  D2_v88_BiKL_Unif2186   (MaxP=2186 <= 2186) | Dante comb= 98.9±0.3% (AUC 0.9982) | char3= 96.2% | Gate >=95%: PASS
+  D3_v88_BiKL_Echo2186   (MaxP=2186 <= 2186) | Dante comb= 98.8±0.4% (AUC 0.9994) | char3= 96.5% | Gate >=95%: PASS
+
+====================================================================================================================
+[BLOCK C.4] EXACT 1-STRATUM `sample == score` TWO-PART MDL UNDER STRICT <= 2,186 TOTAL PARAMS
+====================================================================================================================
+  v85_Strict_2186p (bi=0)    (MaxP=2174) | Data=12.839 + Model=0.892 = Total MDL 13.731 bits/tok (Zero%=2.08%)
+  v88_BiKL_Strict_2186p      (MaxP=2174) | Data=12.839 + Model=0.893 = Total MDL 13.732 bits/tok (Zero%=2.08%)
+
+ZL3b-n.txt SHA-256 (Post): bf5b6d4ac1e3a51b1847a9c388318d609020441ccd56984c901c32b09beccafc (VERIFIED UNCHANGED)
+Total elapsed: 319.8s
