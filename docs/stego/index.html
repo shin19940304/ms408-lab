@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>入れ子の五十音表×部品の網 ズーム＆1語ミス文字化け体験サイト | ms408-lab</title>
+<meta name="description" content="普通の五十音表にヴォイニッチ手稿の単語部品（横：あたま部品①〜④ × 縦：しっぽ部品①〜④）の確率の網をかぶせ、1語書くごとにズームインして秘密の日本語を1文字ずつ確定させる仕組みと、1語ミスによる後半の文字化けを体験できる公開シミュレーター。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="入れ子の五十音表×部品の網 ズーム体験サイト | ms408-lab" />
+<meta property="og:description" content="普通の五十音表にヴォイニッチ手稿の単語部品（あたま×しっぽ）の網をかぶせてズームイン！1語ごとに日本語が1文字ずつ確定する仕組みと1語ミスの文字化けを体験できます。" />
+<meta property="og:url" content="https://shin19940304.github.io/ms408-lab/stego/" />
+<meta property="og:image" content="https://shin19940304.github.io/ms408-lab/stego/ogp.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="入れ子の五十音表×部品の網 ズーム体験サイト | ms408-lab" />
+<meta name="twitter:description" content="普通の五十音表にヴォイニッチ手稿の単語部品（あたま×しっぽ）の網をかぶせてズームイン！1語ごとに日本語が1文字ずつ確定する仕組みと1語ミスの文字化けを体験できます。" />
+<meta name="twitter:image" content="https://shin19940304.github.io/ms408-lab/stego/ogp.jpg" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.62;
+  }
+  .wrap { max-width: 1000px; margin: 14px auto 40px; padding: 0 12px; }
+  .card {
+    background: #fff; border: 1px solid #cbd5e1; border-radius: 16px;
+    padding: 16px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+  }
+  h1 { font-size: 19.5px; margin: 0 0 4px; color: #0f172a; }
+  .sub { font-size: 12.5px; color: #475569; margin: 0 0 10px; }
+  .mob-standalone-bar {
+    display: none; align-items: center; justify-content: space-between;
+    margin-bottom: 5px; flex-shrink: 0;
+  }
+  @media (max-width: 859px) {
+    .mob-standalone-bar { display: flex; }
+  }
+  
+  .desktop-only { display: block; }
+  .mobile-only { display: none; }
+
+  .exp-root {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .preset-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    justify-content: space-between;
+    background: #f8fafc; border: 1px solid #cbd5e1;
+    border-radius: 11px; padding: 7px 10px; margin-bottom: 9px;
+    flex-shrink: 0;
+  }
+  .preset-pills { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .pill-btn {
+    appearance: none; border: 1px solid #cbd5e1; background: #fff; color: #1e293b;
+    border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .pill-btn:hover { border-color: #64748b; background: #f1f5f9; }
+  .pill-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+  .pill-btn.shuf-on { background: #7c3aed; color: #fff; border-color: #6d28d9; }
+  .pin-input-wrap {
+    display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #334155;
+  }
+  .word-txt-input {
+    width: 78px; padding: 3px 6px; border: 2px solid #dc2626; border-radius: 8px;
+    font-size: 14px; font-weight: 800; color: #b91c1c; text-align: center;
+    background: #fff;
+  }
+
+  /* Compact Mobile Live Decoder + Latest Quill Word Strip */
+  .mob-live-strip {
+    display: none;
+    background: #0f172a; color: #fff; border-radius: 10px;
+    padding: 5px 8px; margin-bottom: 6px;
+    align-items: center; justify-content: space-between; gap: 6px;
+    flex-shrink: 0;
+  }
+  .mob-live-strip.err-strip { background: #450a0a; outline: 1.5px solid #ef4444; }
+  .mob-slots { display: flex; align-items: center; gap: 4px; }
+  .mob-slot {
+    background: #1e293b; border: 1.5px solid #475569; border-radius: 7px;
+    padding: 2px 7px; min-width: 42px; text-align: center; line-height: 1.15;
+  }
+  .mob-slot.locked { background: #064e3b; border-color: #10b981; }
+  .mob-slot.narrowing { background: #1e3a8a; border-color: #60a5fa; }
+  .mob-slot.wrong { background: #7f1d1d; border-color: #f87171; }
+  .mob-slot-lbl { font-size: 8.5px; color: #94a3b8; font-weight: 700; display: block; }
+  .mob-slot-ch { font-size: 15px; font-weight: 900; color: #f8fafc; }
+  .mob-slot.locked .mob-slot-ch { color: #6ee7b7; }
+  .mob-slot.wrong .mob-slot-ch { color: #fecaca; }
+  .mob-quill-pill {
+    display: flex; align-items: center; gap: 4px;
+    background: #f9f3e5; color: #2b2116; border-radius: 7px;
+    padding: 2px 7px; font-size: 10.5px; font-weight: 800;
+    cursor: pointer; border: 1px solid #d6c7ab; white-space: nowrap;
+  }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(310px, 0.92fr);
+    gap: 14px;
+    align-items: start;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .map-col {
+    display: flex; flex-direction: column; min-height: 0; height: 100%;
+  }
+  .map-card {
+    background: #2b2118; border: 2px solid #5c4934; border-radius: 14px;
+    overflow: hidden; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+    position: relative; display: flex; flex-direction: column;
+    flex: 1 1 auto; min-height: 0;
+  }
+  .map-hud-top {
+    background: linear-gradient(90deg, #1f1710, #33261a);
+    color: #f8fafc; padding: 6px 10px;
+    display: flex; gap: 6px; align-items: center; justify-content: space-between;
+    font-size: 12px; border-bottom: 1px solid rgba(255,255,255,0.12);
+    flex-shrink: 0;
+  }
+  .hud-title-txt {
+    font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .zoom-badge {
+    background: #f59e0b; color: #0f172a; font-weight: 900; font-size: 11px;
+    padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .zoom-badge.err { background: #ef4444; color: #fff; }
+
+  .canvas-holder {
+    position: relative; width: 100%; height: 308px; background: #cfc0a3;
+    cursor: grab; user-select: none; touch-action: none;
+    flex: 1 1 0px; min-height: 115px; overflow: hidden;
+  }
+  .canvas-holder.dragging { cursor: grabbing; }
+  .canvas-holder canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .map-tap-hint {
+    position: absolute; left: 48px; bottom: 8px;
+    background: rgba(24, 18, 12, 0.82); color: #fef3c7;
+    padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    pointer-events: none; backdrop-filter: blur(4px);
+    max-width: calc(100% - 142px);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .mob-story-strip {
+    display: none;
+    background: #fffbeb; border-top: 1px solid #fcd34d;
+    color: #451a03; padding: 5px 9px; font-size: 11px; line-height: 1.4;
+    flex-shrink: 0;
+  }
+  .mob-story-strip.err-story { background: #fef2f2; border-top-color: #fca5a5; color: #7f1d1d; }
+
+  .action-dock {
+    background: #f8fafc; border-top: 1px solid #cbd5e1; padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
+  }
+  .dock-main-btns {
+    display: flex; gap: 5px; align-items: center; justify-content: space-between;
+  }
+  .act-btn {
+    appearance: none; border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
+    border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 800;
+    cursor: pointer; transition: transform 0.08s, background 0.15s; white-space: nowrap;
+  }
+  .act-btn:active { transform: scale(0.98); }
+  .act-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .act-btn.primary-zoom {
+    background: #2563eb; border-color: #1d4ed8; color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25); flex: 1 1 auto;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .act-btn.primary-zoom:hover:not(:disabled) { background: #1d4ed8; }
+  .act-btn.auto-btn { background: #0f766e; border-color: #0d9488; color: #fff; }
+  .act-btn.auto-btn.playing { background: #d97706; border-color: #b45309; }
+  .dock-bottom-row {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .act-btn.mistake-btn {
+    border: 1.5px solid #dc2626; background: #fef2f2; color: #b91c1c;
+    flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; padding: 6px 9px;
+  }
+  .act-btn.mistake-btn.on { background: #dc2626; color: #fff; }
+  .act-btn.hist-btn {
+    display: none; background: #f9f3e5; border-color: #cbbba0; color: #443322;
+    padding: 6px 9px; flex-shrink: 0;
+  }
+  .step-dots {
+    display: flex; flex-wrap: nowrap; gap: 4px; align-items: center;
+    overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .step-dots::-webkit-scrollbar { display: none; }
+  .step-chip {
+    appearance: none; border: 1px solid #cbd5e1; background: #fff; color: #475569;
+    font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 7px;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .step-chip.active { background: #182e56; color: #fff; border-color: #182e56; }
+  .step-chip.done { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+  .step-chip.err { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+  /* Desktop Right Side Panel */
+  .side-stack { display: flex; flex-direction: column; gap: 10px; }
+  .lock-card {
+    background: #0f172a; color: #fff; border-radius: 14px; padding: 12px 14px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  }
+  .lock-card.err-card { background: #450a0a; border: 2px solid #ef4444; }
+  .lock-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 4px 8px; font-size: 12px; color: #cbd5e1; font-weight: 700; margin-bottom: 8px;
+  }
+  .chars-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px;
+  }
+  .digit-slot {
+    background: #1e293b; border: 2px solid #334155; border-radius: 10px;
+    padding: 7px 4px; text-align: center; transition: all 0.25s;
+  }
+  .digit-slot.locked {
+    background: #064e3b; border-color: #10b981;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+  }
+  .digit-slot.narrowing { background: #1e3a8a; border-color: #60a5fa; }
+  .digit-slot.wrong { background: #7f1d1d; border-color: #f87171; }
+  .digit-big { font-size: 24px; font-weight: 900; line-height: 1.15; color: #f8fafc; }
+  .digit-slot.locked .digit-big { color: #6ee7b7; }
+  .digit-slot.wrong .digit-big { color: #fecaca; }
+  .digit-sub {
+    font-size: 10px; font-weight: 700; color: #94a3b8; margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .digit-slot.locked .digit-sub { color: #a7f3d0; }
+  .digit-slot.narrowing .digit-sub { color: #bfdbfe; }
+  .digit-slot.wrong .digit-sub { color: #fca5a5; }
+  .range-meter {
+    font-size: 11.5px; background: rgba(255,255,255,0.08); border-radius: 8px;
+    padding: 6px 9px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 4px;
+  }
+  .story-card {
+    background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px;
+    padding: 9px 12px; font-size: 12px; color: #451a03; line-height: 1.55;
+  }
+  .story-card.err-story { background: #fef2f2; border-color: #ef4444; color: #7f1d1d; }
+  .scroll-card {
+    background: #f9f3e5; border: 1.5px solid #d6c7ab; border-radius: 14px;
+    padding: 11px 13px;
+  }
+  .scroll-title {
+    font-size: 12.5px; font-weight: 800; color: #443322; margin-bottom: 6px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px;
+  }
+  .word-chips {
+    display: flex; flex-direction: column; gap: 5px; max-height: 195px; overflow-y: auto;
+  }
+  .word-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #fffdf8; border: 1px solid #dfd3bc; border-radius: 9px;
+    padding: 5px 9px; font-size: 11.5px; cursor: pointer; transition: border-color 0.15s;
+  }
+  .word-row:hover { border-color: #2563eb; }
+  .word-row.current { border: 2px solid #2563eb; background: #eff6ff; }
+  .word-row.err-row { border: 2px solid #dc2626; background: #fef2f2; }
+  .prob-footer {
+    margin-top: 7px; font-size: 11px; color: #57534e;
+    background: rgba(255,255,255,0.65); border-radius: 8px; padding: 6px 8px;
+  }
+
+  /* In-page Modal Sheet for Mobile Word History & Explanation */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 95; background: rgba(15, 23, 42, 0.65);
+    display: none; align-items: flex-end; justify-content: center; padding: 0;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet-panel {
+    background: #f9f3e5; width: 100%; max-width: 540px; max-height: 78vh;
+    border-radius: 18px 18px 0 0; padding: 14px 16px 22px;
+    overflow-y: auto; box-shadow: 0 -8px 30px rgba(0,0,0,0.3);
+  }
+  .sheet-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #dfd3bc;
+  }
+  .sheet-close-btn {
+    appearance: none; border: 1px solid #cbbba0; background: #fff; color: #1e293b;
+    border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
+  /* === SMARTPHONE 1-SCREEN FIT (<= 859px, portrait height >= 360px) === */
+  @media (max-width: 859px) {
+    .desktop-only { display: none !important; }
+    .mobile-only { display: flex !important; }
+    .side-stack { display: none !important; }
+    .mob-live-strip { display: flex; }
+    .mob-story-strip { display: block; }
+    .act-btn.hist-btn { display: inline-flex; align-items: center; }
+    .exp-grid {
+      display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: 0;
+    }
+    .map-col { flex: 1 1 auto; min-height: 0; width: 100%; }
+    .preset-bar {
+      padding: 5px 7px; margin-bottom: 5px; gap: 5px; border-radius: 9px;
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    }
+    .preset-bar::-webkit-scrollbar { display: none; }
+    .preset-pills { flex-wrap: nowrap; gap: 4px; }
+    .pill-btn { padding: 3px 8px; font-size: 11px; }
+    .word-txt-input { width: 64px; font-size: 13px; padding: 2px 5px; }
+    .pin-input-wrap label { display: none; }
+    .map-hud-top { padding: 4px 8px; font-size: 11px; }
+    .action-dock { padding: 6px 7px; gap: 5px; }
+    .act-btn { padding: 6px 8px; font-size: 11.5px; border-radius: 8px; }
+    .step-chip { font-size: 10.5px; padding: 2px 6px; }
+    .map-tap-hint { font-size: 9.5px; padding: 2px 7px; bottom: 5px; left: 46px; }
+  }
+  @media (max-width: 859px) and (min-height: 360px) {
+    body.mock-fit-screen {
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    body.mock-fit-screen .stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 5px 6px 6px;
+      display: flex;
+    }
+    body.mock-fit-screen .mock-shell,
+    body.mock-fit-screen .wrap,
+    body.mock-fit-screen .card {
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 0;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 12px;
+    }
+    body.mock-fit-screen #mockRoot {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    body.mock-fit-screen .canvas-holder {
+      height: auto;
+      min-height: 110px;
+      flex: 1 1 0px;
+    }
+  }
+
+</style>
+</head>
+<body class="mock-fit-screen">
+<div class="wrap">
+  <div class="card">
+    <div class="desktop-only">
+      <h1>🔤「入れ子の五十音表」×「あたま・しっぽ部品の網」ズーム体験サイト（公開体験ページ③）</h1>
+      <p class="sub">下のシートは普通の五十音表、上と左のバーはヴォイニッチ単語の「横：あたま部品①〜④ × 縦：しっぽ部品①〜④」です。ピンが入った枠の「あたま＋しっぽ」で1単語を書くたびに、その枠へズームインして1文字ずつ日本語が確定します。</p>
+    </div>
+    <div class="mob-standalone-bar">
+      <strong style="font-size:13px;color:#0f172a;">🔤 五十音表 × 部品の網ズーム体験</strong>
+      <span style="font-size:10.5px;color:#64748b;font-weight:700;">ms408-lab 体験③</span>
+    </div>
+    <div id="mockRoot"></div>
+  </div>
+</div>
+<script>
+const WORD_SVGS = {"head_0": "<svg viewBox=\"0 2 28.0 52\" width=\"14\" height=\"20\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "head_1": "<svg viewBox=\"0 2 44.0 52\" width=\"20\" height=\"20\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 29 C 4 28, 3 41, 12.5 41 C 16.5 41, 19.5 39, 21.5 37\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 6 29 C 15.5 29, 25.5 28, 35.5 28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 25.5 30, 25.5 41, 34.5 41\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "head_2": "<svg viewBox=\"0 2 50.0 52\" width=\"23\" height=\"20\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 10.5 21, 5.5 27, 3 31 C 10 29, 16.5 28, 22 27\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 16.5 27, 17.5 39, 17.5 50\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "head_3": "<svg viewBox=\"0 2 44.0 52\" width=\"20\" height=\"20\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 11.5 20 C 16.5 11, 24.5 11, 28.5 17\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 41 C 4 41, 4 30, 12.5 29 C 20.5 29, 28.5 28, 36.5 27\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 26.5 30, 26.5 40, 35.5 40\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "tail_0": "<svg viewBox=\"0 2 76.0 52\" width=\"35\" height=\"20\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 26 C 4 25, 3 41, 11.5 41 C 15.5 41, 17.5 35, 17.5 27 C 17.5 34, 18.5 39, 21 40\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(24.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(36.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 4 26 C 5 37, 11 42, 17.5 39 C 24 35, 25 19, 19.5 12 C 14.5 7, 8 8, 4 11\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "tail_1": "<svg viewBox=\"0 2 69.0 52\" width=\"32\" height=\"20\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 13.5 26 C 3.5 25, 2.5 41, 13.5 40\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(19.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(43.0,0)\"><path d=\"M 10.5 35 C 4 35, 4 25, 10 24 C 16.5 23, 20.5 28, 20.5 36 C 20.5 42, 18.5 47, 14.5 51\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "tail_2": "<svg viewBox=\"0 2 50.0 52\" width=\"23\" height=\"20\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(24.0,0)\"><path d=\"M 6 31 C 9 20, 18.5 14, 20.5 20 C 22.5 27, 11 39, 3 49\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(24.0,0)\"><path d=\"M 5 27 C 10 31, 14.5 36, 18.5 41\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "tail_3": "<svg viewBox=\"0 2 50.0 52\" width=\"23\" height=\"20\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(24.0,0)\"><path d=\"M 6 19 C 12 11, 21.5 14, 20.5 23 C 19.5 32, 10 36, 5 41 C 10 44, 15 47, 18.5 51\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_0_0": "<svg viewBox=\"0 2 100.0 52\" width=\"56\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26.0,0)\"><path d=\"M 14.5 26 C 4 25, 3 41, 11.5 41 C 15.5 41, 17.5 35, 17.5 27 C 17.5 34, 18.5 39, 21 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(60.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(72.0,0)\"><path d=\"M 4 26 C 5 37, 11 42, 17.5 39 C 24 35, 25 19, 19.5 12 C 14.5 7, 8 8, 4 11\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_1_0": "<svg viewBox=\"0 2 116.0 52\" width=\"65\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 29 C 4 28, 3 41, 12.5 41 C 16.5 41, 19.5 39, 21.5 37\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 6 29 C 15.5 29, 25.5 28, 35.5 28\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 25.5 30, 25.5 41, 34.5 41\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(42.0,0)\"><path d=\"M 14.5 26 C 4 25, 3 41, 11.5 41 C 15.5 41, 17.5 35, 17.5 27 C 17.5 34, 18.5 39, 21 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(64.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(76.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(88.0,0)\"><path d=\"M 4 26 C 5 37, 11 42, 17.5 39 C 24 35, 25 19, 19.5 12 C 14.5 7, 8 8, 4 11\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_2_0": "<svg viewBox=\"0 2 150.0 52\" width=\"84\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 10.5 21, 5.5 27, 3 31 C 10 29, 16.5 28, 22 27\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 16.5 27, 17.5 39, 17.5 50\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 9 11 C 9 22, 9 33, 9 43\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 16.5 43 C 16.5 32, 16.5 21, 18.5 15 C 21.5 9, 27.5 11, 26.5 18 C 25.5 24, 19.5 26, 16.5 22\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(76.0,0)\"><path d=\"M 14.5 26 C 4 25, 3 41, 11.5 41 C 15.5 41, 17.5 35, 17.5 27 C 17.5 34, 18.5 39, 21 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(98.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(110.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(122.0,0)\"><path d=\"M 4 26 C 5 37, 11 42, 17.5 39 C 24 35, 25 19, 19.5 12 C 14.5 7, 8 8, 4 11\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_3_0": "<svg viewBox=\"0 2 116.0 52\" width=\"65\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 11.5 20 C 16.5 11, 24.5 11, 28.5 17\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 41 C 4 41, 4 30, 12.5 29 C 20.5 29, 28.5 28, 36.5 27\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 26.5 30, 26.5 40, 35.5 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(42.0,0)\"><path d=\"M 14.5 26 C 4 25, 3 41, 11.5 41 C 15.5 41, 17.5 35, 17.5 27 C 17.5 34, 18.5 39, 21 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(64.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(76.0,0)\"><path d=\"M 4.5 26 C 4.5 34, 6.5 40, 10 39\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(88.0,0)\"><path d=\"M 4 26 C 5 37, 11 42, 17.5 39 C 24 35, 25 19, 19.5 12 C 14.5 7, 8 8, 4 11\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_0_1": "<svg viewBox=\"0 2 93.0 52\" width=\"52\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26.0,0)\"><path d=\"M 13.5 26 C 3.5 25, 2.5 41, 13.5 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(43.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(67.0,0)\"><path d=\"M 10.5 35 C 4 35, 4 25, 10 24 C 16.5 23, 20.5 28, 20.5 36 C 20.5 42, 18.5 47, 14.5 51\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_1_1": "<svg viewBox=\"0 2 109.0 52\" width=\"61\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 29 C 4 28, 3 41, 12.5 41 C 16.5 41, 19.5 39, 21.5 37\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 6 29 C 15.5 29, 25.5 28, 35.5 28\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 25.5 30, 25.5 41, 34.5 41\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(42.0,0)\"><path d=\"M 13.5 26 C 3.5 25, 2.5 41, 13.5 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(59.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(83.0,0)\"><path d=\"M 10.5 35 C 4 35, 4 25, 10 24 C 16.5 23, 20.5 28, 20.5 36 C 20.5 42, 18.5 47, 14.5 51\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_2_1": "<svg viewBox=\"0 2 143.0 52\" width=\"80\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 10.5 21, 5.5 27, 3 31 C 10 29, 16.5 28, 22 27\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 16.5 27, 17.5 39, 17.5 50\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 9 11 C 9 22, 9 33, 9 43\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 16.5 43 C 16.5 32, 16.5 21, 18.5 15 C 21.5 9, 27.5 11, 26.5 18 C 25.5 24, 19.5 26, 16.5 22\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(76.0,0)\"><path d=\"M 13.5 26 C 3.5 25, 2.5 41, 13.5 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(93.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(117.0,0)\"><path d=\"M 10.5 35 C 4 35, 4 25, 10 24 C 16.5 23, 20.5 28, 20.5 36 C 20.5 42, 18.5 47, 14.5 51\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_3_1": "<svg viewBox=\"0 2 109.0 52\" width=\"61\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 11.5 20 C 16.5 11, 24.5 11, 28.5 17\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 41 C 4 41, 4 30, 12.5 29 C 20.5 29, 28.5 28, 36.5 27\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 26.5 30, 26.5 40, 35.5 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(42.0,0)\"><path d=\"M 13.5 26 C 3.5 25, 2.5 41, 13.5 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(59.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(83.0,0)\"><path d=\"M 10.5 35 C 4 35, 4 25, 10 24 C 16.5 23, 20.5 28, 20.5 36 C 20.5 42, 18.5 47, 14.5 51\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_0_2": "<svg viewBox=\"0 2 74.0 52\" width=\"41\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 6 31 C 9 20, 18.5 14, 20.5 20 C 22.5 27, 11 39, 3 49\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 5 27 C 10 31, 14.5 36, 18.5 41\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_1_2": "<svg viewBox=\"0 2 90.0 52\" width=\"50\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 29 C 4 28, 3 41, 12.5 41 C 16.5 41, 19.5 39, 21.5 37\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 6 29 C 15.5 29, 25.5 28, 35.5 28\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 25.5 30, 25.5 41, 34.5 41\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(42.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(64.0,0)\"><path d=\"M 6 31 C 9 20, 18.5 14, 20.5 20 C 22.5 27, 11 39, 3 49\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(64.0,0)\"><path d=\"M 5 27 C 10 31, 14.5 36, 18.5 41\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_2_2": "<svg viewBox=\"0 2 124.0 52\" width=\"69\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 10.5 21, 5.5 27, 3 31 C 10 29, 16.5 28, 22 27\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 16.5 27, 17.5 39, 17.5 50\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 9 11 C 9 22, 9 33, 9 43\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 16.5 43 C 16.5 32, 16.5 21, 18.5 15 C 21.5 9, 27.5 11, 26.5 18 C 25.5 24, 19.5 26, 16.5 22\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(76.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(98.0,0)\"><path d=\"M 6 31 C 9 20, 18.5 14, 20.5 20 C 22.5 27, 11 39, 3 49\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(98.0,0)\"><path d=\"M 5 27 C 10 31, 14.5 36, 18.5 41\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_3_2": "<svg viewBox=\"0 2 90.0 52\" width=\"50\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 11.5 20 C 16.5 11, 24.5 11, 28.5 17\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 41 C 4 41, 4 30, 12.5 29 C 20.5 29, 28.5 28, 36.5 27\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 26.5 30, 26.5 40, 35.5 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(42.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(64.0,0)\"><path d=\"M 6 31 C 9 20, 18.5 14, 20.5 20 C 22.5 27, 11 39, 3 49\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(64.0,0)\"><path d=\"M 5 27 C 10 31, 14.5 36, 18.5 41\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_0_3": "<svg viewBox=\"0 2 74.0 52\" width=\"41\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 19.5 15 C 12 13, 6 20, 10 26 C 14 31, 21.5 33, 19.5 39 C 17.5 44, 6 44, 4 38 C 2 32, 11 28, 16.5 23 C 21.5 19, 23 16, 19.5 15\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 6 19 C 12 11, 21.5 14, 20.5 23 C 19.5 32, 10 36, 5 41 C 10 44, 15 47, 18.5 51\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_1_3": "<svg viewBox=\"0 2 90.0 52\" width=\"50\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 29 C 4 28, 3 41, 12.5 41 C 16.5 41, 19.5 39, 21.5 37\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 6 29 C 15.5 29, 25.5 28, 35.5 28\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 25.5 30, 25.5 41, 34.5 41\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(42.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(64.0,0)\"><path d=\"M 6 19 C 12 11, 21.5 14, 20.5 23 C 19.5 32, 10 36, 5 41 C 10 44, 15 47, 18.5 51\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_2_3": "<svg viewBox=\"0 2 124.0 52\" width=\"69\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 10.5 21, 5.5 27, 3 31 C 10 29, 16.5 28, 22 27\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 15.5 15 C 16.5 27, 17.5 39, 17.5 50\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(26.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 9 11 C 9 22, 9 33, 9 43\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(48.0,0)\"><path d=\"M 16.5 43 C 16.5 32, 16.5 21, 18.5 15 C 21.5 9, 27.5 11, 26.5 18 C 25.5 24, 19.5 26, 16.5 22\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(76.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(98.0,0)\"><path d=\"M 6 19 C 12 11, 21.5 14, 20.5 23 C 19.5 32, 10 36, 5 41 C 10 44, 15 47, 18.5 51\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "g_3_3": "<svg viewBox=\"0 2 90.0 52\" width=\"50\" height=\"24\" style=\"vertical-align:middle;overflow:visible;\"><g transform=\"translate(2.0,0)\"><path d=\"M 11.5 20 C 16.5 11, 24.5 11, 28.5 17\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 14.5 41 C 4 41, 4 30, 12.5 29 C 20.5 29, 28.5 28, 36.5 27\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(2.0,0)\"><path d=\"M 34.5 28 C 26.5 30, 26.5 40, 35.5 40\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(42.0,0)\"><path d=\"M 10.5 25 C 3 25, 2 41, 10.5 41 C 19 41, 19 25, 10.5 25\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(64.0,0)\"><path d=\"M 6 19 C 12 11, 21.5 14, 20.5 23 C 19.5 32, 10 36, 5 41 C 10 44, 15 47, 18.5 51\" fill=\"none\" stroke=\"#2b2116\" stroke-width=\"3.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"};
+
+function mountStegoKanaExperience(rootEl, WORD_SVGS, autoStart) {
+  // Authentic Japanese Textbook Gojuon Table!
+  // 10 Columns (あ行・か行・さ行・た行・な行・は行・ま行・や行・ら行・わ行) x 5 Rows (あ段・い段・う段・え段・お段) = 50 cells!
+  const COLS = 10;
+  const ROWS = 5;
+  const CHARS_BASE = Array.from(
+    "あかさたなはまやらわ" + // あ段
+    "いきしちにひみ・りを" + // い段
+    "うくすつぬふむゆるん" + // う段
+    "えけせてねへめ？れ！" + // え段
+    "おこそとのほもよろー"   // お段
+  );
+  const GYO_NAMES = ["あ行", "か行", "さ行", "た行", "な行", "は行", "ま行", "や行", "ら行", "わ行"];
+  const DAN_NAMES = ["あ段", "い段", "う段", "え段", "お段"];
+
+  // Map dakuten / handakuten / small kana cleanly to their textbook seion cell so any typed word works!
+  const DAKUTEN_MAP = {
+    "が":"か","ぎ":"き","ぐ":"く","げ":"け","ご":"こ",
+    "ざ":"さ","じ":"し","ず":"す","ぜ":"せ","ぞ":"そ",
+    "だ":"た","ぢ":"ち","づ":"つ","で":"て","ど":"と",
+    "ば":"は","び":"ひ","ぶ":"ふ","べ":"へ","ぼ":"ほ",
+    "ぱ":"は","ぴ":"ひ","ぷ":"ふ","ぺ":"へ","ぽ":"ほ",
+    "っ":"つ","ゃ":"や","ゅ":"ゆ","ょ":"よ","ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お"
+  };
+
+  const CHARS_SHUFFLED = (function() {
+    const arr = CHARS_BASE.slice();
+    let s = 4081492;
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (s * 1664525 + 1013904223) % 4294967296;
+      const j = s % (i + 1);
+      const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  })();
+
+  // Voynich Word Parts = The Coordinate Axes of the Net!
+  // Horizontal X-Axis = あたま部品 ①..④ (40% / 30% / 20% / 10%)
+  // Vertical   Y-Axis = しっぽ部品 ①..④ (40% / 30% / 20% / 10%)
+  const PROBS = [
+    { frac: 0.40, num: "①", headLbl: "あたま①", tailLbl: "しっぽ①", pct: "40%" },
+    { frac: 0.30, num: "②", headLbl: "あたま②", tailLbl: "しっぽ②", pct: "30%" },
+    { frac: 0.20, num: "③", headLbl: "あたま③", tailLbl: "しっぽ③", pct: "20%" },
+    { frac: 0.10, num: "④", headLbl: "あたま④", tailLbl: "しっぽ④", pct: "10%" }
+  ];
+
+  const PRESETS = [
+    { word: "ひみつ", shortLbl: "📍ひみつ", fullLbl: "📍「ひみつ」（記事の例）" },
+    { word: "たから", shortLbl: "📍たから", fullLbl: "📍「たから」" },
+    { word: "よあけ", shortLbl: "📍よあけ", fullLbl: "📍「よあけ」" },
+    { word: "くすり", shortLbl: "📍くすり", fullLbl: "📍「くすり」" }
+  ];
+  const AUTO_PLAYLIST = ["ひみつ", "たから", "よあけ", "くすり", "さくら", "みなと", "ほたる", "いのり"];
+  const RANDOM_POOL = ["ひみつ", "たから", "よあけ", "くすり", "さくら", "みなと", "ほたる", "いのり", "こころ", "あした"];
+
+  let playlistIdx = 0;
+  let secretWord = AUTO_PLAYLIST[0];
+  let shuffleOn = false;
+  let curStep = 0;
+  let errMode = false;
+  let autoLoopOn = true;
+  let autoTimeoutId = null;
+  let rafId = null;
+  let isComposing = false;
+
+  // Independent spanX / spanY so 10x5 tables stay crisp square cells at every nesting depth!
+  let cam = { cx: 0.5, cy: 0.5, spanX: 1.08, spanY: 1.08 };
+  let camStart = { cx: 0.5, cy: 0.5, spanX: 1.08, spanY: 1.08 };
+  let camTarget = { cx: 0.5, cy: 0.5, spanX: 1.08, spanY: 1.08 };
+  let animT0 = 0;
+  const STEP_MS = 650;      // Snappy 'パン・パン・パン！' word-by-word step interval
+  const START_HOLD_MS = 820; // Brief hold on 0語 when switching to a new keyword
+  const END_HOLD_MS = 1280;  // Celebratory hold when all 3 chars lock before next keyword
+
+  function activeBoard() {
+    return shuffleOn ? CHARS_SHUFFLED : CHARS_BASE;
+  }
+
+  function normalizeInputTo3Kana(raw) {
+    if (!raw) return null;
+    let hira = "";
+    for (let i = 0; i < raw.length; i++) {
+      const code = raw.charCodeAt(i);
+      if (code >= 0x30A1 && code <= 0x30F6) {
+        hira += String.fromCharCode(code - 0x60);
+      } else {
+        hira += raw[i];
+      }
+    }
+    const valid = [];
+    for (let ch of Array.from(hira)) {
+      if (DAKUTEN_MAP[ch]) ch = DAKUTEN_MAP[ch];
+      if (CHARS_BASE.indexOf(ch) >= 0) valid.push(ch);
+    }
+    if (valid.length === 0) return null;
+    while (valid.length < 3) valid.push("ー");
+    return valid.slice(0, 3).join("");
+  }
+
+  function charPosInfo(ch) {
+    const board = activeBoard();
+    let idx = board.indexOf(ch);
+    if (idx < 0) idx = 0;
+    const r = Math.floor(idx / COLS);
+    const c = idx % COLS;
+    const desc = shuffleOn ? ("シャッフル枠") : (GYO_NAMES[c] + "・" + DAN_NAMES[r]);
+    return { r: r, c: c, desc: desc };
+  }
+
+  function wordToWorldXY(w3) {
+    const board = activeBoard();
+    const chars = Array.from(w3);
+    let x0 = 0, x1 = 1, y0 = 0, y1 = 1;
+    for (let lvl = 0; lvl < 3; lvl++) {
+      let idx = board.indexOf(chars[lvl]);
+      if (idx < 0) idx = 0;
+      const r = Math.floor(idx / COLS);
+      const c = idx % COLS;
+      const cw = (x1 - x0) / COLS;
+      const ch = (y1 - y0) / ROWS;
+      x0 = x0 + c * cw; x1 = x0 + cw;
+      y0 = y0 + r * ch; y1 = y0 + ch;
+    }
+    return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
+  }
+
+  function worldXYToWord(wx, wy) {
+    const board = activeBoard();
+    let ux = Math.max(0.00001, Math.min(0.99999, wx));
+    let uy = Math.max(0.00001, Math.min(0.99999, wy));
+    let out = "";
+    for (let lvl = 0; lvl < 3; lvl++) {
+      const c = Math.min(COLS - 1, Math.floor(ux * COLS));
+      const r = Math.min(ROWS - 1, Math.floor(uy * ROWS));
+      out += board[r * COLS + c];
+      ux = ux * COLS - c;
+      uy = uy * ROWS - r;
+    }
+    return out;
+  }
+
+  function analyzeBoxChars(box) {
+    const board = activeBoard();
+    let ux0 = box.x0, ux1 = box.x1, uy0 = box.y0, uy1 = box.y1;
+    const levels = [];
+    let allPrevLocked = true;
+
+    for (let lvl = 0; lvl < 3; lvl++) {
+      if (!allPrevLocked) {
+        levels.push({ locked: false, char: "?", count: 50, sample: "前の文字待ち" });
+        continue;
+      }
+      const c0 = Math.max(0, Math.min(COLS - 1, Math.floor((ux0 + 1e-11) * COLS)));
+      const c1 = Math.max(0, Math.min(COLS - 1, Math.floor((ux1 - 1e-11) * COLS)));
+      const r0 = Math.max(0, Math.min(ROWS - 1, Math.floor((uy0 + 1e-11) * ROWS)));
+      const r1 = Math.max(0, Math.min(ROWS - 1, Math.floor((uy1 - 1e-11) * ROWS)));
+      const candidates = [];
+      for (let r = r0; r <= r1; r++) {
+        for (let c = c0; c <= c1; c++) {
+          candidates.push(board[r * COLS + c]);
+        }
+      }
+      if (candidates.length === 1) {
+        levels.push({ locked: true, char: candidates[0], count: 1, r: r0, c: c0 });
+        ux0 = ux0 * COLS - c0; ux1 = ux1 * COLS - c0;
+        uy0 = uy0 * ROWS - r0; uy1 = uy1 * ROWS - r0;
+      } else {
+        allPrevLocked = false;
+        const firstCh = candidates[0];
+        const lastCh = candidates[candidates.length - 1];
+        levels.push({
+          locked: false,
+          char: candidates.length >= 45 ? "あ〜ん" : (candidates.length <= 2 ? candidates.join("・") : (firstCh + "〜" + lastCh)),
+          count: candidates.length,
+          sample: "候補 " + candidates.length + " マス"
+        });
+      }
+    }
+    return levels;
+  }
+
+  function computeTrace2D(w3, withError) {
+    const pt = wordToWorldXY(w3);
+    let encBox = { x0: 0, x1: 1, y0: 0, y1: 1 };
+    let decBox = { x0: 0, x1: 1, y0: 0, y1: 1 };
+    const steps = [];
+
+    steps.push({
+      stepNum: 0,
+      box: { x0: 0, x1: 1, y0: 0, y1: 1 },
+      levels: analyzeBoxChars({ x0: 0, x1: 1, y0: 0, y1: 1 }),
+      cxIdx: null, cyIdx: null,
+      trueCx: null, trueCy: null,
+      isErrStep: false
+    });
+
+    for (let s = 1; s <= 10; s++) {
+      let trueCx = 3, trueCy = 3;
+      let accX = 0;
+      const eCols = [];
+      for (let i = 0; i < 4; i++) {
+        const nx0 = encBox.x0 + (encBox.x1 - encBox.x0) * accX;
+        const nx1 = (i === 3) ? encBox.x1 : (encBox.x0 + (encBox.x1 - encBox.x0) * (accX + PROBS[i].frac));
+        accX += PROBS[i].frac;
+        if (pt.x >= nx0 && (pt.x < nx1 || i === 3)) trueCx = i;
+        eCols.push({ x0: nx0, x1: nx1 });
+      }
+      let accY = 0;
+      const eRows = [];
+      for (let j = 0; j < 4; j++) {
+        const ny0 = encBox.y0 + (encBox.y1 - encBox.y0) * accY;
+        const ny1 = (j === 3) ? encBox.y1 : (encBox.y0 + (encBox.y1 - encBox.y0) * (accY + PROBS[j].frac));
+        accY += PROBS[j].frac;
+        if (pt.y >= ny0 && (pt.y < ny1 || j === 3)) trueCy = j;
+        eRows.push({ y0: ny0, y1: ny1 });
+      }
+
+      let wCx = trueCx, wCy = trueCy;
+      let isErrStep = false;
+      if (withError && s === 1) {
+        wCx = (trueCx === 0) ? 1 : (trueCx - 1);
+        wCy = (trueCy === 3) ? 2 : (trueCy + 1);
+        isErrStep = true;
+      }
+
+      let dAccX = 0, dCols = [];
+      for (let i = 0; i < 4; i++) {
+        const nx0 = decBox.x0 + (decBox.x1 - decBox.x0) * dAccX;
+        const nx1 = (i === 3) ? decBox.x1 : (decBox.x0 + (decBox.x1 - decBox.x0) * (dAccX + PROBS[i].frac));
+        dAccX += PROBS[i].frac;
+        dCols.push({ x0: nx0, x1: nx1 });
+      }
+      let dAccY = 0, dRows = [];
+      for (let j = 0; j < 4; j++) {
+        const ny0 = decBox.y0 + (decBox.y1 - decBox.y0) * dAccY;
+        const ny1 = (j === 3) ? decBox.y1 : (decBox.y0 + (decBox.y1 - decBox.y0) * (dAccY + PROBS[j].frac));
+        dAccY += PROBS[j].frac;
+        dRows.push({ y0: ny0, y1: ny1 });
+      }
+
+      encBox = { x0: eCols[trueCx].x0, x1: eCols[trueCx].x1, y0: eRows[trueCy].y0, y1: eRows[trueCy].y1 };
+      decBox = { x0: dCols[wCx].x0, x1: dCols[wCx].x1, y0: dRows[wCy].y0, y1: dRows[wCy].y1 };
+
+      const lvls = analyzeBoxChars(decBox);
+      steps.push({
+        stepNum: s,
+        box: { x0: decBox.x0, x1: decBox.x1, y0: decBox.y0, y1: decBox.y1 },
+        levels: lvls,
+        cxIdx: wCx, cyIdx: wCy,
+        trueCx: trueCx, trueCy: trueCy,
+        isErrStep: isErrStep,
+        svgKey: "g_" + wCx + "_" + wCy
+      });
+
+      if (lvls[0].locked && lvls[1].locked && lvls[2].locked) {
+        break;
+      }
+    }
+    return steps;
+  }
+
+  rootEl.innerHTML = `
+    <div class="exp-root">
+      <div class="preset-bar">
+        <div class="pin-input-wrap">
+          <label for="secretWordInput">隠す言葉:</label>
+          <input id="secretWordInput" class="word-txt-input" type="text" maxlength="6" value="ひみつ" aria-label="隠したいひらがな3文字" />
+        </div>
+        <div class="preset-pills" id="presetPills"></div>
+        <button type="button" id="btnShuffleToggle" class="pill-btn" title="合言葉で五十音表の並び順をシャッフルします">
+          🔀 鍵: OFF
+        </button>
+      </div>
+
+      <!-- Compact Mobile Top Live Decoder + Latest Written Voynich Quill Word -->
+      <div id="mobLiveStrip" class="mob-live-strip">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:10.5px;font-weight:800;color:#cbd5e1;">解読:</span>
+          <div id="mobSlotsRow" class="mob-slots"></div>
+        </div>
+        <button type="button" id="mobQuillPill" class="mob-quill-pill" title="タップで書いた単語と部品の対応を表示">
+          <span>📜 0語</span>
+        </button>
+      </div>
+
+      <div class="exp-grid">
+        <div class="map-col">
+          <div id="mapCardWrap" class="map-card">
+            <div class="map-hud-top">
+              <div id="hudLocationLabel" class="hud-title-txt">🗺️ 普通の五十音表 ×「あたま×しっぽ部品」の網</div>
+              <span id="hudZoomBadge" class="zoom-badge">ズーム 1.0×</span>
+            </div>
+            <div class="canvas-holder" id="canvasHolder">
+              <canvas id="stegoMapCanvas"></canvas>
+              <div class="map-tap-hint" id="mapTapHint">👆 文字をタップでピン移動 ／ ドラッグで見渡す</div>
+            </div>
+            <div id="mobStoryStrip" class="mob-story-strip"></div>
+            <div class="action-dock">
+              <div class="dock-main-btns">
+                <button type="button" id="btnResetMap" class="act-btn" title="全体に戻す">⏮</button>
+                <button type="button" id="btnPrevWord" class="act-btn">◀戻る</button>
+                <button type="button" id="btnNextWord" class="act-btn primary-zoom">▶ 1語目を書いてズーム！</button>
+                <button type="button" id="btnAutoPlay" class="act-btn auto-btn">⏯自動</button>
+              </div>
+              <div class="step-dots" id="stepDotsRow"></div>
+              <div class="dock-bottom-row">
+                <button type="button" id="btnErrToggle" class="act-btn mistake-btn">
+                  💥 もし1語目を書き間違えたら？（文字化け体験）
+                </button>
+                <button type="button" id="btnOpenHistory" class="act-btn hist-btn">
+                  📜 履歴・解説
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div id="lockCard" class="lock-card">
+            <div class="lock-header">
+              <span>🔐 受け手が解読した日本語（1文字目から確定！）</span>
+              <span id="lockCountBadge" style="color:#6ee7b7;white-space:nowrap;">0語読了 ／ 0/3文字確定</span>
+            </div>
+            <div class="chars-row" id="digitsRow"></div>
+            <div class="range-meter" id="rangeMeter"></div>
+          </div>
+
+          <div id="storyCard" class="story-card"></div>
+
+          <div class="scroll-card">
+            <div class="scroll-title">
+              <span>📜 書いた単語（＝横あたま部品＋縦しっぽ部品）</span>
+              <span id="scrollSubCount" style="font-size:11px;color:#78716c;white-space:nowrap;">タップでその時点へ</span>
+            </div>
+            <div class="word-chips" id="wordChipsList"></div>
+            <div class="prob-footer">
+              💡 <strong>座標の決め方（超シンプル！）：</strong><br>
+              ・<strong>下のシート</strong>＝普通の五十音表（「ひ」は「は行・い段」、その中にまた五十音表！）<br>
+              ・<strong>上の青い網</strong>＝単語の<strong>「横：あたま①〜④」×「縦：しっぽ①〜④」</strong>。ピンが入っている枠の「あたま＋しっぽ」を合体させた1単語を書けば、その枠が指定されます！
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom-Sheet Modal for Written Voynich Words & Explanation -->
+    <div id="historySheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-label="書いたヴォイニッチ単語と解説">
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <strong style="font-size:14px;color:#2b2116;">📜 書いた単語（横あたま×縦しっぽ）と仕組み</strong>
+          <button type="button" id="btnCloseHistory" class="sheet-close-btn">✕ 閉じる</button>
+        </div>
+        <div id="modalWordChips" class="word-chips" style="max-height:240px;margin-bottom:10px;"></div>
+        <div class="prob-footer" style="font-size:12px;">
+          💡 <strong>どうしてこの単語でこの範囲になるの？</strong><br>
+          Part3と同じく、1単語を<strong>「あたま部品①〜④（横の4列）」＋「しっぽ部品①〜④（縦の4段）」</strong>の合体で作っています。たとえば<strong>「あたま②＋しっぽ①」</strong>でできた単語を書けば、そのまま<strong>「横②列目 × 縦①段目」の枠</strong>を指したことになります！
+        </div>
+      </div>
+    </div>
+  `;
+
+  const canvas = rootEl.querySelector("#stegoMapCanvas");
+  const holder = rootEl.querySelector("#canvasHolder");
+  const ctx = canvas.getContext("2d");
+  const presetPills = rootEl.querySelector("#presetPills");
+  const wordInput = rootEl.querySelector("#secretWordInput");
+  const btnShuffleToggle = rootEl.querySelector("#btnShuffleToggle");
+  const mobLiveStrip = rootEl.querySelector("#mobLiveStrip");
+  const mobSlotsRow = rootEl.querySelector("#mobSlotsRow");
+  const mobQuillPill = rootEl.querySelector("#mobQuillPill");
+  const mobStoryStrip = rootEl.querySelector("#mobStoryStrip");
+  const hudLocationLabel = rootEl.querySelector("#hudLocationLabel");
+  const hudZoomBadge = rootEl.querySelector("#hudZoomBadge");
+  const btnResetMap = rootEl.querySelector("#btnResetMap");
+  const btnPrevWord = rootEl.querySelector("#btnPrevWord");
+  const btnNextWord = rootEl.querySelector("#btnNextWord");
+  const btnAutoPlay = rootEl.querySelector("#btnAutoPlay");
+  const stepDotsRow = rootEl.querySelector("#stepDotsRow");
+  const btnErrToggle = rootEl.querySelector("#btnErrToggle");
+  const btnOpenHistory = rootEl.querySelector("#btnOpenHistory");
+  const historySheet = rootEl.querySelector("#historySheet");
+  const btnCloseHistory = rootEl.querySelector("#btnCloseHistory");
+  const modalWordChips = rootEl.querySelector("#modalWordChips");
+  const lockCard = rootEl.querySelector("#lockCard");
+  const lockCountBadge = rootEl.querySelector("#lockCountBadge");
+  const digitsRow = rootEl.querySelector("#digitsRow");
+  const rangeMeter = rootEl.querySelector("#rangeMeter");
+  const storyCard = rootEl.querySelector("#storyCard");
+  const wordChipsList = rootEl.querySelector("#wordChipsList");
+
+  let trace = computeTrace2D(secretWord, errMode);
+
+  function syncAutoBtnUI() {
+    const mob = window.innerWidth < 860;
+    btnAutoPlay.classList.toggle("playing", autoLoopOn);
+    btnAutoPlay.textContent = autoLoopOn
+      ? (mob ? "⏸自動中" : "⏸自動デモ中")
+      : (mob ? "▶自動" : "▶自動デモ");
+  }
+
+  function clearAutoTimer() {
+    if (autoTimeoutId) {
+      clearTimeout(autoTimeoutId);
+      autoTimeoutId = null;
+    }
+  }
+
+  function stopAutoPlay() {
+    autoLoopOn = false;
+    clearAutoTimer();
+    syncAutoBtnUI();
+  }
+
+  function scheduleNextAutoTick(delayMs) {
+    clearAutoTimer();
+    if (!autoLoopOn) return;
+    autoTimeoutId = setTimeout(runAutoTick, delayMs);
+  }
+
+  function runAutoTick() {
+    autoTimeoutId = null;
+    if (!autoLoopOn) return;
+
+    if (curStep < trace.length - 1) {
+      curStep += 1;
+      updateUI(false);
+      if (curStep >= trace.length - 1) {
+        if (errMode) {
+          // Pause on final Mojibake state when user explicitly triggered 1-word mistake test
+          stopAutoPlay();
+        } else {
+          scheduleNextAutoTick(END_HOLD_MS);
+        }
+      } else {
+        scheduleNextAutoTick(STEP_MS);
+      }
+    } else {
+      // Automatically select the next keyword and briskly zoom into it!
+      errMode = false;
+      const curInList = AUTO_PLAYLIST.indexOf(secretWord);
+      playlistIdx = (curInList >= 0) ? ((curInList + 1) % AUTO_PLAYLIST.length) : ((playlistIdx + 1) % AUTO_PLAYLIST.length);
+      secretWord = AUTO_PLAYLIST[playlistIdx];
+      if (document.activeElement !== wordInput && !isComposing) {
+        wordInput.value = secretWord;
+      }
+      curStep = 0;
+      updateUI(false);
+      scheduleNextAutoTick(START_HOLD_MS);
+    }
+  }
+
+  function startAutoPlay(immediateAdvance) {
+    autoLoopOn = true;
+    syncAutoBtnUI();
+    if (immediateAdvance && curStep < trace.length - 1) {
+      runAutoTick();
+    } else {
+      scheduleNextAutoTick(curStep === 0 ? START_HOLD_MS : STEP_MS);
+    }
+  }
+
+  function setCameraTargetForStep(stepObj, instant) {
+    const b = stepObj.box;
+    const bw = b.x1 - b.x0;
+    const bh = b.y1 - b.y0;
+    const pinXY = wordToWorldXY(secretWord);
+    const lockedCnt = stepObj.levels.filter(function(l) { return l.locked; }).length;
+
+    let cx, cy, targetSpanX, targetSpanY;
+    if (errMode && stepObj.stepNum > 0) {
+      cx = (b.x0 + b.x1) / 2;
+      cy = (b.y0 + b.y1) / 2;
+      const lvlScale = Math.min(2, lockedCnt);
+      const minSX = 0.42 / Math.pow(COLS, lvlScale);
+      const minSY = 0.42 / Math.pow(ROWS, lvlScale);
+      targetSpanX = Math.max(minSX, Math.min(1.08, bw * 1.55));
+      targetSpanY = Math.max(minSY, Math.min(1.08, bh * 1.55));
+    } else {
+      cx = pinXY.x;
+      cy = pinXY.y;
+      if (stepObj.stepNum === 0) {
+        targetSpanX = 1.08;
+        targetSpanY = 1.08;
+      } else if (lockedCnt === 0) {
+        const needHX = Math.max(pinXY.x - b.x0, b.x1 - pinXY.x);
+        const needHY = Math.max(pinXY.y - b.y0, b.y1 - pinXY.y);
+        targetSpanX = Math.min(1.08, Math.max(0.26, bw * 1.50, needHX * 2.30));
+        targetSpanY = Math.min(1.08, Math.max(0.46, bh * 1.50, needHY * 2.30));
+      } else if (lockedCnt === 1) {
+        // Inside 1st char (width 1/10 = 0.10, height 1/5 = 0.20)
+        const needHX = Math.max(pinXY.x - b.x0, b.x1 - pinXY.x);
+        const needHY = Math.max(pinXY.y - b.y0, b.y1 - pinXY.y);
+        targetSpanX = Math.min(0.112, Math.max(0.028, bw * 1.55, needHX * 2.30));
+        targetSpanY = Math.min(0.224, Math.max(0.056, bh * 1.55, needHY * 2.30));
+      } else if (lockedCnt === 2) {
+        // Inside 2nd char (width 1/100 = 0.01, height 1/25 = 0.04)
+        const needHX = Math.max(pinXY.x - b.x0, b.x1 - pinXY.x);
+        const needHY = Math.max(pinXY.y - b.y0, b.y1 - pinXY.y);
+        targetSpanX = Math.min(0.0114, Math.max(0.0038, bw * 1.60, needHX * 2.35));
+        targetSpanY = Math.min(0.0456, Math.max(0.0152, bh * 1.60, needHY * 2.35));
+      } else {
+        // All 3 chars locked: crisp view of 3rd-char cell surrounded by its neighbors!
+        targetSpanX = 0.0038;
+        targetSpanY = 0.0152;
+      }
+    }
+
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    if (instant) {
+      cam = { cx: cx, cy: cy, spanX: targetSpanX, spanY: targetSpanY };
+      camTarget = { cx: cx, cy: cy, spanX: targetSpanX, spanY: targetSpanY };
+      drawCanvas();
+      return;
+    }
+    camStart = { cx: cam.cx, cy: cam.cy, spanX: cam.spanX, spanY: cam.spanY };
+    camTarget = { cx: cx, cy: cy, spanX: targetSpanX, spanY: targetSpanY };
+    animT0 = performance.now();
+
+    function tick(now) {
+      const dur = autoLoopOn ? 330 : 430;
+      const t = Math.min(1, (now - animT0) / dur);
+      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      cam.spanX = Math.exp(Math.log(camStart.spanX) + (Math.log(camTarget.spanX) - Math.log(camStart.spanX)) * ease);
+      cam.spanY = Math.exp(Math.log(camStart.spanY) + (Math.log(camTarget.spanY) - Math.log(camStart.spanY)) * ease);
+      cam.cx = camStart.cx + (camTarget.cx - camStart.cx) * ease;
+      cam.cy = camStart.cy + (camTarget.cy - camStart.cy) * ease;
+      drawCanvas();
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  // Leave 24px top & 26px left gutter on canvas for the Voynich Head/Tail Coordinate Axis Rulers!
+  const AXIS_TOP = 22;
+  const AXIS_LEFT = 42;
+
+  function worldToScreen(wx, wy, W, H) {
+    const plotW = Math.max(100, W - AXIS_LEFT);
+    const plotH = Math.max(80, H - AXIS_TOP);
+    const sx = AXIS_LEFT + ((wx - cam.cx) / cam.spanX + 0.5) * plotW;
+    const sy = AXIS_TOP + ((wy - cam.cy) / cam.spanY + 0.5) * plotH;
+    return { x: sx, y: sy };
+  }
+
+  function screenToWorld(sx, sy, W, H) {
+    const plotW = Math.max(100, W - AXIS_LEFT);
+    const plotH = Math.max(80, H - AXIS_TOP);
+    const wx = (((sx - AXIS_LEFT) / plotW) - 0.5) * cam.spanX + cam.cx;
+    const wy = (((sy - AXIS_TOP) / plotH) - 0.5) * cam.spanY + cam.cy;
+    return { x: wx, y: wy };
+  }
+
+  function getMiniMapRect(W, H) {
+    const isSmall = W < 440;
+    const mw = isSmall ? 72 : 92;
+    const mh = isSmall ? 48 : 62;
+    const mx = W - mw - 8;
+    const my = H - mh - 8;
+    return { mx: mx, my: my, mw: mw, mh: mh };
+  }
+
+  function drawNestedKanaGrid(W, H, board, targetChars, lockedCnt, isErr) {
+    const visMin = screenToWorld(AXIS_LEFT, AXIS_TOP, W, H);
+    const visMax = screenToWorld(W, H, W, H);
+    const subMinW = W < 440 ? 120 : 175;
+    const subMinH = H < 250 ? 78 : 105;
+
+    function renderLevel(lvl, x0, x1, y0, y1, prefixStr, isOnTargetBranch) {
+      if (x1 < visMin.x || x0 > visMax.x || y1 < visMin.y || y0 > visMax.y) return;
+
+      const pTL = worldToScreen(x0, y0, W, H);
+      const pBR = worldToScreen(x1, y1, W, H);
+      const tw = pBR.x - pTL.x;
+      const th = pBR.y - pTL.y;
+
+      const cellW = tw / COLS;
+      const cellH = th / ROWS;
+      if (cellW < 10 || cellH < 9) return;
+
+      const cStart = Math.max(0, Math.floor(((visMin.x - x0) / (x1 - x0)) * COLS));
+      const cEnd = Math.min(COLS - 1, Math.ceil(((visMax.x - x0) / (x1 - x0)) * COLS));
+      const rStart = Math.max(0, Math.floor(((visMin.y - y0) / (y1 - y0)) * ROWS));
+      const rEnd = Math.min(ROWS - 1, Math.ceil(((visMax.y - y0) / (y1 - y0)) * ROWS));
+
+      const wxStep = (x1 - x0) / COLS;
+      const wyStep = (y1 - y0) / ROWS;
+
+      for (let r = rStart; r <= rEnd; r++) {
+        for (let c = cStart; c <= cEnd; c++) {
+          const ch = board[r * COLS + c];
+          const cx0 = x0 + c * wxStep, cx1 = cx0 + wxStep;
+          const cy0 = y0 + r * wyStep, cy1 = cy0 + wyStep;
+          const sTL = worldToScreen(cx0, cy0, W, H);
+          const sBR = worldToScreen(cx1, cy1, W, H);
+          const sw = sBR.x - sTL.x;
+          const sh = sBR.y - sTL.y;
+
+          const isTargetHere = isOnTargetBranch && (ch === targetChars[lvl]);
+          const isFocusedTile = (!isErr) && isTargetHere && (lockedCnt > lvl);
+          const fullStr = prefixStr + ch;
+
+          if (isFocusedTile) {
+            ctx.fillStyle = (lvl === 2 && lockedCnt === 3) ? "rgba(16, 185, 129, 0.28)" : "rgba(251, 191, 36, 0.24)";
+            ctx.fillRect(sTL.x, sTL.y, sw, sh);
+          } else if (((r + c) % 2 === 0)) {
+            ctx.fillStyle = "rgba(180, 154, 114, 0.06)";
+            ctx.fillRect(sTL.x, sTL.y, sw, sh);
+          }
+
+          ctx.strokeStyle = isFocusedTile
+            ? ((lvl === 2 && lockedCnt === 3) ? "rgba(5, 150, 105, 0.95)" : "rgba(217, 119, 6, 0.88)")
+            : (lvl === 0 ? "rgba(120, 95, 62, 0.34)" : "rgba(120, 95, 62, 0.22)");
+          ctx.lineWidth = isFocusedTile ? 2.2 : (lvl === 0 ? 1.05 : 0.75);
+          ctx.strokeRect(sTL.x, sTL.y, sw, sh);
+
+          const canSubdivide = (lvl < 2) && (sw >= subMinW && sh >= subMinH);
+
+          if (canSubdivide) {
+            ctx.save();
+            ctx.fillStyle = isFocusedTile ? "rgba(180, 83, 9, 0.24)" : "rgba(100, 80, 55, 0.15)";
+            ctx.font = "900 " + Math.min(38, Math.floor(sh * 0.26)) + "px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText(fullStr + "…", sTL.x + 5, sTL.y + Math.min(32, Math.floor(sh * 0.25)));
+            ctx.restore();
+            renderLevel(lvl + 1, cx0, cx1, cy0, cy1, fullStr, isTargetHere);
+          } else {
+            // Subtle textbook column/row label in top-right when cells are roomy & not shuffled
+            if (!shuffleOn && sw >= 44 && sh >= 36 && r === 0) {
+              ctx.fillStyle = "rgba(120, 95, 62, 0.55)";
+              ctx.font = "700 8.5px -apple-system, BlinkMacSystemFont, sans-serif";
+              ctx.textAlign = "center";
+              ctx.fillText(GYO_NAMES[c], sTL.x + sw / 2, sTL.y + 10);
+            }
+            const showFull = (lvl > 0 && sw >= 38 && sh >= 20);
+            const disp = showFull ? fullStr : ch;
+            const fSize = showFull
+              ? Math.max(9, Math.min(15, Math.floor(Math.min(sw / (disp.length * 1.15), sh * 0.46))))
+              : Math.max(11, Math.min(21, Math.floor(Math.min(sw * 0.50, sh * 0.50))));
+            ctx.fillStyle = isFocusedTile ? ((lvl === 2 && lockedCnt === 3) ? "#065f46" : "#92400e") : (lvl === 0 ? "#3f3122" : "#574531");
+            ctx.font = (isFocusedTile ? "900 " : "700 ") + fSize + "px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(disp, sTL.x + sw / 2, sTL.y + sh / 2 + fSize * 0.38);
+          }
+        }
+      }
+    }
+
+    renderLevel(0, 0, 1, 0, 1, "", true);
+  }
+
+  function drawCanvas() {
+    const rect = holder.getBoundingClientRect();
+    const W = Math.max(240, Math.floor(rect.width));
+    const H = Math.max(130, Math.floor(rect.height));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+    }
+    ctx.save();
+    ctx.scale(dpr, dpr);
+
+    // 1. Scholar's wooden desk surface inside plot area [AXIS_LEFT..W, AXIS_TOP..H]
+    const deskGrad = ctx.createRadialGradient(W * 0.5, H * 0.5, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+    deskGrad.addColorStop(0, "#d5c3a1");
+    deskGrad.addColorStop(1, "#b8a07a");
+    ctx.fillStyle = deskGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Clip plot area to right of AXIS_LEFT and below AXIS_TOP so rulers at top/left are 100% clean!
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(AXIS_LEFT, AXIS_TOP, W - AXIS_LEFT, H - AXIS_TOP);
+    ctx.clip();
+
+    const p0 = worldToScreen(0, 0, W, H);
+    const p1 = worldToScreen(1, 1, W, H);
+
+    ctx.save();
+    ctx.shadowColor = "rgba(28, 19, 10, 0.28)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 4;
+    ctx.fillStyle = "#fcf7eb";
+    ctx.fillRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+    ctx.restore();
+
+    const board = activeBoard();
+    const targetChars = Array.from(secretWord);
+    const st = trace[curStep];
+    const curLockedCnt = st.levels.filter(function(l) { return l.locked; }).length;
+    const isFinalLocked = (!errMode && curLockedCnt === 3);
+
+    // Ground Layer: Authentic 10x5 Gojuon Sheet
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+    ctx.clip();
+    drawNestedKanaGrid(W, H, board, targetChars, curLockedCnt, errMode && curStep > 0);
+
+    // Overlay Layer: Voynich 4x4 Probability Net ('横:あたま①..④' x '縦:しっぽ①..④')!
+    const b = st.box;
+    const bTL = worldToScreen(b.x0, b.y0, W, H);
+    const bBR = worldToScreen(b.x1, b.y1, W, H);
+    const bW = bBR.x - bTL.x;
+    const bH = bBR.y - bTL.y;
+    const xCuts = [0, 0.40, 0.70, 0.90, 1.0];
+    const yCuts = [0, 0.40, 0.70, 0.90, 1.0];
+
+    if (!isFinalLocked && curStep < trace.length - 1) {
+      const nextSt = trace[curStep + 1];
+      const nx0 = bTL.x + bW * xCuts[nextSt.cxIdx];
+      const nx1 = bTL.x + bW * xCuts[nextSt.cxIdx + 1];
+      const ny0 = bTL.y + bH * yCuts[nextSt.cyIdx];
+      const ny1 = bTL.y + bH * yCuts[nextSt.cyIdx + 1];
+
+      // Highlight the intersection cell chosen by (あたま × しっぽ)!
+      ctx.fillStyle = (errMode && curStep === 0)
+        ? "rgba(220, 38, 38, 0.22)"
+        : "rgba(13, 148, 136, 0.22)";
+      ctx.fillRect(nx0, ny0, nx1 - nx0, ny1 - ny0);
+
+      // Subtle guide bands from top ruler & left ruler to show WHY this rectangle is Head × Tail!
+      ctx.fillStyle = "rgba(13, 148, 136, 0.06)";
+      ctx.fillRect(nx0, bTL.y, nx1 - nx0, bH);
+      ctx.fillRect(bTL.x, ny0, bW, ny1 - ny0);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(37, 99, 235, 0.82)";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      for (let i = 1; i <= 3; i++) {
+        const lx = bTL.x + bW * xCuts[i];
+        ctx.moveTo(lx, bTL.y); ctx.lineTo(lx, bBR.y);
+        const ly = bTL.y + bH * yCuts[i];
+        ctx.moveTo(bTL.x, ly); ctx.lineTo(bBR.x, ly);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = (errMode && curStep === 0) ? "#dc2626" : "#0d9488";
+      ctx.lineWidth = 3.0;
+      ctx.strokeRect(nx0 + 1, ny0 + 1, Math.max(0, nx1 - nx0 - 2), Math.max(0, ny1 - ny0 - 2));
+
+      // Corner tag inside the green target net cell: e.g. "横②×縦①の枠"
+      if (nx1 - nx0 >= 66 && ny1 - ny0 >= 28) {
+        const tagStr = "★横" + PROBS[nextSt.cxIdx].num + "×縦" + PROBS[nextSt.cyIdx].num;
+        ctx.font = "900 10px -apple-system, BlinkMacSystemFont, sans-serif";
+        const tw2 = ctx.measureText(tagStr).width + 10;
+        const tx2 = Math.max(AXIS_LEFT + 4, Math.min(W - tw2 - 4, nx0 + 4));
+        const ty2 = Math.max(AXIS_TOP + 4, ny0 + 4);
+        ctx.fillStyle = (errMode && curStep === 0) ? "#dc2626" : "#0f766e";
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(tx2, ty2, tw2, 16, 4);
+        else ctx.rect(tx2, ty2, tw2, 16);
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.textAlign = "left";
+        ctx.fillText(tagStr, tx2 + 5, ty2 + 11.5);
+      }
+    }
+    ctx.restore(); // end parchment inner clip
+
+    ctx.strokeStyle = "#6b5335";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y);
+
+    ctx.strokeStyle = (errMode && curStep > 0) ? "#dc2626" : (isFinalLocked ? "#059669" : "#1e3a8a");
+    ctx.lineWidth = curStep > 0 ? 3.2 : 2.2;
+    ctx.strokeRect(bTL.x, bTL.y, bW, bH);
+
+    // Center focus reticle brackets
+    const midX = AXIS_LEFT + (W - AXIS_LEFT) / 2;
+    const midY = AXIS_TOP + (H - AXIS_TOP) / 2;
+    const brk = 21, arm = 7;
+    ctx.save();
+    ctx.strokeStyle = (errMode && curStep > 0) ? "rgba(220, 38, 38, 0.55)" : "rgba(30, 58, 138, 0.34)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(midX - brk, midY - brk + arm); ctx.lineTo(midX - brk, midY - brk); ctx.lineTo(midX - brk + arm, midY - brk);
+    ctx.moveTo(midX + brk - arm, midY - brk); ctx.lineTo(midX + brk, midY - brk); ctx.lineTo(midX + brk, midY - brk + arm);
+    ctx.moveTo(midX - brk, midY + brk - arm); ctx.lineTo(midX - brk, midY + brk); ctx.lineTo(midX - brk + arm, midY + brk);
+    ctx.moveTo(midX + brk - arm, midY + brk); ctx.lineTo(midX + brk, midY + brk); ctx.lineTo(midX + brk, midY + brk - arm);
+    ctx.stroke();
+    ctx.restore();
+
+    // Helper for Progressive Focus Speech Bubble ([？][？][？] -> [ひ][？][？] -> [ひ][み][つ])
+    function drawFocusBubble(anchorX, anchorY, statusLine, boxStates, theme) {
+      const palette = {
+        far:  { bg: "rgba(15, 23, 42, 0.93)", border: "#f59e0b", capCol: "#fcd34d" },
+        mid:  { bg: "rgba(15, 23, 42, 0.94)", border: "#14b8a6", capCol: "#5eead4" },
+        done: { bg: "rgba(6, 78, 59, 0.96)",  border: "#34d399", capCol: "#a7f3d0" },
+        err:  { bg: "rgba(69, 10, 10, 0.95)", border: "#f87171", capCol: "#fecaca" }
+      }[theme];
+
+      ctx.save();
+      ctx.font = "800 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      const capW = ctx.measureText(statusLine).width;
+      const keyW = 24, keyH = 19, keyGap = 4;
+      const keysTotalW = keyW * 3 + keyGap * 2;
+      const bubW = Math.max(capW + 18, keysTotalW + 22);
+      const bubH = 43;
+
+      const placeBelow = (anchorY < AXIS_TOP + bubH + 20);
+      const tipGap = 6;
+      const bxCenter = Math.max(AXIS_LEFT + bubW / 2 + 5, Math.min(W - bubW / 2 - 5, anchorX));
+      const byTop = placeBelow ? (anchorY + tipGap + 6) : (anchorY - tipGap - 6 - bubH);
+      const bxLeft = bxCenter - bubW / 2;
+
+      ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = palette.bg;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(bxLeft, byTop, bubW, bubH, 9);
+      else ctx.rect(bxLeft, byTop, bubW, bubH);
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      const tailBaseX = Math.max(bxLeft + 12, Math.min(bxLeft + bubW - 12, anchorX));
+      ctx.fillStyle = palette.bg;
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      if (placeBelow) {
+        ctx.moveTo(tailBaseX - 5, byTop);
+        ctx.lineTo(anchorX, anchorY + tipGap);
+        ctx.lineTo(tailBaseX + 5, byTop);
+      } else {
+        ctx.moveTo(tailBaseX - 5, byTop + bubH);
+        ctx.lineTo(anchorX, anchorY - tipGap);
+        ctx.lineTo(tailBaseX + 5, byTop + bubH);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = palette.capCol;
+      ctx.font = "800 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(statusLine, bxCenter, byTop + 13);
+
+      const kStartX = bxCenter - keysTotalW / 2;
+      const kTopY = byTop + 18.5;
+      for (let i = 0; i < 3; i++) {
+        const ks = boxStates[i];
+        const kx = kStartX + i * (keyW + keyGap);
+        if (ks.kind === "locked") {
+          ctx.fillStyle = "#065f46"; ctx.strokeStyle = "#34d399";
+        } else if (ks.kind === "wrong") {
+          ctx.fillStyle = "#7f1d1d"; ctx.strokeStyle = "#f87171";
+        } else {
+          ctx.fillStyle = "rgba(51, 65, 85, 0.85)"; ctx.strokeStyle = "rgba(148, 163, 184, 0.55)";
+        }
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(kx, kTopY, keyW, keyH, 5);
+        else ctx.rect(kx, kTopY, keyW, keyH);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = ks.kind === "locked" ? "#a7f3d0" : (ks.kind === "wrong" ? "#fecaca" : "#94a3b8");
+        ctx.font = (ks.kind === "blur" ? "800 10.5px " : "900 12px ") + "-apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(ks.ch, kx + keyW / 2, kTopY + 13.8);
+      }
+      ctx.restore();
+    }
+
+    // Micro-Point Scope & Speech Bubble
+    const pinXY = wordToWorldXY(secretWord);
+    const pinScr = worldToScreen(pinXY.x, pinXY.y, W, H);
+    const pinVisible = (pinScr.x >= AXIS_LEFT + 6 && pinScr.x <= W - 6 && pinScr.y >= AXIS_TOP + 6 && pinScr.y <= H - 6);
+
+    if (pinVisible) {
+      const coreR = isFinalLocked ? 6.5 : (curLockedCnt === 2 ? 4.8 : (curLockedCnt === 1 ? 3.8 : 2.8));
+      const ringR = isFinalLocked ? 14 : (curLockedCnt === 2 ? 11.5 : 9.5);
+
+      ctx.save();
+      ctx.strokeStyle = isFinalLocked ? "#059669" : "#dc2626";
+      ctx.lineWidth = isFinalLocked ? 2.2 : 1.4;
+      if (!isFinalLocked) ctx.setLineDash([3, 2.5]);
+      ctx.beginPath();
+      ctx.arc(pinScr.x, pinScr.y, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.moveTo(pinScr.x - ringR - 3, pinScr.y); ctx.lineTo(pinScr.x - ringR + 2, pinScr.y);
+      ctx.moveTo(pinScr.x + ringR - 2, pinScr.y); ctx.lineTo(pinScr.x + ringR + 3, pinScr.y);
+      ctx.moveTo(pinScr.x, pinScr.y - ringR - 3); ctx.lineTo(pinScr.x, pinScr.y - ringR + 2);
+      ctx.moveTo(pinScr.x, pinScr.y + ringR - 2); ctx.lineTo(pinScr.x, pinScr.y + ringR + 3);
+      ctx.stroke();
+
+      ctx.fillStyle = isFinalLocked ? "#10b981" : "#dc2626";
+      ctx.beginPath();
+      ctx.arc(pinScr.x, pinScr.y, coreR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      ctx.restore();
+
+      const focusBoxes = [0, 1, 2].map(function(i) {
+        if (st.levels[i].locked && !(errMode && curStep > 0)) {
+          return { ch: st.levels[i].char, kind: "locked" };
+        }
+        return { ch: "？", kind: "blur" };
+      });
+      let statusTxt, bubTheme;
+      if (isFinalLocked) {
+        statusTxt = "🎯 最深部の極小ピンにピント完了！";
+        bubTheme = "done";
+      } else if (curLockedCnt === 2) {
+        statusTxt = "🔍 2文字目まで判明（あと1段奥！）";
+        bubTheme = "mid";
+      } else if (curLockedCnt === 1) {
+        statusTxt = "🔍 1文字目が判明（さらに奥へ拡大）";
+        bubTheme = "mid";
+      } else if (curStep === 0) {
+        statusTxt = "🔍 奥の極小ピン（拡大すると読める）";
+        bubTheme = "far";
+      } else {
+        statusTxt = "🔍 1文字目にピント合わせ中…";
+        bubTheme = "far";
+      }
+      drawFocusBubble(pinScr.x, pinScr.y - ringR, statusTxt, focusBoxes, bubTheme);
+    } else {
+      const warnMsg = "⚠️ 本物のピン「" + secretWord + "」は画面外！";
+      ctx.font = "800 10.5px -apple-system, BlinkMacSystemFont, sans-serif";
+      const ww = Math.min(W - AXIS_LEFT - 14, ctx.measureText(warnMsg).width + 16);
+      const wx = AXIS_LEFT + (W - AXIS_LEFT) / 2, wy = AXIS_TOP + 16;
+      ctx.fillStyle = "rgba(127, 29, 29, 0.94)";
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(wx - ww / 2, wy - 10, ww, 20, 999);
+      else ctx.rect(wx - ww / 2, wy - 10, ww, 20);
+      ctx.fill();
+      ctx.fillStyle = "#fef2f2";
+      ctx.textAlign = "center";
+      ctx.fillText(warnMsg, wx, wy + 3.5);
+
+      const errBoxes = [0, 1, 2].map(function(i) {
+        if (st.levels[i].locked) return { ch: st.levels[i].char, kind: "wrong" };
+        return { ch: "？", kind: "blur" };
+      });
+      drawFocusBubble(midX, midY - 10, "💥 別マスを拡大中（文字化け！）", errBoxes, "err");
+    }
+
+    // Bottom-Right Mini-Map Radar
+    const mm = getMiniMapRect(W, H);
+    ctx.fillStyle = "rgba(24, 18, 12, 0.86)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(mm.mx - 4, mm.my - 15, mm.mw + 8, mm.mh + 19, 7);
+    else ctx.rect(mm.mx - 4, mm.my - 15, mm.mw + 8, mm.mh + 19);
+    ctx.fill();
+
+    ctx.fillStyle = "#fef3c7";
+    ctx.font = "700 9px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("全体レーダー", mm.mx, mm.my - 4);
+
+    ctx.fillStyle = "#fcf7eb";
+    ctx.fillRect(mm.mx, mm.my, mm.mw, mm.mh);
+
+    ctx.strokeStyle = "rgba(120, 95, 62, 0.22)";
+    ctx.lineWidth = 0.5;
+    ctx.beginPath();
+    for (let i = 1; i < COLS; i++) {
+      ctx.moveTo(mm.mx + (mm.mw * i) / COLS, mm.my);
+      ctx.lineTo(mm.mx + (mm.mw * i) / COLS, mm.my + mm.mh);
+    }
+    for (let j = 1; j < ROWS; j++) {
+      ctx.moveTo(mm.mx, mm.my + (mm.mh * j) / ROWS);
+      ctx.lineTo(mm.mx + mm.mw, mm.my + (mm.mh * j) / ROWS);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = "#dc2626";
+    ctx.beginPath();
+    ctx.arc(mm.mx + pinXY.x * mm.mw, mm.my + pinXY.y * mm.mh, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    const camVisTL = screenToWorld(AXIS_LEFT, AXIS_TOP, W, H);
+    const camVisBR = screenToWorld(W, H, W, H);
+    const vx0 = Math.max(0, Math.min(1, camVisTL.x));
+    const vy0 = Math.max(0, Math.min(1, camVisTL.y));
+    const vx1 = Math.max(0, Math.min(1, camVisBR.x));
+    const vy1 = Math.max(0, Math.min(1, camVisBR.y));
+    ctx.strokeStyle = (errMode && curStep > 0) ? "#ef4444" : "#facc15";
+    ctx.lineWidth = 1.8;
+    ctx.strokeRect(mm.mx + vx0 * mm.mw, mm.my + vy0 * mm.mh, Math.max(4, (vx1 - vx0) * mm.mw), Math.max(4, (vy1 - vy0) * mm.mh));
+
+    ctx.restore(); // end plot clip
+
+    // === 2. TOP & LEFT VOYNICH PART COORDINATE RULERS (横軸＝あたま①..④ / 縦軸＝しっぽ①..④) ===
+    // This makes 100% obvious HOW a single Voynich word ('あたま② ＋ しっぽ①') selects a rectangle!
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(0, 0, W, AXIS_TOP);
+    ctx.fillRect(0, 0, AXIS_LEFT, H);
+
+    const nextChoice = (!isFinalLocked && curStep < trace.length - 1) ? trace[curStep + 1] : null;
+
+    // Top Horizontal Axis: あたま① (40%) | あたま② (30%) | あたま③ (20%) | あたま④ (10%)
+    for (let i = 0; i < 4; i++) {
+      const sx0 = bTL.x + bW * xCuts[i];
+      const sx1 = bTL.x + bW * xCuts[i + 1];
+      const drawL = Math.max(AXIS_LEFT, sx0);
+      const drawR = Math.min(W, sx1);
+      const dw = drawR - drawL;
+      if (dw <= 2) continue;
+      const isHitX = nextChoice && (nextChoice.cxIdx === i);
+      ctx.fillStyle = isHitX ? ((errMode && curStep === 0) ? "#dc2626" : "#0f766e") : "#1e3a8a";
+      ctx.fillRect(drawL, 0, dw, AXIS_TOP);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(drawL, 0, dw, AXIS_TOP);
+
+      if (dw >= 26) {
+        let lbl = PROBS[i].num;
+        if (dw >= 92) lbl = (isHitX ? "★" : "") + "横" + PROBS[i].num + " " + PROBS[i].headLbl + "(" + PROBS[i].pct + ")";
+        else if (dw >= 56) lbl = (isHitX ? "★" : "") + PROBS[i].headLbl;
+        else lbl = (isHitX ? "★" : "") + "横" + PROBS[i].num;
+        ctx.fillStyle = isHitX ? "#fef08a" : "#e2e8f0";
+        ctx.font = (isHitX ? "900 " : "700 ") + "10px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(lbl, drawL + dw / 2, 14.5);
+      }
+    }
+
+    // Left Vertical Axis: しっぽ① (40%) / しっぽ② (30%) / しっぽ③ (20%) / しっぽ④ (10%)
+    for (let j = 0; j < 4; j++) {
+      const sy0 = bTL.y + bH * yCuts[j];
+      const sy1 = bTL.y + bH * yCuts[j + 1];
+      const drawT = Math.max(AXIS_TOP, sy0);
+      const drawB = Math.min(H, sy1);
+      const dh = drawB - drawT;
+      if (dh <= 2) continue;
+      const isHitY = nextChoice && (nextChoice.cyIdx === j);
+      ctx.fillStyle = isHitY ? ((errMode && curStep === 0) ? "#dc2626" : "#0f766e") : "#1e3a8a";
+      ctx.fillRect(0, drawT, AXIS_LEFT, dh);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0, drawT, AXIS_LEFT, dh);
+
+      if (dh >= 16) {
+        ctx.fillStyle = isHitY ? "#fef08a" : "#e2e8f0";
+        ctx.font = (isHitY ? "900 " : "700 ") + "9px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "center";
+        if (dh >= 42) {
+          ctx.fillText((isHitY ? "★" : "") + PROBS[j].tailLbl, AXIS_LEFT / 2, drawT + dh / 2 - 3);
+          ctx.font = "700 8.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillText("(" + PROBS[j].pct + ")", AXIS_LEFT / 2, drawT + dh / 2 + 9);
+        } else {
+          ctx.fillText("しっぽ" + PROBS[j].num, AXIS_LEFT / 2, drawT + dh / 2 + 3);
+        }
+      }
+    }
+
+    // Top-left Origin Corner Cell ('網軸')
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, AXIS_LEFT, AXIS_TOP);
+    ctx.strokeStyle = "rgba(255,255,255,0.3)";
+    ctx.strokeRect(0, 0, AXIS_LEFT, AXIS_TOP);
+    ctx.fillStyle = "#93c5fd";
+    ctx.font = "800 8.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("網軸", AXIS_LEFT / 2, 14);
+
+    ctx.restore();
+  }
+
+  function updateUI(instantCam) {
+    trace = computeTrace2D(secretWord, errMode);
+    if (curStep >= trace.length) curStep = trace.length - 1;
+    const st = trace[curStep];
+    const maxStep = trace.length - 1;
+    const lvls = st.levels;
+    const lockedCount = lvls.filter(function(l) { return l.locked; }).length;
+    const isFinalLocked = (!errMode && lockedCount === 3);
+    const isMobileW = window.innerWidth < 860;
+
+    presetPills.innerHTML = PRESETS.map(function(p) {
+      const act = (p.word === secretWord) ? "active" : "";
+      const txt = isMobileW ? p.shortLbl : p.fullLbl;
+      return '<button type="button" class="pill-btn ' + act + '" data-pword="' + p.word + '">' + txt + '</button>';
+    }).join("") + '<button type="button" class="pill-btn" id="btnRandomWord">' + (isMobileW ? '🎲' : '🎲 ランダム') + '</button>';
+
+    syncAutoBtnUI();
+    presetPills.querySelectorAll("[data-pword]").forEach(function(b) {
+      b.addEventListener("click", function() {
+        errMode = false;
+        secretWord = b.getAttribute("data-pword");
+        const idxInAuto = AUTO_PLAYLIST.indexOf(secretWord);
+        if (idxInAuto >= 0) playlistIdx = idxInAuto;
+        wordInput.value = secretWord;
+        curStep = 0;
+        updateUI(false);
+        if (autoLoopOn) scheduleNextAutoTick(START_HOLD_MS);
+      });
+    });
+    presetPills.querySelector("#btnRandomWord").addEventListener("click", function() {
+      errMode = false;
+      const pool = RANDOM_POOL.filter(function(w) { return w !== secretWord; });
+      secretWord = pool[Math.floor(Math.random() * pool.length)];
+      wordInput.value = secretWord;
+      curStep = 0;
+      updateUI(false);
+      if (autoLoopOn) scheduleNextAutoTick(START_HOLD_MS);
+    });
+
+    if (document.activeElement !== wordInput && !isComposing) {
+      wordInput.value = secretWord;
+    }
+
+    btnShuffleToggle.classList.toggle("shuf-on", shuffleOn);
+    btnShuffleToggle.textContent = isMobileW
+      ? (shuffleOn ? "🔀鍵:ON" : "🔀鍵:OFF")
+      : (shuffleOn ? "🔀 合言葉シャッフル: ON" : "🔀 合言葉シャッフル: OFF");
+
+    const areaRatio = (st.box.x1 - st.box.x0) * (st.box.y1 - st.box.y0);
+    const zoomX = Math.max(1, 1 / Math.sqrt(Math.max(1e-11, areaRatio)));
+    hudZoomBadge.textContent = "ズーム " + (zoomX < 10 ? zoomX.toFixed(1) : Math.round(zoomX)) + "×";
+    hudZoomBadge.classList.toggle("err", errMode && curStep > 0);
+
+    const decodedPrefix = lvls.filter(function(l) { return l.locked; }).map(function(l) { return l.char; }).join("");
+    if (curStep === 0) {
+      const n1 = trace[1];
+      hudLocationLabel.textContent = "🗺️ 五十音表 × 部品の網（次は ★横" + PROBS[n1.cxIdx].num + "×縦" + PROBS[n1.cyIdx].num + " の枠！）";
+    } else if (errMode) {
+      hudLocationLabel.textContent = "💥 " + curStep + "語目：誤った枠を拡大し「" + (decodedPrefix || lvls[0].char) + "…」へ迷走中！";
+    } else if (isFinalLocked) {
+      hudLocationLabel.textContent = "🎯 " + curStep + "語目：中央の「" + secretWord + "」まで完全到達！";
+    } else if (lockedCount > 0) {
+      hudLocationLabel.textContent = "🔍 " + curStep + "語目：「" + decodedPrefix + "」確定 → 内側の五十音表を拡大中！";
+    } else {
+      hudLocationLabel.textContent = "🔍 " + curStep + "語目：横" + PROBS[st.cxIdx].num + "×縦" + PROBS[st.cyIdx].num + " の枠へ拡大中…";
+    }
+
+    btnResetMap.disabled = (curStep === 0);
+    btnPrevWord.disabled = (curStep === 0);
+    if (curStep >= maxStep) {
+      btnNextWord.disabled = true;
+      btnNextWord.textContent = errMode ? "💥 文字化け（全体で戻る）" : "🎉 全3文字の解読完了！";
+    } else {
+      const nxt = trace[curStep + 1];
+      btnNextWord.disabled = false;
+      btnNextWord.textContent = isMobileW
+        ? ("▶ " + (curStep + 1) + "語目(横" + PROBS[nxt.cxIdx].num + "×縦" + PROBS[nxt.cyIdx].num + ")を書く！")
+        : ("▶ " + (curStep + 1) + "語目（横" + PROBS[nxt.cxIdx].num + "あたま＋縦" + PROBS[nxt.cyIdx].num + "しっぽ）を書いてズーム！");
+    }
+
+    btnErrToggle.classList.toggle("on", errMode);
+    btnErrToggle.textContent = errMode
+      ? "💥 1語目ミス実験中（タップで正常に戻す）"
+      : (isMobileW ? "💥 もし1語目を書き間違えたら？" : "💥 もし1語目を書き間違えたら？（検証②の文字化け体験）");
+
+    let chipsHtml = "";
+    let prevLockedLen = 0;
+    trace.forEach(function(tObj, idx) {
+      let cls = "step-chip";
+      if (idx === curStep) cls += errMode && idx > 0 ? " err" : " active";
+      else if (idx < curStep) cls += errMode && idx > 0 ? " err" : " done";
+      let lbl = "全体";
+      if (idx > 0) {
+        const lChars = tObj.levels.filter(function(l) { return l.locked; }).map(function(l) { return l.char; });
+        if (lChars.length > prevLockedLen) {
+          const newlyLocked = lChars.slice(prevLockedLen).join("");
+          lbl = isMobileW ? (idx + "語★" + newlyLocked) : (idx + "語(★" + newlyLocked + "確定)");
+        } else {
+          const targetIdx = Math.min(3, lChars.length + 1);
+          lbl = isMobileW ? (idx + "語") : (idx + "語(" + targetIdx + "文字目絞込)");
+        }
+        prevLockedLen = lChars.length;
+      }
+      chipsHtml += '<button type="button" class="' + cls + '" data-jumpstep="' + idx + '">' + lbl + '</button>';
+    });
+    stepDotsRow.innerHTML = chipsHtml;
+    stepDotsRow.querySelectorAll("[data-jumpstep]").forEach(function(b) {
+      b.addEventListener("click", function() {
+        stopAutoPlay();
+        curStep = parseInt(b.getAttribute("data-jumpstep"), 10);
+        updateUI(false);
+      });
+    });
+
+    const targetArr = Array.from(secretWord);
+    lockCard.classList.toggle("err-card", errMode && curStep > 0);
+    mobLiveStrip.classList.toggle("err-strip", errMode && curStep > 0);
+    lockCountBadge.style.color = (errMode && curStep > 0) ? "#fca5a5" : "#6ee7b7";
+    lockCountBadge.textContent = curStep + "語読了 ／ " + lockedCount + "/3文字確定";
+
+    let desktopSlotsHtml = "";
+    let mobSlotsHtml = "";
+    lvls.forEach(function(lv, i) {
+      let state = "idle";
+      let subTxt = lv.sample || "";
+      if (lv.locked) {
+        const isWrong = errMode && (lv.char !== targetArr[i]);
+        state = isWrong ? "wrong" : "locked";
+        subTxt = isWrong ? ("文字化け!(本来:" + targetArr[i] + ")") : "確定ロック！";
+      } else if (curStep > 0 && lv.count < 50) {
+        state = errMode ? "wrong" : "narrowing";
+        subTxt = "残り " + lv.count + " マス";
+      } else if (i === 0 && curStep === 0) {
+        subTxt = "五十音50マスから開始";
+      }
+      desktopSlotsHtml += '<div class="digit-slot ' + state + '">'
+        + '<div style="font-size:10px;color:#94a3b8;font-weight:700;">' + (i + 1) + '文字目</div>'
+        + '<div class="digit-big">' + lv.char + '</div>'
+        + '<div class="digit-sub">' + subTxt + '</div>'
+        + '</div>';
+      mobSlotsHtml += '<div class="mob-slot ' + state + '">'
+        + '<span class="mob-slot-lbl">' + (i + 1) + '文字目</span>'
+        + '<span class="mob-slot-ch">' + (lv.locked ? (lv.char + (state === "locked" ? "✓" : "×")) : lv.char) + '</span>'
+        + '</div>';
+    });
+    digitsRow.innerHTML = desktopSlotsHtml;
+    mobSlotsRow.innerHTML = mobSlotsHtml;
+
+    if (curStep === 0) {
+      mobQuillPill.innerHTML = '<span>📜 まだ0語（タップで解説）</span>';
+    } else {
+      mobQuillPill.innerHTML = '<span>' + curStep + '語(横' + PROBS[st.cxIdx].num + '×縦' + PROBS[st.cyIdx].num + '):</span>' + WORD_SVGS[st.svgKey];
+    }
+
+    const pos0 = charPosInfo(targetArr[0]);
+    rangeMeter.innerHTML = '<span>解読結果: <strong>'
+      + lvls.map(function(l) { return l.locked ? l.char : "？"; }).join("") + '</strong></span>'
+      + '<span style="color:#fcd34d;">ピン位置: <strong>' + pos0.desc + '「' + targetArr[0] + '」の奥（' + secretWord + '）</strong></span>';
+
+    // Story Narration explicitly linking Head × Tail -> Rectangle!
+    storyCard.classList.toggle("err-story", errMode && curStep > 0);
+    mobStoryStrip.classList.toggle("err-story", errMode && curStep > 0);
+    if (curStep === 0) {
+      const n1 = trace[1];
+      const hP = PROBS[n1.cxIdx], tP = PROBS[n1.cyIdx];
+      storyCard.innerHTML = '<strong>🎯 どう範囲を指定するの？：</strong> 下のシートは普通の五十音表（<strong>' + pos0.desc + 'に「' + targetArr[0] + '」</strong>）です。<br>'
+        + 'いま極小ピンは、上バーの<strong>「★横' + hP.num + ' ' + hP.headLbl + '」</strong>と左バーの<strong>「★縦' + tP.num + ' ' + tP.tailLbl + '」</strong>が交わる緑の枠にあります。この2部品を合体させた1単語を書くと、この緑の枠へズームできます！';
+      mobStoryStrip.innerHTML = '🎯 上の<strong>★横' + hP.num + '(' + hP.headLbl + ')</strong>×左の<strong>★縦' + tP.num + '(' + tP.tailLbl + ')</strong>が交わる緑枠を1単語で指定します！';
+    } else if (errMode) {
+      const badStr = lvls.map(function(l) { return l.locked ? l.char : "…"; }).join("");
+      storyCard.innerHTML = '<strong>💥 1語目の部品を書き間違えて別枠へ！（検証②）</strong><br>'
+        + '1語目で違う「あたま×しっぽ」の単語を書いたせいで別の枠へズームし続け、<strong>「' + badStr + '」</strong>と文字化けしました！';
+      mobStoryStrip.innerHTML = '💥 1語目で違う部品の枠を選んだせいで<strong>「' + badStr + '」</strong>へ文字化け中！';
+    } else if (isFinalLocked) {
+      storyCard.innerHTML = '<strong>🎉 全文字「' + secretWord + '」の解読完了！</strong><br>'
+        + '毎回「横あたま①〜④ × 縦しっぽ①〜④」の単語で枠を指定して拡大し続け、<strong>「' + targetArr[0] + '」→「' + targetArr.slice(0,2).join("") + '」→「' + secretWord + '」</strong>までピントが合いました！';
+      mobStoryStrip.innerHTML = '🎉 「あたま×しっぽ」の枠指定だけで全文字<strong>「' + secretWord + '」</strong>を特定完了！';
+    } else {
+      const curH = PROBS[st.cxIdx], curT = PROBS[st.cyIdx];
+      const nxt = trace[curStep + 1];
+      const nxtMsg = nxt ? ('次は<strong>★横' + PROBS[nxt.cxIdx].num + '×縦' + PROBS[nxt.cyIdx].num + '</strong>の緑枠です！') : '';
+      if (lockedCount > 0) {
+        storyCard.innerHTML = '<strong>🔍 ' + curStep + '語目（横' + curH.num + '＋縦' + curT.num + 'の単語）で「' + decodedPrefix + '」が確定！</strong><br>'
+          + '枠が「' + decodedPrefix + '」1マスに収まったので、内側に眠っていた<strong>' + (lockedCount + 1) + '文字目の五十音表</strong>が開きました。' + nxtMsg;
+        mobStoryStrip.innerHTML = '🔍 <strong>「' + decodedPrefix + '」</strong>確定！内側の五十音表が開きました。' + nxtMsg;
+      } else {
+        storyCard.innerHTML = '<strong>🔍 ' + curStep + '語目：「' + curH.headLbl + ' ＋ ' + curT.tailLbl + '」の単語を書きました！</strong><br>'
+          + 'その枠を拡大したことで、1文字目の候補が 50マス → <strong>' + lvls[0].count + 'マス（' + lvls[0].char + '）</strong>に絞られました。' + nxtMsg;
+        mobStoryStrip.innerHTML = '🔍 横' + curH.num + '×縦' + curT.num + 'の枠を拡大（残り' + lvls[0].count + 'マス）。' + nxtMsg;
+      }
+    }
+
+    // Written Voynich Words List showing explicit [あたま部品] + [しっぽ部品] = [単語]!
+    let wHtml = "";
+    if (curStep === 0) {
+      wHtml = '<div style="font-size:12px;color:#78716c;padding:8px 4px;text-align:center;">まだ白紙です。ボタンを押すと「横あたま部品 ＋ 縦しっぽ部品 ＝ 書いた単語」がここに並びます。</div>';
+    } else {
+      for (let s = 1; s <= curStep; s++) {
+        const tS = trace[s];
+        const pxInfo = PROBS[tS.cxIdx];
+        const pyInfo = PROBS[tS.cyIdx];
+        const lockedAtS = tS.levels.filter(function(l) { return l.locked; }).map(function(l) { return l.char; }).join("");
+        const rowCls = "word-row" + (s === curStep ? " current" : "") + (tS.isErrStep ? " err-row" : "");
+        wHtml += '<div class="' + rowCls + '" data-wordstep="' + s + '">'
+          + '<div><strong>' + s + '語目</strong>：横' + pxInfo.num + '(' + pxInfo.headLbl + ') ' + WORD_SVGS["head_" + tS.cxIdx]
+          + ' ＋ 縦' + pyInfo.num + '(' + pyInfo.tailLbl + ') ' + WORD_SVGS["tail_" + tS.cyIdx]
+          + (tS.isErrStep ? ' <span style="color:#dc2626;font-weight:800;">💥誤記</span>' : '')
+          + '<div style="font-size:10.5px;color:#57534e;">→ この交差枠を拡大（' + (lockedAtS ? ('★「' + lockedAtS + '」確定！') : '絞り込み中') + '）</div></div>'
+          + '<div style="background:#fff;padding:2px 8px;border-radius:7px;border:1px solid #d6c7ab;flex-shrink:0;" title="合体した単語">＝ ' + WORD_SVGS[tS.svgKey] + '</div>'
+          + '</div>';
+      }
+    }
+    wordChipsList.innerHTML = wHtml;
+    modalWordChips.innerHTML = wHtml;
+
+    function bindWordRows(container, closeModalAfter) {
+      container.querySelectorAll("[data-wordstep]").forEach(function(r) {
+        r.addEventListener("click", function() {
+          stopAutoPlay();
+          curStep = parseInt(r.getAttribute("data-wordstep"), 10);
+          if (closeModalAfter) historySheet.classList.remove("open");
+          updateUI(false);
+        });
+      });
+    }
+    bindWordRows(wordChipsList, false);
+    bindWordRows(modalWordChips, true);
+
+    setCameraTargetForStep(st, Boolean(instantCam));
+  }
+
+  function openHistoryModal() { historySheet.classList.add("open"); }
+  function closeHistoryModal() { historySheet.classList.remove("open"); }
+  btnOpenHistory.addEventListener("click", openHistoryModal);
+  mobQuillPill.addEventListener("click", openHistoryModal);
+  btnCloseHistory.addEventListener("click", closeHistoryModal);
+  historySheet.addEventListener("click", function(e) {
+    if (e.target === historySheet) closeHistoryModal();
+  });
+
+  // Drag-to-Pan + Tap-to-Select-and-Center
+  let dragState = null;
+  canvas.addEventListener("pointerdown", function(e) {
+    const rect = canvas.getBoundingClientRect();
+    dragState = {
+      id: e.pointerId,
+      startX: e.clientX - rect.left,
+      startY: e.clientY - rect.top,
+      startCx: cam.cx,
+      startCy: cam.cy,
+      moved: false
+    };
+    holder.classList.add("dragging");
+    if (canvas.setPointerCapture) {
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+  });
+
+  canvas.addEventListener("pointermove", function(e) {
+    if (!dragState || e.pointerId !== dragState.id) return;
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    const dx = sx - dragState.startX;
+    const dy = sy - dragState.startY;
+    if (Math.hypot(dx, dy) > 5) {
+      dragState.moved = true;
+      stopAutoPlay();
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      const plotW = Math.max(100, rect.width - AXIS_LEFT);
+      const plotH = Math.max(80, rect.height - AXIS_TOP);
+      cam.cx = Math.max(-0.25, Math.min(1.25, dragState.startCx - (dx / plotW) * cam.spanX));
+      cam.cy = Math.max(-0.25, Math.min(1.25, dragState.startCy - (dy / plotH) * cam.spanY));
+      drawCanvas();
+    }
+  });
+
+  function endPointer(e) {
+    if (!dragState || e.pointerId !== dragState.id) return;
+    holder.classList.remove("dragging");
+    const wasTap = !dragState.moved;
+    const sx = dragState.startX;
+    const sy = dragState.startY;
+    dragState = null;
+
+    if (!wasTap) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const W = rect.width, H = rect.height;
+    const mm = getMiniMapRect(W, H);
+    let worldPt;
+    if (sx >= mm.mx && sx <= mm.mx + mm.mw && sy >= mm.my && sy <= mm.my + mm.mh) {
+      worldPt = { x: (sx - mm.mx) / mm.mw, y: (sy - mm.my) / mm.mh };
+    } else {
+      if (sx < AXIS_LEFT || sy < AXIS_TOP) return;
+      worldPt = screenToWorld(sx, sy, W, H);
+    }
+    if (worldPt.x < 0 || worldPt.x > 1 || worldPt.y < 0 || worldPt.y > 1) return;
+
+    stopAutoPlay();
+    errMode = false;
+    secretWord = worldXYToWord(worldPt.x, worldPt.y);
+    wordInput.value = secretWord;
+    if (curStep > 0) curStep = 0;
+    updateUI(false);
+  }
+  canvas.addEventListener("pointerup", endPointer);
+  canvas.addEventListener("pointercancel", function() {
+    dragState = null;
+    holder.classList.remove("dragging");
+  });
+
+  wordInput.addEventListener("compositionstart", function() { isComposing = true; });
+  wordInput.addEventListener("compositionend", function() {
+    isComposing = false;
+    const norm = normalizeInputTo3Kana(wordInput.value);
+    if (norm) {
+      stopAutoPlay();
+      errMode = false;
+      secretWord = norm;
+      curStep = 0;
+      updateUI(false);
+    }
+  });
+  wordInput.addEventListener("input", function(e) {
+    if (isComposing || e.isComposing) return;
+    const norm = normalizeInputTo3Kana(wordInput.value);
+    if (norm) {
+      stopAutoPlay();
+      errMode = false;
+      secretWord = norm;
+      curStep = 0;
+      updateUI(false);
+    }
+  });
+  wordInput.addEventListener("blur", function() {
+    isComposing = false;
+    wordInput.value = secretWord;
+  });
+
+  btnShuffleToggle.addEventListener("click", function() {
+    stopAutoPlay();
+    shuffleOn = !shuffleOn;
+    curStep = 0;
+    updateUI(false);
+  });
+
+  btnResetMap.addEventListener("click", function() {
+    stopAutoPlay();
+    curStep = 0;
+    updateUI(false);
+  });
+
+  btnPrevWord.addEventListener("click", function() {
+    stopAutoPlay();
+    if (curStep > 0) {
+      curStep -= 1;
+      updateUI(false);
+    }
+  });
+
+  btnNextWord.addEventListener("click", function() {
+    stopAutoPlay();
+    if (curStep < trace.length - 1) {
+      curStep += 1;
+      updateUI(false);
+    }
+  });
+
+  btnAutoPlay.addEventListener("click", function() {
+    if (autoLoopOn) {
+      stopAutoPlay();
+    } else {
+      errMode = false;
+      if (curStep >= trace.length - 1) {
+        const curInList = AUTO_PLAYLIST.indexOf(secretWord);
+        playlistIdx = (curInList >= 0) ? ((curInList + 1) % AUTO_PLAYLIST.length) : 0;
+        secretWord = AUTO_PLAYLIST[playlistIdx];
+        wordInput.value = secretWord;
+        curStep = 0;
+        updateUI(false);
+        startAutoPlay(false);
+      } else {
+        startAutoPlay(true);
+      }
+    }
+  });
+
+  btnErrToggle.addEventListener("click", function() {
+    stopAutoPlay();
+    errMode = !errMode;
+    trace = computeTrace2D(secretWord, errMode);
+    if (errMode && curStep < 3) {
+      curStep = Math.min(3, trace.length - 1);
+    } else if (!errMode && curStep > trace.length - 1) {
+      curStep = trace.length - 1;
+    }
+    updateUI(false);
+  });
+
+  let prevIsMob = window.innerWidth < 860;
+  window.addEventListener("resize", function() {
+    const nowMob = window.innerWidth < 860;
+    if (nowMob !== prevIsMob) {
+      prevIsMob = nowMob;
+      updateUI(true);
+    } else {
+      drawCanvas();
+    }
+  });
+
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(function() { drawCanvas(); });
+    ro.observe(holder);
+  }
+
+  updateUI(true);
+  // Auto-start snappy keyword-switching demo immediately upon site access (unless deferred by tab)!
+  if (autoStart !== false) {
+    startAutoPlay(false);
+  }
+  return { redraw: drawCanvas, stop: stopAutoPlay, start: function() { if (!autoLoopOn) startAutoPlay(false); } };
+}
+
+window.addEventListener("load", function() {
+  mountStegoKanaExperience(document.getElementById("mockRoot"), WORD_SVGS);
+});
+</script>
+</body>
+</html>
